@@ -989,7 +989,7 @@ const epochValidationReport=[
   ...epochReports,
   "",
   "Важно: эпохи с малым числом тиражей дают широкую статистическую неопределённость. Сравнивать следует прежде всего Log loss и Brier; число купонов 10+ при небольшом тесте особенно нестабильно."
-].join("\\n");
+].join("\n");
 const report=[
 "ПОДГОТОВКА ВЫБОРКИ И BACKTEST С КАЛИБРОВКОЙ",
 "Архив не изменён. Исходные записи и localStorage не перезаписывались.",
@@ -1021,7 +1021,9 @@ test.length?evaluate("TEST · BOOKMAKER + КАЛИБРОВКА ЧАСТОТЫ 1/
 "",
 "Интерпретация: сравнивать следует прежде всего Log loss и Brier (качество вероятностей), а также точность и число купонов 10+. Калибровка частот обучается только на train; выбор параметров по test запрещён.",
 "",
-walkForwardReport
+walkForwardReport,
+"",
+epochValidationReport
 ].filter(Boolean);
 box.textContent=report.join("\n");
 }
