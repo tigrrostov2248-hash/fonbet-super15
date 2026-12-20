@@ -112,24 +112,22 @@ def parse_detail(session, draw):
         parsed = []
         for tr in soup.find_all("tr"):
             values = [clean(cell) for cell in tr.find_all(["td", "th"])]
-            if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
+            if len(values) < 11:
+                continue
+            order_match = re.search(r"\d{1,2}", values[0])
+            if not order_match:
                 continue
             match_text = values[3]
             parts = re.split(r"\s+[—–-]\s+", match_text, maxsplit=1)
             if len(parts) != 2:
                 continue
             score, result = parse_score(values[4])
-            parsed.append({"order": int(values[0]), "time": values[1], "championship": values[2],
+            parsed.append({"order": int(order_match.group()), "time": values[1], "championship": values[2],
                            "name": match_text, "home": parts[0].strip(), "away": parts[1].strip(),
                            "score": score, "result": result,
                            "bookmaker": [number(v) for v in values[5:8]],
                            "pool": [number(v) for v in values[8:11]]})
         return title, parsed
-    if draw["number"] == 1:
-        print("DETAIL_MARKERS", "table", body.find("<table"), "tr", body.find("<tr"), "team", body.find("Ремо"), "score", body.find("1:1"), "bytes", len(body), flush=True)
-        pos = body.find("<table")
-        if pos < 0: pos = body.find("Ремо")
-        print("DETAIL_FRAGMENT\\n" + body[max(0,pos-400):pos+9000] + "\\nDETAIL_FRAGMENT_END", flush=True)
     title, rows = parse_html(body) if "<tr" in body.lower() else ("", [])
     if len(rows) != 15:
         body, via_proxy = get_page(session, draw["url"], proxies_only=True)
@@ -141,14 +139,17 @@ def parse_detail(session, draw):
                 if line.count("|") < 10:
                     continue
                 values = [clean_markdown(v.strip()) for v in line.strip().strip("|").split("|")[:11]]
-                if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
+                if len(values) < 11:
+                    continue
+                order_match = re.search(r"\d{1,2}", values[0])
+                if not order_match:
                     continue
                 match_text = values[3]
                 parts = re.split(r"\s+[—–-]\s+", match_text, maxsplit=1)
                 if len(parts) != 2:
                     continue
                 score, result = parse_score(values[4])
-                rows.append({"order": int(values[0]), "time": values[1], "championship": values[2],
+                rows.append({"order": int(order_match.group()), "time": values[1], "championship": values[2],
                              "name": match_text, "home": parts[0].strip(), "away": parts[1].strip(),
                              "score": score, "result": result,
                              "bookmaker": [number(v) for v in values[5:8]],
