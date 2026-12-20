@@ -54,11 +54,11 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <label>Номер тиража</label>
 <input id="drawNo" placeholder="Номер тиража">
 <div class="row" style="margin-top:12px">
-<span class="tag">Bookmaker 50%</span>
-<span class="tag">Pinnacle 50%</span>
+<span class="tag">Bookmaker</span>
+<span class="tag">Pinnacle</span>
 <span class="tag">Pool отдельно</span>
 </div>
-<p class="muted">Вероятности вводятся в процентах. Можно вводить значения, сумма которых не равна 100: модель нормализует их автоматически.</p>
+<p class="muted">Вероятности вводятся в процентах. Если доступны оба источника, модель объединяет Bookmaker и Pinnacle поровну. Если один источник отсутствует, используется второй. Pool анализируется отдельно.</p>
 <div id="progressText">Заполнено: 0 из 15</div>
 <div class="progress"><div class="bar" id="progressBar"></div></div>
 <hr>
@@ -117,7 +117,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <section id="settings" class="hidden">
 <div class="panel">
 <h3>Настройки</h3>
-<p>Bookmaker + Pinnacle: 50/50.</p>
+<p>Bookmaker + Pinnacle: 50/50, если доступны оба источника. При отсутствии одного используется второй.</p>
 <p>Бюджет: 1000 ₽.</p>
 <p>Цена колонки: 50 ₽.</p>
 <p>Хранение: локально в браузере.</p>
@@ -369,10 +369,35 @@ alert("Данные импортированы.");
 };
 reader.readAsText(file);
 }
+function loadDrawFromHistory(index){
+const d=data.draws[index];
+if(!d||!Array.isArray(d.matches)||d.matches.length!==15)return;
+if(!confirm("Загрузить тираж "+(d.number||"без номера")+" в текущую форму? Текущие незаписанные данные в форме будут заменены."))return;
+matches=JSON.parse(JSON.stringify(d.matches));
+document.getElementById("drawNo").value=d.number||"";
+persist();
+renderMatches();
+tab("draw",document.querySelector("nav button"));
+}
 function showHistory(){
-document.getElementById("historyView").textContent=
-"Сохранено тиражей: "+data.draws.length+"\n"+
-data.draws.map(x=>"Тираж "+(x.number||"без номера")+" — "+new Date(x.date).toLocaleString()).join("\n");
+const box=document.getElementById("historyView");
+box.innerHTML="";
+const heading=document.createElement("div");
+heading.textContent="Сохранено тиражей: "+data.draws.length;
+box.appendChild(heading);
+data.draws.forEach((d,i)=>{
+const row=document.createElement("div");
+row.className="row";
+row.style.marginTop="10px";
+const label=document.createElement("span");
+label.textContent="Тираж "+(d.number||"без номера")+" — "+(d.date?new Date(d.date).toLocaleString():"дата не указана");
+row.appendChild(label);
+const btn=document.createElement("button");
+btn.type="button";btn.textContent="Открыть";
+btn.onclick=()=>loadDrawFromHistory(i);
+row.appendChild(btn);
+box.appendChild(row);
+});
 }
 renderMatches();
 </script>
