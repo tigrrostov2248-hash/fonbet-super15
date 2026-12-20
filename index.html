@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>ТотоЛаб · Фонбет Супер15</title>
 <style>
@@ -10,20 +10,28 @@
 body{margin:0;background:#101827;color:#edf2fa;font:15px Arial,sans-serif}
 header{padding:20px;background:#182438;border-bottom:1px solid #30415a}
 h1{font-size:22px;margin:0 0 6px}
-small{color:#9aabc2}
-main{padding:14px;max-width:850px;margin:auto}
+small,.muted{color:#9aabc2}
+main{padding:14px;max-width:900px;margin:auto}
 nav{display:flex;gap:7px;overflow:auto;margin:14px 0}
 button{background:#263750;color:#fff;border:1px solid #405571;border-radius:9px;padding:11px 14px;cursor:pointer}
 button.active{background:#2876d1}
+button.primary{background:#167b60}
 .panel{background:#182438;border:1px solid #30415a;border-radius:13px;padding:15px;margin:12px 0}
-input,select{background:#101827;color:white;border:1px solid #405571;border-radius:7px;padding:10px;width:100%;margin:5px 0}
-label{display:block;color:#b9c8dc;margin-top:10px}
-.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #30415a}
-.signs{display:flex;gap:5px}
-.signs button{flex:1;padding:9px 4px}
-.signs button.selected{background:#16865d;border-color:#35d69b}
-.result{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+input{background:#101827;color:white;border:1px solid #405571;border-radius:7px;padding:10px;width:100%;min-width:0}
+label{display:block;color:#b9c8dc;margin:10px 0 5px}
 .hidden{display:none}
+.match{border-bottom:1px solid #30415a;padding:12px 0}
+.matchname{font-weight:bold;margin-bottom:9px}
+.probgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.probhead{font-size:12px;color:#9aabc2;margin-bottom:4px}
+.probcell{min-width:0}
+.probcell input{padding:9px 5px;text-align:center}
+.settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#263750;border-radius:6px;padding:4px 8px;margin:3px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+hr{border:0;border-top:1px solid #30415a;margin:15px 0}
+@media(max-width:500px){main{padding:9px}.panel{padding:12px}.probcell input{font-size:13px}}
 </style>
 </head>
 <body>
@@ -42,31 +50,41 @@ label{display:block;color:#b9c8dc;margin-top:10px}
 
 <section id="draw">
 <div class="panel">
-<h3>Текущий тираж</h3>
+<h3>Тираж и вероятности</h3>
 <label>Номер тиража</label>
-<input id="drawNo" placeholder="Номер тиража">
-<p><small>Заполни 15 событий вручную или загрузи подготовленный JSON.</small></p>
+<input id="drawNo" placeholder="Например, 73">
+<p class="muted">Введи вероятности в процентах. Можно вводить любые значения: приложение нормализует каждую тройку до 100%.</p>
+<div class="row">
+<span class="tag">БК — 50%</span>
+<span class="tag">Pinnacle — 50%</span>
+<span class="tag">Pool — отдельно</span>
+</div>
 <div id="matches"></div>
-<button onclick="saveDraw()">Сохранить тираж</button>
+<button class="primary" onclick="saveDraw()">Сохранить данные</button>
 </div>
 </section>
 
 <section id="coupon" class="hidden">
 <div class="panel">
-<h3>Генератор купонов</h3>
-<label>Бюджет, ₽</label><input id="budget" type="number" value="1000">
-<label>Цена одной колонки, ₽</label><input id="price" type="number" value="50">
-<label>Количество колонок</label><input id="count" type="number" value="20" min="1" max="100">
-<button onclick="generate()">Сгенерировать BOTH</button>
+<h3>Генератор BOTH 2.0</h3>
+<div class="settingsgrid">
+<div><label>Бюджет, ₽</label><input id="budget" type="number" value="1000" min="50"></div>
+<div><label>Цена колонки, ₽</label><input id="price" type="number" value="50" min="1"></div>
+</div>
+<label>Количество колонок</label>
+<input id="count" type="number" value="20" min="1" max="100">
+<p class="muted">A — базовые фавориты. B — умеренная диверсификация. C — более рискованные и менее популярные исходы, если их поддерживает рыночная вероятность.</p>
+<button class="primary" onclick="generate()">Сгенерировать колонки</button>
 <div id="coupons" class="result"></div>
 </div>
 </section>
 
 <section id="analysis" class="hidden">
 <div class="panel">
-<h3>Аналитика</h3>
-<p>Модель вероятностей и сравнение источников появятся после загрузки проверенных данных.</p>
-<p>Важно: Pool отражает выбор участников, а не истинную вероятность исхода.</p>
+<h3>Модель вероятностей</h3>
+<p>Рыночная модель: среднее нормализованных вероятностей букмекера и Pinnacle, веса 50/50.</p>
+<p>Pool показывает популярность выбора участников и не является истинной вероятностью исхода.</p>
+<div id="analysisView" class="result">Заполни вероятности во вкладке «Тираж».</div>
 </div>
 </section>
 
@@ -84,83 +102,146 @@ label{display:block;color:#b9c8dc;margin-top:10px}
 <section id="settings" class="hidden">
 <div class="panel">
 <h3>Настройки</h3>
-<p>Бюджет по умолчанию: 1000 ₽</p>
-<p>Цена колонки: 50 ₽</p>
-<p>Модель: Букмекер + Pinnacle, 50/50 (после импорта данных).</p>
-<p>Хранение данных: локально в браузере.</p>
+<p>Модель: Bookmaker + Pinnacle 50/50.</p>
+<p>Стандартный бюджет: 1000 ₽.</p>
+<p>Цена колонки: 50 ₽.</p>
+<p>Данные хранятся локально в браузере.</p>
+<p class="muted">Это аналитический инструмент, а не гарантия выигрыша. Генератор не размещает ставки.</p>
 </div>
 </section>
 </main>
 
 <script>
 const signs=["1","X","2"];
+const emptyMatch=()=>({name:"",b:[0,0,0],p:[0,0,0],pool:[0,0,0]});
+let matches=Array.from({length:15},emptyMatch);
 let data=JSON.parse(localStorage.getItem("totolab")||'{"draws":[]}');
-let selected=Array.from({length:15},()=>["1"]);
+
 function tab(id,btn){
 document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
 document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
 btn.classList.add("active");
 if(id==="history")showHistory();
+if(id==="analysis")showAnalysis();
 }
+
 function renderMatches(){
-let box=document.getElementById("matches");
+const box=document.getElementById("matches");
 box.innerHTML="";
-for(let i=0;i<15;i++){
-let div=document.createElement("div");
+matches.forEach((m,i)=>{
+const div=document.createElement("div");
 div.className="match";
-let name=document.createElement("input");
-name.placeholder=(i+1)+". Команды";
-name.id="match"+i;
+const name=document.createElement("input");
+name.placeholder=(i+1)+". Название матча";
+name.value=m.name;
+name.oninput=()=>m.name=name.value;
 div.appendChild(name);
-let controls=document.createElement("div");
-controls.className="signs";
-signs.forEach(s=>{
-let b=document.createElement("button");
-b.textContent=s;
-b.className=selected[i].includes(s)?"selected":"";
-b.onclick=()=>{
-selected[i]=selected[i].includes(s)?selected[i].filter(x=>x!==s):[...selected[i],s];
-if(!selected[i].length)selected[i]=[s];
-renderMatches();
-};
-controls.appendChild(b);
+const headings=["Bookmaker %","Pinnacle %","Pool %"];
+const keys=["b","p","pool"];
+const grid=document.createElement("div");
+grid.className="probgrid";
+keys.forEach((key,k)=>{
+const cell=document.createElement("div");
+cell.className="probcell";
+const head=document.createElement("div");
+head.className="probhead";
+head.textContent=headings[k];
+cell.appendChild(head);
+const row=document.createElement("div");
+row.className="probgrid";
+signs.forEach((s,j)=>{
+const input=document.createElement("input");
+input.type="number";input.min="0";input.max="100";input.step="0.1";
+input.placeholder=s;
+input.value=m[key][j]||"";
+input.title=s;
+input.oninput=()=>m[key][j]=Math.max(0,Number(input.value)||0);
+row.appendChild(input);
 });
-div.appendChild(controls);
-box.appendChild(div);
+cell.appendChild(row);grid.appendChild(cell);
+});
+div.appendChild(grid);box.appendChild(div);
+});
 }
+
+function normalize(a){
+let sum=a.reduce((x,y)=>x+y,0);
+return sum>0?a.map(x=>x/sum):[1/3,1/3,1/3];
+}
+function model(m){
+let b=normalize(m.b),p=normalize(m.p),pool=normalize(m.pool);
+let market=b.map((v,i)=>(v+p[i])/2);
+return {b,p,pool,market};
+}
+function ready(){
+return matches.every(m=>m.b.some(x=>x>0)&&m.p.some(x=>x>0));
 }
 function saveDraw(){
-let matches=[];
-for(let i=0;i<15;i++){
-matches.push({name:document.getElementById("match"+i).value,signs:selected[i]});
-}
-data.draws.push({number:document.getElementById("drawNo").value,date:new Date().toISOString(),matches});
+if(!ready()){alert("Заполни вероятности Bookmaker и Pinnacle для всех 15 матчей.");return;}
+data.draws=data.draws||[];
+data.draws.push({
+number:document.getElementById("drawNo").value,
+date:new Date().toISOString(),
+matches:JSON.parse(JSON.stringify(matches))
+});
 localStorage.setItem("totolab",JSON.stringify(data));
-alert("Тираж сохранён на этом устройстве.");
+alert("Данные тиража сохранены на этом устройстве.");
+}
+function weightedPick(weights){
+let r=Math.random(),sum=0;
+for(let i=0;i<weights.length;i++){sum+=weights[i];if(r<=sum)return i;}
+return weights.length-1;
+}
+function pickFor(m,type){
+let x=model(m),w;
+if(type==="A"){
+w=x.market.map(v=>Math.pow(v,3));
+}else if(type==="B"){
+w=x.market.map(v=>Math.pow(v,1.35));
+}else{
+w=x.market.map((v,i)=>{
+let popularity=x.pool[i]>0?x.pool[i]:0.01;
+return v/Math.pow(popularity,0.55);
+});
+}
+let total=w.reduce((a,b)=>a+b,0);
+w=w.map(v=>v/total);
+return weightedPick(w);
 }
 function generate(){
-let price=+document.getElementById("price").value;
-let budget=+document.getElementById("budget").value;
-let count=+document.getElementById("count").value;
-let max=Math.min(count,Math.floor(budget/price),100);
-if(price<=0||max<1){alert("Проверь бюджет и цену колонки.");return;}
-let output=[];
-for(let c=0;c<max;c++){
-let row=[];
-for(let i=0;i<15;i++){
-let pool=selected[i].length?selected[i]:signs;
-if(c===0)row.push(pool[0]);
-else if(c===1)row.push(pool[(i+c)%pool.length]);
-else row.push(pool[Math.floor(Math.random()*pool.length)]);
+if(!ready()){alert("Сначала заполни Bookmaker и Pinnacle для всех 15 матчей.");return;}
+let price=Number(document.getElementById("price").value);
+let budget=Number(document.getElementById("budget").value);
+let requested=Number(document.getElementById("count").value);
+if(price<=0||budget<price||requested<1){alert("Проверь бюджет, цену и количество колонок.");return;}
+let n=Math.min(100,requested,Math.floor(budget/price));
+let output=[],counts={A:0,B:0,C:0};
+for(let c=0;c<n;c++){
+let type=c%3===0?"A":c%3===1?"B":"C";
+counts[type]++;
+let row=matches.map(m=>signs[pickFor(m,type)]);
+output.push({type,row});
 }
-output.push((c+1)+". "+row.join(" – "));
+let text="РЕЗУЛЬТАТ ГЕНЕРАЦИИ\n";
+text+="Колонок: "+n+" · Стоимость: "+(n*price)+" ₽\n";
+text+="A: "+counts.A+" · B: "+counts.B+" · C: "+counts.C+"\n\n";
+output.forEach((x,i)=>text+=(i+1)+". ["+x.type+"] "+x.row.join(" – ")+"\n");
+document.getElementById("coupons").textContent=text;
 }
-document.getElementById("coupons").textContent=
-"Режим BOTH · Колонок: "+max+" · Стоимость: "+max*price+" ₽\n\n"+output.join("\n");
+function showAnalysis(){
+if(!ready()){document.getElementById("analysisView").textContent="Заполни Bookmaker и Pinnacle для всех матчей.";return;}
+let out=[];
+matches.forEach((m,i)=>{
+let x=model(m);
+let order=x.market.map((v,j)=>({s:signs[j],v,pool:x.pool[j]})).sort((a,b)=>b.v-a.v);
+out.push((i+1)+". "+(m.name||"Матч без названия")+"\n"+
+order.map(o=>o.s+": "+(o.v*100).toFixed(1)+"% (Pool "+(o.pool*100).toFixed(1)+"%)").join(" · "));
+});
+document.getElementById("analysisView").textContent=out.join("\n\n");
 }
 function exportData(){
-let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let blob=new Blob([JSON.stringify({data,matches},null,2)],{type:"application/json"});
 let a=document.createElement("a");a.href=URL.createObjectURL(blob);
 a.download="totolab-backup.json";a.click();URL.revokeObjectURL(a.href);
 }
@@ -169,13 +250,21 @@ let file=document.getElementById("importFile").files[0];
 if(!file)return alert("Выбери JSON-файл.");
 let reader=new FileReader();
 reader.onload=()=>{
-try{data=JSON.parse(reader.result);localStorage.setItem("totolab",JSON.stringify(data));showHistory();alert("Данные загружены.");}
-catch(e){alert("Не удалось прочитать JSON.");}
+try{
+let obj=JSON.parse(reader.result);
+if(obj.data)data=obj.data;
+else if(obj.draws)data=obj;
+if(obj.matches&&obj.matches.length===15)matches=obj.matches;
+localStorage.setItem("totolab",JSON.stringify(data));
+renderMatches();showHistory();alert("Данные загружены.");
+}catch(e){alert("Не удалось прочитать JSON.");}
 };
 reader.readAsText(file);
 }
 function showHistory(){
-document.getElementById("historyView").textContent="Сохранено тиражей: "+data.draws.length+"\n"+data.draws.map(x=>"Тираж "+x.number).join("\n");
+document.getElementById("historyView").textContent=
+"Сохранено тиражей: "+(data.draws||[]).length+"\n"+
+(data.draws||[]).map(x=>"Тираж "+(x.number||"без номера")+" — "+new Date(x.date).toLocaleString()).join("\n");
 }
 renderMatches();
 </script>
