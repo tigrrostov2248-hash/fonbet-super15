@@ -163,7 +163,17 @@ if(!matches.some(m=>m.name||normalize(m.b)||normalize(m.p))){
 persist();
 
 
+function drawDateValue(d){
+const direct=d?.date||d?.ended_at||d?.endedAt;
+if(direct){const t=Date.parse(direct);if(Number.isFinite(t))return t;}
+const starts=(d?.matches||[]).map(m=>Date.parse(m.startAt||m.start_at||"")).filter(Number.isFinite);
+return starts.length?Math.min(...starts):0;
+}
+function sortDrawsByDate(){
+data.draws.sort((a,b)=>drawDateValue(b)-drawDateValue(a));
+}
 function persist(){
+sortDrawsByDate();
 localStorage.setItem("totolab",JSON.stringify({draws:data.draws,matches}));
 }
 function tab(id,btn){
@@ -259,16 +269,13 @@ result:event.result??null,
 score:event.score??null
 };
 });
-details.push({id:draw.id??row.id,number:String(draw.number??row.number??""),date:draw.ended_at||row.ended_at||row.date||"",source:"TotoBrief fonbet-main",status:draw.status??row.status??null,jackpot:draw.jackpot??null,poolSum:draw.pool_sum??null,matches});
+details.push({id:draw.id??row.id,number:String(draw.number??row.number??""),date:draw.ended_at||row.ended_at||row.date||events.map(e=>e.start_at).filter(Boolean).sort()[0]||"",source:"TotoBrief fonbet-main",status:draw.status??row.status??null,jackpot:draw.jackpot??null,poolSum:draw.pool_sum??null,matches});
 }
 });
 await Promise.all(workers);
 for(const item of details)mergeDraw(item);
 imported+=details.length;
-data.draws.sort((a,b)=>{
-const na=Number(a.number),nb=Number(b.number);
-return na-nb;
-});
+sortDrawsByDate();
 persist();
 const next=page+1;
 localStorage.setItem(progressKey,String(next));
@@ -587,7 +594,7 @@ box.innerHTML="";
 const heading=document.createElement("div");
 heading.textContent="Сохранено тиражей: "+data.draws.length;
 box.appendChild(heading);
-data.draws.forEach((d,i)=>{
+data.draws.map((d,i)=>({d,i})).sort((a,b)=>drawDateValue(b.d)-drawDateValue(a.d)).forEach(({d,i})=>{
 const row=document.createElement("div");
 row.className="row";
 row.style.marginTop="10px";
