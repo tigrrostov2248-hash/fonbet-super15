@@ -125,6 +125,8 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <p class="muted">Проверка результатов матчей в архиве. На этом этапе данные только читаются: история и сохранённые тиражи не изменяются.</p>
 <button class="primary" onclick="auditResults()">Проверить результаты для обучения</button>
 <div id="resultAudit" class="result"></div>
+<button class="primary" onclick="prepareBacktest()" style="margin-top:10px">Подготовить выборку и проверить базовую модель</button>
+<div id="backtestReport" class="result"></div>
 <hr>
 <button onclick="exportData()">Экспорт JSON</button>
 <label>Импорт JSON</label>
@@ -730,6 +732,85 @@ const lines=[
 ];
 box.textContent=lines.join("\n");
 }
+
+function prepareBacktest(){
+const box=document.getElementById("backtestReport");
+const isToto=d=>String(d?.source||"").toLowerCase().includes("totobrief");
+const dated=data.draws.filter(isToto).map(d=>({d,t:drawDateValue(d)})).filter(x=>x.t>0).sort((a,b)=>a.t-b.t);
+const all=dated.map(x=>x.d);
+const valid=[],partial=[];
+let poolDraws=0,pinnacleDraws=0,partialKnown=0;
+all.forEach(d=>{
+const ms=Array.isArray(d.matches)?d.matches:[];
+const known=ms.filter(m=>normalizeFinalResult(m?.result)).length;
+if(ms.length===15&&ms.every(m=>String(m?.name||"").trim())&&known===15&&ms.every(m=>normalize(m?.b))){
+valid.push(d);
+}else if(known>0){partial.push(d);partialKnown+=known;}
+if(ms.length===15&&ms.every(m=>normalize(m?.pool)))poolDraws++;
+if(ms.length===15&&ms.every(m=>normalize(m?.p)))pinnacleDraws++;
+});
+const testCount=Math.min(100,Math.max(0,valid.length-1));
+const trainCount=valid.length-testCount;
+const test=valid.slice(trainCount);
+const evaluate=(label,predict)=>{
+const hitCounts=[],signHits={"1":0,"X":0,"2":0};
+let total=0,correct=0,logloss=0,brier=0,withPool=0,withPin=0;
+test.forEach(d=>{
+let hits=0;
+d.matches.forEach(m=>{
+const y=normalizeFinalResult(m.result),p=predict(m);
+if(!p)return;
+const yi=signs.indexOf(y),pi=p.indexOf(Math.max(...p));
+total++;if(yi===pi){correct++;hits++;signHits[y]++;}
+logloss-=Math.log(Math.max(1e-15,p[yi]));
+brier+=p.reduce((sum,v,i)=>sum+Math.pow(v-(i===yi?1:0),2),0);
+if(normalize(m.pool))withPool++;
+if(normalize(m.p))withPin++;
+});
+hitCounts.push(hits);
+});
+const hist=Array(16).fill(0);hitCounts.forEach(n=>hist[n]++);
+const pct=n=>total?(100*n/total).toFixed(2)+"%":"н/д";
+return [label,
+"Точность матчей: "+correct+"/"+total+" ("+pct(correct)+")",
+"Среднее попаданий в купоне: "+(hitCounts.length?(hitCounts.reduce((a,b)=>a+b,0)/hitCounts.length).toFixed(2):"н/д")+" из 15",
+"Log loss: "+(total?(logloss/total).toFixed(4):"н/д")+" · Brier: "+(total?(brier/total).toFixed(4):"н/д"),
+"Попадания по знакам: 1 — "+signHits["1"]+", X — "+signHits.X+", 2 — "+signHits["2"],
+"Купоны: "+[10,11,12,13,14,15].map(n=>n+"+ "+(hitCounts.length?((hitCounts.filter(x=>x>=n).length/hitCounts.length)*100).toFixed(1):"н/д")+"%").join(" · "),
+"Распределение 8–15: "+hist.slice(8).map((n,i)=>(i+8)+": "+n).join(" · ")].join("\n");
+};
+const norm=(a)=>normalize(a);
+const book=m=>norm(m.b);
+const combined=m=>{const b=norm(m.b),p=norm(m.p);return b&&p?b.map((v,i)=>(v+p[i])/2):b;};
+const bookPool=m=>{const b=norm(m.b),p=norm(m.pool);return b&&p?b.map((v,i)=>(v+p[i])/2):b;};
+const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
+const first=test.length?drawDateValue(test[0]):0,last=test.length?drawDateValue(test[test.length-1]):0;
+const report=[
+"ПОДГОТОВКА ВЫБОРКИ И БАЗОВЫЙ BACKTEST",
+"Архив не изменён. Исходные записи и localStorage не перезаписывались.",
+"Всего тиражей TotoBrief с датой: "+all.length,
+"Полных пригодных тиражей (15 матчей, названия, результаты 1/X/2 и Bookmaker): "+valid.length,
+"Частичных/неполных тиражей, где есть известные результаты: "+partial.length+" (известных матчей в них: "+partialKnown+")",
+"Полных тиражей с Pool во всех 15 матчах: "+poolDraws,
+"Полных тиражей с Pinnacle во всех 15 матчах: "+pinnacleDraws,
+"Хронология пригодных: "+(valid.length?fmt(drawDateValue(valid[0]))+" — "+fmt(drawDateValue(valid[valid.length-1])):"нет данных"),
+"Разделение: train — "+trainCount+" более ранних тиражей; test — "+testCount+" последних полных тиражей"+(test.length?" ("+fmt(first)+" — "+fmt(last)+")":"."),
+"",
+"МЕТОДИКА",
+"Прогноз — знак с максимальной вероятностью. Каждая тройка нормализуется до 100%. Вариант B+P: 50/50 только если Pinnacle доступен; иначе Bookmaker. B+Pool показан отдельно только там, где Pool доступен. Результаты/счёт не используются как признаки.",
+"Это базовое сравнение рыночных ориентиров, не обученная модель и не оценка доходности.",
+"",
+test.length?evaluate("BASELINE 1 · BOOKMAKER",book):"Недостаточно полных тиражей для теста.",
+"",
+test.length?evaluate("BASELINE 2 · BOOKMAKER + PINNACLE",combined):"",
+"",
+test.length?evaluate("BASELINE 3 · BOOKMAKER + POOL",bookPool):"",
+"",
+"Примечание: последние "+testCount+" полных тиражей отложены для проверки. Подбор весов по ним не выполнялся; обучающая история пока зарезервирована для следующего этапа."
+].filter(Boolean);
+box.textContent=report.join("\n");
+}
+
 function showHistory(){
 archiveDiagnostics();
 const box=document.getElementById("historyView");
