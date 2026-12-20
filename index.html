@@ -160,10 +160,9 @@ data.draws=data.draws.filter(d=>{
   if(String(d.number??"").trim()!=="")return true;
   if(String(d.source||"").toLowerCase().includes("totobrief"))return true;
   if(!Array.isArray(d.matches)||d.matches.length!==15)return true;
-  return !d.matches.every(m=>
-    !String(m?.name||"").trim() &&
-    !normalize(m?.b) && !normalize(m?.p) && !normalize(m?.pool)
-  );
+  // Отбрасываем безымянную ручную запись без номера/ID,
+  // даже если в ней остались котировки: без названий матчей она непригодна.
+  return !d.matches.every(m=>!String(m?.name||"").trim());
 });
 const removedEmptyManualDraws=emptyManualBefore-data.draws.length;
 
