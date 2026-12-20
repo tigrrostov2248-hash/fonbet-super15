@@ -1,6 +1,10 @@
 name: Sync Super15 archive
 
 on:
+  push:
+    paths:
+      - 'scripts/super15_sync.py'
+      - '.github/workflows/super15-sync.yml'
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
