@@ -1067,7 +1067,7 @@ let p=normalize(m.b);
 if(modelKey!=="book")p=normalizeWeights(p.map((v,i)=>v*factors[i]));
 if(type==="A")p=normalizeWeights(p.map(v=>Math.pow(v,3)));
 else if(type==="B")p=normalizeWeights(p.map(v=>Math.pow(v,1.35)));
-else{
+else if(modelKey==="hybrid"){
 const pool=normalize(m.pool);
 if(pool)p=normalizeWeights(p.map((v,i)=>v/Math.pow(pool[i],0.55)));
 }
