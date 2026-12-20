@@ -126,6 +126,8 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button class="primary" onclick="auditResults()">Проверить результаты для обучения</button>
 <div id="resultAudit" class="result"></div>
 <button class="primary" onclick="prepareBacktest()" style="margin-top:10px">Подготовить выборку и проверить базовую модель</button>
+<button class="primary" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Проверить генератор: 20 колонок × 1000 ₽</button>
+<div id="generatorBacktestReport" class="result"></div>
 <div id="backtestReport" class="result"></div>
 <hr>
 <button onclick="exportData()">Экспорт JSON</button>
@@ -1027,6 +1029,111 @@ epochValidationReport
 ].filter(Boolean);
 box.textContent=report.join("\n");
 }
+
+function historicalGeneratorBacktest(){
+const box=document.getElementById("generatorBacktestReport");
+box.textContent="Рассчитываю историческую проверку генератора…";
+const isToto=d=>String(d?.source||"").toLowerCase().includes("totobrief");
+const valid=data.draws.filter(isToto).filter(d=>{
+const ms=Array.isArray(d.matches)?d.matches:[];
+return drawDateValue(d)>0&&ms.length===15&&ms.every(m=>String(m?.name||"").trim()&&normalize(m?.b)&&normalizeFinalResult(m?.result));
+}).sort((a,b)=>drawDateValue(a)-drawDateValue(b));
+const budget=1000,price=50,couponCount=Math.min(20,Math.floor(budget/price)),runs=20,minPrior=50;
+if(valid.length<=minPrior){box.textContent="Недостаточно данных: нужно не менее "+(minPrior+1)+" полных исторических тиражей.";return;}
+const keys=["book","cal","hybrid"];
+const names={book:"Bookmaker",cal:"Bookmaker + калибровка 1/X/2",hybrid:"Гибрид: калибровка + Pool в варианте C + контролируемое разнообразие"};
+const totals={};
+keys.forEach(k=>totals[k]={coupons:0,hits:0,thresholds:{8:0,9:0,10:0,11:0,12:0},maxSum:0,setsWith10:0,sets:0});
+const factorsFor=prior=>{
+const observed=[0,0,0],predicted=[0,0,0];let n=0;
+prior.forEach(d=>d.matches.forEach(m=>{
+const y=signs.indexOf(normalizeFinalResult(m.result)),p=normalize(m.b);
+if(y<0||!p)return;
+observed[y]++;p.forEach((v,i)=>predicted[i]+=v);n++;
+}));
+return observed.map((v,i)=>n&&predicted[i]>0?(v/n)/(predicted[i]/n):1);
+};
+const normalizeWeights=w=>{
+const clean=w.map(v=>Math.max(1e-12,Number(v)||0)),sum=clean.reduce((a,b)=>a+b,0);
+return sum?clean.map(v=>v/sum):[1/3,1/3,1/3];
+};
+const pickLocal=p=>{
+let r=Math.random(),sum=0;
+for(let i=0;i<3;i++){sum+=p[i];if(r<=sum)return i;}
+return 2;
+};
+const probabilities=(m,modelKey,type,factors,usage)=>{
+let p=normalize(m.b);
+if(modelKey!=="book")p=normalizeWeights(p.map((v,i)=>v*factors[i]));
+if(type==="A")p=normalizeWeights(p.map(v=>Math.pow(v,3)));
+else if(type==="B")p=normalizeWeights(p.map(v=>Math.pow(v,1.35)));
+else{
+const pool=normalize(m.pool);
+if(pool)p=normalizeWeights(p.map((v,i)=>v/Math.pow(pool[i],0.55)));
+}
+if(modelKey==="hybrid"){
+// Мягкий штраф уже часто использованным знакам в этом матче;
+// он распределяет 20 колонок, но не запрещает вероятные исходы.
+const used=usage||[0,0,0],denom=Math.max(1,used.reduce((a,b)=>a+b,0));
+p=normalizeWeights(p.map((v,i)=>v/(1+0.9*used[i]/denom)));
+}
+return p;
+};
+const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
+let testedDraws=0;
+for(let di=minPrior;di<valid.length;di++){
+const draw=valid[di],prior=valid.slice(0,di),factors=factorsFor(prior);
+testedDraws++;
+keys.forEach(key=>{
+const total=totals[key];
+for(let run=0;run<runs;run++){
+const usage=Array.from({length:15},()=>[0,0,0]);
+let setMax=0,setHas10=false;
+for(let c=0;c<couponCount;c++){
+const type=["A","B","C"][c%3];
+let hits=0;
+draw.matches.forEach((m,mi)=>{
+const p=probabilities(m,key,type,factors,usage[mi]);
+const chosen=pickLocal(p);
+if(key==="hybrid")usage[mi][chosen]++;
+if(chosen===signs.indexOf(normalizeFinalResult(m.result)))hits++;
+});
+total.coupons++;total.hits+=hits;
+[8,9,10,11,12].forEach(t=>{if(hits>=t)total.thresholds[t]++;});
+if(hits>setMax)setMax=hits;
+if(hits>=10)setHas10=true;
+}
+total.maxSum+=setMax;
+if(setHas10)total.setsWith10++;
+total.sets++;
+}
+});
+}
+const summary=key=>{
+const x=totals[key],den=x.coupons||1;
+return [
+names[key],
+"Среднее попаданий: "+(x.hits/den).toFixed(2)+"/15 на колонку.",
+...([8,9,10,11,12].map(t=>"Колонки "+t+"+: "+x.thresholds[t]+"/"+den+" ("+(100*x.thresholds[t]/den).toFixed(2)+"%).")),
+"Средний максимум из 20 колонок: "+(x.maxSum/(x.sets||1)).toFixed(2)+"/15.",
+"Наборы хотя бы с одной колонкой 10+: "+x.setsWith10+"/"+x.sets+" ("+(100*x.setsWith10/(x.sets||1)).toFixed(2)+"%)."
+].join("\n");
+};
+const first=valid[minPrior],last=valid[valid.length-1];
+box.textContent=[
+"ИСТОРИЧЕСКИЙ BACKTEST ГЕНЕРАТОРА",
+"Полных пригодных тиражей: "+valid.length+".",
+"Проверено: "+testedDraws+" тиражей · даты "+fmt(drawDateValue(first))+" — "+fmt(drawDateValue(last))+".",
+"Обучение: expanding window — для каждого проверяемого тиража калибровка считается только по предыдущим тиражам; результаты самого проверяемого тиража используются только для оценки.",
+"На каждый исторический тираж: "+couponCount+" колонок × "+price+" ₽ = "+(couponCount*price)+" ₽; "+runs+" независимых повторов для снижения случайного шума.",
+"Распределение типов как в текущем генераторе: A/B/C по очереди (7/7/6 колонок).",
+"Bookmaker: исходные исторические вероятности. Калибровка: множители 1/X/2 из предшествующей истории. Гибрид: калиброванные вероятности, Pool-коррекция для C и мягкий штраф повторяющимся знакам между колонками.",
+"Важно: это сравнение качества генерации виртуальных колонок, не расчёт выплат или доходности. Результат зависит от случайной генерации; 20 повторов дают усреднение, но не устраняют статистическую неопределённость.",
+"",
+...keys.map(summary)
+].join("\n\n");
+}
+
 function showHistory(){
 archiveDiagnostics();
 const box=document.getElementById("historyView");
