@@ -59,7 +59,7 @@ def get_page(session, url, proxies_only=False, require_draw_links=False):
             if "r.jina.ai" not in candidate and len(BeautifulSoup(body, "html.parser").find_all("tr")) == 0:
                 errors.append(candidate.split("/")[2] + ": no table rows")
                 continue
-            if require_draw_links and "tiraj.php?id=" not in body and not re.search(r"\\[\\d+\\]\\([^)]*tiraj\\.php\\?id=", body):
+            if require_draw_links and "tiraj.php?id=" not in body:
                 errors.append(candidate.split("/")[2] + ": no draw links")
                 continue
             return body, candidate != url
