@@ -38,10 +38,12 @@ def parse_score(value):
     home, away = int(m.group(1)), int(m.group(2))
     return f"{home}:{away}", "1" if home > away else ("2" if home < away else "X")
 
-def get_page(session, url):
+def get_page(session, url, proxies_only=False):
     plain = url.replace("https://", "").replace("http://", "")
-    candidates = [
-        url,
+    candidates = []
+    if not proxies_only:
+        candidates.append(url)
+    candidates += [
         "https://api.allorigins.win/raw?url=" + quote(url, safe=""),
         "https://corsproxy.io/?url=" + quote(url, safe=""),
         "https://api.codetabs.com/v1/proxy?quest=" + quote(url, safe=""),
@@ -62,6 +64,7 @@ def get_page(session, url):
             errors.append(candidate.split("/")[2] + ": " + str(exc))
     raise RuntimeError("Не удалось получить страницу Super15: " + " | ".join(errors))
 
+
 def clean_markdown(value):
     value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
     return re.sub(r"\s+", " ", value).strip()
@@ -71,29 +74,25 @@ def archive_draws(session):
     body, via_proxy = get_page(session, ARCHIVE)
     found = {}
     soup = BeautifulSoup(body, "html.parser")
-    if soup.find_all("a")
-        for link in soup.select('a[href*="tiraj.php?id="]'):
-            href = link.get("href", "")
-            m = re.search(r"[?&]id=(\d+)", href)
-            row = link.find_parent("tr")
-            if not m or not row:
-                continue
-            cells = row.find_all(["td", "th"])
-            if len(cells) < 2:
-                continue
-            draw_id = int(m.group(1))
-            draw_number = re.search(r"\d+", clean(link))
-            if not draw_number:
-                continue
-            values = [clean(cell) for cell in cells]
-            found[draw_id] = {"id": draw_id, "number": int(draw_number.group(0)),
-                              "date": parse_date(values[1]), "archiveRow": values,
-                              "url": urljoin(BASE, href)}
+    for link in soup.select('a[href*="tiraj.php?id="]'):
+        href = link.get("href", "")
+        m = re.search(r"[?&]id=(\d+)", href)
+        row = link.find_parent("tr")
+        if not m or not row:
+            continue
+        cells = row.find_all(["td", "th"])
+        if len(cells) < 2:
+            continue
+        draw_id = int(m.group(1))
+        draw_number = re.search(r"\d+", clean(link))
+        if not draw_number:
+            continue
+        values = [clean(cell) for cell in cells]
+        found[draw_id] = {"id": draw_id, "number": int(draw_number.group(0)),
+                          "date": parse_date(values[1]), "archiveRow": values,
+                          "url": urljoin(BASE, href)}
     if not found:
-        proxy_url = "https://r.jina.ai/http://" + ARCHIVE.replace("https://", "").replace("http://", "")
-        response = session.get(proxy_url, timeout=(12, 35))
-        response.raise_for_status()
-        for line in response.text.splitlines():
+        for line in body.splitlines():
             m = re.search(r"\[(\d+)\]\((https?://[^)]+tiraj\.php\?id=(\d+))\)\s*\|\s*(\d{2}\.\d{2}\.\d{4})", line)
             if not m:
                 continue
@@ -107,10 +106,10 @@ def archive_draws(session):
 
 def parse_detail(session, draw):
     body, via_proxy = get_page(session, draw["url"])
-    soup = BeautifulSoup(body, "html.parser") if "<tr" in body.lower() else None
-    title = clean(soup.find("h1")) if soup and soup.find("h1") else ""
-    rows = []
-    if soup:
+    def parse_html(html):
+        soup = BeautifulSoup(html, "html.parser")
+        title = clean(soup.find("h1")) if soup.find("h1") else ""
+        parsed = []
         for tr in soup.find_all("tr"):
             values = [clean(cell) for cell in tr.find_all(["td", "th"])]
             if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
@@ -120,38 +119,38 @@ def parse_detail(session, draw):
             if len(parts) != 2:
                 continue
             score, result = parse_score(values[4])
-            rows.append({"order": int(values[0]), "time": values[1], "championship": values[2],
-                         "name": match_text, "home": parts[0].strip(), "away": parts[1].strip(),
-                         "score": score, "result": result,
-                         "bookmaker": [number(v) for v in values[5:8]],
-                         "pool": [number(v) for v in values[8:11]]})
-    if len(rows) != 15 and soup is not None:
-        proxy_url = "https://r.jina.ai/http://" + draw["url"].replace("https://", "").replace("http://", "")
-        response = session.get(proxy_url, timeout=(12, 35))
-        response.raise_for_status()
-        body = response.text
-        via_proxy = True
-        rows = []
-    if not rows:
-        for line in body.splitlines():
-            if line.count("|") < 10:
-                continue
-            values = [clean_markdown(v.strip()) for v in line.strip().strip("|").split("|")[:11]]
-            if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
-                continue
-            match_text = values[3]
-            parts = re.split(r"\s+[—–-]\s+", match_text, maxsplit=1)
-            if len(parts) != 2:
-                continue
-            score, result = parse_score(values[4])
-            rows.append({"order": int(values[0]), "time": values[1], "championship": values[2],
-                         "name": match_text, "home": parts[0].strip(), "away": parts[1].strip(),
-                         "score": score, "result": result,
-                         "bookmaker": [number(v) for v in values[5:8]],
-                         "pool": [number(v) for v in values[8:11]]})
+            parsed.append({"order": int(values[0]), "time": values[1], "championship": values[2],
+                           "name": match_text, "home": parts[0].strip(), "away": parts[1].strip(),
+                           "score": score, "result": result,
+                           "bookmaker": [number(v) for v in values[5:8]],
+                           "pool": [number(v) for v in values[8:11]]})
+        return title, parsed
+    title, rows = parse_html(body) if "<tr" in body.lower() else ("", [])
+    if len(rows) != 15:
+        body, via_proxy = get_page(session, draw["url"], proxies_only=True)
+        if "<tr" in body.lower():
+            title, rows = parse_html(body)
+        else:
+            rows = []
+            for line in body.splitlines():
+                if line.count("|") < 10:
+                    continue
+                values = [clean_markdown(v.strip()) for v in line.strip().strip("|").split("|")[:11]]
+                if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
+                    continue
+                match_text = values[3]
+                parts = re.split(r"\s+[—–-]\s+", match_text, maxsplit=1)
+                if len(parts) != 2:
+                    continue
+                score, result = parse_score(values[4])
+                rows.append({"order": int(values[0]), "time": values[1], "championship": values[2],
+                             "name": match_text, "home": parts[0].strip(), "away": parts[1].strip(),
+                             "score": score, "result": result,
+                             "bookmaker": [number(v) for v in values[5:8]],
+                             "pool": [number(v) for v in values[8:11]]})
     rows.sort(key=lambda x: x["order"])
     if len(rows) != 15:
-        raise RuntimeError(f"Тираж №{draw['number']} (ID {draw['id']}): найдено {len(rows)} матчей; источник {'Jina' if via_proxy else 'direct'}; title={title!r}.")
+        raise RuntimeError(f"Тираж №{draw['number']} (ID {draw['id']}): найдено {len(rows)} матчей; источник {'proxy' if via_proxy else 'direct'}; title={title!r}.")
     for match in rows:
         if not match["home"] or not match["away"]:
             raise RuntimeError(f'Тираж №{draw["number"]}: не удалось разобрать название матча.')
