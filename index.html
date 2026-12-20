@@ -152,6 +152,21 @@ if(old.matches?.length===15)matches=old.matches;
 if(old.draws)data.draws=old.draws;
 }catch(e){}
 
+// Удаляем только ошибочную пустую ручную запись: без номера/ID,
+// без названий и без котировок во всех 15 матчах. Остальную историю не трогаем.
+const emptyManualBefore=data.draws.length;
+data.draws=data.draws.filter(d=>{
+  if(!d || (d.id!==undefined&&d.id!==null&&String(d.id)!==""))return true;
+  if(String(d.number??"").trim()!=="")return true;
+  if(String(d.source||"").toLowerCase().includes("totobrief"))return true;
+  if(!Array.isArray(d.matches)||d.matches.length!==15)return true;
+  return !d.matches.every(m=>
+    !String(m?.name||"").trim() &&
+    !normalize(m?.b) && !normalize(m?.p) && !normalize(m?.pool)
+  );
+});
+const removedEmptyManualDraws=emptyManualBefore-data.draws.length;
+
 // Начальная запись из предоставленных пользователем данных. Не затирает существующую историю.
 const draw73={number:"73",date:"2026-12-20T18:50:09Z",source:"Пользовательские данные TotoBrief/Pinnacle",matches:[{"name":"Челси — Астон Вилла","b":[47,24,29],"p":[47.6,25.8,29.7],"pool":[58.4,23.4,18.3]},{"name":"Атлетик Бильбао — Бетис","b":[50,25,25],"p":[52.4,24.9,25.8],"pool":[49.5,23,27.5]},{"name":"Красава — Омония Арадипу","b":[34,29,37],"p":[36,31.7,39.4],"pool":[23,30.9,46.1]},{"name":"Сельта 2 — Эльденсе","b":[36,29,35],"p":[38.2,29.2,37.3],"pool":[33.6,29.2,37.2]},{"name":"Маниса — Сарыер","b":[48,26,26],"p":[49.8,26.9,28.4],"pool":[60.5,21.8,17.6]},{"name":"Реддитч — Вустер Сити","b":[44,26,30],"p":[24.9,24.4,57.8],"pool":[51.4,22.8,25.9]},{"name":"Хапоэль Кфар-Шалем — Бней Йегуда","b":[28,25,47],"p":[32.1,26.7,49.8],"pool":[28.4,24,47.6]},{"name":"Ирони Модиин — Хапоэль Кфар-Саба","b":[26,26,48],"p":[27.8,28.4,52.4],"pool":[22.4,22.1,55.5]},{"name":"Аль-Иттихад Джидда — Аль-Шабаб Эр-Рияд","b":[45,24,31],"p":[46.9,25.6,32.7],"pool":[56.1,24.9,19]},{"name":"Аль-Джил — Аль-Букайрия","b":[37,30,33],"p":[38.6,32.2,35],"pool":[47.8,29.2,23]},{"name":"ТМТ — Колли Старз","b":[39,32,29],"p":[],"pool":[46.7,28,25.3]},{"name":"Кения Полис — Гор Махия","b":[28,32,40],"p":[],"pool":[27.4,26.7,45.9]},{"name":"Тукер — ЗК","b":[47,31,22],"p":[],"pool":[56.7,24.5,18.8]},{"name":"Нэгэле Арси — Велвало Адиграт","b":[46,33,21],"p":[50.8,35.2,22.7],"pool":[51.1,29.5,19.4]},{"name":"Бристоль Сити (ж) — Ноттингем Форест (ж)","b":[35,26,39],"p":[38.9,28,41.5],"pool":[31.5,22.6,45.9]}]};
 if(!data.draws.some(d=>String(d.number)==="73")){
@@ -632,6 +647,7 @@ return days>best?days:best;
 const lines=[
 "ДИАГНОСТИКА АРХИВА",
 "Всего сохранено тиражей: "+draws.length+" (из них TotoBrief: "+toto.length+").",
+"Удалено пустых ошибочных ручных записей при запуске: "+removedEmptyManualDraws+".",
 "Период дат: "+(validDates.length?fmt(validDates[0].t)+" — "+fmt(validDates[validDates.length-1].t):"даты не найдены")+".",
 "Самый длинный интервал между соседними датированными тиражами: "+longestGap+" дн.",
 "Дубликаты внутренних ID: "+duplicateIds.length+(duplicateIds.length?" ("+duplicateIds.slice(0,8).map(([id,n])=>id+" ×"+n).join(", ")+")":" — нет")+".",
