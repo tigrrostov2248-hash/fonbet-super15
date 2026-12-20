@@ -124,6 +124,8 @@ def parse_detail(session, draw):
         response.raise_for_status()
         body = response.text
         via_proxy = True
+        if draw["number"] == 1:
+            print("JINA_SAMPLE_BEGIN\\n" + body[:6500] + "\\nJINA_SAMPLE_END", flush=True)
         rows = []
     if via_proxy:
         for line in body.splitlines():
