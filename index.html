@@ -61,6 +61,13 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <p class="muted">Вероятности вводятся в процентах. Можно вводить значения, сумма которых не равна 100: модель нормализует их автоматически.</p>
 <div id="progressText">Заполнено: 0 из 15</div>
 <div class="progress"><div class="bar" id="progressBar"></div></div>
+<hr>
+<h3>Массовый ввод 15 матчей</h3>
+<p class="muted">Одна строка на матч: №;команда 1;команда 2;P1;PX;P2;B1;BX;B2;Pin1;PinX;Pin2. P (Pool) можно оставить пустым или поставить 0; B и Pinnacle обязательны.</p>
+<textarea id="bulkInput" rows="8" placeholder="1;Милан;Интер;42;28;30;40;27;33;41;29;30"></textarea>
+<button type="button" onclick="importBulk()" style="margin-top:9px">Проверить и заполнить 15 матчей</button>
+<div id="bulkStatus" class="result muted"></div>
+<hr>
 <div id="matches"></div>
 <button class="primary" onclick="saveDraw()">Сохранить тираж</button>
 </div>
@@ -192,6 +199,40 @@ div.appendChild(grid);
 box.appendChild(div);
 });
 updateProgress();
+}
+function importBulk(){
+const raw=document.getElementById("bulkInput").value.trim();
+const status=document.getElementById("bulkStatus");
+if(!raw){status.textContent="Вставь данные 15 матчей.";return;}
+const lines=raw.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+const parsed=[];
+const errors=[];
+lines.forEach((line,index)=>{
+if(index===0 && /^(№|номер|match)/i.test(line))return;
+const parts=line.split(/[;,]/).map(x=>x.trim());
+if(parts.length!==12){errors.push("Строка "+(index+1)+": нужно 12 полей, разделённых точкой с запятой.");return;}
+const [num,home,away,...vals]=parts;
+if(!/^\\d+$/.test(num)||Number(num)<1||Number(num)>15){errors.push("Строка "+(index+1)+": номер матча должен быть от 1 до 15.");return;}
+if(!home||!away){errors.push("Строка "+(index+1)+": укажи обе команды.");return;}
+const nums=vals.map(v=>v===""?0:Number(v.replace(",",".")));
+if(nums.some(v=>!Number.isFinite(v)||v<0||v>100)){errors.push("Строка "+(index+1)+": вероятности должны быть от 0 до 100.");return;}
+const pool=nums.slice(0,3),b=nums.slice(3,6),p=nums.slice(6,9);
+const validSum=a=>{const s=a.reduce((x,y)=>x+y,0);return s>=99&&s<=101;};
+if(!validSum(b)){errors.push("Строка "+(index+1)+": сумма Bookmaker должна быть 99–101%.");return;}
+if(!validSum(p)){errors.push("Строка "+(index+1)+": сумма Pinnacle должна быть 99–101%.");return;}
+if(pool.some(v=>v>0)&&!validSum(pool)){errors.push("Строка "+(index+1)+": сумма Pool должна быть 99–101% или все три значения должны быть нулевыми.");return;}
+parsed.push({number:Number(num),match:{name:home+" — "+away,b,p,pool}});
+});
+if(parsed.length!==15||new Set(parsed.map(x=>x.number)).size!==15){
+errors.push("Нужно ровно 15 разных матчей с номерами от 1 до 15.");
+}
+if(errors.length){status.textContent="Импорт не выполнен:\\n"+errors.join("\\n");return;}
+parsed.sort((a,b)=>a.number-b.number);
+if(!confirm("Проверка пройдена. Заменить текущие данные 15 матчей? Сохранённая история тиражей останется без изменений."))return;
+matches=parsed.map(x=>x.match);
+persist();
+renderMatches();
+status.textContent="Готово: заполнены все 15 матчей. История сохранённых тиражей не затронута.";
 }
 function isReady(m){
 return !!(normalize(m.b)&&normalize(m.p));
