@@ -18,21 +18,21 @@ HEADERS = {
 }
 
 def clean(node):
-    return re.sub(r"\\s+", " ", node.get_text(" ", strip=True)).strip()
+    return re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
 
 def number(value):
-    value = value.replace("\\xa0", "").replace(" ", "").replace(",", ".")
-    m = re.search(r"-?\\d+(?:\\.\\d+)?", value)
+    value = value.replace("\xa0", "").replace(" ", "").replace(",", ".")
+    m = re.search(r"-?\d+(?:\.\d+)?", value)
     return float(m.group(0)) if m else None
 
 def parse_date(value):
-    m = re.search(r"(\\d{2}\\.\\d{2}\\.\\d{4})", value)
+    m = re.search(r"(\d{2}\.\d{2}\.\d{4})", value)
     if not m:
         return None
     return datetime.strptime(m.group(1), "%d.%m.%Y").date().isoformat()
 
 def parse_score(value):
-    m = re.search(r"(\\d+)\\s*[:：-]\\s*(\\d+)", value)
+    m = re.search(r"(\d+)\s*[:：-]\s*(\d+)", value)
     if not m:
         return None, None
     home, away = int(m.group(1)), int(m.group(2))
@@ -49,7 +49,7 @@ def archive_draws(session):
     found = {}
     for link in soup.select('a[href*="tiraj.php?id="]'):
         href = link.get("href", "")
-        m = re.search(r"[?&]id=(\\d+)", href)
+        m = re.search(r"[?&]id=(\d+)", href)
         if not m:
             continue
         row = link.find_parent("tr")
@@ -59,7 +59,7 @@ def archive_draws(session):
         if len(cells) < 2:
             continue
         draw_id = int(m.group(1))
-        draw_number = re.search(r"\\d+", clean(link))
+        draw_number = re.search(r"\d+", clean(link))
         if not draw_number:
             continue
         values = [clean(c) for c in cells]
@@ -83,11 +83,11 @@ def parse_detail(session, draw):
         if len(cells) < 11:
             continue
         order_text = clean(cells[0])
-        if not re.fullmatch(r"\\d{1,2}", order_text):
+        if not re.fullmatch(r"\d{1,2}", order_text):
             continue
         match_text = clean(cells[3])
         # Team names are separated by an em dash on the public detail page.
-        parts = re.split(r"\\s+[—–-]\\s+", match_text, maxsplit=1)
+        parts = re.split(r"\s+[—–-]\s+", match_text, maxsplit=1)
         if len(parts) != 2:
             continue
         score, result = parse_score(clean(cells[4]))
@@ -139,7 +139,7 @@ def main():
         "parsedCount": len(parsed),
         "draws": parsed,
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Готово: {OUT}, тиражей {len(parsed)}, матчей {sum(len(d['matches']) for d in parsed)}")
 
 if __name__ == "__main__":
