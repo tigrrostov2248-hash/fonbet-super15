@@ -817,6 +817,7 @@ return [label,
 "Купоны: "+[10,11,12,13,14,15].map(n=>n+"+ "+(hitCounts.length?((hitCounts.filter(x=>x>=n).length/hitCounts.length)*100).toFixed(1):"н/д")+"%").join(" · "),
 "Распределение 8–15: "+hist.slice(8).map((n,i)=>(i+8)+": "+n).join(" · ")].join("\n");
 };
+const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
 // Expanding-window: five consecutive blocks of 20 draws.
 // Each block is calibrated only on draws available before that block.
 const wfBlocks=[];
@@ -859,7 +860,6 @@ const x=wfTotals[k],couponPct=x.coupons.length?100*x.coupons.filter(v=>v>=10).le
 return (100*x.correct/x.n).toFixed(2)+"% · Log loss "+(x.loss/x.n).toFixed(4)+" · Brier "+(x.brier/x.n).toFixed(4)+" · купоны 10+: "+couponPct.toFixed(1)+"%";
 };
 const walkForwardReport=["ХРОНОЛОГИЧЕСКАЯ WALK-FORWARD ПРОВЕРКА","Пять последовательных блоков по 20 тестовых тиражей. Перед каждым блоком калибровка заново обучается на всей доступной к тому моменту истории.","",...wfBlocks,"","Сводно на тестовых тиражах:","Bookmaker: "+wfSummary("base"),"Калибровка частот 1/X/2: "+wfSummary("cal"),"Каждый тестовый тираж становится доступен для обучения только в последующих блоках."].join("\n");
-const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
 const report=[
 "ПОДГОТОВКА ВЫБОРКИ И BACKTEST С КАЛИБРОВКОЙ",
 "Архив не изменён. Исходные записи и localStorage не перезаписывались.",
