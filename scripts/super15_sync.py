@@ -86,6 +86,7 @@ def archive_draws(session):
         proxy_url = "https://r.jina.ai/http://" + ARCHIVE.replace("https://", "").replace("http://", "")
         response = session.get(proxy_url, timeout=(12, 35))
         response.raise_for_status()
+        print("JINA_ARCHIVE_SAMPLE_BEGIN\\n" + response.text[:5000] + "\\nJINA_ARCHIVE_SAMPLE_END", flush=True)
         for line in response.text.splitlines():
             m = re.search(r"\[(\d+)\]\((https?://[^)]+tiraj\.php\?id=(\d+))\)\s*\|\s*(\d{2}\.\d{2}\.\d{4})", line)
             if not m:
