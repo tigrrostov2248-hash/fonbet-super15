@@ -3,6 +3,7 @@ import json
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin, quote
@@ -52,7 +53,7 @@ def get_page(session, url, proxies_only=False, require_draw_links=False):
     errors = []
     for candidate in candidates:
         try:
-            response = session.get(candidate, timeout=(10, 22))
+            response = session.get(candidate, timeout=(5, 12))
             response.raise_for_status()
             response.encoding = response.apparent_encoding or response.encoding
             body = response.text
@@ -175,21 +176,46 @@ def main():
     draws = archive_draws(session)
     print(f"В архиве обнаружено тиражей: {len(draws)}", flush=True)
     parsed = []
-    for index, draw in enumerate(draws, 1):
-        parsed.append(parse_detail(session, draw))
-        if index % 5 == 0 or index == len(draws):
-            print(f"Загружено {index}/{len(draws)}", flush=True)
-        time.sleep(0.5)
+    failures = []
+    def load_one(draw):
+        local_session = requests.Session()
+        local_session.headers.update(HEADERS)
+        last_error = None
+        for attempt in range(2):
+            try:
+                return parse_detail(local_session, draw)
+            except Exception as exc:
+                last_error = str(exc)
+                time.sleep(1.0 * (attempt + 1))
+        raise RuntimeError(last_error or "unknown error")
+
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        futures = {executor.submit(load_one, draw): draw for draw in draws}
+        completed = 0
+        for future in as_completed(futures):
+            draw = futures[future]
+            completed += 1
+            try:
+                parsed.append(future.result())
+            except Exception as exc:
+                failures.append({"id": draw["id"], "number": draw["number"], "error": str(exc)})
+            if completed % 5 == 0 or completed == len(draws):
+                print(f"Обработано {completed}/{len(draws)}; успешно {len(parsed)}; ошибок {len(failures)}", flush=True)
+    parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
     payload = {
         "source": "Super15",
         "sourceUrl": ARCHIVE,
         "updatedAt": datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
         "archiveCount": len(draws),
         "parsedCount": len(parsed),
+        "failedCount": len(failures),
+        "failures": failures,
         "draws": parsed,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Готово: {OUT}, тиражей {len(parsed)}, матчей {sum(len(d['matches']) for d in parsed)}")
+    print(f"Готово: {OUT}, тиражей {len(parsed)}/{len(draws)}, матчей {sum(len(d['matches']) for d in parsed)}, ошибок {len(failures)}")
+    if failures:
+        print("Проблемные тиражи: " + ", ".join(str(x["number"]) for x in failures), flush=True)
 
 if __name__ == "__main__":
     try:
