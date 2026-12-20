@@ -913,6 +913,83 @@ const walkForwardReport=[
 "Температура gamma подбирается на предшествующей истории по Log loss: gamma < 1 сглаживает вероятности, gamma > 1 усиливает уверенность.",
 "Каждый тестовый тираж становится доступен для обучения только в последующих блоках."
 ].join("\n");
+// Проверка устойчивости по отдельным историческим эпохам.
+// Новая эпоха начинается после разрыва более 365 дней; обучение каждой эпохи
+// использует только более ранние тиражи той же эпохи.
+const epochGroups=[];
+valid.forEach(d=>{
+  const t=drawDateValue(d),last=epochGroups.length?epochGroups[epochGroups.length-1]:null;
+  if(!last||Math.round((t-drawDateValue(last[last.length-1]))/86400000)>365)epochGroups.push([d]);
+  else last.push(d);
+});
+const epochReports=[];
+epochGroups.forEach((epoch,epochIndex)=>{
+  const nEpoch=epoch.length,split=Math.floor(nEpoch*0.8);
+  const epochTrain=epoch.slice(0,split),epochTest=epoch.slice(split);
+  const epochGaps=epoch.slice(1).map((d,i)=>Math.round((drawDateValue(d)-drawDateValue(epoch[i]))/86400000));
+  const epochMaxGap=epochGaps.length?Math.max(...epochGaps):0;
+  if(epochTrain.length<10||!epochTest.length){
+    epochReports.push("ЭПОХА "+(epochIndex+1)+": недостаточно данных для независимой проверки (тиражей: "+nEpoch+").");
+    return;
+  }
+  const totals={base:{n:0,correct:0,loss:0,brier:0,coupons:[]},cal:{n:0,correct:0,loss:0,brier:0,coupons:[]}};
+  const epochBlocks=[];
+  for(let offset=0;offset<epochTest.length;offset+=10){
+    const block=epochTest.slice(offset,offset+10),prior=epoch.slice(0,split+offset);
+    const obs=[0,0,0],pred=[0,0,0];let nPrior=0;
+    prior.forEach(d=>d.matches.forEach(m=>{
+      const y=signs.indexOf(normalizeFinalResult(m.result)),p=normalize(m.b);
+      if(y<0||!p)return;
+      obs[y]++;p.forEach((v,i)=>pred[i]+=v);nPrior++;
+    }));
+    const factors=obs.map((v,i)=>pred[i]>0?(v/nPrior)/(pred[i]/nPrior):1);
+    const stats={base:{n:0,correct:0,loss:0,brier:0,coupons:[]},cal:{n:0,correct:0,loss:0,brier:0,coupons:[]}};
+    block.forEach(d=>{
+      const hits={base:0,cal:0};
+      d.matches.forEach(m=>{
+        const y=signs.indexOf(normalizeFinalResult(m.result)),p=normalize(m.b);
+        if(y<0||!p)return;
+        const raw=p.map((v,i)=>v*factors[i]),sum=raw.reduce((a,b)=>a+b,0);
+        const q=sum?raw.map(v=>v/sum):p;
+        [["base",p],["cal",q]].forEach(([key,prob])=>{
+          const st=stats[key],pick=prob.indexOf(Math.max(...prob));
+          st.n++;if(pick===y){st.correct++;hits[key]++;}
+          st.loss-=Math.log(Math.max(1e-15,prob[y]));
+          st.brier+=prob.reduce((s,v,i)=>s+Math.pow(v-(i===y?1:0),2),0);
+        });
+      });
+      Object.keys(hits).forEach(key=>stats[key].coupons.push(hits[key]));
+    });
+    Object.keys(stats).forEach(key=>{
+      const a=totals[key],b=stats[key];a.n+=b.n;a.correct+=b.correct;a.loss+=b.loss;a.brier+=b.brier;a.coupons.push(...b.coupons);
+    });
+    const brief=key=>{
+      const x=stats[key],avg=x.coupons.length?x.coupons.reduce((a,b)=>a+b,0)/x.coupons.length:0;
+      return (100*x.correct/x.n).toFixed(2)+"% / LL "+(x.loss/x.n).toFixed(4)+" / Brier "+(x.brier/x.n).toFixed(4)+" / 10+ "+x.coupons.filter(v=>v>=10).length+"/"+x.coupons.length;
+    };
+    epochBlocks.push("  WF блок "+(Math.floor(offset/10)+1)+" · "+fmt(drawDateValue(block[0]))+"—"+fmt(drawDateValue(block[block.length-1]))+" · обучение "+prior.length+" тиражей · Bookmaker: "+brief("base")+" · калибровка: "+brief("cal"));
+  }
+  const summary=key=>{
+    const x=totals[key],avg=x.coupons.length?x.coupons.reduce((a,b)=>a+b,0)/x.coupons.length:0;
+    return (100*x.correct/x.n).toFixed(2)+"% · Log loss "+(x.loss/x.n).toFixed(4)+" · Brier "+(x.brier/x.n).toFixed(4)+" · среднее "+avg.toFixed(2)+"/15 · 10+ "+x.coupons.filter(v=>v>=10).length+"/"+x.coupons.length;
+  };
+  epochReports.push(
+    "ЭПОХА "+(epochIndex+1)+" · "+fmt(drawDateValue(epoch[0]))+" — "+fmt(drawDateValue(epoch[nEpoch-1])),
+    "Тиражей: "+nEpoch+" · train: "+epochTrain.length+" (первые 80%) · test: "+epochTest.length+" (последние 20%) · максимальный внутренний разрыв: "+epochMaxGap+" дн.",
+    "ИТОГ ЭПОХИ · Bookmaker: "+summary("base"),
+    "ИТОГ ЭПОХИ · Калибровка 1/X/2: "+summary("cal"),
+    ...epochBlocks
+  );
+});
+const epochValidationReport=[
+  "ПРОВЕРКА ПО ИСТОРИЧЕСКИМ ЭПОХАМ И РАСШИРЕННЫЙ WALK-FORWARD",
+  "Эпохи автоматически разделены по разрыву между соседними датированными тиражами более 365 дней. Для каждой эпохи первые 80% служат начальным обучением, последние 20% — последовательной проверкой блоками по 10 тиражей.",
+  "Калибровка 1/X/2 в каждом блоке пересчитывается только на предыдущих тиражах той же эпохи. Bookmaker остаётся базовой моделью. Архив не изменяется.",
+  "",
+  ...epochReports,
+  "",
+  "Важно: эпохи с малым числом тиражей дают широкую статистическую неопределённость. Сравнивать следует прежде всего Log loss и Brier; число купонов 10+ при небольшом тесте особенно нестабильно."
+].join("\\n");
 const report=[
 "ПОДГОТОВКА ВЫБОРКИ И BACKTEST С КАЛИБРОВКОЙ",
 "Архив не изменён. Исходные записи и localStorage не перезаписывались.",
