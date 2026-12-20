@@ -208,7 +208,8 @@ return [];
 const mergeDraw=apiDraw=>{
 const number=String(apiDraw.number??"");
 const byId=data.draws.findIndex(d=>d.id!=null&&String(d.id)===String(apiDraw.id));
-const byNumber=byId<0&&number?data.draws.findIndex(d=>String(d.number)===number): -1;
+const normName=s=>String(s||"").toLowerCase().replace(/[–—-]/g,"-").replace(/\\s+/g," ").trim();
+const byNumber=byId<0&&number?data.draws.findIndex(d=>String(d.number)===number&&Array.isArray(d.matches)&&d.matches.length===15&&d.matches.every((m,i)=>normName(m.name)===normName(apiDraw.matches[i]?.name))): -1;
 const index=byId>=0?byId:byNumber;
 if(index>=0){
 const previous=data.draws[index];
