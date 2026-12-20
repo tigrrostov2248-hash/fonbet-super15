@@ -55,6 +55,11 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
 <button type="button" onclick="copyTotoProbe()" style="margin-left:6px">Скопировать структуру API</button>
 <button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
+<hr>
+<h3>Историческая база TotoBrief</h3>
+<p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
+<button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
+<div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
 <div id="totoStatus" class="result muted">Пока не проверено.</div>
 </div>
 <div class="panel">
@@ -179,6 +184,104 @@ if(!b&&!p)return null;
 // Если один источник отсутствует, используем доступный; не подменяем пропуски нулями.
 let market=b&&p?b.map((v,i)=>(v+p[i])/2):(b||p).slice();
 return {b,p,pool,market,source:b&&p?"Bookmaker + Pinnacle":b?"Bookmaker":"Pinnacle"};
+}
+async function loadTotoBriefArchive(){
+const box=document.getElementById("archiveStatus");
+const base="https://totobrief.com/api/v1";
+const progressKey="totolab_archive_progress";
+let progress=Number(localStorage.getItem(progressKey)||"1");
+if(!Number.isInteger(progress)||progress<1)progress=1;
+box.style.color="#9aabc2";
+box.textContent="Подключаюсь к TotoBrief. Продолжение с страницы "+progress+"…";
+const getJson=async url=>{
+const response=await fetch(url,{headers:{Accept:"application/json"}});
+if(!response.ok)throw new Error("HTTP "+response.status+" при запросе "+url);
+return response.json();
+};
+const getRows=payload=>{
+if(Array.isArray(payload))return payload;
+if(Array.isArray(payload.data))return payload.data;
+if(Array.isArray(payload.data?.data))return payload.data.data;
+if(Array.isArray(payload.drawings))return payload.drawings;
+return [];
+};
+const mergeDraw=apiDraw=>{
+const number=String(apiDraw.number??"");
+const byId=data.draws.findIndex(d=>d.id!=null&&String(d.id)===String(apiDraw.id));
+const byNumber=byId<0&&number?data.draws.findIndex(d=>String(d.number)===number): -1;
+const index=byId>=0?byId:byNumber;
+if(index>=0){
+const previous=data.draws[index];
+apiDraw.matches=apiDraw.matches.map((m,i)=>({...m,p:Array.isArray(previous.matches?.[i]?.p)?previous.matches[i].p:[]}));
+data.draws[index]={...previous,...apiDraw};
+}else data.draws.push(apiDraw);
+};
+try{
+const supported=await getJson(base+"/community/supported-drawings");
+if(!Array.isArray(supported)||!supported.includes("fonbet-main"))throw new Error("Источник fonbet-main не найден.");
+let imported=0,skipped=0,total=null,lastPage=null,page=progress;
+while(page<=5000){
+const listing=await getJson(base+"/community/fonbet-main/drawings?page="+page);
+const rows=getRows(listing);
+const meta=listing.meta||listing.pagination||listing;
+const lp=Number(meta.last_page??listing.last_page??listing.pagination?.last_page);
+if(Number.isFinite(lp)&&lp>0)lastPage=lp;
+const t=Number(meta.total??listing.total);
+if(Number.isFinite(t)&&t>=0)total=t;
+if(!rows.length){
+if(lastPage&&page<lastPage)throw new Error("Страница "+page+" вернула пустой список до конца архива.");
+break;
+}
+const details=[];
+let cursor=0;
+const workers=Array.from({length:3},async()=>{
+while(cursor<rows.length){
+const row=rows[cursor++];
+if(!row.id)throw new Error("В списке тиражей обнаружена запись без ID.");
+const detail=await getJson(base+"/community/drawing-info/"+encodeURIComponent(row.id));
+const draw=detail.data||detail;
+const events=Array.isArray(draw.events)?draw.events:[];
+if(events.length!==15)throw new Error("Тираж №"+(draw.number??row.number??"?")+" (ID "+row.id+"): найдено "+events.length+" событий вместо 15. Страница не сохранена; повтори загрузку.");
+const matches=events.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)).map((event,i)=>{
+const q=event.quotes||{};
+const required=["pool_win_1","pool_draw","pool_win_2","bk_win_1","bk_draw","bk_win_2"];
+if(required.some(k=>q[k]===null||q[k]===undefined||!Number.isFinite(Number(q[k]))))throw new Error("Тираж №"+(draw.number??row.number??"?"), матч "+(i+1)+": отсутствуют Pool/Bookmaker.");
+return {
+name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-]\s*/g," — "),
+b:[q.bk_win_1,q.bk_draw,q.bk_win_2].map(v=>Number(Number(v).toFixed(2))),
+p:[],
+pool:[q.pool_win_1,q.pool_draw,q.pool_win_2].map(v=>Number(Number(v).toFixed(2))),
+eventId:event.id??null,
+championship:event.championship||"",
+startAt:event.start_at||"",
+result:event.result??null,
+score:event.score??null
+};
+});
+details.push({id:draw.id??row.id,number:String(draw.number??row.number??""),date:draw.ended_at||row.ended_at||row.date||"",source:"TotoBrief fonbet-main",status:draw.status??row.status??null,jackpot:draw.jackpot??null,poolSum:draw.pool_sum??null,matches});
+}
+});
+await Promise.all(workers);
+for(const item of details)mergeDraw(item);
+imported+=details.length;
+data.draws.sort((a,b)=>{
+const na=Number(a.number),nb=Number(b.number);
+return na-nb;
+});
+persist();
+const next=page+1;
+localStorage.setItem(progressKey,String(next));
+box.textContent="Загружено из API: "+(imported+skipped)+" тиражей за этот запуск.\nСтраница: "+page+(lastPage?" из "+lastPage:"")+"\nВсего записей в архиве: "+(total??"определяется API")+".\nСохранено в истории приложения: "+data.draws.length+".";
+if(lastPage&&page>=lastPage){localStorage.removeItem(progressKey);box.style.color="#8de0b8";box.textContent+="\n\nАрхив загружен до последней страницы.";return;}
+if(!lastPage&&rows.length<50){localStorage.removeItem(progressKey);box.style.color="#8de0b8";box.textContent+="\n\nАрхив загружен: API больше не возвращает полные страницы.";return;}
+page=next;
+}
+throw new Error("Достигнут защитный предел страниц (5000). Проверь структуру пагинации API.");
+}catch(error){
+localStorage.setItem(progressKey,String(page));
+box.style.color="#ffb4a9";
+box.textContent="Загрузка остановлена на странице "+page+".\n"+String(error&&error.message||error)+"\nУже успешно загруженные страницы сохранены. Нажми кнопку ещё раз — загрузка продолжится с этой страницы.";
+}
 }
 async function loadLatestTotoBrief(){
 const box=document.getElementById("totoStatus");
