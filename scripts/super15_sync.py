@@ -126,7 +126,10 @@ def parse_detail(session, draw):
                            "pool": [number(v) for v in values[8:11]]})
         return title, parsed
     if draw["number"] == 1:
-        print("DETAIL_RAW_BEGIN\\n" + body[:7000] + "\\nDETAIL_RAW_END", flush=True)
+        print("DETAIL_MARKERS", "table", body.find("<table"), "tr", body.find("<tr"), "team", body.find("Ремо"), "score", body.find("1:1"), "bytes", len(body), flush=True)
+        pos = body.find("<table")
+        if pos < 0: pos = body.find("Ремо")
+        print("DETAIL_FRAGMENT\\n" + body[max(0,pos-400):pos+9000] + "\\nDETAIL_FRAGMENT_END", flush=True)
     title, rows = parse_html(body) if "<tr" in body.lower() else ("", [])
     if len(rows) != 15:
         body, via_proxy = get_page(session, draw["url"], proxies_only=True)
