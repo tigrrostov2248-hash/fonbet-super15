@@ -105,7 +105,7 @@ def archive_draws(session):
 
 
 def parse_detail(session, draw):
-    body, via_proxy = get_page(session, draw["url"])
+    body, via_proxy = get_page(session, draw["url"], proxies_only=True)
     def parse_html(html):
         soup = BeautifulSoup(html, "html.parser")
         title = clean(soup.find("h1")) if soup.find("h1") else ""
