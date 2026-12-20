@@ -618,6 +618,12 @@ if(!String(m?.name||"").trim())missingNames++;
 });
 });
 const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
+const drawLabel=d=>"№"+(d.number||"?")+" · "+(drawDateValue(d)?fmt(drawDateValue(d)):"без даты")+" · "+(d.source||"ручная запись")+" · ID "+(d.id??"нет");
+const repeatedNumbers=[...new Set(numbers)].filter(n=>numbers.filter(x=>x===n).length>1).sort((a,b)=>a-b);
+const repeatedDetails=repeatedNumbers.map(n=>n+": "+draws.filter(d=>Number(d.number)===n).map(drawLabel).join(" / "));
+const unnamedDetails=draws.map(d=>({d,indices:(d.matches||[]).map((m,i)=>!String(m?.name||"").trim()?i+1:null).filter(Boolean)})).filter(x=>x.indices.length);
+const placeholderDetails=draws.map(d=>({d,indices:(d.matches||[]).map((m,i)=>/^матч\\s*\\d+$/i.test(String(m?.name||"").trim())?i+1:null).filter(Boolean)})).filter(x=>x.indices.length);
+const poolMissingDetails=draws.map(d=>({d,count:(d.matches||[]).filter(m=>!normalize(m?.pool)).length})).filter(x=>x.count);
 const longestGap=validDates.reduce((best,x,i)=>{
 if(i===0)return best;
 const days=Math.round((x.t-validDates[i-1].t)/86400000);
@@ -634,7 +640,19 @@ const lines=[
 "Важно: промежутки в номерах — только сигнал для проверки, не доказательство пропущенных тиражей (нумерация могла прерываться или начинаться заново).",
 "Записи не на 15 матчей: "+incompleteDraws+".",
 "Матчей без названия: "+missingNames+".",
-"Из "+matchCount+" записей матчей без котировок — Bookmaker: "+missingB+", Pool: "+missingPool+", Pinnacle: "+missingP+"."
+"Из "+matchCount+" записей матчей без котировок — Bookmaker: "+missingB+", Pool: "+missingPool+", Pinnacle: "+missingP+".",
+"",
+"ПОВТОРЫ НОМЕРОВ (для проверки):",
+...(repeatedDetails.length?repeatedDetails.slice(0,20):["Нет повторов."]),
+"",
+"ТИРАЖИ С ПУСТЫМИ НАЗВАНИЯМИ:",
+...(unnamedDetails.length?unnamedDetails.map(x=>drawLabel(x.d)+" · матчи "+x.indices.join(", ")):["Не обнаружены."]),
+"",
+"ТИРАЖИ С НАЗВАНИЯМИ-ЗАГЛУШКАМИ:",
+...(placeholderDetails.length?placeholderDetails.map(x=>drawLabel(x.d)+" · матчи "+x.indices.join(", ")):["Не обнаружены."]),
+"",
+"ТИРАЖИ С ПРОПУСКАМИ POOL:",
+...(poolMissingDetails.length?poolMissingDetails.slice(0,30).map(x=>drawLabel(x.d)+" · без Pool: "+x.count):["Не обнаружены."])
 ];
 box.textContent=lines.join("\n");
 }
