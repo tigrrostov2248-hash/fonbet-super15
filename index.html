@@ -58,9 +58,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <hr>
 <hr>
 <h3>Проверка подключения Super15</h3>
-<p class="muted">Проверяет, может ли ТотоЛаб напрямую читать публичный архив и страницу тиража Super15 из браузера. Ничего не сохраняет.</p>
-<button type="button" onclick="testSuper15Access()">Проверить доступ Super15</button>
-<div id="super15Status" class="result muted">Проверка ещё не запускалась.</div>
+<p class="muted">Прямой запрос из браузера блокируется. Архив теперь загружает GitHub Actions, а ТотоЛаб читает подготовленный JSON-файл.</p>
+<div id="super15Status" class="result muted">Серверный загрузчик настраивается.</div>
+<button type="button" onclick="loadSuper15Archive()">Загрузить / обновить архив Super15</button>
+<div id="super15ArchiveStatus" class="result muted">Архив Super15 ещё не загружен в этот браузер.</div>
 <h3>Историческая база TotoBrief</h3>
 <p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
 <button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
@@ -165,6 +166,11 @@ try{
 let old=JSON.parse(localStorage.getItem("totolab")||"{}");
 if(old.matches?.length===15)matches=old.matches;
 if(old.draws)data.draws=old.draws;
+}catch(e){}
+let super15Archive=[];
+try{
+const savedSuper15=JSON.parse(localStorage.getItem("totolab_super15")||"[]");
+if(Array.isArray(savedSuper15))super15Archive=savedSuper15;
 }catch(e){}
 
 // Удаляем только ошибочную пустую ручную запись: без номера/ID,
@@ -1183,6 +1189,39 @@ box.appendChild(row);
 }
 renderMatches();
 
+function persistSuper15(){
+localStorage.setItem("totolab_super15",JSON.stringify(super15Archive));
+}
+async function loadSuper15Archive(){
+const box=document.getElementById("super15ArchiveStatus");
+box.style.color="#9aabc2";
+box.textContent="Загружаю подготовленный архив Super15 с GitHub Pages…";
+try{
+const response=await fetch("./super15-data.json?ts="+Date.now(),{cache:"no-store",headers:{Accept:"application/json"}});
+if(!response.ok)throw new Error("Файл архива пока недоступен: HTTP "+response.status+". Сначала должен завершиться GitHub Actions.");
+const payload=await response.json();
+if(payload.source!=="Super15"||!Array.isArray(payload.draws)||!payload.draws.length)throw new Error("Структура файла Super15 не прошла проверку.");
+const incoming=[];
+for(const draw of payload.draws){
+if(!draw||draw.id==null||!Array.isArray(draw.matches)||draw.matches.length!==15)throw new Error("Тираж №"+(draw?.number||"?")+" не содержит 15 матчей.");
+const matches=draw.matches.map((m,i)=>{
+if(!m||!m.name||!Array.isArray(m.bookmaker)||m.bookmaker.length!==3||!Array.isArray(m.pool)||m.pool.length!==3)throw new Error("Ошибка данных в матче "+(i+1)+" тиража №"+draw.number+".");
+return {name:m.name,b:m.bookmaker,p:[],pool:m.pool,result:m.result||null,score:m.score||null,championship:m.championship||"",startAt:m.time||""};
+});
+incoming.push({id:"super15-"+draw.id,source:"Super15",number:String(draw.number),date:draw.date||null,status:draw.status||null,url:draw.url||"",matches});
+}
+const byId=new Map(super15Archive.map(d=>[String(d.id),d]));
+for(const draw of incoming)byId.set(String(draw.id),draw);
+super15Archive=[...byId.values()].sort((a,b)=>Date.parse(b.date||"")-Date.parse(a.date||""));
+persistSuper15();
+const dates=super15Archive.map(d=>d.date).filter(Boolean).sort();
+box.style.color="#20b982";
+box.textContent="Архив Super15 загружен отдельно от TotoBrief.\nТиражей: "+super15Archive.length+"; матчей: "+(super15Archive.length*15)+".\nПериод: "+(dates[0]||"—")+" — "+(dates[dates.length-1]||"—")+".\nОбновлено источником: "+(payload.updatedAt||"дата не указана")+".\nКотировки БК и Pool сохранены раздельно; Pinnacle не подставлялся. История TotoBrief не изменена.";
+}catch(error){
+box.style.color="#ffb36b";
+box.textContent="Не удалось загрузить архив Super15.\n"+(error?.message||String(error));
+}
+}
 async function testSuper15Access(){
 const box=document.getElementById("super15Status");
 box.style.color="#9aabc2";
