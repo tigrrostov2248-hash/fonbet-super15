@@ -53,6 +53,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <h3>Автозагрузка TotoBrief</h3>
 <p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
 <button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
+<button type="button" onclick="copyTotoProbe()" style="margin-left:6px">Скопировать структуру API</button>
 <div id="totoStatus" class="result muted">Пока не проверено.</div>
 </div>
 <div class="panel">
@@ -177,6 +178,15 @@ if(!b&&!p)return null;
 // Если один источник отсутствует, используем доступный; не подменяем пропуски нулями.
 let market=b&&p?b.map((v,i)=>(v+p[i])/2):(b||p).slice();
 return {b,p,pool,market,source:b&&p?"Bookmaker + Pinnacle":b?"Bookmaker":"Pinnacle"};
+}
+function copyTotoProbe(){
+const raw=localStorage.getItem("totolab_api_probe");
+if(!raw){alert("Сначала нажми «Проверить TotoBrief».");return;}
+const report=JSON.parse(raw);
+const text=JSON.stringify({source:report.source,latestDraw:report.latestDraw,drawKeys:report.drawKeys,eventCount:report.eventCount,firstEvent:report.firstEvent,firstEventKeys:report.firstEventKeys,sample:report.sample},null,2);
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(()=>alert("Структура API скопирована. Вставь её сюда в чат." )).catch(()=>prompt("Скопируй структуру API:",text));
+}else prompt("Скопируй структуру API:",text);
 }
 async function probeTotoBrief(){
 const box=document.getElementById("totoStatus");
