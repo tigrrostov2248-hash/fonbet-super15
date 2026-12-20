@@ -125,6 +125,8 @@ def parse_detail(session, draw):
                            "bookmaker": [number(v) for v in values[5:8]],
                            "pool": [number(v) for v in values[8:11]]})
         return title, parsed
+    if draw["number"] == 1:
+        print("DETAIL_RAW_BEGIN\\n" + body[:7000] + "\\nDETAIL_RAW_END", flush=True)
     title, rows = parse_html(body) if "<tr" in body.lower() else ("", [])
     if len(rows) != 15:
         body, via_proxy = get_page(session, draw["url"], proxies_only=True)
