@@ -209,8 +209,8 @@ const keys=["pool_win_1","pool_draw","pool_win_2","bk_win_1","bk_draw","bk_win_2
 if(keys.some(k=>!Number.isFinite(Number(q[k]))))throw new Error("В матче №"+(i+1)+" отсутствуют корректные Pool/Bookmaker котировки. Форма не изменена.");
 return {
 name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-]\s*/g," — "),
-pool:[Number(q.pool_win_1),Number(q.pool_draw),Number(q.pool_win_2)],
-b:[Number(q.bk_win_1),Number(q.bk_draw),Number(q.bk_win_2)],
+pool:[q.pool_win_1,q.pool_draw,q.pool_win_2].map(v=>Number(Number(v).toFixed(2))),
+b:[q.bk_win_1,q.bk_draw,q.bk_win_2].map(v=>Number(Number(v).toFixed(2))),
 p:[],
 eventId:event.id??null,
 championship:event.championship||"",
