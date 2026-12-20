@@ -106,7 +106,7 @@ def parse_detail(session, draw):
     rows.sort(key=lambda x: x["order"])
     if len(rows) != 15:
         raise RuntimeError(
-            f'Тираж №{draw["number"]} (ID {draw["id"]}): ожидалось 15 матчей, найдено {len(rows)}.'
+            f"Тираж №{draw['number']} (ID {draw['id']}): ожидалось 15 матчей, найдено {len(rows)}; HTML-строк {len(soup.find_all('tr'))}; ячеек {len(soup.find_all(['td', 'th']))}; таблиц {len(soup.find_all('table'))}; title={title!r}."
         )
     for match in rows:
         if not match["home"] or not match["away"]:
