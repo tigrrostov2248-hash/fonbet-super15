@@ -205,18 +205,18 @@ const raw=document.getElementById("bulkInput").value.trim();
 const status=document.getElementById("bulkStatus");
 status.textContent="";
 if(!raw){status.textContent="Поле пустое. Вставь 15 строк с матчами.";return;}
-const lines=raw.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 const parsed=[];
 const errors=[];
 lines.forEach((line,index)=>{
 if(index===0 && /^(№|номер|match)/i.test(line))return;
-const parts=line.includes(";")?line.split(";").map(x=>x.trim()):line.split(/\\t+/).map(x=>x.trim());
+const parts=line.includes(";")?line.split(";").map(x=>x.trim()):line.split(/\t+/).map(x=>x.trim());
 if(parts.length!==9&&parts.length!==12){
 errors.push("Строка "+(index+1)+": найдено полей "+parts.length+". Нужно 9 полей (без Pool) или 12 полей (с Pool). Разделитель — точка с запятой.");
 return;
 }
 const [num,home,away]=parts;
-if(!/^\\d+$/.test(num)||Number(num)<1||Number(num)>15){errors.push("Строка "+(index+1)+": номер матча должен быть от 1 до 15.");return;}
+if(!/^\d+$/.test(num)||Number(num)<1||Number(num)>15){errors.push("Строка "+(index+1)+": номер матча должен быть от 1 до 15.");return;}
 if(!home||!away){errors.push("Строка "+(index+1)+": не указаны команды. Формат: номер;команда 1;команда 2;...");return;}
 const toNum=v=>v.trim()===""?0:Number(v.trim().replace("%","").replace(",","."));
 let pool=[0,0,0],b,p;
@@ -241,7 +241,7 @@ if(parsed.length!==15||new Set(parsed.map(x=>x.number)).size!==15){
 errors.push("Нужно ровно 15 разных матчей с номерами от 1 до 15. Сейчас корректно распознано: "+parsed.length+".");
 }
 if(errors.length){
-status.textContent="Импорт не выполнен:\\n"+errors.join("\\n");
+status.textContent="Импорт не выполнен:\n"+errors.join("\n");
 status.style.color="#ffb4a9";
 return;
 }
