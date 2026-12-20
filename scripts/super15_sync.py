@@ -5,7 +5,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, quote
 
 import requests
 from bs4 import BeautifulSoup
@@ -39,20 +39,27 @@ def parse_score(value):
     return f"{home}:{away}", "1" if home > away else ("2" if home < away else "X")
 
 def get_page(session, url):
-    candidates = [url, "https://r.jina.ai/http://" + url.replace("https://", "").replace("http://", "")]
+    plain = url.replace("https://", "").replace("http://", "")
+    candidates = [
+        url,
+        "https://api.allorigins.win/raw?url=" + quote(url, safe=""),
+        "https://corsproxy.io/?url=" + quote(url, safe=""),
+        "https://api.codetabs.com/v1/proxy?quest=" + quote(url, safe=""),
+        "https://r.jina.ai/http://" + plain,
+    ]
     errors = []
     for candidate in candidates:
         try:
-            response = session.get(candidate, timeout=(12, 35))
+            response = session.get(candidate, timeout=(10, 22))
             response.raise_for_status()
             response.encoding = response.apparent_encoding or response.encoding
             body = response.text
-            if candidate == url and len(BeautifulSoup(body, "html.parser").find_all("tr")) == 0:
-                errors.append("direct page had no table rows")
+            if "r.jina.ai" not in candidate and len(BeautifulSoup(body, "html.parser").find_all("tr")) == 0:
+                errors.append(candidate.split("/")[2] + ": no table rows")
                 continue
             return body, candidate != url
         except Exception as exc:
-            errors.append(str(exc))
+            errors.append(candidate.split("/")[2] + ": " + str(exc))
     raise RuntimeError("Не удалось получить страницу Super15: " + " | ".join(errors))
 
 def clean_markdown(value):
@@ -63,8 +70,8 @@ def clean_markdown(value):
 def archive_draws(session):
     body, via_proxy = get_page(session, ARCHIVE)
     found = {}
-    if not via_proxy:
-        soup = BeautifulSoup(body, "html.parser")
+    soup = BeautifulSoup(body, "html.parser")
+    if soup.find_all("a")
         for link in soup.select('a[href*="tiraj.php?id="]'):
             href = link.get("href", "")
             m = re.search(r"[?&]id=(\d+)", href)
@@ -86,7 +93,6 @@ def archive_draws(session):
         proxy_url = "https://r.jina.ai/http://" + ARCHIVE.replace("https://", "").replace("http://", "")
         response = session.get(proxy_url, timeout=(12, 35))
         response.raise_for_status()
-        print("JINA_ARCHIVE_SAMPLE_BEGIN\\n" + response.text[:5000] + "\\nJINA_ARCHIVE_SAMPLE_END", flush=True)
         for line in response.text.splitlines():
             m = re.search(r"\[(\d+)\]\((https?://[^)]+tiraj\.php\?id=(\d+))\)\s*\|\s*(\d{2}\.\d{2}\.\d{4})", line)
             if not m:
@@ -101,7 +107,7 @@ def archive_draws(session):
 
 def parse_detail(session, draw):
     body, via_proxy = get_page(session, draw["url"])
-    soup = BeautifulSoup(body, "html.parser") if not via_proxy else None
+    soup = BeautifulSoup(body, "html.parser") if "<tr" in body.lower() else None
     title = clean(soup.find("h1")) if soup and soup.find("h1") else ""
     rows = []
     if soup:
@@ -119,16 +125,14 @@ def parse_detail(session, draw):
                          "score": score, "result": result,
                          "bookmaker": [number(v) for v in values[5:8]],
                          "pool": [number(v) for v in values[8:11]]})
-    if len(rows) != 15 and not via_proxy:
+    if len(rows) != 15 and soup is not None:
         proxy_url = "https://r.jina.ai/http://" + draw["url"].replace("https://", "").replace("http://", "")
         response = session.get(proxy_url, timeout=(12, 35))
         response.raise_for_status()
         body = response.text
         via_proxy = True
-        if draw["number"] == 1:
-            print("JINA_SAMPLE_BEGIN\\n" + body[:6500] + "\\nJINA_SAMPLE_END", flush=True)
         rows = []
-    if via_proxy:
+    if not rows:
         for line in body.splitlines():
             if line.count("|") < 10:
                 continue
@@ -167,7 +171,7 @@ def main():
         parsed.append(parse_detail(session, draw))
         if index % 5 == 0 or index == len(draws):
             print(f"Загружено {index}/{len(draws)}", flush=True)
-        time.sleep(0.6)
+        time.sleep(0.5)
     payload = {
         "source": "Super15",
         "sourceUrl": ARCHIVE,
