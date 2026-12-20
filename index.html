@@ -119,6 +119,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <section id="history" class="hidden">
 <div class="panel">
 <h3>История и резервные копии</h3>
+<div id="archiveStats" class="result muted" style="background:#101827;border:1px solid #30415a;border-radius:9px;padding:12px;margin:12px 0">Статистика архива появится после расчёта.</div>
 <button onclick="exportData()">Экспорт JSON</button>
 <label>Импорт JSON</label>
 <input type="file" id="importFile" accept=".json">
@@ -588,7 +589,56 @@ persist();
 renderMatches();
 tab("draw",document.querySelector("nav button"));
 }
+function archiveDiagnostics(){
+const box=document.getElementById("archiveStats");
+if(!box)return;
+const draws=Array.isArray(data.draws)?data.draws:[];
+const toto=draws.filter(d=>String(d.source||"").toLowerCase().includes("totobrief"));
+const validDates=draws.map(d=>({d,t:drawDateValue(d)})).filter(x=>x.t>0).sort((a,b)=>a.t-b.t);
+const ids=draws.map(d=>d.id).filter(v=>v!==null&&v!==undefined&&String(v)!=="").map(String);
+const idCounts=new Map();ids.forEach(id=>idCounts.set(id,(idCounts.get(id)||0)+1));
+const duplicateIds=[...idCounts.entries()].filter(([,n])=>n>1);
+const numbers=draws.map(d=>Number(d.number)).filter(n=>Number.isInteger(n)&&n>0);
+const uniqueNumbers=[...new Set(numbers)].sort((a,b)=>a-b);
+const numberGaps=[];
+for(let i=1;i<uniqueNumbers.length;i++){
+if(uniqueNumbers[i]-uniqueNumbers[i-1]>1)numberGaps.push((uniqueNumbers[i-1]+1)+"–"+(uniqueNumbers[i]-1));
+}
+let matchCount=0,missingB=0,missingPool=0,missingP=0,incompleteDraws=0,missingNames=0;
+draws.forEach(d=>{
+const ms=Array.isArray(d.matches)?d.matches:[];
+if(ms.length!==15)incompleteDraws++;
+ms.forEach(m=>{
+matchCount++;
+if(!normalize(m?.b))missingB++;
+if(!normalize(m?.pool))missingPool++;
+if(!normalize(m?.p))missingP++;
+if(!String(m?.name||"").trim())missingNames++;
+});
+});
+const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
+const longestGap=validDates.reduce((best,x,i)=>{
+if(i===0)return best;
+const days=Math.round((x.t-validDates[i-1].t)/86400000);
+return days>best?days:best;
+},0);
+const lines=[
+"ДИАГНОСТИКА АРХИВА",
+"Всего сохранено тиражей: "+draws.length+" (из них TotoBrief: "+toto.length+").",
+"Период дат: "+(validDates.length?fmt(validDates[0].t)+" — "+fmt(validDates[validDates.length-1].t):"даты не найдены")+".",
+"Самый длинный интервал между соседними датированными тиражами: "+longestGap+" дн.",
+"Дубликаты внутренних ID: "+duplicateIds.length+(duplicateIds.length?" ("+duplicateIds.slice(0,8).map(([id,n])=>id+" ×"+n).join(", ")+")":" — нет")+".",
+"Повторы номеров тиражей: "+(numbers.length-new Set(numbers).size)+".",
+"Промежутки в нумерации: "+(numberGaps.length?numberGaps.slice(0,20).join(", ")+(numberGaps.length>20?" …":""):"не обнаружены")+".",
+"Важно: промежутки в номерах — только сигнал для проверки, не доказательство пропущенных тиражей (нумерация могла прерываться или начинаться заново).",
+"Записи не на 15 матчей: "+incompleteDraws+".",
+"Матчей без названия: "+missingNames+".",
+"Из "+matchCount+" записей матчей без котировок — Bookmaker: "+missingB+", Pool: "+missingPool+", Pinnacle: "+missingP+"."
+];
+box.textContent=lines.join("\n");
+}
 function showHistory(){
+archiveDiagnostics();
 const box=document.getElementById("historyView");
 box.innerHTML="";
 const heading=document.createElement("div");
