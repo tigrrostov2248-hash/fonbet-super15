@@ -79,7 +79,7 @@ def parse_detail(session, draw):
     title = clean(soup.find("h1")) if soup.find("h1") else ""
     rows = []
     for tr in soup.find_all("tr"):
-        cells = tr.find_all("td", recursive=False)
+        cells = tr.find_all(["td", "th"])
         if len(cells) < 11:
             continue
         order_text = clean(cells[0])
