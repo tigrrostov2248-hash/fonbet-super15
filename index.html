@@ -120,6 +120,12 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <div class="panel">
 <h3>История и резервные копии</h3>
 <div id="archiveStats" class="result muted" style="background:#101827;border:1px solid #30415a;border-radius:9px;padding:12px;margin:12px 0">Статистика архива появится после расчёта.</div>
+<hr>
+<h3>Подготовка обучающей выборки</h3>
+<p class="muted">Проверка результатов матчей в архиве. На этом этапе данные только читаются: история и сохранённые тиражи не изменяются.</p>
+<button class="primary" onclick="auditResults()">Проверить результаты для обучения</button>
+<div id="resultAudit" class="result"></div>
+<hr>
 <button onclick="exportData()">Экспорт JSON</button>
 <label>Импорт JSON</label>
 <input type="file" id="importFile" accept=".json">
@@ -668,6 +674,57 @@ const lines=[
 "",
 "ТИРАЖИ С ПРОПУСКАМИ POOL:",
 ...(poolMissingDetails.length?poolMissingDetails.slice(0,30).map(x=>drawLabel(x.d)+" · без Pool: "+x.count):["Не обнаружены."])
+];
+box.textContent=lines.join("\n");
+}
+function normalizeFinalResult(value){
+if(value===null||value===undefined)return null;
+const raw=String(value).trim().toUpperCase();
+if(raw==="1"||raw==="X"||raw==="2")return raw;
+return null;
+}
+function auditResults(){
+const box=document.getElementById("resultAudit");
+const toto=data.draws.filter(d=>String(d.source||"").toLowerCase().includes("totobrief"));
+const rawCounts=new Map();
+let totalMatches=0,known=0,unknown=0,empty=0,completeDraws=0,partialDraws=0,noResultDraws=0;
+const details=[];
+toto.forEach(d=>{
+const ms=Array.isArray(d.matches)?d.matches:[];
+let drawKnown=0,drawEmpty=0,drawUnknown=0;
+ms.forEach(m=>{
+totalMatches++;
+const value=m?.result;
+if(value===null||value===undefined||String(value).trim()===""){empty++;drawEmpty++;return;}
+const key=String(value).trim();
+rawCounts.set(key,(rawCounts.get(key)||0)+1);
+if(normalizeFinalResult(value)){known++;drawKnown++;}
+else{unknown++;drawUnknown++;}
+});
+if(drawKnown===15){completeDraws++;}
+else if(drawKnown>0){partialDraws++;}
+else{noResultDraws++;}
+if(drawKnown!==15||drawUnknown||drawEmpty){
+details.push("№"+(d.number||"?")+" · "+(d.date?new Date(d.date).toLocaleDateString("ru-RU"):"без даты")+" · распознано "+drawKnown+"/15 · пусто "+drawEmpty+" · неизвестный формат "+drawUnknown);
+}
+});
+const raw=[...rawCounts.entries()].sort((a,b)=>b[1]-a[1]).map(([v,n])=>'"'+v+'" — '+n).slice(0,30);
+const lines=[
+"ПРОВЕРКА РЕЗУЛЬТАТОВ АРХИВА",
+"Тиражей TotoBrief: "+toto.length+".",
+"Всего матчей: "+totalMatches+".",
+"Результат распознан как 1/X/2: "+known+".",
+"Пустой результат: "+empty+".",
+"Результат есть, но формат пока не распознан: "+unknown+".",
+"Тиражей со всеми 15 распознанными результатами: "+completeDraws+".",
+"Тиражей с частью распознанных результатов: "+partialDraws+".",
+"Тиражей без распознанных результатов: "+noResultDraws+".",
+"",
+"ЧАСТОТА СЫРЫХ ЗНАЧЕНИЙ:",
+...(raw.length?raw:["Значения результатов отсутствуют."]),
+"",
+"ТИРАЖИ, ТРЕБУЮЩИЕ ПРОВЕРКИ:",
+...(details.length?details.slice(0,60):["Все тиражи содержат 15 результатов в формате 1/X/2."])
 ];
 box.textContent=lines.join("\n");
 }
