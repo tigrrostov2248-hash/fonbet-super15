@@ -821,50 +821,77 @@ const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
 // Expanding-window: five consecutive blocks of 20 draws.
 // Each block is calibrated only on draws available before that block.
 const wfBlocks=[];
-const wfTotals={base:{n:0,correct:0,loss:0,brier:0,coupons:[]},cal:{n:0,correct:0,loss:0,brier:0,coupons:[]}};
+const wfKeys=["base","classCal","drawCal","temp"];
+const wfNames={base:"Bookmaker",classCal:"Калибровка 1/X/2",drawCal:"Отдельная поправка ничьей",temp:"Температурная калибровка"};
+const wfTotals={};
+wfKeys.forEach(k=>wfTotals[k]={n:0,correct:0,loss:0,brier:0,coupons:[]});
 const wfBlockSize=20;
 for(let offset=0;offset<test.length;offset+=wfBlockSize){
 const block=test.slice(offset,offset+wfBlockSize),prior=valid.slice(0,trainCount+offset);
 if(!block.length||prior.length<50)continue;
-const observed=[0,0,0],predicted=[0,0,0];let nTrain=0;
+const observed=[0,0,0],predicted=[0,0,0];let nTrain=0,drawObserved=0,drawPredicted=0;
 prior.forEach(d=>d.matches.forEach(m=>{
 const y=signs.indexOf(normalizeFinalResult(m.result)),p=normalize(m.b);
 if(y<0||!p)return;
-observed[y]++;p.forEach((v,i)=>predicted[i]+=v);nTrain++;
+observed[y]++;p.forEach((v,i)=>predicted[i]+=v);
+if(y===1)drawObserved++;drawPredicted+=p[1];nTrain++;
 }));
 const factors=observed.map((v,i)=>predicted[i]>0?(v/nTrain)/(predicted[i]/nTrain):1);
-const stats={base:{n:0,correct:0,loss:0,brier:0,coupons:[]},cal:{n:0,correct:0,loss:0,brier:0,coupons:[]}};
+const drawFactor=drawPredicted>0?(drawObserved/nTrain)/(drawPredicted/nTrain):1;
+const applyFactors=p=>{
+const raw=p.map((v,i)=>v*factors[i]),sum=raw.reduce((a,b)=>a+b,0);
+return sum?raw.map(v=>v/sum):p.slice();
+};
+const applyDraw=p=>{
+const q=p.slice();q[1]*=drawFactor;
+const sum=q.reduce((a,b)=>a+b,0);
+return sum?q.map(v=>v/sum):p.slice();
+};
+const applyTemp=(p,gamma)=>{
+const q=p.map(v=>Math.pow(Math.max(v,1e-15),gamma)),sum=q.reduce((a,b)=>a+b,0);
+return sum?q.map(v=>v/sum):p.slice();
+};
+let bestGamma=1,bestGammaLoss=Infinity;
+for(let step=14;step<=26;step++){
+const gamma=step/20;let loss=0,n=0;
+prior.forEach(d=>d.matches.forEach(m=>{
+const y=signs.indexOf(normalizeFinalResult(m.result)),p=normalize(m.b);
+if(y<0||!p)return;
+const q=applyTemp(p,gamma);loss-=Math.log(Math.max(1e-15,q[y]));n++;
+}));
+if(n&&loss/n<bestGammaLoss){bestGammaLoss=loss/n;bestGamma=gamma;}
+}
+const stats={};
+wfKeys.forEach(k=>stats[k]={n:0,correct:0,loss:0,brier:0,coupons:[]});
 block.forEach(d=>{
-let baseHits=0,calHits=0;
+const hits={base:0,classCal:0,drawCal:0,temp:0};
 d.matches.forEach(m=>{
 const y=signs.indexOf(normalizeFinalResult(m.result)),p=normalize(m.b);
 if(y<0||!p)return;
-const raw=p.map((v,i)=>v*factors[i]),sum=raw.reduce((a,b)=>a+b,0),q=sum?raw.map(v=>v/sum):p.slice();
-for(const item of [{key:"base",prob:p},{key:"cal",prob:q}]){
-const st=stats[item.key],prob=item.prob,pick=prob.indexOf(Math.max(...prob));
-st.n++;if(pick===y){st.correct++;if(item.key==="base")baseHits++;else calHits++;}
+const predictions={base:p,classCal:applyFactors(p),drawCal:applyDraw(p),temp:applyTemp(p,bestGamma)};
+wfKeys.forEach(k=>{
+const st=stats[k],prob=predictions[k],pick=prob.indexOf(Math.max(...prob));
+st.n++;if(pick===y){st.correct++;hits[k]++;}
 st.loss-=Math.log(Math.max(1e-15,prob[y]));
-st.brier+=prob.reduce((a,v,i)=>a+Math.pow(v-(i===y?1:0),2),0);
-}
+st.brier+=prob.reduce((sum,v,i)=>sum+Math.pow(v-(i===y?1:0),2),0);
 });
-stats.base.coupons.push(baseHits);stats.cal.coupons.push(calHits);
 });
-["base","cal"].forEach(k=>{
+wfKeys.forEach(k=>stats[k].coupons.push(hits[k]));
+});
+wfKeys.forEach(k=>{
 const dest=wfTotals[k],src=stats[k];
 dest.n+=src.n;dest.correct+=src.correct;dest.loss+=src.loss;dest.brier+=src.brier;dest.coupons.push(...src.coupons);
 });
-const blockGaps=block.slice(1).map((d,i)=>Math.round((drawDateValue(d)-drawDateValue(block[i]))/86400000));
-const maxBlockGap=blockGaps.length?Math.max(...blockGaps):0;
 const blockMetric=k=>{
 const x=stats[k],avg=x.coupons.length?x.coupons.reduce((a,b)=>a+b,0)/x.coupons.length:0;
-const ten=x.coupons.filter(v=>v>=10).length;
-return "точность "+(x.n?(100*x.correct/x.n).toFixed(2):"н/д")+"% · Log loss "+(x.n?(x.loss/x.n).toFixed(4):"н/д")+" · Brier "+(x.n?(x.brier/x.n).toFixed(4):"н/д")+" · среднее "+avg.toFixed(2)+"/15 · 10+: "+ten+"/"+x.coupons.length;
+return "точность "+(100*x.correct/x.n).toFixed(2)+"% · Log loss "+(x.loss/x.n).toFixed(4)+" · Brier "+(x.brier/x.n).toFixed(4)+" · среднее "+avg.toFixed(2)+"/15 · 10+: "+x.coupons.filter(v=>v>=10).length+"/"+x.coupons.length;
 };
+const blockGaps=block.slice(1).map((d,i)=>Math.round((drawDateValue(d)-drawDateValue(block[i]))/86400000));
+const maxBlockGap=blockGaps.length?Math.max(...blockGaps):0;
 wfBlocks.push(
 "БЛОК "+(Math.floor(offset/wfBlockSize)+1)+" · "+fmt(drawDateValue(block[0]))+" — "+fmt(drawDateValue(block[block.length-1])),
-"Обучение до блока: "+prior.length+" тиражей · поправки 1/X/2: "+factors.map(v=>v.toFixed(3)).join(" / "),
-"Bookmaker: "+blockMetric("base"),
-"Калибровка: "+blockMetric("cal"),
+"Обучение до блока: "+prior.length+" тиражей · поправки 1/X/2: "+factors.map(v=>v.toFixed(3)).join(" / ")+" · множитель ничьей: "+drawFactor.toFixed(3)+" · gamma: "+bestGamma.toFixed(2),
+...wfKeys.map(k=>wfNames[k]+": "+blockMetric(k)),
 "Максимальный разрыв между тиражами внутри блока: "+maxBlockGap+" дн."
 );
 }
@@ -873,7 +900,19 @@ const x=wfTotals[k],couponPct=x.coupons.length?100*x.coupons.filter(v=>v>=10).le
 const avg=x.coupons.length?x.coupons.reduce((a,b)=>a+b,0)/x.coupons.length:0;
 return (100*x.correct/x.n).toFixed(2)+"% · Log loss "+(x.loss/x.n).toFixed(4)+" · Brier "+(x.brier/x.n).toFixed(4)+" · среднее "+avg.toFixed(2)+"/15 · купоны 10+: "+x.coupons.filter(v=>v>=10).length+"/"+x.coupons.length+" ("+couponPct.toFixed(1)+"%)";
 };
-const walkForwardReport=["ХРОНОЛОГИЧЕСКАЯ WALK-FORWARD ПРОВЕРКА","Пять последовательных блоков по 20 тестовых тиражей. Перед каждым блоком калибровка заново обучается на всей доступной к тому моменту истории.","Для каждого блока показаны точность, Log loss, Brier, среднее число попаданий и купоны 10+.","",...wfBlocks,"","Сводно на тестовых тиражах:","Bookmaker: "+wfSummary("base"),"Калибровка частот 1/X/2: "+wfSummary("cal"),"Каждый тестовый тираж становится доступен для обучения только в последующих блоках."].join("\n");
+const walkForwardReport=[
+"ХРОНОЛОГИЧЕСКАЯ WALK-FORWARD ПРОВЕРКА",
+"Пять последовательных блоков по 20 тестовых тиражей. Каждая модель обучается только на истории до начала соответствующего блока.",
+"Сравниваются Bookmaker, общая калибровка 1/X/2, отдельная поправка ничьей и температурная калибровка вероятностей.",
+"",
+...wfBlocks,
+"",
+"СВОДНО НА ТЕСТОВЫХ ТИРАЖАХ:",
+...wfKeys.map(k=>wfNames[k]+": "+wfSummary(k)),
+"Поправка ничьей изменяет только вероятность X, пропорционально перенормируя 1 и 2.",
+"Температура gamma подбирается на предшествующей истории по Log loss: gamma < 1 сглаживает вероятности, gamma > 1 усиливает уверенность.",
+"Каждый тестовый тираж становится доступен для обучения только в последующих блоках."
+].join("\n");
 const report=[
 "ПОДГОТОВКА ВЫБОРКИ И BACKTEST С КАЛИБРОВКОЙ",
 "Архив не изменён. Исходные записи и localStorage не перезаписывались.",
