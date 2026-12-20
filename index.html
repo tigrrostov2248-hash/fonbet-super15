@@ -138,6 +138,18 @@ if(old.matches?.length===15)matches=old.matches;
 if(old.draws)data.draws=old.draws;
 }catch(e){}
 
+// Начальная запись из предоставленных пользователем данных. Не затирает существующую историю.
+const draw73={number:"73",date:"2026-12-20T18:50:09Z",source:"Пользовательские данные TotoBrief/Pinnacle",matches:[{"name":"Челси — Астон Вилла","b":[47,24,29],"p":[47.6,25.8,29.7],"pool":[58.4,23.4,18.3]},{"name":"Атлетик Бильбао — Бетис","b":[50,25,25],"p":[52.4,24.9,25.8],"pool":[49.5,23,27.5]},{"name":"Красава — Омония Арадипу","b":[34,29,37],"p":[36,31.7,39.4],"pool":[23,30.9,46.1]},{"name":"Сельта 2 — Эльденсе","b":[36,29,35],"p":[38.2,29.2,37.3],"pool":[33.6,29.2,37.2]},{"name":"Маниса — Сарыер","b":[48,26,26],"p":[49.8,26.9,28.4],"pool":[60.5,21.8,17.6]},{"name":"Реддитч — Вустер Сити","b":[44,26,30],"p":[24.9,24.4,57.8],"pool":[51.4,22.8,25.9]},{"name":"Хапоэль Кфар-Шалем — Бней Йегуда","b":[28,25,47],"p":[32.1,26.7,49.8],"pool":[28.4,24,47.6]},{"name":"Ирони Модиин — Хапоэль Кфар-Саба","b":[26,26,48],"p":[27.8,28.4,52.4],"pool":[22.4,22.1,55.5]},{"name":"Аль-Иттихад Джидда — Аль-Шабаб Эр-Рияд","b":[45,24,31],"p":[46.9,25.6,32.7],"pool":[56.1,24.9,19]},{"name":"Аль-Джил — Аль-Букайрия","b":[37,30,33],"p":[38.6,32.2,35],"pool":[47.8,29.2,23]},{"name":"ТМТ — Колли Старз","b":[39,32,29],"p":[],"pool":[46.7,28,25.3]},{"name":"Кения Полис — Гор Махия","b":[28,32,40],"p":[],"pool":[27.4,26.7,45.9]},{"name":"Тукер — ЗК","b":[47,31,22],"p":[],"pool":[56.7,24.5,18.8]},{"name":"Нэгэле Арси — Велвало Адиграт","b":[46,33,21],"p":[50.8,35.2,22.7],"pool":[51.1,29.5,19.4]},{"name":"Бристоль Сити (ж) — Ноттингем Форест (ж)","b":[35,26,39],"p":[38.9,28,41.5],"pool":[31.5,22.6,45.9]}]};
+if(!data.draws.some(d=>String(d.number)==="73")){
+  data.draws.push(JSON.parse(JSON.stringify(draw73)));
+}
+if(!matches.some(m=>m.name||normalize(m.b)||normalize(m.p))){
+  matches=JSON.parse(JSON.stringify(draw73.matches));
+  document.getElementById("drawNo").value="73";
+}
+persist();
+
+
 function persist(){
 localStorage.setItem("totolab",JSON.stringify({draws:data.draws,matches}));
 }
@@ -155,8 +167,10 @@ return sum? v.map(x=>x/sum):null;
 }
 function model(m){
 let b=normalize(m.b),p=normalize(m.p),pool=normalize(m.pool);
-if(!b||!p)return null;
-return {b,p,pool,market:b.map((v,i)=>(v+p[i])/2)};
+if(!b&&!p)return null;
+// Если один источник отсутствует, используем доступный; не подменяем пропуски нулями.
+let market=b&&p?b.map((v,i)=>(v+p[i])/2):(b||p).slice();
+return {b,p,pool,market,source:b&&p?"Bookmaker + Pinnacle":b?"Bookmaker":"Pinnacle"};
 }
 function renderMatches(){
 let box=document.getElementById("matches");
@@ -254,7 +268,7 @@ status.textContent="Готово! Заполнены все 15 матчей и �
 status.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function isReady(m){
-return !!(normalize(m.b)&&normalize(m.p));
+return !!(normalize(m.b)||normalize(m.p));
 }
 function updateProgress(){
 let n=matches.filter(isReady).length;
@@ -266,7 +280,7 @@ let i=Number(document.getElementById("testMatch").value)-1;
 if(i<0||i>14){alert("Укажи номер матча от 1 до 15.");return;}
 let m=matches[i],x=model(m);
 let out=document.getElementById("testResult");
-if(!x){out.textContent="Для этого матча нужны вероятности Bookmaker и Pinnacle.";return;}
+if(!x){out.textContent="Для этого матча нужны вероятности хотя бы одного источника: Bookmaker или Pinnacle.";return;}
 let lines=["Матч "+(i+1)+": "+(m.name||"Без названия"),"","Результат модели 50/50:"];
 signs.forEach((s,j)=>{
 lines.push(s+": "+(x.market[j]*100).toFixed(2)+"%");
@@ -315,7 +329,7 @@ return pick(w.map(v=>v/total));
 }
 function generate(){
 let n=matches.filter(isReady).length;
-if(n!==15){alert("Для генерации заполни Bookmaker и Pinnacle во всех 15 матчах. Сейчас: "+n+"/15.");return;}
+if(n!==15){alert("Для генерации нужны данные хотя бы одного источника по каждому из 15 матчей. Сейчас: "+n+"/15.");return;}
 let budget=Number(document.getElementById("budget").value);
 let price=Number(document.getElementById("price").value);
 let requested=Number(document.getElementById("count").value);
