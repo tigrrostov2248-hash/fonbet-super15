@@ -853,13 +853,27 @@ stats.base.coupons.push(baseHits);stats.cal.coupons.push(calHits);
 const dest=wfTotals[k],src=stats[k];
 dest.n+=src.n;dest.correct+=src.correct;dest.loss+=src.loss;dest.brier+=src.brier;dest.coupons.push(...src.coupons);
 });
-wfBlocks.push("Блок "+(Math.floor(offset/wfBlockSize)+1)+" · "+fmt(drawDateValue(block[0]))+" — "+fmt(drawDateValue(block[block.length-1]))+" · train до блока: "+prior.length+" тиражей · поправки 1/X/2: "+factors.map(v=>v.toFixed(3)).join(" / ")+" · точность: Bookmaker "+(100*stats.base.correct/stats.base.n).toFixed(2)+"%, калиброванная "+(100*stats.cal.correct/stats.cal.n).toFixed(2)+"%.");
+const blockGaps=block.slice(1).map((d,i)=>Math.round((drawDateValue(d)-drawDateValue(block[i]))/86400000));
+const maxBlockGap=blockGaps.length?Math.max(...blockGaps):0;
+const blockMetric=k=>{
+const x=stats[k],avg=x.coupons.length?x.coupons.reduce((a,b)=>a+b,0)/x.coupons.length:0;
+const ten=x.coupons.filter(v=>v>=10).length;
+return "точность "+(x.n?(100*x.correct/x.n).toFixed(2):"н/д")+"% · Log loss "+(x.n?(x.loss/x.n).toFixed(4):"н/д")+" · Brier "+(x.n?(x.brier/x.n).toFixed(4):"н/д")+" · среднее "+avg.toFixed(2)+"/15 · 10+: "+ten+"/"+x.coupons.length;
+};
+wfBlocks.push(
+"БЛОК "+(Math.floor(offset/wfBlockSize)+1)+" · "+fmt(drawDateValue(block[0]))+" — "+fmt(drawDateValue(block[block.length-1])),
+"Обучение до блока: "+prior.length+" тиражей · поправки 1/X/2: "+factors.map(v=>v.toFixed(3)).join(" / "),
+"Bookmaker: "+blockMetric("base"),
+"Калибровка: "+blockMetric("cal"),
+"Максимальный разрыв между тиражами внутри блока: "+maxBlockGap+" дн."
+);
 }
 const wfSummary=k=>{
 const x=wfTotals[k],couponPct=x.coupons.length?100*x.coupons.filter(v=>v>=10).length/x.coupons.length:0;
-return (100*x.correct/x.n).toFixed(2)+"% · Log loss "+(x.loss/x.n).toFixed(4)+" · Brier "+(x.brier/x.n).toFixed(4)+" · купоны 10+: "+couponPct.toFixed(1)+"%";
+const avg=x.coupons.length?x.coupons.reduce((a,b)=>a+b,0)/x.coupons.length:0;
+return (100*x.correct/x.n).toFixed(2)+"% · Log loss "+(x.loss/x.n).toFixed(4)+" · Brier "+(x.brier/x.n).toFixed(4)+" · среднее "+avg.toFixed(2)+"/15 · купоны 10+: "+x.coupons.filter(v=>v>=10).length+"/"+x.coupons.length+" ("+couponPct.toFixed(1)+"%)";
 };
-const walkForwardReport=["ХРОНОЛОГИЧЕСКАЯ WALK-FORWARD ПРОВЕРКА","Пять последовательных блоков по 20 тестовых тиражей. Перед каждым блоком калибровка заново обучается на всей доступной к тому моменту истории.","",...wfBlocks,"","Сводно на тестовых тиражах:","Bookmaker: "+wfSummary("base"),"Калибровка частот 1/X/2: "+wfSummary("cal"),"Каждый тестовый тираж становится доступен для обучения только в последующих блоках."].join("\n");
+const walkForwardReport=["ХРОНОЛОГИЧЕСКАЯ WALK-FORWARD ПРОВЕРКА","Пять последовательных блоков по 20 тестовых тиражей. Перед каждым блоком калибровка заново обучается на всей доступной к тому моменту истории.","Для каждого блока показаны точность, Log loss, Brier, среднее число попаданий и купоны 10+.","",...wfBlocks,"","Сводно на тестовых тиражах:","Bookmaker: "+wfSummary("base"),"Калибровка частот 1/X/2: "+wfSummary("cal"),"Каждый тестовый тираж становится доступен для обучения только в последующих блоках."].join("\n");
 const report=[
 "ПОДГОТОВКА ВЫБОРКИ И BACKTEST С КАЛИБРОВКОЙ",
 "Архив не изменён. Исходные записи и localStorage не перезаписывались.",
