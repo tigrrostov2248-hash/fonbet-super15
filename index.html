@@ -245,7 +245,7 @@ if(events.length!==15)throw new Error("Тираж №"+(draw.number??row.number?
 const matches=events.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)).map((event,i)=>{
 const q=event.quotes||{};
 const required=["pool_win_1","pool_draw","pool_win_2","bk_win_1","bk_draw","bk_win_2"];
-if(required.some(k=>q[k]===null||q[k]===undefined||!Number.isFinite(Number(q[k]))))throw new Error("Тираж №"+(draw.number??row.number??"?"), матч "+(i+1)+": отсутствуют Pool/Bookmaker.");
+if(required.some(k=>q[k]===null||q[k]===undefined||!Number.isFinite(Number(q[k]))))throw new Error("Тираж №"+(draw.number??row.number??"?")+", матч "+(i+1)+": отсутствуют Pool/Bookmaker.");
 return {
 name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-]\s*/g," — "),
 b:[q.bk_win_1,q.bk_draw,q.bk_win_2].map(v=>Number(Number(v).toFixed(2))),
