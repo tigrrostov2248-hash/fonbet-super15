@@ -56,6 +56,11 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button type="button" onclick="copyTotoProbe()" style="margin-left:6px">Скопировать структуру API</button>
 <button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
 <hr>
+<hr>
+<h3>Проверка подключения Super15</h3>
+<p class="muted">Проверяет, может ли ТотоЛаб напрямую читать публичный архив и страницу тиража Super15 из браузера. Ничего не сохраняет.</p>
+<button type="button" onclick="testSuper15Access()">Проверить доступ Super15</button>
+<div id="super15Status" class="result muted">Проверка ещё не запускалась.</div>
 <h3>Историческая база TotoBrief</h3>
 <p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
 <button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
@@ -1177,6 +1182,34 @@ box.appendChild(row);
 });
 }
 renderMatches();
+
+async function testSuper15Access(){
+const box=document.getElementById("super15Status");
+box.style.color="#9aabc2";
+box.textContent="Проверяю доступ к публичному архиву Super15…";
+const base="https://super15.ru/tiraj.php";
+try{
+const archiveResponse=await fetch(base,{method:"GET",cache:"no-store"});
+if(!archiveResponse.ok)throw new Error("Архив вернул HTTP "+archiveResponse.status);
+const archiveHtml=await archiveResponse.text();
+const doc=new DOMParser().parseFromString(archiveHtml,"text/html");
+const links=[...doc.querySelectorAll('a[href*="tiraj.php?id="]')];
+const ids=[...new Set(links.map(a=>{try{return new URL(a.href,base).searchParams.get("id")}catch(e){return null}}).filter(Boolean))];
+const detailUrl=base+"?id=66";
+const detailResponse=await fetch(detailUrl,{method:"GET",cache:"no-store"});
+if(!detailResponse.ok)throw new Error("Страница тиража №66 вернула HTTP "+detailResponse.status);
+const detailHtml=await detailResponse.text();
+const detailDoc=new DOMParser().parseFromString(detailHtml,"text/html");
+const rows=[...detailDoc.querySelectorAll("tr")];
+const textContent=detailDoc.body?.innerText||"";
+const checks=["Эспаньол","Сельта","Букмекер","Пул"].map(x=>x+": "+(textContent.includes(x)?"найдено":"нет"));
+box.style.color="#20b982";
+box.textContent="Доступ Super15 из браузера подтверждён.\nАрхив: HTTP "+archiveResponse.status+"; найдено ссылок на тиражи: "+ids.length+"; ID: "+ids.slice(0,8).join(", ")+(ids.length>8?"…":"")+"\nТираж №66: HTTP "+detailResponse.status+"; строк таблицы: "+rows.length+"; размер HTML: "+detailHtml.length+" символов.\nПроверка полей: "+checks.join("; ")+".\nДанные не сохранялись. Следующий шаг — проверить извлечение и сопоставление всех 15 строк.";
+}catch(e){
+box.style.color="#ffb36b";
+box.textContent="Прямое чтение Super15 из браузера не удалось.\nПричина: "+(e?.message||String(e))+"\nЕсли это CORS/NetworkError, понадобится промежуточный серверный загрузчик (например, GitHub Actions), а не прямой fetch из страницы ТотоЛаб. Данные не изменялись.";
+}
+}
 </script>
 </body>
 </html>
