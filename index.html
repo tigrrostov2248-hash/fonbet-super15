@@ -185,6 +185,7 @@ btn.classList.add("active");
 if(id==="history")showHistory();
 }
 function normalize(a){
+if(!Array.isArray(a)||a.length!==3)return null;
 let v=a.map(x=>Math.max(0,Number(x)||0));
 let sum=v.reduce((x,y)=>x+y,0);
 return sum? v.map(x=>x/sum):null;
