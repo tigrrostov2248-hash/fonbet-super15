@@ -687,11 +687,11 @@ function auditResults(){
 const box=document.getElementById("resultAudit");
 const toto=data.draws.filter(d=>String(d.source||"").toLowerCase().includes("totobrief"));
 const rawCounts=new Map();
-let totalMatches=0,known=0,unknown=0,empty=0,completeDraws=0,partialDraws=0,noResultDraws=0;
+let totalMatches=0,known=0,unknown=0,empty=0,zero=0,completeDraws=0,partialDraws=0,noResultDraws=0;
 const details=[];
 toto.forEach(d=>{
 const ms=Array.isArray(d.matches)?d.matches:[];
-let drawKnown=0,drawEmpty=0,drawUnknown=0;
+let drawKnown=0,drawEmpty=0,drawUnknown=0,drawZero=0;
 ms.forEach(m=>{
 totalMatches++;
 const value=m?.result;
@@ -699,13 +699,14 @@ if(value===null||value===undefined||String(value).trim()===""){empty++;drawEmpty
 const key=String(value).trim();
 rawCounts.set(key,(rawCounts.get(key)||0)+1);
 if(normalizeFinalResult(value)){known++;drawKnown++;}
+else if(key==="0"){zero++;drawZero++;}
 else{unknown++;drawUnknown++;}
 });
 if(drawKnown===15){completeDraws++;}
 else if(drawKnown>0){partialDraws++;}
 else{noResultDraws++;}
-if(drawKnown!==15||drawUnknown||drawEmpty){
-details.push("№"+(d.number||"?")+" · "+(d.date?new Date(d.date).toLocaleDateString("ru-RU"):"без даты")+" · распознано "+drawKnown+"/15 · пусто "+drawEmpty+" · неизвестный формат "+drawUnknown);
+if(drawKnown!==15||drawUnknown||drawEmpty||drawZero){
+details.push("№"+(d.number||"?")+" · "+(d.date?new Date(d.date).toLocaleDateString("ru-RU"):"без даты")+" · распознано "+drawKnown+"/15 · пусто "+drawEmpty+" · код 0 "+drawZero+" · другой неизвестный формат "+drawUnknown);
 }
 });
 const raw=[...rawCounts.entries()].sort((a,b)=>b[1]-a[1]).map(([v,n])=>'"'+v+'" — '+n).slice(0,30);
@@ -715,7 +716,8 @@ const lines=[
 "Всего матчей: "+totalMatches+".",
 "Результат распознан как 1/X/2: "+known+".",
 "Пустой результат: "+empty+".",
-"Результат есть, но формат пока не распознан: "+unknown+".",
+"Код 0 (результат не опубликован/не указан): "+zero+".",
+"Другой неизвестный формат: "+unknown+".",
 "Тиражей со всеми 15 распознанными результатами: "+completeDraws+".",
 "Тиражей с частью распознанных результатов: "+partialDraws+".",
 "Тиражей без распознанных результатов: "+noResultDraws+".",
@@ -724,7 +726,7 @@ const lines=[
 ...(raw.length?raw:["Значения результатов отсутствуют."]),
 "",
 "ТИРАЖИ, ТРЕБУЮЩИЕ ПРОВЕРКИ:",
-...(details.length?details.slice(0,60):["Все тиражи содержат 15 результатов в формате 1/X/2."])
+...(details.length?details.slice(0,80):["Все тиражи содержат 15 результатов в формате 1/X/2."])
 ];
 box.textContent=lines.join("\n");
 }
