@@ -126,7 +126,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button class="primary" onclick="auditResults()">Проверить результаты для обучения</button>
 <div id="resultAudit" class="result"></div>
 <button class="primary" onclick="prepareBacktest()" style="margin-top:10px">Подготовить выборку и проверить базовую модель</button>
-<button class="primary" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 7 вариантов генератора: 20 колонок × 1000 ₽</button>
+<button class="primary" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
 <div id="generatorBacktestReport" class="result"></div>
 <div id="backtestReport" class="result"></div>
 <hr>
@@ -1040,7 +1040,7 @@ return drawDateValue(d)>0&&ms.length===15&&ms.every(m=>String(m?.name||"").trim(
 }).sort((a,b)=>drawDateValue(a)-drawDateValue(b));
 const budget=1000,price=50,couponCount=Math.min(20,Math.floor(budget/price)),runs=100,minPrior=50;
 if(valid.length<=minPrior){box.textContent="Недостаточно данных: нужно не менее "+(minPrior+1)+" полных исторических тиражей.";return;}
-const keys=["book","cal","poolBlend","anti025","anti055","diversity","hybrid"];
+const keys=["book","cal","poolBlend","anti025","anti055","diversity","hybrid","divC03","divC06","divC09"];
 const names={
 book:"1. Bookmaker — базовая модель",
 cal:"2. Bookmaker + калибровка 1/X/2",
@@ -1048,7 +1048,10 @@ poolBlend:"3. Калибровка + прямое смешивание с Pool 2
 anti025:"4. Калибровка + слабая обратная Pool-коррекция 0.25 (только C)",
 anti055:"5. Калибровка + обратная Pool-коррекция 0.55 (только C), без штрафа",
 diversity:"6. Калибровка + разнообразие, без Pool",
-hybrid:"7. Полный гибрид: Pool 0.55 + разнообразие"
+hybrid:"7. Полный гибрид: Pool 0.55 + разнообразие",
+divC03:"8. Bookmaker + разнообразие только в C (сила 0.3)",
+divC06:"9. Bookmaker + разнообразие только в C (сила 0.6)",
+divC09:"10. Bookmaker + разнообразие только в C (сила 0.9)"
 };
 const totals={};
 keys.forEach(k=>totals[k]={coupons:0,hits:0,thresholds:{8:0,9:0,10:0,11:0,12:0},maxSum:0,setsWith10:0,sets:0});
@@ -1073,7 +1076,7 @@ return 2;
 };
 const probabilities=(m,key,type,factors,usage)=>{
 let p=normalize(m.b);
-if(key!=="book")p=normalizeWeights(p.map((v,i)=>v*factors[i]));
+if(key!=="book"&&!key.startsWith("divC"))p=normalizeWeights(p.map((v,i)=>v*factors[i]));
 if(type==="A")p=normalizeWeights(p.map(v=>Math.pow(v,3)));
 else if(type==="B")p=normalizeWeights(p.map(v=>Math.pow(v,1.35)));
 else{
@@ -1085,6 +1088,11 @@ if(pool&&["anti055","hybrid"].includes(key))p=normalizeWeights(p.map((v,i)=>v/Ma
 if(["diversity","hybrid"].includes(key)){
 const used=usage||[0,0,0],denom=Math.max(1,used.reduce((a,b)=>a+b,0));
 p=normalizeWeights(p.map((v,i)=>v/(1+0.9*used[i]/denom)));
+}
+if(key.startsWith("divC")&&type==="C"){
+const used=usage||[0,0,0],denom=Math.max(1,used.reduce((a,b)=>a+b,0));
+const strength=key==="divC03"?0.3:key==="divC06"?0.6:0.9;
+p=normalizeWeights(p.map((v,i)=>v/(1+strength*used[i]/denom)));
 }
 return p;
 };
@@ -1106,7 +1114,7 @@ const type=["A","B","C"][c%3];
 let hits=0;
 draw.matches.forEach((m,mi)=>{
 const chosen=pickLocal(probabilities(m,key,type,factors,usage[mi]),rng);
-if(["diversity","hybrid"].includes(key))usage[mi][chosen]++;
+if(["diversity","hybrid"].includes(key)||(key.startsWith("divC")&&type==="C"))usage[mi][chosen]++;
 if(chosen===signs.indexOf(normalizeFinalResult(m.result)))hits++;
 });
 total.coupons++;total.hits+=hits;
