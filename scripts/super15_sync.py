@@ -38,7 +38,7 @@ def parse_score(value):
     home, away = int(m.group(1)), int(m.group(2))
     return f"{home}:{away}", "1" if home > away else ("2" if home < away else "X")
 
-def get_page(session, url, proxies_only=False):
+def get_page(session, url, proxies_only=False, require_draw_links=False):
     plain = url.replace("https://", "").replace("http://", "")
     candidates = []
     if not proxies_only:
@@ -59,6 +59,9 @@ def get_page(session, url, proxies_only=False):
             if "r.jina.ai" not in candidate and len(BeautifulSoup(body, "html.parser").find_all("tr")) == 0:
                 errors.append(candidate.split("/")[2] + ": no table rows")
                 continue
+            if require_draw_links and "tiraj.php?id=" not in body and not re.search(r"\\[\\d+\\]\\([^)]*tiraj\\.php\\?id=", body):
+                errors.append(candidate.split("/")[2] + ": no draw links")
+                continue
             return body, candidate != url
         except Exception as exc:
             errors.append(candidate.split("/")[2] + ": " + str(exc))
@@ -71,7 +74,7 @@ def clean_markdown(value):
 
 
 def archive_draws(session):
-    body, via_proxy = get_page(session, ARCHIVE)
+    body, via_proxy = get_page(session, ARCHIVE, require_draw_links=True)
     found = {}
     soup = BeautifulSoup(body, "html.parser")
     for link in soup.select('a[href*="tiraj.php?id="]'):
