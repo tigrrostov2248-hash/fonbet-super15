@@ -1032,7 +1032,7 @@ box.textContent=report.join("\n");
 
 async function historicalGeneratorBacktest(){
 const box=document.getElementById("generatorBacktestReport");
-box.textContent="Рассчитываю историческую проверку генератора…";
+box.textContent="Рассчитываю сравнительный backtest компонентов генератора…";
 const isToto=d=>String(d?.source||"").toLowerCase().includes("totobrief");
 const valid=data.draws.filter(isToto).filter(d=>{
 const ms=Array.isArray(d.matches)?d.matches:[];
@@ -1040,8 +1040,16 @@ return drawDateValue(d)>0&&ms.length===15&&ms.every(m=>String(m?.name||"").trim(
 }).sort((a,b)=>drawDateValue(a)-drawDateValue(b));
 const budget=1000,price=50,couponCount=Math.min(20,Math.floor(budget/price)),runs=100,minPrior=50;
 if(valid.length<=minPrior){box.textContent="Недостаточно данных: нужно не менее "+(minPrior+1)+" полных исторических тиражей.";return;}
-const keys=["book","cal","hybrid"];
-const names={book:"Bookmaker",cal:"Bookmaker + калибровка 1/X/2",hybrid:"Гибрид: калибровка + Pool в варианте C + контролируемое разнообразие"};
+const keys=["book","cal","poolBlend","anti025","anti055","diversity","hybrid"];
+const names={
+book:"1. Bookmaker — базовая модель",
+cal:"2. Bookmaker + калибровка 1/X/2",
+poolBlend:"3. Калибровка + прямое смешивание с Pool 20% (только C)",
+anti025:"4. Калибровка + слабая обратная Pool-коррекция 0.25 (только C)",
+anti055:"5. Калибровка + обратная Pool-коррекция 0.55 (только C), без штрафа",
+diversity:"6. Калибровка + разнообразие, без Pool",
+hybrid:"7. Полный гибрид: Pool 0.55 + разнообразие"
+};
 const totals={};
 keys.forEach(k=>totals[k]={coupons:0,hits:0,thresholds:{8:0,9:0,10:0,11:0,12:0},maxSum:0,setsWith10:0,sets:0});
 const factorsFor=prior=>{
@@ -1063,24 +1071,25 @@ let r=rng(),sum=0;
 for(let i=0;i<3;i++){sum+=p[i];if(r<=sum)return i;}
 return 2;
 };
-const probabilities=(m,modelKey,type,factors,usage)=>{
+const probabilities=(m,key,type,factors,usage)=>{
 let p=normalize(m.b);
-if(modelKey!=="book")p=normalizeWeights(p.map((v,i)=>v*factors[i]));
+if(key!=="book")p=normalizeWeights(p.map((v,i)=>v*factors[i]));
 if(type==="A")p=normalizeWeights(p.map(v=>Math.pow(v,3)));
 else if(type==="B")p=normalizeWeights(p.map(v=>Math.pow(v,1.35)));
-else if(modelKey==="hybrid"){
+else{
 const pool=normalize(m.pool);
-if(pool)p=normalizeWeights(p.map((v,i)=>v/Math.pow(pool[i],0.55)));
+if(pool&&key==="poolBlend")p=normalizeWeights(p.map((v,i)=>0.8*v+0.2*pool[i]));
+if(pool&&key==="anti025")p=normalizeWeights(p.map((v,i)=>v/Math.pow(pool[i],0.25)));
+if(pool&&["anti055","hybrid"].includes(key))p=normalizeWeights(p.map((v,i)=>v/Math.pow(pool[i],0.55)));
 }
-if(modelKey==="hybrid"){
-// Мягкий штраф уже часто использованным знакам в этом матче;
-// он распределяет 20 колонок, но не запрещает вероятные исходы.
+if(["diversity","hybrid"].includes(key)){
 const used=usage||[0,0,0],denom=Math.max(1,used.reduce((a,b)=>a+b,0));
 p=normalizeWeights(p.map((v,i)=>v/(1+0.9*used[i]/denom)));
 }
 return p;
 };
 const fmt=t=>new Date(t).toLocaleDateString("ru-RU");
+const poolMatches=valid.reduce((sum,d)=>sum+d.matches.filter(m=>normalize(m.pool)).length,0);
 let testedDraws=0;
 for(let di=minPrior;di<valid.length;di++){
 const draw=valid[di],prior=valid.slice(0,di),factors=factorsFor(prior);
@@ -1088,7 +1097,7 @@ testedDraws++;
 keys.forEach(key=>{
 const total=totals[key];
 for(let run=0;run<runs;run++){
-// Общий поток случайных чисел для всех моделей обеспечивает парное сравнение.
+// Парное сравнение: для каждой модели на одном тираже и повторе используется одинаковый seed.
 const rng=makeRng((di+1)*1000003+(run+1)*9176);
 const usage=Array.from({length:15},()=>[0,0,0]);
 let setMax=0,setHas10=false;
@@ -1096,9 +1105,8 @@ for(let c=0;c<couponCount;c++){
 const type=["A","B","C"][c%3];
 let hits=0;
 draw.matches.forEach((m,mi)=>{
-const p=probabilities(m,key,type,factors,usage[mi]);
-const chosen=pickLocal(p,rng);
-if(key==="hybrid")usage[mi][chosen]++;
+const chosen=pickLocal(probabilities(m,key,type,factors,usage[mi]),rng);
+if(["diversity","hybrid"].includes(key))usage[mi][chosen]++;
 if(chosen===signs.indexOf(normalizeFinalResult(m.result)))hits++;
 });
 total.coupons++;total.hits+=hits;
@@ -1111,34 +1119,34 @@ if(setHas10)total.setsWith10++;
 total.sets++;
 }
 });
-if((di-minPrior+1)%10===0){box.textContent="Исторический backtest: обработано "+(di-minPrior+1)+" из "+(valid.length-minPrior)+" тиражей · 100 повторов на тираж…";await new Promise(resolve=>setTimeout(resolve,0));}
+if((di-minPrior+1)%10===0){box.textContent="Сравнительный backtest: обработано "+(di-minPrior+1)+" из "+(valid.length-minPrior)+" тиражей · 7 вариантов · 100 повторов…";await new Promise(resolve=>setTimeout(resolve,0));}
 }
 const summary=key=>{
 const x=totals[key],den=x.coupons||1;
 return [
 names[key],
-"Среднее попаданий: "+(x.hits/den).toFixed(2)+"/15 на колонку.",
-...([8,9,10,11,12].map(t=>"Колонки "+t+"+: "+x.thresholds[t]+"/"+den+" ("+(100*x.thresholds[t]/den).toFixed(2)+"%).")),
-"Средний максимум из 20 колонок: "+(x.maxSum/(x.sets||1)).toFixed(2)+"/15.",
-"Наборы хотя бы с одной колонкой 10+: "+x.setsWith10+"/"+x.sets+" ("+(100*x.setsWith10/(x.sets||1)).toFixed(2)+"%)."
+"Среднее попаданий: "+(x.hits/den).toFixed(3)+"/15 на колонку.",
+...([8,9,10,11,12].map(t=>"Колонки "+t+"+: "+x.thresholds[t]+"/"+den+" ("+(100*x.thresholds[t]/den).toFixed(3)+"%).")),
+"Средний максимум из 20 колонок: "+(x.maxSum/(x.sets||1)).toFixed(3)+"/15.",
+"Наборы хотя бы с одной колонкой 10+: "+x.setsWith10+"/"+x.sets+" ("+(100*x.setsWith10/(x.sets||1)).toFixed(3)+"%)."
 ].join("\n");
 };
 const first=valid[minPrior],last=valid[valid.length-1];
 box.textContent=[
-"ИСТОРИЧЕСКИЙ BACKTEST ГЕНЕРАТОРА",
+"ИСТОРИЧЕСКИЙ BACKTEST: РАЗДЕЛЬНАЯ ПРОВЕРКА КОМПОНЕНТОВ",
 "Полных пригодных тиражей: "+valid.length+".",
 "Проверено: "+testedDraws+" тиражей · даты "+fmt(drawDateValue(first))+" — "+fmt(drawDateValue(last))+".",
-"Обучение: expanding window — для каждого проверяемого тиража калибровка считается только по предыдущим тиражам; результаты самого проверяемого тиража используются только для оценки.",
-"Случайная генерация: 100 повторов на тираж; воспроизводимая последовательность и одинаковые случайные числа для трёх моделей (парное сравнение).",
-"На каждый исторический тираж: "+couponCount+" колонок × "+price+" ₽ = "+(couponCount*price)+" ₽; "+runs+" независимых повторов для снижения случайного шума.",
-"Распределение типов как в текущем генераторе: A/B/C по очереди (7/7/6 колонок).",
-"Bookmaker: исходные исторические вероятности. Калибровка: множители 1/X/2 из предшествующей истории. Гибрид: калиброванные вероятности, Pool-коррекция для C и мягкий штраф повторяющимся знакам между колонками.",
-"Важно: это сравнение качества генерации виртуальных колонок, не расчёт выплат или доходности. Результат зависит от случайной генерации; 20 повторов дают усреднение, но не устраняют статистическую неопределённость.",
+"Обучение: expanding window — для каждого проверяемого тиража калибровка считается только по предыдущим тиражам; результаты проверяемого тиража используются только для оценки.",
+"Случайная генерация: "+runs+" повторов на тираж; воспроизводимая последовательность и парное сравнение на одинаковых случайных числах.",
+"На каждый исторический тираж: "+couponCount+" колонок × "+price+" ₽ = "+(couponCount*price)+" ₽; типы A/B/C по очереди (7/7/6).",
+"Все варианты используют Bookmaker как исходную базу; архив TotoBrief не содержит полноценной истории Pinnacle, поэтому Pinnacle в этом backtest не используется.",
+"Pool доступен для "+poolMatches+" из "+(valid.length*15)+" матчей ("+(100*poolMatches/(valid.length*15)).toFixed(2)+"%). Pool-изменения применяются только к типу C.",
+"Сравниваем компоненты отдельно: калибровка; прямое смешивание с Pool; обратная Pool-коррекция двух сил; разнообразие без Pool; полный гибрид.",
+"Важно: виртуальные колонки — не расчёт выплат или доходности. 100 повторов уменьшают случайный шум, но не устраняют статистическую неопределённость. Варианты являются диагностическими экспериментами, а не уже выбранными настройками.",
 "",
 ...keys.map(summary)
 ].join("\n\n");
 }
-
 function showHistory(){
 archiveDiagnostics();
 const box=document.getElementById("historyView");
