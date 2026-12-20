@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>ТотоЛаб · Фонбет Супер15</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#edf2fa;font:15px Arial,sans-serif}
+header{padding:20px;background:#182438;border-bottom:1px solid #30415a}
+h1{font-size:22px;margin:0 0 6px}
+small{color:#9aabc2}
+main{padding:14px;max-width:850px;margin:auto}
+nav{display:flex;gap:7px;overflow:auto;margin:14px 0}
+button{background:#263750;color:#fff;border:1px solid #405571;border-radius:9px;padding:11px 14px;cursor:pointer}
+button.active{background:#2876d1}
+.panel{background:#182438;border:1px solid #30415a;border-radius:13px;padding:15px;margin:12px 0}
+input,select{background:#101827;color:white;border:1px solid #405571;border-radius:7px;padding:10px;width:100%;margin:5px 0}
+label{display:block;color:#b9c8dc;margin-top:10px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #30415a}
+.signs{display:flex;gap:5px}
+.signs button{flex:1;padding:9px 4px}
+.signs button.selected{background:#16865d;border-color:#35d69b}
+.result{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ ТотоЛаб · Фонбет Супер15</h1>
+<small>Аналитика · Генератор · История · Бэктест</small>
+</header>
+<main>
+<nav>
+<button class="active" onclick="tab('draw',this)">Тираж</button>
+<button onclick="tab('coupon',this)">Купон</button>
+<button onclick="tab('analysis',this)">Аналитика</button>
+<button onclick="tab('history',this)">История</button>
+<button onclick="tab('settings',this)">Настройки</button>
+</nav>
+
+<section id="draw">
+<div class="panel">
+<h3>Текущий тираж</h3>
+<label>Номер тиража</label>
+<input id="drawNo" placeholder="Номер тиража">
+<p><small>Заполни 15 событий вручную или загрузи подготовленный JSON.</small></p>
+<div id="matches"></div>
+<button onclick="saveDraw()">Сохранить тираж</button>
+</div>
+</section>
+
+<section id="coupon" class="hidden">
+<div class="panel">
+<h3>Генератор купонов</h3>
+<label>Бюджет, ₽</label><input id="budget" type="number" value="1000">
+<label>Цена одной колонки, ₽</label><input id="price" type="number" value="50">
+<label>Количество колонок</label><input id="count" type="number" value="20" min="1" max="100">
+<button onclick="generate()">Сгенерировать BOTH</button>
+<div id="coupons" class="result"></div>
+</div>
+</section>
+
+<section id="analysis" class="hidden">
+<div class="panel">
+<h3>Аналитика</h3>
+<p>Модель вероятностей и сравнение источников появятся после загрузки проверенных данных.</p>
+<p>Важно: Pool отражает выбор участников, а не истинную вероятность исхода.</p>
+</div>
+</section>
+
+<section id="history" class="hidden">
+<div class="panel">
+<h3>История и резервные копии</h3>
+<button onclick="exportData()">Экспорт JSON</button>
+<label>Импорт JSON</label>
+<input type="file" id="importFile" accept=".json">
+<button onclick="importData()">Загрузить данные</button>
+<div id="historyView" class="result"></div>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="panel">
+<h3>Настройки</h3>
+<p>Бюджет по умолчанию: 1000 ₽</p>
+<p>Цена колонки: 50 ₽</p>
+<p>Модель: Букмекер + Pinnacle, 50/50 (после импорта данных).</p>
+<p>Хранение данных: локально в браузере.</p>
+</div>
+</section>
+</main>
+
+<script>
+const signs=["1","X","2"];
+let data=JSON.parse(localStorage.getItem("totolab")||'{"draws":[]}');
+let selected=Array.from({length:15},()=>["1"]);
+function tab(id,btn){
+document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+if(id==="history")showHistory();
+}
+function renderMatches(){
+let box=document.getElementById("matches");
+box.innerHTML="";
+for(let i=0;i<15;i++){
+let div=document.createElement("div");
+div.className="match";
+let name=document.createElement("input");
+name.placeholder=(i+1)+". Команды";
+name.id="match"+i;
+div.appendChild(name);
+let controls=document.createElement("div");
+controls.className="signs";
+signs.forEach(s=>{
+let b=document.createElement("button");
+b.textContent=s;
+b.className=selected[i].includes(s)?"selected":"";
+b.onclick=()=>{
+selected[i]=selected[i].includes(s)?selected[i].filter(x=>x!==s):[...selected[i],s];
+if(!selected[i].length)selected[i]=[s];
+renderMatches();
+};
+controls.appendChild(b);
+});
+div.appendChild(controls);
+box.appendChild(div);
+}
+}
+function saveDraw(){
+let matches=[];
+for(let i=0;i<15;i++){
+matches.push({name:document.getElementById("match"+i).value,signs:selected[i]});
+}
+data.draws.push({number:document.getElementById("drawNo").value,date:new Date().toISOString(),matches});
+localStorage.setItem("totolab",JSON.stringify(data));
+alert("Тираж сохранён на этом устройстве.");
+}
+function generate(){
+let price=+document.getElementById("price").value;
+let budget=+document.getElementById("budget").value;
+let count=+document.getElementById("count").value;
+let max=Math.min(count,Math.floor(budget/price),100);
+if(price<=0||max<1){alert("Проверь бюджет и цену колонки.");return;}
+let output=[];
+for(let c=0;c<max;c++){
+let row=[];
+for(let i=0;i<15;i++){
+let pool=selected[i].length?selected[i]:signs;
+if(c===0)row.push(pool[0]);
+else if(c===1)row.push(pool[(i+c)%pool.length]);
+else row.push(pool[Math.floor(Math.random()*pool.length)]);
+}
+output.push((c+1)+". "+row.join(" – "));
+}
+document.getElementById("coupons").textContent=
+"Режим BOTH · Колонок: "+max+" · Стоимость: "+max*price+" ₽\n\n"+output.join("\n");
+}
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let a=document.createElement("a");a.href=URL.createObjectURL(blob);
+a.download="totolab-backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importData(){
+let file=document.getElementById("importFile").files[0];
+if(!file)return alert("Выбери JSON-файл.");
+let reader=new FileReader();
+reader.onload=()=>{
+try{data=JSON.parse(reader.result);localStorage.setItem("totolab",JSON.stringify(data));showHistory();alert("Данные загружены.");}
+catch(e){alert("Не удалось прочитать JSON.");}
+};
+reader.readAsText(file);
+}
+function showHistory(){
+document.getElementById("historyView").textContent="Сохранено тиражей: "+data.draws.length+"\n"+data.draws.map(x=>"Тираж "+x.number).join("\n");
+}
+renderMatches();
+</script>
+</body>
+</html>
