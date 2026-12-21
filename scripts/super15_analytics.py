@@ -148,6 +148,45 @@ def descriptive_pool_analysis(features):
     }
 
 
+def descriptive_position_analysis(features):
+    """Describe bookmaker performance by coupon position and time split."""
+    dates = sorted({row.get("drawDate") for row in features if row.get("drawDate")})
+    midpoint = dates[len(dates) // 2] if dates else None
+
+    def summarize(rows):
+        valid = [row for row in rows if row.get("actual") in SIGNS and row.get("bookmaker")]
+        n = len(valid)
+        if not n:
+            return {"n": 0}
+        top1 = brier = logloss = 0.0
+        for row in valid:
+            probs = row["bookmaker"]
+            actual = SIGNS.index(row["actual"])
+            top1 += int(max(range(3), key=lambda i: probs[i]) == actual)
+            brier += sum((probs[i] - (1.0 if i == actual else 0.0)) ** 2 for i in range(3))
+            logloss -= math.log(max(1e-12, probs[actual]))
+        return {
+            "n": n,
+            "top1AccuracyPct": round(100 * top1 / n, 2),
+            "brier": round(brier / n, 6),
+            "logloss": round(logloss / n, 6),
+        }
+
+    positions = {}
+    for position in range(1, 16):
+        rows = [row for row in features if row.get("matchOrder") == position]
+        positions[str(position)] = {
+            "all": summarize(rows),
+            "earlier": summarize([row for row in rows if midpoint and row.get("drawDate") < midpoint]),
+            "later": summarize([row for row in rows if midpoint and row.get("drawDate") >= midpoint]),
+        }
+    return {
+        "splitDate": midpoint,
+        "warning": "Descriptive diagnostics only. Per-position samples are small and should not be used as predictive adjustments without prospective validation.",
+        "positions": positions,
+    }
+
+
 def main():
     if not ARCHIVE.exists():
         raise RuntimeError("super15-data.json not found")
@@ -344,6 +383,7 @@ def main():
                                          "time-stamped pre-kickoff snapshots"],
         },
         "poolDescriptiveAnalysis": descriptive_pool_analysis(feature_rows),
+        "positionDescriptiveAnalysis": descriptive_position_analysis(feature_rows),
         "backtest": {
             "baseline": "Bookmaker probabilities from the archived draw",
             "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
