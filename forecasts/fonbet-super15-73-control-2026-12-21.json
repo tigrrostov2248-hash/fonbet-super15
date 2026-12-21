@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "title": "Контрольный прогноз ФОНБЕТ Супер15 №73",
+  "drawNumber": 73,
+  "drawDate": "2026-12-21",
+  "capturedAt": "2026-12-21T11:07:42+03:00",
+  "capturedAtNote": "Время контрольного снимка; источник отображает время матчей без явного обозначения часового пояса.",
+  "status": "Приём ставок; все указанные начала матчей позже времени снимка.",
+  "sources": [
+    {
+      "name": "Super15 — текущая главная страница, блок будущего тиража №73",
+      "url": "https://super15.ru/",
+      "capturedAt": "2026-12-21T11:07:42+03:00",
+      "usedFor": "15 матчей, время, турниры, текущие Bookmaker и Pool, сводные индикаторы, похожие тиражи и перекосы."
+    },
+    {
+      "name": "Super15 — архив",
+      "url": "https://super15.ru/tiraj.php",
+      "usedFor": "Проверка количества завершённых тиражей: 71; архивные результаты только для исторического контекста."
+    },
+    {
+      "name": "Проектная аналитика",
+      "path": "super15-analytics.json",
+      "generatedAt": "2026-12-21T07:46:05+00:00",
+      "usedFor": "Walk-forward метрики, описательная статистика Pool и статистика 15 позиций."
+    },
+    {
+      "name": "Предыдущий сохранённый снимок приложения",
+      "path": "index.html: draw73",
+      "capturedAt": "2026-12-20T18:50:09Z",
+      "usedFor": "Только сравнение изменений котировок и Pool; не использован как текущая линия."
+    }
+  ],
+  "timezone": "Время начала сохранено ровно в том виде, как показано на странице Super15; часовой пояс страницы явно не указан.",
+  "method": {
+    "baseline": "Вероятности прогноза равны текущим вероятностям Bookmaker из Super15. Нормализация не потребовалась: суммы по каждому матчу равны 100%.",
+    "pool": "Использован как дополнительный описательный сигнал/сравнение; не смешивался с Bookmaker в модельных вероятностях.",
+    "reason": "В walk-forward тесте на 1049 матчах Pool имел выше top-1 accuracy (38.61% против 37.56%), но хуже Brier (0.672846 против 0.660705) и LogLoss (1.106893 против 1.089930); временная фиксация архивного Pool не подтверждена.",
+    "generator": "Отдельный контрольный набор из 20 уникальных колонок: для каждой позиции распределение 20 исходов округлено по наибольшим остаткам пропорционально текущим вероятностям Bookmaker, затем перемешано фиксированным seed. Основной генератор приложения и его алгоритм не менялись.",
+    "budgetRub": 1000,
+    "pricePerColumnRub": 50,
+    "columnCount": 20
+  },
+  "drawSignals": {
+    "super15Complexity": 90,
+    "jackpotProbabilityPct": 1.74,
+    "fourteenEventsProbabilityPct": 36.5,
+    "poolFavorite": "Маниса — П1 57.26%",
+    "hardestMatch": "№6 Реддитч — Вустер Сити",
+    "topPoolBookmakerGaps": [
+      {
+        "match": 5,
+        "selection": "1",
+        "gapPp": 10.26
+      },
+      {
+        "match": 14,
+        "selection": "1",
+        "gapPp": 6.94
+      },
+      {
+        "match": 9,
+        "selection": "1",
+        "gapPp": 6.49
+      },
+      {
+        "match": 11,
+        "selection": "1",
+        "gapPp": 6.15
+      },
+      {
+        "match": 2,
+        "selection": "X",
+        "gapPp": 5.45
+      }
+    ],
+    "poolFlow": "На странице отмечен приток П1 +1.1 п.п. по матчу №8; полная временная серия по всем 15 матчам в открытом текстовом снимке не представлена.",
+    "similarDraws": [
+      38,
+      16,
+      40,
+      29,
+      32,
+      21,
+      9
+    ]
+  },
+  "historicalDiagnostics": {
+    "completedSuper15Draws": 71,
+    "archiveMatches": 1065,
+    "evaluatedMatches": 1049,
+    "bookmakerTop1Pct": 37.56,
+    "poolTop1Pct": 38.61,
+    "bookmakerBrier": 0.660705,
+    "poolBrier": 0.672846,
+    "bookmakerLogLoss": 1.08993,
+    "poolLogLoss": 1.106893,
+    "positionTop1Pct": {
+      "1": 40.85,
+      "2": 43.66,
+      "3": 33.82,
+      "4": 47.14,
+      "5": 32.39,
+      "6": 34.29,
+      "7": 36.62,
+      "8": 42.86,
+      "9": 33.33,
+      "10": 36.62,
+      "11": 32.39,
+      "12": 35.71,
+      "13": 47.76,
+      "14": 34.78,
+      "15": 31.43
+    },
+    "positionWarning": "На позиции приходится примерно 67–71 наблюдение; показатели сильно меняются между половинами архива. Не применялись как поправки к прогнозу."
+  },
+  "matches": [
+    {
+      "number": 1,
+      "name": "Челси — Астон Вилла",
+      "league": "Англия. Премьер-лига",
+      "kickoff": "21.12 20:00",
+      "bookmakerPct": [
+        46,
+        25,
+        29
+      ],
+      "poolPct": [
+        50.87,
+        28.49,
+        20.64
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          47,
+          24,
+          29
+        ],
+        "poolPct": [
+          58.4,
+          23.4,
+          18.3
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        -1,
+        1,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -7.53,
+        5.09,
+        2.34
+      ],
+      "modelPct": [
+        46,
+        25,
+        29
+      ],
+      "pick": "1",
+      "confidence": "средняя",
+      "alternative": "X",
+      "note": "Пул поддерживает П1; расхождение умеренное."
+    },
+    {
+      "number": 2,
+      "name": "Атлетик Бильбао — Бетис",
+      "league": "Испания. Примера дивизион",
+      "kickoff": "21.12 20:00",
+      "bookmakerPct": [
+        50,
+        25,
+        25
+      ],
+      "poolPct": [
+        44.36,
+        30.45,
+        25.19
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          50,
+          25,
+          25
+        ],
+        "poolPct": [
+          49.5,
+          23,
+          27.5
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        0,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -5.14,
+        7.45,
+        -2.31
+      ],
+      "modelPct": [
+        50,
+        25,
+        25
+      ],
+      "pick": "1",
+      "confidence": "средняя",
+      "alternative": "X",
+      "note": "Пул заметно смещён от П1 к ничьей, но фаворит не меняется."
+    },
+    {
+      "number": 3,
+      "name": "Фридом24 Красава — Омония Арадиппу",
+      "league": "Кипр. 1-й дивизион",
+      "kickoff": "21.12 17:00",
+      "bookmakerPct": [
+        34,
+        29,
+        37
+      ],
+      "poolPct": [
+        29.33,
+        31.57,
+        39.11
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          34,
+          29,
+          37
+        ],
+        "poolPct": [
+          23,
+          30.9,
+          46.1
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        0,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        6.33,
+        0.67,
+        -6.99
+      ],
+      "modelPct": [
+        34,
+        29,
+        37
+      ],
+      "pick": "2",
+      "confidence": "низкая",
+      "alternative": "1",
+      "note": "П2 опережает П1 всего на 3 п.п.; профиль Красавы в архиве Super15 пуст."
+    },
+    {
+      "number": 4,
+      "name": "Сельта 2 — Эльденсе",
+      "league": "Испания. Сегунда",
+      "kickoff": "21.12 19:30",
+      "bookmakerPct": [
+        36,
+        28,
+        36
+      ],
+      "poolPct": [
+        39.16,
+        28.87,
+        31.98
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          36,
+          29,
+          35
+        ],
+        "poolPct": [
+          33.6,
+          29.2,
+          37.2
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        -1,
+        1
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        5.56,
+        -0.33,
+        -5.22
+      ],
+      "modelPct": [
+        36,
+        28,
+        36
+      ],
+      "pick": "1",
+      "confidence": "низкая",
+      "alternative": "2",
+      "note": "По БК равенство П1/П2; текущий пул смещает оценку к П1."
+    },
+    {
+      "number": 5,
+      "name": "Маниса — Сарыер",
+      "league": "Турция. 1-я лига",
+      "kickoff": "21.12 17:00",
+      "bookmakerPct": [
+        47,
+        27,
+        26
+      ],
+      "poolPct": [
+        57.26,
+        24.23,
+        18.52
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          48,
+          26,
+          26
+        ],
+        "poolPct": [
+          60.5,
+          21.8,
+          17.6
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        -1,
+        1,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -3.24,
+        2.43,
+        0.92
+      ],
+      "modelPct": [
+        47,
+        27,
+        26
+      ],
+      "pick": "1",
+      "confidence": "средняя",
+      "alternative": "X",
+      "note": "Самое сильное подтверждение П1 пулом: +10.3 п.п. к БК; профиль Манисы в архиве Super15 пуст."
+    },
+    {
+      "number": 6,
+      "name": "Реддитч — Вустер Сити",
+      "league": "Англия. Южная лига. Премьер-лига. Центр",
+      "kickoff": "21.12 19:45",
+      "bookmakerPct": [
+        36,
+        30,
+        34
+      ],
+      "poolPct": [
+        38.02,
+        25.86,
+        36.12
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          44,
+          26,
+          30
+        ],
+        "poolPct": [
+          51.4,
+          22.8,
+          25.9
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        -8,
+        4,
+        4
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -13.38,
+        3.06,
+        10.22
+      ],
+      "modelPct": [
+        36,
+        30,
+        34
+      ],
+      "pick": "1",
+      "confidence": "низкая",
+      "alternative": "2",
+      "note": "Самый заметный сдвиг БК со вчерашнего снимка: П1 −8 п.п., X +4, П2 +4; текущая линия почти равная. Истории Реддитча в архиве нет."
+    },
+    {
+      "number": 7,
+      "name": "Хапоэль Кфар-Шалем — Бней Йегуда",
+      "league": "Израиль. Лига Леумит",
+      "kickoff": "21.12 17:00",
+      "bookmakerPct": [
+        28,
+        24,
+        48
+      ],
+      "poolPct": [
+        27.69,
+        22.83,
+        49.49
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          28,
+          25,
+          47
+        ],
+        "poolPct": [
+          28.4,
+          24,
+          47.6
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        -1,
+        1
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -0.71,
+        -1.17,
+        1.89
+      ],
+      "modelPct": [
+        28,
+        24,
+        48
+      ],
+      "pick": "2",
+      "confidence": "средняя",
+      "alternative": "1",
+      "note": "БК и пул согласны по П2."
+    },
+    {
+      "number": 8,
+      "name": "Ирони Модиин — Хапоэль Кфар-Саба",
+      "league": "Израиль. Лига Леумит",
+      "kickoff": "21.12 17:00",
+      "bookmakerPct": [
+        26,
+        26,
+        48
+      ],
+      "poolPct": [
+        23.02,
+        26.06,
+        50.93
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          26,
+          26,
+          48
+        ],
+        "poolPct": [
+          22.4,
+          22.1,
+          55.5
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        0,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        0.62,
+        3.96,
+        -4.57
+      ],
+      "modelPct": [
+        26,
+        26,
+        48
+      ],
+      "pick": "2",
+      "confidence": "средняя",
+      "alternative": "X",
+      "note": "БК и пул согласны по П2; на странице отмечен приток пула на П1 +1.1 п.п., но полного временного ряда нет."
+    },
+    {
+      "number": 9,
+      "name": "Аль-Иттихад Джидда — Аль-Шабаб Эр-Рияд",
+      "league": "Саудовская Аравия. Премьер-лига",
+      "kickoff": "21.12 17:00",
+      "bookmakerPct": [
+        46,
+        25,
+        29
+      ],
+      "poolPct": [
+        52.49,
+        25.17,
+        22.34
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          45,
+          24,
+          31
+        ],
+        "poolPct": [
+          56.1,
+          24.9,
+          19
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        1,
+        1,
+        -2
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -3.61,
+        0.27,
+        3.34
+      ],
+      "modelPct": [
+        46,
+        25,
+        29
+      ],
+      "pick": "1",
+      "confidence": "средняя",
+      "alternative": "2",
+      "note": "Пул поддерживает П1 (+6.5 п.п. к БК)."
+    },
+    {
+      "number": 10,
+      "name": "Аль-Джил — Аль-Букайрия",
+      "league": "Саудовская Аравия. 1-й дивизион",
+      "kickoff": "21.12 14:35",
+      "bookmakerPct": [
+        37,
+        30,
+        33
+      ],
+      "poolPct": [
+        40.59,
+        32.28,
+        27.13
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          37,
+          30,
+          33
+        ],
+        "poolPct": [
+          47.8,
+          29.2,
+          23
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        0,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -7.21,
+        3.08,
+        4.13
+      ],
+      "modelPct": [
+        37,
+        30,
+        33
+      ],
+      "pick": "1",
+      "confidence": "низкая",
+      "alternative": "2",
+      "note": "Преимущество П1 над П2 небольшое; архивной статистики в проверенных карточках нет."
+    },
+    {
+      "number": 11,
+      "name": "ТМТ — Колли Старз",
+      "league": "Гамбия. 1-й дивизион",
+      "kickoff": "21.12 16:30",
+      "bookmakerPct": [
+        39,
+        32,
+        29
+      ],
+      "poolPct": [
+        45.15,
+        32.41,
+        22.44
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          39,
+          32,
+          29
+        ],
+        "poolPct": [
+          46.7,
+          28,
+          25.3
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        0,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -1.55,
+        4.41,
+        -2.86
+      ],
+      "modelPct": [
+        39,
+        32,
+        29
+      ],
+      "pick": "1",
+      "confidence": "низкая",
+      "alternative": "X",
+      "note": "Пул усиливает П1 (+6.2 п.п.), но в профиле лиги 0 исторических матчей."
+    },
+    {
+      "number": 12,
+      "name": "Кения Полис — Гор Махия",
+      "league": "Кения. Премьер-лига",
+      "kickoff": "21.12 13:00",
+      "bookmakerPct": [
+        28,
+        32,
+        40
+      ],
+      "poolPct": [
+        25.72,
+        28.94,
+        45.34
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          28,
+          32,
+          40
+        ],
+        "poolPct": [
+          27.4,
+          26.7,
+          45.9
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        0,
+        0,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -1.68,
+        2.24,
+        -0.56
+      ],
+      "modelPct": [
+        28,
+        32,
+        40
+      ],
+      "pick": "2",
+      "confidence": "низкая",
+      "alternative": "X",
+      "note": "П2 — фаворит, но лига в Super15 не имеет исторических матчей."
+    },
+    {
+      "number": 13,
+      "name": "Тускер — 3К",
+      "league": "Кения. Премьер-лига",
+      "kickoff": "21.12 13:00",
+      "bookmakerPct": [
+        50,
+        30,
+        20
+      ],
+      "poolPct": [
+        50.89,
+        28.2,
+        20.91
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          47,
+          31,
+          22
+        ],
+        "poolPct": [
+          56.7,
+          24.5,
+          18.8
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        3,
+        -1,
+        -2
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        -5.81,
+        3.7,
+        2.11
+      ],
+      "modelPct": [
+        50,
+        30,
+        20
+      ],
+      "pick": "1",
+      "confidence": "средняя",
+      "alternative": "X",
+      "note": "БК и пул согласны по П1; профиль Тускера в архиве Super15 пуст."
+    },
+    {
+      "number": 14,
+      "name": "Нэгэле Арси — Велвало Адиграт",
+      "league": "Эфиопия. Премьер-лига",
+      "kickoff": "21.12 13:00",
+      "bookmakerPct": [
+        47,
+        33,
+        20
+      ],
+      "poolPct": [
+        53.94,
+        25.66,
+        20.4
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          46,
+          33,
+          21
+        ],
+        "poolPct": [
+          51.1,
+          29.5,
+          19.4
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        1,
+        0,
+        -1
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        2.84,
+        -3.84,
+        1
+      ],
+      "modelPct": [
+        47,
+        33,
+        20
+      ],
+      "pick": "1",
+      "confidence": "средняя",
+      "alternative": "X",
+      "note": "Пул поддерживает П1 (+6.9 п.п.); у Нэгэле Арси в архиве только 1 матч — поражение 0:2, выборка слишком мала."
+    },
+    {
+      "number": 15,
+      "name": "Бристоль Сити (ж) — Ноттингем Форест (ж)",
+      "league": "Англия. Женщины. Суперлига 2",
+      "kickoff": "21.12 17:00",
+      "bookmakerPct": [
+        36,
+        25,
+        39
+      ],
+      "poolPct": [
+        34.45,
+        27.04,
+        38.52
+      ],
+      "previousSnapshot": {
+        "bookmakerPct": [
+          35,
+          26,
+          39
+        ],
+        "poolPct": [
+          31.5,
+          22.6,
+          45.9
+        ]
+      },
+      "bookmakerChangeSincePreviousSnapshotPp": [
+        1,
+        -1,
+        0
+      ],
+      "poolChangeSincePreviousSnapshotPp": [
+        2.95,
+        4.44,
+        -7.38
+      ],
+      "modelPct": [
+        36,
+        25,
+        39
+      ],
+      "pick": "2",
+      "confidence": "низкая",
+      "alternative": "1",
+      "note": "П2 опережает П1 всего на 3 п.п.; один из самых неопределённых матчей."
+    }
+  ],
+  "coupon": {
+    "pricePerColumnRub": 50,
+    "count": 20,
+    "totalRub": 1000,
+    "unique": true,
+    "columns": [
+      {
+        "id": 1,
+        "signs": "2 2 2 2 X 2 2 2 1 X X 2 1 X X"
+      },
+      {
+        "id": 2,
+        "signs": "1 1 1 2 1 2 2 1 X 1 2 X 1 2 2"
+      },
+      {
+        "id": 3,
+        "signs": "X 2 1 X 1 1 1 2 X 1 X 1 X 2 1"
+      },
+      {
+        "id": 4,
+        "signs": "X X X 1 1 1 1 X 1 1 1 2 2 2 X"
+      },
+      {
+        "id": 5,
+        "signs": "1 1 1 1 2 2 X 1 2 X 1 1 X 1 1"
+      },
+      {
+        "id": 6,
+        "signs": "1 X 2 1 2 2 2 2 1 X 2 X 2 1 1"
+      },
+      {
+        "id": 7,
+        "signs": "2 1 2 2 1 X X X 1 2 2 X 1 1 2"
+      },
+      {
+        "id": 8,
+        "signs": "1 1 X X 1 X X 2 1 X 1 1 2 X 2"
+      },
+      {
+        "id": 9,
+        "signs": "X 2 1 2 1 1 2 X 1 2 X 2 X X X"
+      },
+      {
+        "id": 10,
+        "signs": "X X X 1 2 2 1 2 2 1 X X 2 X 1"
+      },
+      {
+        "id": 11,
+        "signs": "1 1 2 2 X 1 1 2 1 1 1 2 X 2 2"
+      },
+      {
+        "id": 12,
+        "signs": "1 1 1 1 1 1 1 2 2 2 1 2 1 1 2"
+      },
+      {
+        "id": 13,
+        "signs": "1 1 1 2 X X 1 2 X 2 1 2 1 X 1"
+      },
+      {
+        "id": 14,
+        "signs": "2 2 2 X 1 1 2 2 1 X X 2 1 1 X"
+      },
+      {
+        "id": 15,
+        "signs": "1 X X 1 2 X X 1 X 2 2 X 1 1 X"
+      },
+      {
+        "id": 16,
+        "signs": "2 1 X 1 X 2 X X 2 2 2 2 1 1 2"
+      },
+      {
+        "id": 17,
+        "signs": "2 1 2 X 1 2 2 1 1 1 2 1 1 X 2"
+      },
+      {
+        "id": 18,
+        "signs": "1 X X 2 X X 2 1 2 1 X 1 X 1 1"
+      },
+      {
+        "id": 19,
+        "signs": "X 1 1 X 1 1 2 2 2 X 1 X X X 1"
+      },
+      {
+        "id": 20,
+        "signs": "2 2 2 X 2 X 2 X X 2 1 1 1 1 2"
+      }
+    ],
+    "marginalCounts": [
+      {
+        "match": 1,
+        "counts": {
+          "1": 9,
+          "2": 6,
+          "X": 5
+        }
+      },
+      {
+        "match": 2,
+        "counts": {
+          "1": 10,
+          "2": 5,
+          "X": 5
+        }
+      },
+      {
+        "match": 3,
+        "counts": {
+          "1": 7,
+          "2": 7,
+          "X": 6
+        }
+      },
+      {
+        "match": 4,
+        "counts": {
+          "1": 7,
+          "2": 7,
+          "X": 6
+        }
+      },
+      {
+        "match": 5,
+        "counts": {
+          "1": 10,
+          "2": 5,
+          "X": 5
+        }
+      },
+      {
+        "match": 6,
+        "counts": {
+          "1": 7,
+          "2": 7,
+          "X": 6
+        }
+      },
+      {
+        "match": 7,
+        "counts": {
+          "1": 6,
+          "2": 9,
+          "X": 5
+        }
+      },
+      {
+        "match": 8,
+        "counts": {
+          "1": 5,
+          "2": 10,
+          "X": 5
+        }
+      },
+      {
+        "match": 9,
+        "counts": {
+          "1": 9,
+          "2": 6,
+          "X": 5
+        }
+      },
+      {
+        "match": 10,
+        "counts": {
+          "1": 7,
+          "2": 7,
+          "X": 6
+        }
+      },
+      {
+        "match": 11,
+        "counts": {
+          "1": 8,
+          "2": 6,
+          "X": 6
+        }
+      },
+      {
+        "match": 12,
+        "counts": {
+          "1": 6,
+          "2": 8,
+          "X": 6
+        }
+      },
+      {
+        "match": 13,
+        "counts": {
+          "1": 10,
+          "2": 4,
+          "X": 6
+        }
+      },
+      {
+        "match": 14,
+        "counts": {
+          "1": 9,
+          "2": 4,
+          "X": 7
+        }
+      },
+      {
+        "match": 15,
+        "counts": {
+          "1": 7,
+          "2": 8,
+          "X": 5
+        }
+      }
+    ]
+  },
+  "caveats": [
+    "Pinnacle не включён в текущую модель: актуальные котировки Pinnacle для всех 15 матчей не подтверждены. Старый снимок Pinnacle из приложения не использован.",
+    "В проверенных карточках Super15 для ряда команд/лиг история отсутствует; по Нэгэле Арси есть только один матч. Неизвестные данные не заменялись предположениями.",
+    "Сдвиг линии рассчитан только сравнением с предыдущим сохранённым снимком приложения, а не по непрерывному журналу котировок.",
+    "Нет подтверждённого полного ряда движения Pool за последний час/15 минут по всем 15 матчам.",
+    "Все вероятности являются оценками исходов 1/X/2, а не гарантией результата."
+  ]
+}
