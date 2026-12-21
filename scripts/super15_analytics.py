@@ -78,6 +78,76 @@ def team_key(value):
     return " ".join(str(value or "").lower().replace("ё", "е").split())
 
 
+def descriptive_pool_analysis(features):
+    """Describe archived Pool/bookmaker differences; never treat Pool as a timed predictor."""
+    groups = [
+        ("gap_under_3pp", lambda gap: gap < 3),
+        ("gap_3_to_5pp", lambda gap: 3 <= gap < 5),
+        ("gap_5_to_8pp", lambda gap: 5 <= gap < 8),
+        ("gap_8_to_12pp", lambda gap: 8 <= gap < 12),
+        ("gap_12pp_plus", lambda gap: gap >= 12),
+        ("pool_favorite_agrees", None),
+        ("pool_favorite_differs", None),
+        ("pool_draw_28_to_32pct", None),
+        ("bookmaker_draw_28_to_32pct", None),
+    ]
+    samples = {name: [] for name, _ in groups}
+    all_rows = []
+    for row in features:
+        actual = row.get("actual")
+        book, pool = row.get("bookmaker"), row.get("pool")
+        if actual not in SIGNS or not book or not pool:
+            continue
+        y = SIGNS.index(actual)
+        gap = max(abs(float(x)) for x in row.get("poolMinusBookmakerPp") or [0, 0, 0])
+        b_fav, p_fav = max(range(3), key=lambda i: book[i]), max(range(3), key=lambda i: pool[i])
+        record = (book, pool, y)
+        all_rows.append(record)
+        for name, predicate in groups:
+            if name.startswith("gap_") and predicate(gap):
+                samples[name].append(record)
+            elif name == "pool_favorite_agrees" and p_fav == b_fav:
+                samples[name].append(record)
+            elif name == "pool_favorite_differs" and p_fav != b_fav:
+                samples[name].append(record)
+            elif name == "pool_draw_28_to_32pct" and 0.28 <= pool[1] <= 0.32:
+                samples[name].append(record)
+            elif name == "bookmaker_draw_28_to_32pct" and 0.28 <= book[1] <= 0.32:
+                samples[name].append(record)
+
+    def summarize(records):
+        n = len(records)
+        if not n:
+            return {"n": 0}
+        outcomes = [0, 0, 0]
+        book_top = pool_top = 0
+        book_brier = pool_brier = book_logloss = pool_logloss = 0.0
+        for book, pool, y in records:
+            outcomes[y] += 1
+            book_top += int(max(range(3), key=lambda i: book[i]) == y)
+            pool_top += int(max(range(3), key=lambda i: pool[i]) == y)
+            book_brier += sum((book[i] - (1.0 if i == y else 0.0)) ** 2 for i in range(3))
+            pool_brier += sum((pool[i] - (1.0 if i == y else 0.0)) ** 2 for i in range(3))
+            book_logloss -= math.log(max(1e-12, book[y]))
+            pool_logloss -= math.log(max(1e-12, pool[y]))
+        return {
+            "n": n,
+            "outcomePct": {SIGNS[i]: round(100 * outcomes[i] / n, 2) for i in range(3)},
+            "bookmakerTop1Pct": round(100 * book_top / n, 2),
+            "poolTop1Pct": round(100 * pool_top / n, 2),
+            "bookmakerBrier": round(book_brier / n, 6),
+            "poolBrier": round(pool_brier / n, 6),
+            "bookmakerLogLoss": round(book_logloss / n, 6),
+            "poolLogLoss": round(pool_logloss / n, 6),
+        }
+
+    return {
+        "warning": "Descriptive only. Archived Pool capture time is unverified; these statistics are not evidence of pre-match predictive value and are excluded from the walk-forward model.",
+        "allMatches": summarize(all_rows),
+        "groups": {name: summarize(records) for name, records in samples.items()},
+    }
+
+
 def main():
     if not ARCHIVE.exists():
         raise RuntimeError("super15-data.json not found")
@@ -273,6 +343,7 @@ def main():
                                          "late bookmaker line movement", "large-ticket waves",
                                          "time-stamped pre-kickoff snapshots"],
         },
+        "poolDescriptiveAnalysis": descriptive_pool_analysis(feature_rows),
         "backtest": {
             "baseline": "Bookmaker probabilities from the archived draw",
             "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
