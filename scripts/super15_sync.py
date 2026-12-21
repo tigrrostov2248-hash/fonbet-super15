@@ -57,11 +57,13 @@ def get_page(session, url, proxies_only=False, require_draw_links=False):
             response.raise_for_status()
             response.encoding = response.apparent_encoding or response.encoding
             body = response.text
-            if "r.jina.ai" not in candidate and len(BeautifulSoup(body, "html.parser").find_all("tr")) == 0:
-                errors.append(candidate.split("/")[2] + ": no table rows")
+            has_rows = len(BeautifulSoup(body, "html.parser").find_all("tr")) > 0
+            has_archive_links = bool(re.search(r"tiraj\.php.{0,160}(?:[?&]|%3[fF])id(?:=|%3[dD])\d+", body, re.I))
+            if "r.jina.ai" not in candidate and not has_rows and not has_archive_links:
+                errors.append(candidate.split("/")[2] + ": no table rows or archive links")
                 continue
-            if require_draw_links and "tiraj.php?id=" not in body:
-                errors.append(candidate.split("/")[2] + ": no draw links")
+            if require_draw_links and not has_archive_links:
+                errors.append(candidate.split("/")[2] + ": no recognizable draw links")
                 continue
             return body, candidate != url
         except Exception as exc:
@@ -78,33 +80,56 @@ def archive_draws(session):
     body, via_proxy = get_page(session, ARCHIVE, require_draw_links=True)
     found = {}
     soup = BeautifulSoup(body, "html.parser")
-    for link in soup.select('a[href*="tiraj.php?id="]'):
+
+    # HTML anchors can be outside table rows; use nearby text when no row exists.
+    for link in soup.select("a[href]"):
         href = link.get("href", "")
-        m = re.search(r"[?&]id=(\d+)", href)
-        row = link.find_parent("tr")
-        if not m or not row:
+        if "tiraj.php" not in href:
             continue
-        cells = row.find_all(["td", "th"])
-        if len(cells) < 2:
-            continue
-        draw_id = int(m.group(1))
+        decoded_href = href.replace("&amp;", "&")
+        m = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", decoded_href, re.I)
         draw_number = re.search(r"\d+", clean(link))
-        if not draw_number:
+        if not m or not draw_number:
             continue
-        values = [clean(cell) for cell in cells]
-        found[draw_id] = {"id": draw_id, "number": int(draw_number.group(0)),
-                          "date": parse_date(values[1]), "archiveRow": values,
-                          "url": urljoin(BASE, href)}
+        row = link.find_parent("tr")
+        cells = [clean(cell) for cell in row.find_all(["td", "th"])] if row else []
+        context = " ".join(cells) if cells else clean(link.parent)
+        draw_id = int(m.group(1))
+        found[draw_id] = {
+            "id": draw_id,
+            "number": int(draw_number.group(0)),
+            "date": parse_date(context),
+            "archiveRow": cells,
+            "url": urljoin(BASE, decoded_href),
+        }
+
+    # Some relays (notably text renderers) return Markdown instead of HTML.
     if not found:
         for line in body.splitlines():
-            m = re.search(r"\[(\d+)\]\((https?://[^)]+tiraj\.php\?id=(\d+))\)\s*\|\s*(\d{2}\.\d{2}\.\d{4})", line)
-            if not m:
-                continue
-            found[int(m.group(3))] = {"id": int(m.group(3)), "number": int(m.group(1)),
-                                     "date": parse_date(m.group(4)), "archiveRow": [],
-                                     "url": m.group(2)}
+            for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", line):
+                label, href = m.group(1), m.group(2).replace("&amp;", "&")
+                if "tiraj.php" not in href:
+                    continue
+                id_match = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", href, re.I)
+                draw_number = re.search(r"\d+", clean_markdown(label))
+                if not id_match or not draw_number:
+                    continue
+                draw_id = int(id_match.group(1))
+                found[draw_id] = {
+                    "id": draw_id,
+                    "number": int(draw_number.group(0)),
+                    "date": parse_date(line),
+                    "archiveRow": [],
+                    "url": urljoin(BASE, href),
+                }
+
     if not found:
-        raise RuntimeError("В архиве не найдены ссылки на страницы тиражей.")
+        sample = re.sub(r"\s+", " ", body[:900])
+        raise RuntimeError(
+            "В архиве не найдены ссылки на страницы тиражей. "
+            f"Ответ: {len(body)} символов; HTML-ссылок: {len(soup.select('a[href]'))}; "
+            f"строк таблицы: {len(soup.find_all('tr'))}; фрагмент: {sample!r}"
+        )
     return sorted(found.values(), key=lambda d: (d["date"] or "", d["number"]))
 
 
@@ -202,6 +227,13 @@ def main():
             if completed % 5 == 0 or completed == len(draws):
                 print(f"Обработано {completed}/{len(draws)}; успешно {len(parsed)}; ошибок {len(failures)}", flush=True)
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
+    # Never replace a previously validated archive with a partial refresh.
+    if failures or len(parsed) != len(draws) or any(len(d.get("matches", [])) != 15 for d in parsed):
+        raise RuntimeError(
+            f"Обновление не прошло полную проверку: успешно {len(parsed)}/{len(draws)}, "
+            f"ошибок {len(failures)}. Предыдущий super15-data.json сохранён без изменений."
+        )
+
     payload = {
         "source": "Super15",
         "sourceUrl": ARCHIVE,
