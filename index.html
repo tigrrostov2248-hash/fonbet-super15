@@ -33,6 +33,8 @@ label{display:block;color:#b9c8dc;margin:10px 0 5px}
 hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 @media(max-width:480px){main{padding:8px}.panel{padding:11px}}
 </style>
+<link rel="stylesheet" href="./history-analysis.css">
+<script src="./history-analysis.js" defer></script>
 </head>
 <body>
 <header>
@@ -45,6 +47,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button onclick="tab('coupon',this)">Купон</button>
 <button onclick="tab('analysis',this)">Аналитика</button>
 <button onclick="tab('history',this)">История</button>
+<button onclick="tab('history-analysis',this)">Анализ истории</button>
 <button onclick="tab('settings',this)">Настройки</button>
 </nav>
 
@@ -144,6 +147,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </div>
 </section>
 
+<section id="history-analysis" class="hidden">
+<div class="panel"><div id="history-analysis-root"></div></div>
+</section>
+
 <section id="settings" class="hidden">
 <div class="panel">
 <h3>Настройки</h3>
@@ -218,6 +225,7 @@ document.getElementById(id).classList.remove("hidden");
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 btn.classList.add("active");
 if(id==="history")showHistory();
+if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
 }
 function normalize(a){
 if(!Array.isArray(a)||a.length!==3)return null;
