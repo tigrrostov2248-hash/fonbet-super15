@@ -215,6 +215,146 @@ def bookmaker_calibration_analysis(features):
     }
 
 
+
+def draw_calibration_research(features):
+    """All-match draw calibration research with descriptive strata and a chronological holdout."""
+    valid = []
+    for r in features:
+        if r.get("actual") not in SIGNS or not r.get("bookmaker"):
+            continue
+        p = r["bookmaker"]
+        pool = r.get("pool")
+        gap = r.get("poolMinusBookmakerPp")
+        valid.append({
+            "date": str(r.get("drawDate") or ""),
+            "league": str(r.get("league") or ""),
+            "sport": str(r.get("league") or "").split(".")[0].strip(),
+            "x": float(p[1]) * 100,
+            "favorite": max(float(p[0]), float(p[2])) * 100,
+            "draw": int(r["actual"] == "X"),
+            "poolX": float(pool[1]) * 100 if pool and len(pool) == 3 else None,
+            "gapX": float(gap[1]) if gap and len(gap) == 3 else None,
+        })
+
+    def wilson(k, n, z=1.96):
+        if not n:
+            return None
+        q = k / n
+        den = 1 + z*z/n
+        mid = (q + z*z/(2*n)) / den
+        half = z * math.sqrt(q*(1-q)/n + z*z/(4*n*n)) / den
+        return [round(100*(mid-half), 2), round(100*(mid+half), 2)]
+
+    def summarize(rows):
+        n = len(rows)
+        k = sum(x["draw"] for x in rows)
+        mean = sum(x["x"] for x in rows) / n if n else 0.0
+        ci = wilson(k, n)
+        return {
+            "matches": n,
+            "draws": k,
+            "observedDrawPct": round(100*k/n, 2) if n else None,
+            "meanBookmakerXPct": round(mean, 2) if n else None,
+            "differencePp": round(100*k/n-mean, 2) if n else None,
+            "observedDrawWilson95Pct": ci,
+            "differenceWilson95Pp": [round(ci[0]-mean, 2), round(ci[1]-mean, 2)] if ci else None,
+        }
+
+    x_bins = [
+        ("under_25", lambda x: x < 25),
+        ("25_to_under_28", lambda x: 25 <= x < 28),
+        ("28_to_under_31", lambda x: 28 <= x < 31),
+        ("31_to_under_34", lambda x: 31 <= x < 34),
+        ("34_to_under_37", lambda x: 34 <= x < 37),
+        ("37_plus", lambda x: x >= 37),
+    ]
+    def grouped(rows, key, bins):
+        return {name: summarize([r for r in rows if pred(r[key])]) for name, pred in bins}
+
+    ordered = sorted(valid, key=lambda r: r["date"])
+    date_values = sorted({r["date"] for r in ordered if r["date"]})
+    thirds = []
+    if date_values:
+        cuts = [0, len(date_values)//3, (2*len(date_values))//3, len(date_values)]
+        for i in range(3):
+            ds = set(date_values[cuts[i]:cuts[i+1]])
+            subset = [r for r in ordered if r["date"] in ds and 25 <= r["x"] < 34]
+            thirds.append({
+                "period": i+1,
+                "from": min(ds) if ds else None,
+                "to": max(ds) if ds else None,
+                **summarize(subset),
+            })
+
+    favorite_bins = [
+        ("under_40", lambda x: x < 40),
+        ("40_to_under_45", lambda x: 40 <= x < 45),
+        ("45_to_under_50", lambda x: 45 <= x < 50),
+        ("50_plus", lambda x: x >= 50),
+    ]
+    league_groups = defaultdict(list)
+    for r in valid:
+        parts = [x.strip() for x in r["league"].split(".")]
+        league_key = ".".join(parts[:2]) if len(parts) >= 2 else r["league"]
+        league_groups[league_key].append(r)
+    leagues = [
+        {"league": name, **summarize(rows)}
+        for name, rows in league_groups.items() if len(rows) >= 25
+    ]
+    leagues.sort(key=lambda x: x["matches"], reverse=True)
+
+    gap_bins = [
+        ("pool_x_5pp_or_more_below_book", lambda x: x <= -5),
+        ("pool_x_2_to_5pp_below_book", lambda x: -5 < x <= -2),
+        ("pool_x_within_2pp", lambda x: -2 < x < 2),
+        ("pool_x_2_to_5pp_above_book", lambda x: 2 <= x < 5),
+        ("pool_x_5pp_or_more_above_book", lambda x: x >= 5),
+    ]
+    pool_rows = [r for r in valid if r["gapX"] is not None]
+    pool_gap = {
+        name: summarize([r for r in pool_rows if pred(r["gapX"])])
+        for name, pred in gap_bins
+    }
+    pool_gap_controlled = {
+        name: summarize([r for r in pool_rows if pred(r["gapX"]) and 25 <= r["x"] < 34])
+        for name, pred in gap_bins
+    }
+
+    # Chronological holdout: select one fixed bookmaker-X band on the first 2/3,
+    # then evaluate that same band once on the final 1/3.
+    split_idx = max(1, (2*len(date_values))//3) if date_values else 0
+    split_date = date_values[split_idx] if split_idx < len(date_values) else None
+    train = [r for r in ordered if split_date and r["date"] < split_date]
+    test = [r for r in ordered if split_date and r["date"] >= split_date]
+    train_candidates = []
+    for name, pred in x_bins:
+        group = [r for r in train if pred(r["x"])]
+        if len(group) >= 50:
+            result = summarize(group)
+            train_candidates.append({"band": name, **result})
+    selected = max(train_candidates, key=lambda x: x["differencePp"]) if train_candidates else None
+    selected_pred = next((pred for name, pred in x_bins if selected and name == selected["band"]), None)
+    test_group = [r for r in test if selected_pred and selected_pred(r["x"])]
+    return {
+        "warning": "Descriptive calibration, not causal proof. All valid matches are included in each probability band. Wilson intervals quantify sampling uncertainty; overlapping league/period analyses are exploratory. Archived Pool capture timestamps are unverified, so Pool results are descriptive only and never predictive inputs.",
+        "sampleSize": len(valid),
+        "allMatches": summarize(valid),
+        "bookmakerXProbabilityBands": grouped(valid, "x", x_bins),
+        "timeThirdsForX25to34": thirds,
+        "favoriteProbabilityBands": grouped(valid, "favorite", favorite_bins),
+        "leaguesMin25Matches": leagues,
+        "poolBookmakerGapAll": pool_gap,
+        "poolBookmakerGapWithinBookmakerX25to34": pool_gap_controlled,
+        "walkForwardHoldout": {
+            "selectionRule": "First two-thirds of calendar dates; choose the bookmaker-X band with the largest observed-minus-mean-bookmaker gap among fixed bands with at least 50 training matches. Evaluate unchanged band on final third.",
+            "splitDate": split_date,
+            "trainingCandidates": train_candidates,
+            "selectedOnTraining": selected,
+            "untouchedTest": {"from": split_date, "to": date_values[-1] if date_values else None, "band": selected["band"] if selected else None, **summarize(test_group)},
+        },
+    }
+
+
 def main():
     if not ARCHIVE.exists():
         raise RuntimeError("super15-data.json not found")
@@ -413,6 +553,7 @@ def main():
         "poolDescriptiveAnalysis": descriptive_pool_analysis(feature_rows),
         "positionDescriptiveAnalysis": descriptive_position_analysis(feature_rows),
         "bookmakerCalibrationAnalysis": bookmaker_calibration_analysis(feature_rows),
+        "drawCalibrationResearch": draw_calibration_research(feature_rows),
         "backtest": {
             "baseline": "Bookmaker probabilities from the archived draw",
             "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
