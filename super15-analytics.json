@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2026-12-21T07:46:05+00:00",
+  "generatedAt": "2026-12-21T09:38:22+00:00",
   "method": "walk_forward_draw_level",
   "leakagePolicy": "All predictive features for a draw are calculated before adding any result from that draw. Only earlier completed draws are used. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
   "scope": {
@@ -482,6 +482,152 @@
           "top1AccuracyPct": 27.78,
           "brier": 0.677144,
           "logloss": 1.111426
+        }
+      }
+    }
+  },
+  "bookmakerCalibrationAnalysis": {
+    "warning": "Descriptive calibration diagnostic on archived bookmaker probabilities. Small bins are noisy; do not use as a model adjustment without a separate walk-forward test.",
+    "sampleSize": 1049,
+    "topChoiceConfidence": {
+      "under_30": {
+        "n": 0
+      },
+      "30_to_35": {
+        "n": 16,
+        "meanPredictedPct": 34.0,
+        "observedPct": 18.75
+      },
+      "35_to_40": {
+        "n": 585,
+        "meanPredictedPct": 37.28,
+        "observedPct": 34.53
+      },
+      "40_to_45": {
+        "n": 353,
+        "meanPredictedPct": 41.69,
+        "observedPct": 40.79
+      },
+      "45_to_50": {
+        "n": 81,
+        "meanPredictedPct": 46.35,
+        "observedPct": 49.38
+      },
+      "50_to_60": {
+        "n": 11,
+        "meanPredictedPct": 51.55,
+        "observedPct": 27.27
+      },
+      "60_plus": {
+        "n": 3,
+        "meanPredictedPct": 63.0,
+        "observedPct": 66.67
+      }
+    },
+    "classProbabilityBins": {
+      "1": {
+        "under_30": {
+          "n": 93,
+          "meanPredictedPct": 26.91,
+          "observedPct": 24.73
+        },
+        "30_to_35": {
+          "n": 281,
+          "meanPredictedPct": 32.27,
+          "observedPct": 25.62
+        },
+        "35_to_40": {
+          "n": 413,
+          "meanPredictedPct": 36.85,
+          "observedPct": 35.59
+        },
+        "40_to_45": {
+          "n": 201,
+          "meanPredictedPct": 41.56,
+          "observedPct": 33.83
+        },
+        "45_to_50": {
+          "n": 52,
+          "meanPredictedPct": 46.4,
+          "observedPct": 57.69
+        },
+        "50_to_60": {
+          "n": 8,
+          "meanPredictedPct": 51.37,
+          "observedPct": 37.5
+        },
+        "60_plus": {
+          "n": 1,
+          "meanPredictedPct": 61.0,
+          "observedPct": 0.0
+        }
+      },
+      "X": {
+        "under_30": {
+          "n": 652,
+          "meanPredictedPct": 27.09,
+          "observedPct": 30.67
+        },
+        "30_to_35": {
+          "n": 366,
+          "meanPredictedPct": 31.17,
+          "observedPct": 34.97
+        },
+        "35_to_40": {
+          "n": 29,
+          "meanPredictedPct": 36.34,
+          "observedPct": 51.72
+        },
+        "40_to_45": {
+          "n": 2,
+          "meanPredictedPct": 42.0,
+          "observedPct": 50.0
+        },
+        "45_to_50": {
+          "n": 0
+        },
+        "50_to_60": {
+          "n": 0
+        },
+        "60_plus": {
+          "n": 0
+        }
+      },
+      "2": {
+        "under_30": {
+          "n": 152,
+          "meanPredictedPct": 26.86,
+          "observedPct": 20.39
+        },
+        "30_to_35": {
+          "n": 332,
+          "meanPredictedPct": 32.11,
+          "observedPct": 34.04
+        },
+        "35_to_40": {
+          "n": 381,
+          "meanPredictedPct": 36.78,
+          "observedPct": 34.38
+        },
+        "40_to_45": {
+          "n": 150,
+          "meanPredictedPct": 41.85,
+          "observedPct": 50.0
+        },
+        "45_to_50": {
+          "n": 29,
+          "meanPredictedPct": 46.24,
+          "observedPct": 34.48
+        },
+        "50_to_60": {
+          "n": 3,
+          "meanPredictedPct": 52.0,
+          "observedPct": 0.0
+        },
+        "60_plus": {
+          "n": 2,
+          "meanPredictedPct": 64.0,
+          "observedPct": 100.0
         }
       }
     }
