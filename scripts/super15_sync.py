@@ -234,18 +234,73 @@ def main():
             f"ошибок {len(failures)}. Предыдущий super15-data.json сохранён без изменений."
         )
 
+    # Merge with the last validated local archive. The website may expose only
+    # a rolling page (for example, the latest 30 draws); that is NOT a complete
+    # replacement for the historical archive already stored in the repository.
+    previous_draws = []
+    if OUT.exists():
+        try:
+            previous_payload = json.loads(OUT.read_text(encoding="utf-8"))
+            candidate = previous_payload.get("draws", [])
+            if not isinstance(candidate, list):
+                raise ValueError("Поле draws в существующем архиве не является списком.")
+            for item in candidate:
+                if not isinstance(item, dict) or len(item.get("matches", [])) != 15:
+                    raise ValueError(
+                        f"Существующий архив содержит неполный тираж ID {item.get('id') if isinstance(item, dict) else '?'}; "
+                        "отказ от перезаписи."
+                    )
+            previous_draws = candidate
+        except Exception as exc:
+            raise RuntimeError(f"Не удалось подтвердить целостность предыдущего архива: {exc}") from exc
+
+    merged_by_id = {}
+    for item in previous_draws:
+        key = str(item.get("id", item.get("number", "")))
+        if key:
+            merged_by_id[key] = item
+    for item in parsed:
+        key = str(item.get("id", item.get("number", "")))
+        if key:
+            # Replace only a matching, fully validated draw; retain all other
+            # historical records unchanged.
+            if len(item.get("matches", [])) != 15:
+                raise RuntimeError(f"Неполный тираж {key}; отказ от перезаписи.")
+            merged_by_id[key] = item
+
+    merged = sorted(
+        merged_by_id.values(),
+        key=lambda d: (d.get("date") or "", int(d.get("number") or d.get("id") or 0))
+    )
+    if len(merged) < len(previous_draws):
+        raise RuntimeError(
+            f"Защитная проверка: объединённый архив ({len(merged)}) меньше предыдущего "
+            f"({len(previous_draws)}). Предыдущий файл сохранён."
+        )
+    if any(len(d.get("matches", [])) != 15 for d in merged):
+        raise RuntimeError("Объединённый архив содержит тираж не из 15 матчей. Предыдущий файл сохранён.")
+
+    retained = max(0, len(merged) - len(parsed))
     payload = {
         "source": "Super15",
         "sourceUrl": ARCHIVE,
-        "updatedAt": datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
-        "archiveCount": len(draws),
-        "parsedCount": len(parsed),
+        "updatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "archiveCount": len(merged),
+        "parsedCount": len(merged),
+        "discoveredCount": len(draws),
+        "refreshedCount": len(parsed),
+        "retainedPreviousCount": retained,
         "failedCount": len(failures),
         "failures": failures,
-        "draws": parsed,
+        "draws": merged,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Готово: {OUT}, тиражей {len(parsed)}/{len(draws)}, матчей {sum(len(d['matches']) for d in parsed)}, ошибок {len(failures)}")
+    print(
+        f"Готово: {OUT}, сохранено тиражей {len(merged)}; "
+        f"обновлено с сайта {len(parsed)}/{len(draws)}; "
+        f"сохранено из прежнего архива {retained}; "
+        f"матчей {sum(len(d['matches']) for d in merged)}; ошибок {len(failures)}"
+    )
     if failures:
         print("Проблемные тиражи: " + ", ".join(str(x["number"]) for x in failures), flush=True)
 
