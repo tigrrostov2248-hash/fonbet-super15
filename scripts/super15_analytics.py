@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Build leak-safe Super15 analytics and walk-forward comparison vs bookmaker."""
+import json
+import math
+import os
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ARCHIVE = ROOT / "super15-data.json"
+OUT = ROOT / "super15-analytics.json"
+SIGNS = ("1", "X", "2")
+
+
+def norm(values):
+    if not isinstance(values, list) or len(values) != 3:
+        return None
+    vals = [float(x) for x in values]
+    if any(not math.isfinite(x) or x < 0 for x in vals):
+        return None
+    total = sum(vals)
+    return [x / total for x in vals] if total > 0 else None
+
+
+def blend(a, b, weight):
+    return [x * (1 - weight) + y * weight for x, y in zip(a, b)]
+
+
+def smoothed(counts, prior, strength=8.0):
+    n = sum(counts)
+    return [(counts[i] + prior[i] * strength) / (n + strength) for i in range(3)]
+
+
+def metric_add(bucket, probs, actual):
+    bucket["n"] += 1
+    bucket["brier"] += sum((probs[i] - (1.0 if i == actual else 0.0)) ** 2 for i in range(3))
+    bucket["logloss"] += -math.log(max(1e-12, probs[actual]))
+    bucket["top1"] += int(max(range(3), key=lambda i: probs[i]) == actual)
+
+
+def metric_finish(bucket):
+    n = bucket["n"]
+    if not n:
+        return {"n": 0}
+    return {
+        "n": n,
+        "brier": round(bucket["brier"] / n, 6),
+        "logloss": round(bucket["logloss"] / n, 6),
+        "top1AccuracyPct": round(100 * bucket["top1"] / n, 3),
+    }
+
+
+def team_key(value):
+    return " ".join(str(value or "").lower().replace("ё", "е").split())
+
+
+def main():
+    if not ARCHIVE.exists():
+        raise RuntimeError("super15-data.json not found")
+    archive = json.loads(ARCHIVE.read_text(encoding="utf-8"))
+    draws = archive.get("draws")
+    if not isinstance(draws, list) or not draws:
+        raise RuntimeError("Archive has no draws")
+    if any(not isinstance(d, dict) or len(d.get("matches", [])) != 15 for d in draws):
+        raise RuntimeError("Archive validation failed: every draw must contain exactly 15 matches")
+    draws = sorted(draws, key=lambda d: (str(d.get("date") or ""), int(d.get("number") or d.get("id") or 0)))
+
+    global_counts = [0, 0, 0]
+    position_counts = [[0, 0, 0] for _ in range(15)]
+    position_transitions = [[ [0, 0, 0] for _ in range(3)] for _ in range(15)]
+    previous_position_result = [None] * 15
+    league_counts = defaultdict(lambda: [0, 0, 0])
+    team_counts = defaultdict(lambda: [0, 0, 0])
+    team_home_counts = defaultdict(lambda: [0, 0, 0])
+    team_away_counts = defaultdict(lambda: [0, 0, 0])
+    team_recent = defaultdict(list)
+
+    metrics = {
+        name: {"n": 0, "brier": 0.0, "logloss": 0.0, "top1": 0}
+        for name in ("bookmaker", "bookmaker_pool_25", "bookmaker_position_10",
+                     "bookmaker_league_10", "bookmaker_team_10")
+    }
+    feature_rows = []
+    evaluated = 0
+    pool_evaluated = 0
+
+    # A whole draw is forecast using only completed draws before it.
+    # No result from the current draw is added until all 15 feature rows exist.
+    for draw in draws:
+        current_rows = []
+        prior_n = sum(global_counts)
+        global_prior = ([x / prior_n for x in global_counts] if prior_n else [1/3, 1/3, 1/3])
+        draw_id = draw.get("id", draw.get("number"))
+        for index, match in enumerate(draw.get("matches", [])):
+            actual = SIGNS.index(str(match.get("result", "")).upper()) if str(match.get("result", "")).upper() in SIGNS else None
+            book = norm(match.get("bookmaker"))
+            pool = norm(match.get("pool"))
+            league = str(match.get("championship") or "").strip()
+            home = team_key(match.get("home"))
+            away = team_key(match.get("away"))
+            pos_counts = position_counts[index][:]
+            pos_n = sum(pos_counts)
+            pos_prior = smoothed(pos_counts, global_prior)
+            transition = None
+            prev_result = previous_position_result[index]
+            if prev_result is not None:
+                transition_counts = position_transitions[index][prev_result][:]
+                transition_n = sum(transition_counts)
+                transition = {
+                    "previousResult": SIGNS[prev_result],
+                    "counts": dict(zip(SIGNS, transition_counts)),
+                    "n": transition_n,
+                    "probabilities": smoothed(transition_counts, global_prior),
+                }
+            league_prior_counts = league_counts[league][:]
+            league_n = sum(league_prior_counts)
+            league_prob = smoothed(league_prior_counts, global_prior)
+
+            home_all = team_counts[home][:]
+            away_all = team_counts[away][:]
+            home_n, away_n = sum(home_all), sum(away_all)
+            home_prior = smoothed(home_all, global_prior)
+            away_prior = smoothed(away_all, global_prior)
+            team_prob = [
+                (home_prior[0] + away_prior[2]) / 2,
+                (home_prior[1] + away_prior[1]) / 2,
+                (home_prior[2] + away_prior[0]) / 2,
+            ]
+            team_prob_sum = sum(team_prob)
+            if team_prob_sum:
+                team_prob = [x / team_prob_sum for x in team_prob]
+
+            gap = ([round((pool[i] - book[i]) * 100, 3) for i in range(3)] if book and pool else None)
+            flags = []
+            if gap and max(abs(x) for x in gap) >= 8:
+                flags.append("pool_bookmaker_gap_8pp")
+            if pool and max(pool) >= 0.56:
+                flags.append("pool_heavy_favorite_56pct")
+            if book and 0.28 <= book[1] <= 0.32:
+                flags.append("bookmaker_draw_28_32pct")
+            if book and max(book) - min(book) <= 0.08:
+                flags.append("balanced_bookmaker_line")
+
+            feature = {
+                "drawId": draw_id,
+                "drawNumber": draw.get("number"),
+                "drawDate": draw.get("date"),
+                "matchOrder": index + 1,
+                "match": match.get("name"),
+                "home": match.get("home"),
+                "away": match.get("away"),
+                "league": league,
+                "actual": match.get("result"),
+                "bookmaker": [round(x, 6) for x in book] if book else None,
+                "pool": [round(x, 6) for x in pool] if pool else None,
+                "poolMinusBookmakerPp": gap,
+                "flags": flags,
+                "historyAvailableBeforeDraw": {
+                    "completedDraws": sum(1 for d in draws if str(d.get("date") or "") < str(draw.get("date") or "")),
+                    "priorMatches": prior_n,
+                },
+                "positionHistory": {
+                    "counts": dict(zip(SIGNS, pos_counts)),
+                    "n": pos_n,
+                    "probabilities": [round(x, 6) for x in pos_prior],
+                    "transition": transition,
+                },
+                "leagueHistory": {
+                    "counts": dict(zip(SIGNS, league_prior_counts)),
+                    "n": league_n,
+                    "probabilities": [round(x, 6) for x in league_prob],
+                },
+                "teamHistory": {
+                    "home": {"matches": home_n, "counts": dict(zip(SIGNS, home_all)),
+                             "recent5": team_recent[home][-5:]},
+                    "away": {"matches": away_n, "counts": dict(zip(SIGNS, away_all)),
+                             "recent5": team_recent[away][-5:]},
+                    "matchPerspectivePrior": [round(x, 6) for x in team_prob],
+                },
+            }
+            current_rows.append((feature, actual, book, pool, pos_prior, league_prob, team_prob))
+
+        for feature, actual, book, pool, pos_prior, league_prob, team_prob in current_rows:
+            feature_rows.append(feature)
+            if actual is None or book is None:
+                continue
+            evaluated += 1
+            metric_add(metrics["bookmaker"], book, actual)
+            metric_add(metrics["bookmaker_position_10"], blend(book, pos_prior, 0.10), actual)
+            metric_add(metrics["bookmaker_league_10"], blend(book, league_prob, 0.10), actual)
+            metric_add(metrics["bookmaker_team_10"], blend(book, team_prob, 0.10), actual)
+            if pool is not None:
+                pool_evaluated += 1
+                metric_add(metrics["bookmaker_pool_25"], blend(book, pool, 0.25), actual)
+
+        # Only now incorporate this draw's results into history for later draws.
+        for index, match in enumerate(draw.get("matches", [])):
+            result = str(match.get("result", "")).upper()
+            if result not in SIGNS:
+                continue
+            y = SIGNS.index(result)
+            global_counts[y] += 1
+            position_counts[index][y] += 1
+            if previous_position_result[index] is not None:
+                position_transitions[index][previous_position_result[index]][y] += 1
+            previous_position_result[index] = y
+            league = str(match.get("championship") or "").strip()
+            league_counts[league][y] += 1
+            home = team_key(match.get("home"))
+            away = team_key(match.get("away"))
+            if home:
+                team_counts[home][y] += 1
+                team_home_counts[home][y] += 1
+                team_recent[home].append(result)
+            if away:
+                away_y = 2 if y == 0 else (0 if y == 2 else 1)
+                team_counts[away][away_y] += 1
+                team_away_counts[away][away_y] += 1
+                team_recent[away].append(SIGNS[away_y])
+
+    payload = {
+        "schemaVersion": 1,
+        "source": "Super15",
+        "sourceArchive": "super15-data.json",
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "method": "walk_forward_draw_level",
+        "leakagePolicy": "All features for a draw are calculated before adding any result from that draw. Only earlier completed draws are used.",
+        "scope": {
+            "draws": len(draws),
+            "firstDraw": draws[0].get("number"),
+            "lastDraw": draws[-1].get("number"),
+            "featureRows": len(feature_rows),
+            "evaluatedMatches": evaluated,
+            "matchesWithPool": pool_evaluated,
+            "historicalWindow": "All validated draws currently present in super15-data.json",
+        },
+        "availableFields": {
+            "perMatch": ["bookmaker probabilities", "pool probabilities", "pool-minus-bookmaker gap",
+                         "position history", "position transition", "league prior", "team prior",
+                         "recent team results", "pattern flags"],
+            "notAvailableHistorically": ["intraday pool changes", "15-minute/1-hour money flows",
+                                         "late bookmaker line movement", "large-ticket waves",
+                                         "time-stamped pre-kickoff snapshots"],
+        },
+        "backtest": {
+            "baseline": "Bookmaker probabilities from the archived draw",
+            "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
+            "note": "Exploratory walk-forward comparison, not a generator change. Metrics are computed on the same eligible matches except the pool blend, which requires pool quotes.",
+        },
+        "features": feature_rows,
+    }
+    temp = OUT.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temp, OUT)
+    print("Analytics ready: draws=%d, rows=%d, evaluated=%d, pool=%d" %
+          (len(draws), len(feature_rows), evaluated, pool_evaluated))
+    for name, result in payload["backtest"]["metrics"].items():
+        print("%s: %s" % (name, result))
+
+
+if __name__ == "__main__":
+    main()
