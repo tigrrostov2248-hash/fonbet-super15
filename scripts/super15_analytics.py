@@ -303,6 +303,44 @@ def draw_calibration_research(features):
     ]
     leagues.sort(key=lambda x: x["matches"], reverse=True)
 
+    # Joint bookmaker draw-probability x favorite-strength strata.
+    # These are exploratory cells; small samples are retained but flagged.
+    interaction = []
+    favorite_interaction_bins = [
+        ("under_40", lambda x: x < 40),
+        ("40_to_under_45", lambda x: 40 <= x < 45),
+        ("45_plus", lambda x: x >= 45),
+    ]
+    interaction_x_bins = [
+        ("under_28", lambda x: x < 28),
+        ("28_to_under_31", lambda x: 28 <= x < 31),
+        ("31_to_under_34", lambda x: 31 <= x < 34),
+        ("34_plus", lambda x: x >= 34),
+    ]
+    for x_name, x_pred in interaction_x_bins:
+        for fav_name, fav_pred in favorite_interaction_bins:
+            cell = [r for r in valid if x_pred(r["x"]) and fav_pred(r["favorite"])]
+            interaction.append({
+                "bookmakerXBand": x_name,
+                "favoriteBand": fav_name,
+                **summarize(cell),
+                "sampleWarning": "Small sample; do not use as a predictive rule." if len(cell) < 50 else None,
+            })
+
+    # Track the previously selected 31-34% X band across the same three
+    # calendar thirds to see whether the apparent uplift persists over time.
+    x31_34_thirds = []
+    if date_values:
+        for i in range(3):
+            ds = set(date_values[cuts[i]:cuts[i+1]])
+            subset = [r for r in ordered if r["date"] in ds and 31 <= r["x"] < 34]
+            x31_34_thirds.append({
+                "period": i+1,
+                "from": min(ds) if ds else None,
+                "to": max(ds) if ds else None,
+                **summarize(subset),
+            })
+
     gap_bins = [
         ("pool_x_5pp_or_more_below_book", lambda x: x <= -5),
         ("pool_x_2_to_5pp_below_book", lambda x: -5 < x <= -2),
@@ -342,6 +380,8 @@ def draw_calibration_research(features):
         "bookmakerXProbabilityBands": grouped(valid, "x", x_bins),
         "timeThirdsForX25to34": thirds,
         "favoriteProbabilityBands": grouped(valid, "favorite", favorite_bins),
+        "bookmakerXByFavoriteInteraction": interaction,
+        "timeThirdsForX31to34": x31_34_thirds,
         "leaguesMin25Matches": leagues,
         "poolBookmakerGapAll": pool_gap,
         "poolBookmakerGapWithinBookmakerX25to34": pool_gap_controlled,
