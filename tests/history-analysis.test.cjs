@@ -1,0 +1,99 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const source = fs.readFileSync("history-analysis.js", "utf8");
+const sandbox = { window: {} };
+vm.runInNewContext(source, sandbox, { filename: "history-analysis.js" });
+const api = sandbox.window.TotoHistoryAnalysis;
+
+test("current main archive is compatible with the module", () => {
+  const archive = JSON.parse(fs.readFileSync("super15-data.json", "utf8"));
+  const rows = api.readRows(archive);
+  assert.equal(archive.draws.length, 71);
+  assert.equal(rows.length, 1065);
+  assert.equal(rows.filter(row => row.result).length, 1049);
+  assert.equal(rows.filter(row => !row.result).length, 16);
+  assert.equal(JSON.stringify(api.counts(rows)), JSON.stringify({ "1": 343, X: 344, "2": 362 }));
+  assert.equal(new Set(rows.map(row => row.pos)).size, 15);
+  assert.equal(api.validMarketRows(rows).length, 1065);
+});
+
+test("dynamic archive labels are HTML-escaped", () => {
+  assert.equal(
+    api.escapeHtml("<img src=x onerror='alert(1)'>&"),
+    "&lt;img src=x onerror=&#39;alert(1)&#39;&gt;&amp;"
+  );
+});
+
+test("readRows keeps partial matches and strictly validates numeric odds", () => {
+  const rows = api.readRows({
+    source: "Super15",
+    draws: [{
+      number: 7,
+      date: "2026-10-14",
+      matches: [
+        { order: 1, championship: "Лига", name: "A — B", home: "A", away: "B", result: "1", bookmaker: [40, 30, 30], pool: [42, 28, 30] },
+        { order: 2, championship: "Лига", name: "C — D", home: "C", away: "D", result: null, bookmaker: [35, 32, 33], pool: [34, 33, 33] },
+        { order: 3, championship: "Лига", name: "E — F", home: "E", away: "F", result: "X", bookmaker: ["30", 35, 35], pool: [30, 35, 35] }
+      ]
+    }]
+  });
+  assert.equal(rows.length, 3);
+  assert.equal(rows[1].result, null);
+  assert.equal(rows[2].book, null);
+  assert.equal(JSON.stringify(api.counts(rows)), JSON.stringify({ "1": 1, X: 1, "2": 0 }));
+});
+
+test("global filters are isolated from the optional outcome filter", () => {
+  const rows = [
+    { date: "2026-10-01", draw: 1, league: "A", pos: 1, result: "1" },
+    { date: "2026-10-01", draw: 1, league: "A", pos: 1, result: "X" },
+    { date: "2026-10-02", draw: 2, league: "B", pos: 2, result: null }
+  ];
+  const filters = { from: "2026-10-01", to: "2026-10-01", draw: "1", league: "A", pos: "1", out: "X" };
+  assert.equal(api.filterRows(rows, filters, true).length, 1);
+  assert.equal(api.filterRows(rows, filters, false).length, 2);
+});
+
+test("market comparison includes unfinished matches and ignores only the outcome filter", () => {
+  const rows = [
+    { result: "1", book: [40, 30, 30], pool: [42, 28, 30] },
+    { result: null, book: [35, 32, 33], pool: [34, 33, 33] },
+    { result: "X", book: ["30", 35, 35], pool: [30, 35, 35] },
+    { result: "2", book: [30, 30, 40], pool: null }
+  ];
+  const valid = api.validMarketRows(rows);
+  assert.equal(valid.length, 2);
+  assert.equal(valid.some(row => row.result === null), true);
+});
+
+test("team home/away outcomes and streaks are calculated in chronological order", () => {
+  const rows = [
+    { home: "Альфа", away: "Бета", result: "1", date: "2026-10-01", draw: 1, pos: 1 },
+    { home: "Альфа", away: "Гамма", result: "1", date: "2026-10-02", draw: 2, pos: 1 },
+    { home: "Дельта", away: "Альфа", result: "X", date: "2026-10-03", draw: 3, pos: 1 }
+  ];
+  const team = api.teamStats(rows, "альфа", 1)[0];
+  assert.equal(team.n, 3);
+  assert.equal(team.homeN, 2);
+  assert.equal(team.awayN, 1);
+  assert.equal(team.c.П, 2);
+  assert.equal(team.c.Н, 1);
+  assert.equal(team.h.П, 2);
+  assert.equal(team.a.Н, 1);
+  assert.equal(team.best, 2);
+  assert.equal(team.current, "Н × 1");
+});
+
+test("group statistics count only known outcomes", () => {
+  const rows = [
+    { pos: 1, result: "1" },
+    { pos: 1, result: null },
+    { pos: 2, result: "X" }
+  ];
+  const groups = api.groups(rows, row => row.pos);
+  assert.equal(groups.find(group => group.name === 1).n, 1);
+  assert.equal(groups.find(group => group.name === 2).n, 1);
+});
