@@ -29,5 +29,5 @@ root.addEventListener("change",e=>{if(e.target.dataset.f){f[e.target.dataset.f]=
 root.addEventListener("input",e=>{if(e.target.hasAttribute("data-team")&&tab==="team"){const pos=e.target.selectionStart;render();const el=$("[data-team]",root);el.focus();el.setSelectionRange(pos,pos)}});
 root.addEventListener("click",e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render()}if(e.target.dataset.action==="refresh")load();if(e.target.dataset.action==="clear"){Object.keys(f).forEach(k=>f[k]="");root.querySelectorAll("[data-f]").forEach(x=>x.value="");render()}});
 load();return {refresh:load,getRows:()=>rows.slice()}}
-window.TotoHistoryAnalysis={mount:mount,readRows:readRows,counts:counts,groups:groups,filterRows:filterRows,validMarketRows:validMarketRows,teamStats:teamStats};
+window.TotoHistoryAnalysis={mount:mount,readRows:readRows,counts:counts,groups:groups,filterRows:filterRows,validMarketRows:validMarketRows,teamStats:teamStats,escapeHtml:esc};
 })();
