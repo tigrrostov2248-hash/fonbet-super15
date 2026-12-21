@@ -1,0 +1,25 @@
+name: History analysis tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "history-analysis.js"
+      - "tests/history-analysis.test.cjs"
+      - ".github/workflows/history-analysis-tests.yml"
+  push:
+    branches: [feature/history-analysis]
+    paths:
+      - "history-analysis.js"
+      - "tests/history-analysis.test.cjs"
+      - ".github/workflows/history-analysis-tests.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/history-analysis.test.cjs
