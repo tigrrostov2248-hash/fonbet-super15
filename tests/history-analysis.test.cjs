@@ -8,6 +8,25 @@ const sandbox = { window: {} };
 vm.runInNewContext(source, sandbox, { filename: "history-analysis.js" });
 const api = sandbox.window.TotoHistoryAnalysis;
 
+test("current main archive is compatible with the module", () => {
+  const archive = JSON.parse(fs.readFileSync("super15-data.json", "utf8"));
+  const rows = api.readRows(archive);
+  assert.equal(archive.draws.length, 71);
+  assert.equal(rows.length, 1065);
+  assert.equal(rows.filter(row => row.result).length, 1049);
+  assert.equal(rows.filter(row => !row.result).length, 16);
+  assert.equal(JSON.stringify(api.counts(rows)), JSON.stringify({ "1": 343, X: 344, "2": 362 }));
+  assert.equal(new Set(rows.map(row => row.pos)).size, 15);
+  assert.equal(api.validMarketRows(rows).length, 1065);
+});
+
+test("dynamic archive labels are HTML-escaped", () => {
+  assert.equal(
+    api.escapeHtml("<img src=x onerror='alert(1)'>&"),
+    "&lt;img src=x onerror=&#39;alert(1)&#39;&gt;&amp;"
+  );
+});
+
 test("readRows keeps partial matches and strictly validates numeric odds", () => {
   const rows = api.readRows({
     source: "Super15",
