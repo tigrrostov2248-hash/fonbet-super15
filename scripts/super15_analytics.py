@@ -78,7 +78,7 @@ def main():
 
     metrics = {
         name: {"n": 0, "brier": 0.0, "logloss": 0.0, "top1": 0}
-        for name in ("bookmaker", "bookmaker_pool_25", "bookmaker_position_10",
+        for name in ("bookmaker", "bookmaker_position_10",
                      "bookmaker_league_10", "bookmaker_team_10")
     }
     feature_rows = []
@@ -192,7 +192,6 @@ def main():
             metric_add(metrics["bookmaker_team_10"], blend(book, team_prob, 0.10), actual)
             if pool is not None:
                 pool_evaluated += 1
-                metric_add(metrics["bookmaker_pool_25"], blend(book, pool, 0.25), actual)
 
         # Only now incorporate this draw's results into history for later draws.
         for index, match in enumerate(draw.get("matches", [])):
@@ -225,7 +224,7 @@ def main():
         "sourceArchive": "super15-data.json",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method": "walk_forward_draw_level",
-        "leakagePolicy": "All features for a draw are calculated before adding any result from that draw. Only earlier completed draws are used.",
+        "leakagePolicy": "All predictive features for a draw are calculated before adding any result from that draw. Only earlier completed draws are used. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
         "scope": {
             "draws": len(draws),
             "firstDraw": draws[0].get("number"),
@@ -239,6 +238,7 @@ def main():
             "perMatch": ["bookmaker probabilities", "pool probabilities", "pool-minus-bookmaker gap",
                          "position history", "position transition", "league prior", "team prior",
                          "recent team results", "pattern flags"],
+            "sameDrawPool": "Stored in the archive, but its exact pre-match capture time is unverified; use for descriptive analysis only, never as a walk-forward predictor.",
             "notAvailableHistorically": ["intraday pool changes", "15-minute/1-hour money flows",
                                          "late bookmaker line movement", "large-ticket waves",
                                          "time-stamped pre-kickoff snapshots"],
@@ -246,7 +246,7 @@ def main():
         "backtest": {
             "baseline": "Bookmaker probabilities from the archived draw",
             "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
-            "note": "Exploratory walk-forward comparison, not a generator change. Metrics are computed on the same eligible matches except the pool blend, which requires pool quotes.",
+            "note": "Walk-forward comparison using only lagged position, league, and team history. Same-draw pool data is excluded because its capture timestamp is not verified. No generator changes are made.",
         },
         "features": feature_rows,
     }
