@@ -187,6 +187,34 @@ def descriptive_position_analysis(features):
     }
 
 
+
+def bookmaker_calibration_analysis(features):
+    """Describe archived bookmaker probability calibration; diagnostics only."""
+    valid = [r for r in features if r.get("actual") in SIGNS and r.get("bookmaker")]
+    bins = [("under_30",0,.30),("30_to_35",.30,.35),("35_to_40",.35,.40),
+            ("40_to_45",.40,.45),("45_to_50",.45,.50),("50_to_60",.50,.60),("60_plus",.60,1.01)]
+    top = {n:{"n":0,"pred":0.0,"hits":0} for n,_,_ in bins}
+    classes = {sg:{n:{"n":0,"pred":0.0,"hits":0} for n,_,_ in bins} for sg in SIGNS}
+    for r in valid:
+        p=r["bookmaker"]; y=SIGNS.index(r["actual"]); k=max(range(3),key=lambda i:p[i])
+        for name,lo,hi in bins:
+            if lo <= p[k] < hi:
+                b=top[name]; b["n"]+=1; b["pred"]+=p[k]; b["hits"]+=int(k==y); break
+        for i,sg in enumerate(SIGNS):
+            for name,lo,hi in bins:
+                if lo <= p[i] < hi:
+                    b=classes[sg][name]; b["n"]+=1; b["pred"]+=p[i]; b["hits"]+=int(i==y); break
+    def finish(b):
+        n=b["n"]
+        return {"n":n,"meanPredictedPct":round(100*b["pred"]/n,2),"observedPct":round(100*b["hits"]/n,2)} if n else {"n":0}
+    return {
+        "warning":"Descriptive calibration diagnostic on archived bookmaker probabilities. Small bins are noisy; do not use as a model adjustment without a separate walk-forward test.",
+        "sampleSize":len(valid),
+        "topChoiceConfidence":{n:finish(b) for n,b in top.items()},
+        "classProbabilityBins":{sg:{n:finish(b) for n,b in group.items()} for sg,group in classes.items()}
+    }
+
+
 def main():
     if not ARCHIVE.exists():
         raise RuntimeError("super15-data.json not found")
@@ -384,6 +412,7 @@ def main():
         },
         "poolDescriptiveAnalysis": descriptive_pool_analysis(feature_rows),
         "positionDescriptiveAnalysis": descriptive_position_analysis(feature_rows),
+        "bookmakerCalibrationAnalysis": bookmaker_calibration_analysis(feature_rows),
         "backtest": {
             "baseline": "Bookmaker probabilities from the archived draw",
             "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
