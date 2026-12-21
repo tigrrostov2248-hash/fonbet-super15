@@ -32,6 +32,29 @@ def smoothed(counts, prior, strength=8.0):
     return [(counts[i] + prior[i] * strength) / (n + strength) for i in range(3)]
 
 
+def temperature_transform(probs, alpha):
+    powered = [max(1e-12, p) ** alpha for p in probs]
+    total = sum(powered)
+    return [x / total for x in powered]
+
+
+def select_temperature(history):
+    """Choose a probability-sharpening exponent using earlier matches only."""
+    if len(history) < 100:
+        return 1.0
+    best_alpha, best_loss = 1.0, float("inf")
+    for step in range(11, 32):
+        alpha = step / 20.0  # 0.55 .. 1.55, in 0.05 increments
+        loss = 0.0
+        for probs, actual in history:
+            adjusted = temperature_transform(probs, alpha)
+            loss -= math.log(max(1e-12, adjusted[actual]))
+        loss /= len(history)
+        loss += 0.01 * (alpha - 1.0) ** 2
+        if loss < best_loss:
+            best_alpha, best_loss = alpha, loss
+    return best_alpha
+
 def metric_add(bucket, probs, actual):
     bucket["n"] += 1
     bucket["brier"] += sum((probs[i] - (1.0 if i == actual else 0.0)) ** 2 for i in range(3))
@@ -79,8 +102,10 @@ def main():
     metrics = {
         name: {"n": 0, "brier": 0.0, "logloss": 0.0, "top1": 0}
         for name in ("bookmaker", "bookmaker_position_10",
-                     "bookmaker_league_10", "bookmaker_team_10")
+                     "bookmaker_league_10", "bookmaker_team_10",
+                     "bookmaker_temperature_walkforward")
     }
+    calibration_history = []
     feature_rows = []
     evaluated = 0
     pool_evaluated = 0
@@ -89,6 +114,7 @@ def main():
     # No result from the current draw is added until all 15 feature rows exist.
     for draw in draws:
         current_rows = []
+        temperature_alpha = select_temperature(calibration_history)
         prior_n = sum(global_counts)
         global_prior = ([x / prior_n for x in global_counts] if prior_n else [1/3, 1/3, 1/3])
         draw_id = draw.get("id", draw.get("number"))
@@ -153,6 +179,7 @@ def main():
                 "league": league,
                 "actual": match.get("result"),
                 "bookmaker": [round(x, 6) for x in book] if book else None,
+                "bookmakerTemperatureAlpha": round(temperature_alpha, 3),
                 "pool": [round(x, 6) for x in pool] if pool else None,
                 "poolMinusBookmakerPp": gap,
                 "flags": flags,
@@ -190,6 +217,9 @@ def main():
             metric_add(metrics["bookmaker_position_10"], blend(book, pos_prior, 0.10), actual)
             metric_add(metrics["bookmaker_league_10"], blend(book, league_prob, 0.10), actual)
             metric_add(metrics["bookmaker_team_10"], blend(book, team_prob, 0.10), actual)
+            metric_add(metrics["bookmaker_temperature_walkforward"],
+                       temperature_transform(book, temperature_alpha), actual)
+            calibration_history.append((book, actual))
             if pool is not None:
                 pool_evaluated += 1
 
@@ -246,7 +276,7 @@ def main():
         "backtest": {
             "baseline": "Bookmaker probabilities from the archived draw",
             "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
-            "note": "Walk-forward comparison using only lagged position, league, and team history. Same-draw pool data is excluded because its capture timestamp is not verified. No generator changes are made.",
+            "note": "Walk-forward comparison using only lagged position, league, team history, and a bookmaker probability-temperature exponent selected on earlier matches only. Same-draw pool data is excluded because its capture timestamp is not verified. No generator changes are made.",
         },
         "features": feature_rows,
     }
