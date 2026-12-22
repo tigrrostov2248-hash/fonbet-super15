@@ -169,6 +169,8 @@ test("draw windows compare the latest 20 draws with the preceding 20 chronologic
   for (let draw = 1; draw <= 45; draw++) {
     rows.push({ draw, date: "2026-10-" + String(draw).padStart(2, "0"), pos: 1, result: draw % 3 === 0 ? "X" : draw % 2 ? "1" : "2" });
   }
+  rows.push({ draw: 46, date: "2026-11-01", pos: 1, result: null });
+  rows.push({ draw: 47, date: "2026-11-02", pos: 1, result: null });
   const windows = api.drawWindows(rows, 20);
   assert.equal(windows.latestDraws, 20);
   assert.equal(windows.previousDraws, 20);
