@@ -163,3 +163,21 @@ test("backup includes Super15 and restore validates all draws before replacing l
 test("draw history table lists newest draw numbers first", () => {
   assert.match(source, /groups\(rs,r=>r\.draw\)\.sort\(\(a,b\)=>b\.name-a\.name\)/);
 });
+
+test("draw windows compare the latest 20 draws with the preceding 20 chronologically", () => {
+  const rows = [];
+  for (let draw = 1; draw <= 45; draw++) {
+    rows.push({ draw, date: "2026-10-" + String(draw).padStart(2, "0"), pos: 1, result: draw % 3 === 0 ? "X" : draw % 2 ? "1" : "2" });
+  }
+  rows.push({ draw: 46, date: "2026-11-01", pos: 1, result: null });
+  rows.push({ draw: 47, date: "2026-11-02", pos: 1, result: null });
+  const windows = api.drawWindows(rows, 20);
+  assert.equal(windows.latestDraws, 20);
+  assert.equal(windows.previousDraws, 20);
+  assert.equal(windows.latest.length, 20);
+  assert.equal(windows.previous.length, 20);
+  assert.equal(windows.latest[0].draw, 26);
+  assert.equal(windows.latest[19].draw, 45);
+  assert.equal(windows.previous[0].draw, 6);
+  assert.equal(windows.previous[19].draw, 25);
+});
