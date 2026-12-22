@@ -126,3 +126,25 @@ test("primary form labels are explicitly associated with their inputs", () => {
     assert.match(html, new RegExp('<label[^>]*for="' + id + '"'));
   }
 });
+
+test("TotoBrief archive is loaded from the scheduled static snapshot and merged without dropping Pinnacle", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /fetch\("\.\/totobrief-data\.json\?ts="/);
+  assert.match(html, /source:"TotoBrief fonbet-main"/);
+  assert.match(html, /p:Array\.isArray\(m\.p\)\?m\.p:\[\]/);
+  assert.match(html, /Повторная загрузка не создаёт дубликаты/);
+});
+
+test("backup includes Super15 and restore validates all draws before replacing local data", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const exportStart = html.indexOf("function exportData()");
+  const importStart = html.indexOf("function importData()", exportStart);
+  const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
+  const exportCode = html.slice(exportStart, importStart);
+  const importCode = html.slice(importStart, importEnd);
+  assert.match(exportCode, /super15Archive/);
+  assert.match(exportCode, /version:2/);
+  assert.match(importCode, /importedDraws\.some\(d=>!d\|\|!Array\.isArray\(d\.matches\)\|\|d\.matches\.length!==15\)/);
+  assert.ok(importCode.indexOf("importedDraws.some") < importCode.indexOf("matches=JSON.parse"));
+  assert.match(importCode, /persistSuper15\(\)/);
+});
