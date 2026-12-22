@@ -7,31 +7,51 @@
 <title>ТотоЛаб 2.1 · Супер15</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#edf2fa;font:15px Arial,sans-serif}
+:root{color-scheme:dark}
+body{margin:0;min-width:320px;background:#101827;color:#edf2fa;font:15px Arial,sans-serif}
 header{padding:20px;background:#182438;border-bottom:1px solid #30415a}
 h1{font-size:22px;margin:0 0 6px}
 small,.muted{color:#9aabc2}
-main{padding:12px;max-width:900px;margin:auto}
-nav{display:flex;gap:7px;overflow:auto;margin:14px 0}
-button{background:#263750;color:#fff;border:1px solid #405571;border-radius:9px;padding:11px 13px;cursor:pointer}
-button.active{background:#2876d1}
+main{padding:16px;max-width:1120px;margin:auto}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+button{background:#263750;color:#fff;border:1px solid #405571;border-radius:9px;padding:11px 13px;min-height:44px;cursor:pointer;font:inherit;line-height:1.25;transition:background .15s,border-color .15s}
+button:hover{background:#314968}
+button.active{background:#2876d1;border-color:#5a9de9}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #6ab5ff;outline-offset:2px}
 .primary{background:#167b60}
-.panel{background:#182438;border:1px solid #30415a;border-radius:13px;padding:14px;margin:12px 0}
+.panel{background:#182438;border:1px solid #30415a;border-radius:13px;padding:16px;margin:12px 0}
 .hidden{display:none}
-input{background:#101827;color:white;border:1px solid #405571;border-radius:7px;padding:10px;width:100%;min-width:0}
+input,textarea{background:#101827;color:white;border:1px solid #405571;border-radius:7px;padding:10px;width:100%;min-width:0;font:inherit}
+input{min-height:42px}
+textarea{resize:vertical;line-height:1.45}
 label{display:block;color:#b9c8dc;margin:10px 0 5px}
-.match{border-bottom:1px solid #30415a;padding:13px 0}
-.matchname{font-weight:bold;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.head{font-size:12px;color:#9aabc2;margin-bottom:4px}
-.cell input{text-align:center;padding:9px 3px}
+.match{border:1px solid #30415a;border-radius:11px;padding:14px;margin:11px 0;background:#142033}
+.matchname{font-weight:bold;margin-bottom:10px;color:#edf2fa}
+.match-team{min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.head{font-size:12px;color:#9aabc2;margin:10px 0 5px}
+.cell input{text-align:center;padding:9px 3px;min-height:44px;font-weight:600}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tag{background:#263750;border-radius:6px;padding:5px 8px;font-size:12px}
 .result{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;margin-top:12px}
 .progress{height:9px;background:#101827;border-radius:10px;overflow:hidden;margin:10px 0}
 .bar{height:100%;width:0;background:#20b982;transition:.2s}
 hr{border:0;border-top:1px solid #30415a;margin:15px 0}
-@media(max-width:480px){main{padding:8px}.panel{padding:11px}}
+@media(max-width:760px){
+ main{padding:10px}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav button{padding:10px 7px;font-size:14px}
+}
+@media(max-width:480px){
+ header{padding:16px}
+ main{padding:8px}
+ .panel{padding:11px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+ nav button{min-height:46px;padding:9px 7px}
+ .match{padding:11px;margin:9px 0}
+ .grid{gap:6px}
+ .cell input{padding:8px 2px}
+}
 </style>
 <link rel="stylesheet" href="./history-analysis.css">
 <script src="./history-analysis.js" defer></script>
@@ -42,13 +62,13 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <small>Версия 2.1 · Аналитика и генератор</small>
 </header>
 <main>
-<nav>
-<button class="active" onclick="tab('draw',this)">Тираж</button>
-<button onclick="tab('coupon',this)">Купон</button>
-<button onclick="tab('analysis',this)">Аналитика</button>
-<button onclick="tab('history',this)">История</button>
-<button onclick="tab('history-analysis',this)">Анализ истории</button>
-<button onclick="tab('settings',this)">Настройки</button>
+<nav role="tablist" aria-label="Разделы ТотоЛаб">
+<button class="active" type="button" role="tab" aria-selected="true" aria-controls="draw" onclick="tab('draw',this)">Тираж</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="coupon" onclick="tab('coupon',this)">Купон</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="analysis" onclick="tab('analysis',this)">Аналитика</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="history" onclick="tab('history',this)">История</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="settings" onclick="tab('settings',this)">Настройки</button>
 </nav>
 
 <section id="draw">
@@ -222,8 +242,11 @@ localStorage.setItem("totolab",JSON.stringify({draws:data.draws,matches}));
 function tab(id,btn){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+document.querySelectorAll("nav button[role='tab']").forEach(b=>{
+const selected=b.getAttribute("aria-controls")===id;
+b.classList.toggle("active",selected);
+b.setAttribute("aria-selected",String(selected));
+});
 if(id==="history")showHistory();
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
 }
@@ -432,12 +455,19 @@ box.innerHTML="";
 matches.forEach((m,i)=>{
 let div=document.createElement("div");
 div.className="match";
+div.setAttribute("role","group");
+div.setAttribute("aria-labelledby","match-title-"+i);
 let title=document.createElement("div");
 title.className="matchname";
+title.id="match-title-"+i;
 title.textContent="Матч "+(i+1);
 div.appendChild(title);
 let name=document.createElement("input");
+name.className="match-team";
+name.type="text";
 name.placeholder="Команды";
+name.setAttribute("aria-label","Команды матча "+(i+1));
+name.autocomplete="off";
 name.value=m.name||"";
 name.oninput=()=>{m.name=name.value;persist()};
 div.appendChild(name);
@@ -445,15 +475,19 @@ div.appendChild(name);
 let h=document.createElement("div");
 h.className="head";
 h.textContent=heading;
-h.style.marginTop="9px";
 div.appendChild(h);
 let grid=document.createElement("div");
 grid.className="grid";
+grid.setAttribute("role","group");
+grid.setAttribute("aria-label",heading+" — матч "+(i+1));
 signs.forEach((s,j)=>{
 let cell=document.createElement("div");
 cell.className="cell";
 let input=document.createElement("input");
 input.type="number";input.min="0";input.max="100";input.step="0.1";
+input.inputMode="decimal";
+input.autocomplete="off";
+input.setAttribute("aria-label",heading+" — "+s+" — матч "+(i+1));
 input.placeholder=s;
 input.value=m[key][j]||"";
 input.oninput=()=>{
