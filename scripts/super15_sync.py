@@ -317,6 +317,8 @@ def main():
             if completed % 5 == 0 or completed == len(draws):
                 print(f"Обработано {completed}/{len(draws)}; успешно {len(parsed)}; ошибок {len(failures)}", flush=True)
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
+    live = current_draws(session)
+    print("Текущие/будущие тиражи с главной страницы: " + ", ".join(str(d["number"]) for d in live), flush=True)
     # Never replace a previously validated archive with a partial refresh.
     if failures or len(parsed) != len(draws) or any(len(d.get("matches", [])) != 15 for d in parsed):
         raise RuntimeError(
@@ -349,6 +351,10 @@ def main():
         key = str(item.get("id", item.get("number", "")))
         if key:
             merged_by_id[key] = item
+    for item in live:
+        key = str(item.get("id", item.get("number", "")))
+        if key:
+            merged_by_id[key] = item
     for item in parsed:
         key = str(item.get("id", item.get("number", "")))
         if key:
@@ -370,7 +376,7 @@ def main():
     if any(len(d.get("matches", [])) != 15 for d in merged):
         raise RuntimeError("Объединённый архив содержит тираж не из 15 матчей. Предыдущий файл сохранён.")
 
-    retained = max(0, len(merged) - len(parsed))
+    retained = max(0, len(merged) - len(parsed) - len(live))
     payload = {
         "source": "Super15",
         "sourceUrl": ARCHIVE,
@@ -378,6 +384,9 @@ def main():
         "archiveCount": len(merged),
         "parsedCount": len(merged),
         "discoveredCount": len(draws),
+        "completedArchiveCount": len(draws),
+        "liveDrawCount": len(live),
+        "liveDrawNumbers": [d["number"] for d in live],
         "refreshedCount": len(parsed),
         "retainedPreviousCount": retained,
         "failedCount": len(failures),
@@ -387,7 +396,7 @@ def main():
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"Готово: {OUT}, сохранено тиражей {len(merged)}; "
-        f"обновлено с сайта {len(parsed)}/{len(draws)}; "
+        f"обновлено завершённых {len(parsed)}/{len(draws)}; текущих/будущих {len(live)}; "
         f"сохранено из прежнего архива {retained}; "
         f"матчей {sum(len(d['matches']) for d in merged)}; ошибок {len(failures)}"
     )
