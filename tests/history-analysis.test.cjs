@@ -116,7 +116,7 @@ test("JSON import asks before replacing browser data", () => {
   const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
   const importCode = html.slice(importStart, importEnd);
   assert.match(importCode, /confirm\(/);
-  assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=obj.matches"));
+  assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=JSON.parse"));
 });
 
 
@@ -125,4 +125,37 @@ test("primary form labels are explicitly associated with their inputs", () => {
   for (const id of ["drawNo", "budget", "price", "count", "testMatch", "importFile"]) {
     assert.match(html, new RegExp('<label[^>]*for="' + id + '"'));
   }
+});
+
+test("large TotoBrief snapshot is not duplicated into localStorage", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const persistStart = html.indexOf("function persist()");
+  const persistEnd = html.indexOf("function tab(", persistStart);
+  const persistCode = html.slice(persistStart, persistEnd);
+  assert.match(persistCode, /storedDraws=data\.draws\.filter/);
+  assert.match(persistCode, /includes\("totobrief"\)/);
+  assert.match(persistCode, /localStorage\.setItem\("totolab",JSON\.stringify\(\{draws:storedDraws,matches\}\)\)/);
+});
+
+test("TotoBrief archive is loaded from the scheduled static snapshot and merged without dropping Pinnacle", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /fetch\("\.\/totobrief-data\.json\?ts="/);
+  assert.match(html, /source:"TotoBrief fonbet-main"/);
+  assert.match(html, /p:\[\]/);
+  assert.match(html, /Array\.isArray\(previous\.matches\?\.\[i\]\?\.p\)/);
+  assert.match(html, /Повторная загрузка не создаёт дубликаты/);
+});
+
+test("backup includes Super15 and restore validates all draws before replacing local data", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const exportStart = html.indexOf("function exportData()");
+  const importStart = html.indexOf("function importData()", exportStart);
+  const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
+  const exportCode = html.slice(exportStart, importStart);
+  const importCode = html.slice(importStart, importEnd);
+  assert.match(exportCode, /super15Archive/);
+  assert.match(exportCode, /version:2/);
+  assert.match(importCode, /importedDraws\.some\(d=>!d\|\|!Array\.isArray\(d\.matches\)\|\|d\.matches\.length!==15\)/);
+  assert.ok(importCode.indexOf("importedDraws.some") < importCode.indexOf("matches=JSON.parse"));
+  assert.match(importCode, /persistSuper15\(\)/);
 });
