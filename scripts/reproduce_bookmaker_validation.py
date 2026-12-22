@@ -11,7 +11,6 @@ The bootstrap uses a fixed seed so this script is deterministic.
 """
 import json
 import math
-import random
 from collections import defaultdict
 from pathlib import Path
 
@@ -20,6 +19,16 @@ SOURCE = ROOT / "super15-analytics.json"
 SEED = 20261222
 BOOTSTRAP_REPS = 20_000
 SIGNS = {"1": 0, "X": 1, "2": 2}
+class LCG:
+    """Small cross-language deterministic generator matching the validation notebook."""
+    def __init__(self, seed):
+        self.state = seed
+
+    def randrange(self, upper):
+        self.state = (1664525 * self.state + 1013904223) & 0xFFFFFFFF
+        return int((self.state / 4294967296) * upper)
+
+
 MODEL_NAMES = ("bookmaker", "position_10", "league_10", "team_10", "temperature_walkforward")
 
 
@@ -106,7 +115,7 @@ def main():
     for row in rows:
         clusters[row["draw"]].append(row["losses"])
     cluster_rows = list(clusters.values())
-    rng = random.Random(SEED)
+    rng = LCG(SEED)
     diffs = {i: {"brier": [], "logloss": [], "top1": []} for i in range(1, 5)}
 
     for _ in range(BOOTSTRAP_REPS):
@@ -145,7 +154,7 @@ def main():
     for row in holdout:
         holdout_clusters[row["draw"]].append(row["losses"])
     holdout_cluster_rows = list(holdout_clusters.values())
-    holdout_rng = random.Random(20261223)
+    holdout_rng = LCG(20261223)
     holdout_diffs = {i: {"brier": [], "logloss": []} for i in range(1, 4)}
 
     for _ in range(BOOTSTRAP_REPS):
