@@ -118,3 +118,11 @@ test("JSON import asks before replacing browser data", () => {
   assert.match(importCode, /confirm\(/);
   assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=obj.matches"));
 });
+
+
+test("primary form labels are explicitly associated with their inputs", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  for (const id of ["drawNo", "budget", "price", "count", "testMatch", "importFile"]) {
+    assert.match(html, new RegExp('<label[^>]*for="' + id + '"'));
+  }
+});
