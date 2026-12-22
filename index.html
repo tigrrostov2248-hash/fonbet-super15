@@ -345,7 +345,7 @@ p:[],
 pool:Array.isArray(m.pool)?m.pool:[],
 result:m.result??null
 }))};
-if(normalized.matches.some(m=>!m.name||!normalize(m.b)||!normalize(m.pool)))throw new Error("Тираж №"+(draw.number||"?")+": отсутствует название, Bookmaker или Pool в одном из 15 матчей.");
+if(normalized.matches.some(m=>!m.name))throw new Error("Тираж №"+(draw.number||"?")+": отсутствует название одного из 15 матчей.");
 mergeDraw(normalized);
 imported++;
 }
@@ -385,13 +385,13 @@ const events=Array.isArray(draw.events)?draw.events:[];
 if(events.length!==15)throw new Error("Тираж №"+(draw.number??row.number??"?")+" (ID "+row.id+"): найдено "+events.length+" событий вместо 15. Страница не сохранена; повтори загрузку.");
 const matches=events.slice().sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)).map((event,i)=>{
 const q=event.quotes||{};
-const required=["pool_win_1","pool_draw","pool_win_2","bk_win_1","bk_draw","bk_win_2"];
-if(required.some(k=>q[k]===null||q[k]===undefined||!Number.isFinite(Number(q[k]))))throw new Error("Тираж №"+(draw.number??row.number??"?")+", матч "+(i+1)+": отсутствуют Pool/Bookmaker.");
+const quoteSet=(keys,label)=>{const raw=keys.map(k=>q[k]);if(raw.every(v=>v===null||v===undefined))return [];if(raw.some(v=>v===null||v===undefined))throw new Error("Тираж №"+(draw.number??row.number??"?")+", матч "+(i+1)+": неполный набор "+label+".");const values=raw.map(Number);if(values.some(v=>!Number.isFinite(v)||v<0||v>100))throw new Error("Тираж №"+(draw.number??row.number??"?")+", матч "+(i+1)+": некорректные значения "+label+".");const total=values.reduce((a,b)=>a+b,0);if(total===0)return [];if(total<90||total>110)throw new Error("Тираж №"+(draw.number??row.number??"?")+", матч "+(i+1)+": неправдоподобная сумма "+label+" ("+total.toFixed(2)+").");return values.map(v=>Number(v.toFixed(2)));};
+
 return {
 name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-]\s*/g," — "),
-b:[q.bk_win_1,q.bk_draw,q.bk_win_2].map(v=>Number(Number(v).toFixed(2))),
+b:quoteSet(["bk_win_1","bk_draw","bk_win_2"],"Bookmaker"),
 p:[],
-pool:[q.pool_win_1,q.pool_draw,q.pool_win_2].map(v=>Number(Number(v).toFixed(2))),
+pool:quoteSet(["pool_win_1","pool_draw","pool_win_2"],"Pool"),
 eventId:event.id??null,
 championship:event.championship||"",
 startAt:event.start_at||"",
