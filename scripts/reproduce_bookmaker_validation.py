@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Reproduce Super15 bookmaker model metrics and cluster-bootstrap checks.
+
+Run from repository root:
+    python scripts/reproduce_bookmaker_validation.py
+
+The source analytics JSON stores probabilities/priors rounded to six decimals.
+Therefore reproduced point estimates can differ from the original full-precision
+walk-forward values by tiny amounts (well below the report's displayed precision).
+The bootstrap uses a fixed seed so this script is deterministic.
+"""
+import json
+import math
+import random
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "super15-analytics.json"
+SEED = 20261222
+BOOTSTRAP_REPS = 20_000
+SIGNS = {"1": 0, "X": 1, "2": 2}
+MODEL_NAMES = ("bookmaker", "position_10", "league_10", "team_10", "temperature_walkforward")
+
+
+def blend(book, prior):
+    return [0.9 * a + 0.1 * b for a, b in zip(book, prior)]
+
+
+def temperature(book, alpha):
+    powered = [max(1e-12, p) ** alpha for p in book]
+    total = sum(powered)
+    return [p / total for p in powered]
+
+
+def losses(probs, actual):
+    return {
+        "brier": sum((p - (1.0 if i == actual else 0.0)) ** 2 for i, p in enumerate(probs)),
+        "logloss": -math.log(max(1e-12, probs[actual])),
+        "top1": int(max(range(3), key=lambda i: probs[i]) == actual),
+    }
+
+
+def percentile(values, p):
+    values = sorted(values)
+    return values[int(p * (len(values) - 1))]
+
+
+def summarize(records):
+    n = len(records)
+    return {
+        "n": n,
+        "brier": sum(x["brier"] for x in records) / n,
+        "logloss": sum(x["logloss"] for x in records) / n,
+        "top1_pct": 100 * sum(x["top1"] for x in records) / n,
+    }
+
+
+def main():
+    payload = json.loads(SOURCE.read_text(encoding="utf-8"))
+    rows = []
+    for feature in payload["features"]:
+        actual = SIGNS.get(feature.get("actual"))
+        book = feature.get("bookmaker")
+        if actual is None or not book:
+            continue
+        models = [
+            book,
+            blend(book, feature["positionHistory"]["probabilities"]),
+            blend(book, feature["leagueHistory"]["probabilities"]),
+            blend(book, feature["teamHistory"]["matchPerspectivePrior"]),
+            temperature(book, feature["bookmakerTemperatureAlpha"]),
+        ]
+        rows.append({
+            "date": feature["drawDate"],
+            "draw": str(feature.get("drawNumber") or feature.get("drawId")),
+            "losses": [losses(p, actual) for p in models],
+        })
+
+    if len(rows) != payload["backtest"]["metrics"]["bookmaker"]["n"]:
+        raise SystemExit("ERROR: evaluated row count does not match stored backtest.")
+
+    print("RECOMPUTED WALK-FORWARD METRICS (six-decimal source features)")
+    for i, name in enumerate(MODEL_NAMES):
+        result = summarize([row["losses"][i] for row in rows])
+        print(f"{name:26s} n={result['n']:4d} "
+              f"Brier={result['brier']:.9f} LogLoss={result['logloss']:.9f} "
+              f"Top1={result['top1_pct']:.6f}%")
+
+    dates = sorted({row["date"] for row in rows})
+    split_date = dates[(2 * len(dates)) // 3]
+    holdout = [row for row in rows if row["date"] >= split_date]
+    print(f"\\nCHRONOLOGICAL HOLDOUT: first 2/3 dates train; test from {split_date}")
+    for i, name in enumerate(MODEL_NAMES):
+        if i == 4:
+            # The validation report freezes alpha selected on training at 1.00.
+            selected = [dict(row["losses"][0]) for row in holdout]
+            result = summarize(selected)
+        else:
+            result = summarize([row["losses"][i] for row in holdout])
+        print(f"{name:26s} n={result['n']:4d} "
+              f"Brier={result['brier']:.9f} LogLoss={result['logloss']:.9f} "
+              f"Top1={result['top1_pct']:.6f}%")
+
+    clusters = defaultdict(list)
+    for row in rows:
+        clusters[row["draw"]].append(row["losses"])
+    cluster_rows = list(clusters.values())
+    rng = random.Random(SEED)
+    diffs = {i: {"brier": [], "logloss": [], "top1": []} for i in range(1, 5)}
+
+    for _ in range(BOOTSTRAP_REPS):
+        totals = [{"brier": 0.0, "logloss": 0.0, "top1": 0, "n": 0}
+                  for _ in MODEL_NAMES]
+        for _ in range(len(cluster_rows)):
+            cluster = cluster_rows[rng.randrange(len(cluster_rows))]
+            for match in cluster:
+                for i, item in enumerate(match):
+                    acc = totals[i]
+                    acc["brier"] += item["brier"]
+                    acc["logloss"] += item["logloss"]
+                    acc["top1"] += item["top1"]
+                    acc["n"] += 1
+        base = totals[0]
+        for i in range(1, 5):
+            model = totals[i]
+            out = diffs[i]
+            out["brier"].append(model["brier"] / model["n"] - base["brier"] / base["n"])
+            out["logloss"].append(model["logloss"] / model["n"] - base["logloss"] / base["n"])
+            out["top1"].append(100 * (model["top1"] - base["top1"]) / model["n"])
+
+    print(f"\\nPAIRED CLUSTER BOOTSTRAP: {BOOTSTRAP_REPS} reps, seed={SEED}, "
+          f"{len(cluster_rows)} draw clusters")
+    for i in range(1, 5):
+        d = diffs[i]
+        print(f"{MODEL_NAMES[i]:26s} "
+              f"dBrier [{percentile(d['brier'], .025):+.6f}, {percentile(d['brier'], .975):+.6f}] "
+              f"dLogLoss [{percentile(d['logloss'], .025):+.6f}, {percentile(d['logloss'], .975):+.6f}] "
+              f"dTop1 [{percentile(d['top1'], .025):+.3f}, {percentile(d['top1'], .975):+.3f}] pp")
+
+
+if __name__ == "__main__":
+    main()
