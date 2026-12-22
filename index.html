@@ -812,14 +812,19 @@ return null;
 function auditResults(){
 const box=document.getElementById("resultAudit");
 const toto=data.draws.filter(d=>String(d.source||"").toLowerCase().includes("totobrief"));
-const rawCounts=new Map();
-let totalMatches=0,known=0,unknown=0,empty=0,zero=0,completeDraws=0,partialDraws=0,noResultDraws=0;
+const rawCounts=new Map(),sourceRawCounts=new Map(),eventStatusCounts=new Map();
+let totalMatches=0,known=0,unknown=0,empty=0,zero=0,sourceRawMissing=0,completeDraws=0,partialDraws=0,noResultDraws=0;
 const details=[];
 toto.forEach(d=>{
 const ms=Array.isArray(d.matches)?d.matches:[];
 let drawKnown=0,drawEmpty=0,drawUnknown=0,drawZero=0;
 ms.forEach(m=>{
 totalMatches++;
+const sourceValue=m?.rawResult;
+if(sourceValue===null||sourceValue===undefined||String(sourceValue).trim()===""){sourceRawMissing++;}
+else{const sourceKey=String(sourceValue).trim();sourceRawCounts.set(sourceKey,(sourceRawCounts.get(sourceKey)||0)+1);}
+const eventStatus=String(m?.eventStatus||"").trim()||"(не указан)";
+eventStatusCounts.set(eventStatus,(eventStatusCounts.get(eventStatus)||0)+1);
 const value=m?.result;
 if(value===null||value===undefined||String(value).trim()===""){empty++;drawEmpty++;return;}
 const key=String(value).trim();
@@ -841,7 +846,10 @@ const lines=[
 "Тиражей TotoBrief: "+toto.length+".",
 "Всего матчей: "+totalMatches+".",
 "Результат распознан как 1/X/2: "+known+".",
-"Пустой результат: "+empty+".",
+"Пустой нормализованный результат: "+empty+".",
+"Пустое исходное поле результата TotoBrief: "+sourceRawMissing+".",
+"Исходные значения результата: "+([...sourceRawCounts.entries()].map(([v,n])=>'"'+v+'" — '+n).join(", ")||"нет")+".",
+"Статусы событий в источнике: "+([...eventStatusCounts.entries()].map(([v,n])=>v+" — "+n).join(", ")||"не указаны")+".",
 "Код 0 (результат не опубликован/не указан): "+zero+".",
 "Другой неизвестный формат: "+unknown+".",
 "Тиражей со всеми 15 распознанными результатами: "+completeDraws+".",
