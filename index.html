@@ -330,6 +330,34 @@ data.draws[index]={...previous,...apiDraw};
 }else data.draws.push(apiDraw);
 };
 try{
+const staticResponse=await fetch("./totobrief-data.json?ts="+Date.now(),{cache:"no-store"});
+if(staticResponse.ok){
+const archive=await staticResponse.json();
+if(!Array.isArray(archive.draws)||!archive.draws.length)throw new Error("Статический архив TotoBrief пуст или имеет неверный формат.");
+let imported=0;
+for(const draw of archive.draws){
+if(!Array.isArray(draw.matches)||draw.matches.length!==15)throw new Error("В архиве TotoBrief повреждён тираж №"+(draw.number||"?")+": не 15 матчей.");
+const normalized={...draw,source:"TotoBrief fonbet-main",matches:draw.matches.map((m,i)=>({
+...m,
+name:String(m.name||"").replace(/\\s*[–—-]\\s*/g," — "),
+b:Array.isArray(m.bookmaker)?m.bookmaker:[],
+p:[],
+pool:Array.isArray(m.pool)?m.pool:[],
+result:m.result??null
+}))};
+if(normalized.matches.some(m=>!m.name||!normalize(m.b)||!normalize(m.pool)))throw new Error("Тираж №"+(draw.number||"?")+": отсутствует название, Bookmaker или Pool в одном из 15 матчей.");
+mergeDraw(normalized);
+imported++;
+}
+sortDrawsByDate();
+persist();
+localStorage.removeItem(progressKey);
+box.style.color="#8de0b8";
+box.textContent="Автоматический архив TotoBrief обновлён.\\nТиражей в источнике: "+archive.draws.length+"; обработано: "+imported+"; матчей: "+(imported*15)+".\\nПоследнее обновление источника: "+(archive.updatedAt||"не указано")+".\\nВсего записей в истории приложения: "+data.draws.length+".\\nПовторная загрузка не создаёт дубликаты.";
+archiveDiagnostics();
+showHistory();
+return;
+}
 const supported=await getJson(base+"/community/supported-drawings");
 if(!Array.isArray(supported)||!supported.includes("fonbet-main"))throw new Error("Источник fonbet-main не найден.");
 let imported=0,skipped=0,total=null,lastPage=null,page=progress;
@@ -668,7 +696,8 @@ document.getElementById("coupons").textContent=
 }
 function exportData(){
 persist();
-let blob=new Blob([JSON.stringify({draws:data.draws,matches},null,2)],{type:"application/json"});
+const backup={format:"totolab-backup",version:2,exportedAt:new Date().toISOString(),draws:data.draws,matches,super15Archive};
+let blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
 let a=document.createElement("a");
 a.href=URL.createObjectURL(blob);
 a.download="totolab-backup.json";
@@ -682,13 +711,18 @@ let reader=new FileReader();
 reader.onload=()=>{
 try{
 let obj=JSON.parse(reader.result);
-if(!Array.isArray(obj.matches)||obj.matches.length!==15)throw Error();
-if(!confirm("Импорт заменит текущие 15 матчей и историю тиражей в этом браузере. Перед продолжением убедись, что есть резервная копия. Продолжить?"))return;
-matches=obj.matches;
-data.draws=Array.isArray(obj.draws)?obj.draws:[];
-persist();renderMatches();showHistory();
-alert("Данные импортированы.");
-}catch(e){alert("Файл не подходит для импорта ТотоЛаб.");}
+if(!Array.isArray(obj.matches)||obj.matches.length!==15)throw Error("Неверный набор текущих матчей.");
+const importedDraws=obj.draws===undefined?[]:obj.draws;
+if(!Array.isArray(importedDraws))throw Error("История должна быть массивом.");
+if(importedDraws.some(d=>!d||!Array.isArray(d.matches)||d.matches.length!==15))throw Error("В истории найден тираж не из 15 матчей.");
+if(obj.super15Archive!==undefined&&!Array.isArray(obj.super15Archive))throw Error("Архив Super15 должен быть массивом.");
+if(!confirm("Импорт заменит текущие 15 матчей, историю тиражей и сохранённый архив Super15 в этом браузере. Продолжить?"))return;
+matches=JSON.parse(JSON.stringify(obj.matches));
+data.draws=JSON.parse(JSON.stringify(importedDraws));
+if(Array.isArray(obj.super15Archive))super15Archive=JSON.parse(JSON.stringify(obj.super15Archive));
+persist();persistSuper15();renderMatches();showHistory();
+alert("Резервная копия восстановлена. Матчи: 15; тиражей: "+data.draws.length+"; Super15: "+super15Archive.length+".");
+}catch(e){alert("Резервная копия не загружена: "+(e?.message||"неверный формат файла"));}
 };
 reader.readAsText(file);
 }
@@ -1326,6 +1360,8 @@ box.style.color="#ffb36b";
 box.textContent="Прямое чтение Super15 из браузера не удалось.\nПричина: "+(e?.message||String(e))+"\nЕсли это CORS/NetworkError, понадобится промежуточный серверный загрузчик (например, GitHub Actions), а не прямой fetch из страницы ТотоЛаб. Данные не изменялись.";
 }
 }
+// Подтягиваем актуальную серверную копию TotoBrief при открытии приложения.
+loadTotoBriefArchive();
 </script>
 </body>
 </html>
