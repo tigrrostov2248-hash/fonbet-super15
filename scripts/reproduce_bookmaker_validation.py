@@ -139,5 +139,41 @@ def main():
               f"dTop1 [{percentile(d['top1'], .025):+.3f}, {percentile(d['top1'], .975):+.3f}] pp")
 
 
+    # Independent holdout bootstrap. Temperature is frozen at alpha=1.00 there,
+    # so it is exactly the bookmaker baseline and needs no separate interval.
+    holdout_clusters = defaultdict(list)
+    for row in holdout:
+        holdout_clusters[row["draw"]].append(row["losses"])
+    holdout_cluster_rows = list(holdout_clusters.values())
+    holdout_rng = random.Random(20261223)
+    holdout_diffs = {i: {"brier": [], "logloss": []} for i in range(1, 4)}
+
+    for _ in range(BOOTSTRAP_REPS):
+        totals = [{"brier": 0.0, "logloss": 0.0, "n": 0} for _ in range(4)]
+        for _ in range(len(holdout_cluster_rows)):
+            cluster = holdout_cluster_rows[holdout_rng.randrange(len(holdout_cluster_rows))]
+            for match in cluster:
+                for i in range(4):
+                    item = match[i]
+                    totals[i]["brier"] += item["brier"]
+                    totals[i]["logloss"] += item["logloss"]
+                    totals[i]["n"] += 1
+        base = totals[0]
+        for i in range(1, 4):
+            model = totals[i]
+            holdout_diffs[i]["brier"].append(
+                model["brier"] / model["n"] - base["brier"] / base["n"])
+            holdout_diffs[i]["logloss"].append(
+                model["logloss"] / model["n"] - base["logloss"] / base["n"])
+
+    print(f"\\nHOLDOUT CLUSTER BOOTSTRAP: {BOOTSTRAP_REPS} reps, seed=20261223, "
+          f"{len(holdout_cluster_rows)} draw clusters")
+    for i in range(1, 4):
+        d = holdout_diffs[i]
+        print(f"{MODEL_NAMES[i]:26s} "
+              f"dBrier [{percentile(d['brier'], .025):+.6f}, {percentile(d['brier'], .975):+.6f}] "
+              f"dLogLoss [{percentile(d['logloss'], .025):+.6f}, {percentile(d['logloss'], .975):+.6f}]")
+
+
 if __name__ == "__main__":
     main()
