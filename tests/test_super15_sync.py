@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timedelta
 
 from scripts.super15_sync import parse_live_draw_tables
 
@@ -19,11 +20,13 @@ def make_table(day, prefix, first_score="—"):
 
 class LiveDrawParserTests(unittest.TestCase):
     def test_current_and_upcoming_draws_are_read_from_homepage(self):
+        today = datetime.now().date()
+        tomorrow = today + timedelta(days=1)
         html = (
             "<html><body><button>Текущий тираж №74</button>"
             "<button>Будущий тираж №75</button>"
-            + make_table("22.12", "Текущий", "1:0")
-            + make_table("23.12", "Будущий")
+            + make_table(today.strftime("%d.%m"), "Текущий", "1:0")
+            + make_table(tomorrow.strftime("%d.%m"), "Будущий")
             + "</body></html>"
         )
 
@@ -31,7 +34,7 @@ class LiveDrawParserTests(unittest.TestCase):
 
         self.assertEqual([draw["number"] for draw in draws], [74, 75])
         self.assertEqual([draw["status"] for draw in draws], ["ongoing", "upcoming"])
-        self.assertEqual([draw["date"] for draw in draws], ["2026-12-22", "2026-12-23"])
+        self.assertEqual([draw["date"] for draw in draws], [today.isoformat(), tomorrow.isoformat()])
         self.assertEqual([len(draw["matches"]) for draw in draws], [15, 15])
         self.assertEqual(draws[0]["matches"][0]["result"], "1")
         self.assertIsNone(draws[1]["matches"][0]["result"])
