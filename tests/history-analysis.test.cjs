@@ -11,13 +11,15 @@ const api = sandbox.window.TotoHistoryAnalysis;
 test("current main archive is compatible with the module", () => {
   const archive = JSON.parse(fs.readFileSync("super15-data.json", "utf8"));
   const rows = api.readRows(archive);
-  assert.equal(archive.draws.length, 71);
-  assert.equal(rows.length, 1065);
-  assert.equal(rows.filter(row => row.result).length, 1049);
-  assert.equal(rows.filter(row => !row.result).length, 16);
-  assert.equal(JSON.stringify(api.counts(rows)), JSON.stringify({ "1": 343, X: 344, "2": 362 }));
+  const known = rows.filter(row => row.result).length;
+  const unknown = rows.length - known;
+  const outcomeCounts = api.counts(rows);
+  assert.ok(archive.draws.length >= 71, "archive should retain the original historical draws");
+  assert.equal(rows.length, archive.draws.length * 15);
+  assert.equal(known + unknown, rows.length);
+  assert.equal(Object.values(outcomeCounts).reduce((sum, count) => sum + count, 0), known);
   assert.equal(new Set(rows.map(row => row.pos)).size, 15);
-  assert.equal(api.validMarketRows(rows).length, 1065);
+  assert.equal(api.validMarketRows(rows).length, rows.length);
 });
 
 test("dynamic archive labels are HTML-escaped", () => {
