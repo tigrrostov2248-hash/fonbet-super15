@@ -2,6 +2,7 @@ name: Sync Super15 archive
 
 on:
   push:
+    branches: [main]
     paths:
       - 'scripts/super15_sync.py'
       - 'scripts/super15_analytics.py'
@@ -43,5 +44,17 @@ jobs:
             echo "Super15 archive has no changes."
           else
             git commit -m "Update Super15 archive data"
-            git push
+            # Another archive workflow may update main while Super15 data is
+            # being downloaded. Rebase the generated data commit onto the
+            # latest branch tip before pushing.
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              git rebase "origin/$GITHUB_REF_NAME"
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying after fetching the latest branch."
+            done
+            echo "Could not push Super15 archive after 3 attempts."
+            exit 1
           fi
