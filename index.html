@@ -261,7 +261,10 @@ data.draws.sort((a,b)=>drawDateValue(b)-drawDateValue(a));
 }
 function persist(){
 sortDrawsByDate();
-localStorage.setItem("totolab",JSON.stringify({draws:data.draws,matches}));
+// Keep the large public TotoBrief snapshot out of localStorage. It is
+// reloaded from totobrief-data.json on startup; localStorage is for user data.
+const storedDraws=data.draws.filter(d=>!String(d?.source||"").toLowerCase().includes("totobrief"));
+localStorage.setItem("totolab",JSON.stringify({draws:storedDraws,matches}));
 }
 function tab(id,btn){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
