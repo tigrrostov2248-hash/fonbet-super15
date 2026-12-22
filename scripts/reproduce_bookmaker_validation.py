@@ -103,10 +103,14 @@ def main():
             ("top1AccuracyPct", result["top1_pct"], stored["top1AccuracyPct"]),
         )
         for metric, calculated, archived in checks:
-            if abs(calculated - archived) > 0.000002:
+            # The analytics JSON stores Top-1 accuracy rounded to two decimals;
+            # Brier and LogLoss are stored to six decimals.
+            tolerance = 0.005001 if metric == "top1AccuracyPct" else 0.000002
+            if abs(calculated - archived) > tolerance:
                 raise SystemExit(
                     f"ERROR: {name} {metric} mismatch: "
-                    f"recomputed={calculated:.9f}, archived={archived:.9f}"
+                    f"recomputed={calculated:.9f}, archived={archived:.9f}, "
+                    f"tolerance={tolerance}"
                 )
         print(f"{name:26s} n={result['n']:4d} "
               f"Brier={result['brier']:.9f} LogLoss={result['logloss']:.9f} "
