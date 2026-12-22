@@ -34,6 +34,8 @@ class TotoBriefArchiveTests(unittest.TestCase):
         self.assertEqual(draw["matches"][0]["order"], 1)
         self.assertEqual(draw["matches"][0]["name"], "Home — Away")
         self.assertEqual(draw["matches"][0]["result"], "1")
+        self.assertEqual(draw["matches"][0]["rawResult"], "1")
+        self.assertEqual(draw["matches"][0]["eventStatus"], "")
         self.assertEqual(draw["matches"][0]["bookmaker"], [45.0, 28.0, 27.0])
         self.assertEqual(draw["matches"][0]["pool"], [50.0, 25.0, 25.0])
 
@@ -67,8 +69,11 @@ class TotoBriefArchiveTests(unittest.TestCase):
     def test_unpublished_result_is_kept_as_null_not_guessed(self):
         event = self.sample_event()
         event["result"] = None
+        event["status"] = "finished"
         draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
         self.assertIsNone(draw["matches"][0]["result"])
+        self.assertIsNone(draw["matches"][0]["rawResult"])
+        self.assertEqual(draw["matches"][0]["eventStatus"], "finished")
 
     def test_archive_allows_same_number_for_distinct_toto_brief_ids(self):
         draws = [
