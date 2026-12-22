@@ -1,6 +1,12 @@
 name: Super15 bookmaker validation
 
 on:
+  push:
+    branches: ["review/bookmaker-validation-73"]
+    paths:
+      - "scripts/reproduce_bookmaker_validation.py"
+      - "super15-analytics.json"
+      - ".github/workflows/bookmaker-validation.yml"
   pull_request:
     branches: [main]
     paths:
