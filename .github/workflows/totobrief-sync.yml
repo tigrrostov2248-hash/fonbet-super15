@@ -32,6 +32,40 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install --disable-pip-version-check requests
+      - name: Inspect live TotoBrief API structure
+        run: |
+          python - <<'PY'
+          import requests
+          base = "https://totobrief.com/api/v1"
+          headers = {"Accept": "application/json", "User-Agent": "TotoLab-Archive-Sync/1.0"}
+          def show(label, value):
+              if isinstance(value, dict):
+                  print(label, "keys=", sorted(value.keys()))
+              elif isinstance(value, list):
+                  print(label, "list_length=", len(value), "first=", value[0] if value else None)
+              else:
+                  print(label, repr(value)[:1000])
+          supported = requests.get(base + "/community/supported-drawings", headers=headers, timeout=30)
+          supported.raise_for_status()
+          show("supported", supported.json())
+          listing = requests.get(base + "/community/fonbet-main/drawings?page=1", headers=headers, timeout=30)
+          listing.raise_for_status()
+          page = listing.json()
+          show("listing", page)
+          rows = page.get("data", []) if isinstance(page, dict) else page
+          if not rows:
+              raise SystemExit("No rows returned from first archive page")
+          detail_response = requests.get(base + "/community/drawing-info/" + str(rows[0]["id"]), headers=headers, timeout=30)
+          detail_response.raise_for_status()
+          detail_payload = detail_response.json()
+          show("detail envelope", detail_payload)
+          detail = detail_payload.get("data", detail_payload)
+          events = detail.get("events", [])
+          show("events", events)
+          if events:
+              show("first event", events[0])
+              show("first event quotes", events[0].get("quotes"))
+          PY
       - name: Fetch and validate TotoBrief archive
         run: python scripts/totobrief_sync.py
       - name: Run TotoBrief archive parser tests
