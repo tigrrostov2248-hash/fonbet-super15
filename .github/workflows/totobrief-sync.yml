@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: totobrief-archive-sync
+  group: totobrief-archive-sync-v2
   cancel-in-progress: true
 
 jobs:
