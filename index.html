@@ -147,23 +147,41 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 
 <section id="history" class="hidden">
 <div class="panel">
-<h3>История и резервные копии</h3>
+<h3>История</h3>
+<p class="muted">Разделённые инструменты архива: просмотр тиражей, проверка результатов, тестирование и резервные копии.</p>
+<div class="history-tabs" role="group" aria-label="Подразделы истории">
+<button class="active" type="button" aria-pressed="true" aria-controls="history-archive" onclick="historyTab('history-archive',this)">Архив</button>
+<button type="button" aria-pressed="false" aria-controls="history-audit" onclick="historyTab('history-audit',this)">Проверка результатов</button>
+<button type="button" aria-pressed="false" aria-controls="history-testing" onclick="historyTab('history-testing',this)">Тестирование</button>
+<button type="button" aria-pressed="false" aria-controls="history-backup" onclick="historyTab('history-backup',this)">Резервные копии</button>
+</div>
+<div id="history-archive" class="history-panel" role="region" aria-label="Архив тиражей">
+<h3>Архив тиражей и диагностика</h3>
 <div id="archiveStats" class="result muted" style="background:#101827;border:1px solid #30415a;border-radius:9px;padding:12px;margin:12px 0">Статистика архива появится после расчёта.</div>
-<hr>
+<div id="historyView" class="result"></div>
+</div>
+<div id="history-audit" class="history-panel hidden" role="region" aria-label="Проверка результатов">
 <h3>Подготовка обучающей выборки</h3>
 <p class="muted">Проверка результатов матчей в архиве. На этом этапе данные только читаются: история и сохранённые тиражи не изменяются.</p>
-<button class="primary" onclick="auditResults()">Проверить результаты для обучения</button>
+<button class="primary" type="button" onclick="auditResults()">Проверить результаты для обучения</button>
 <div id="resultAudit" class="result"></div>
-<button class="primary" onclick="prepareBacktest()" style="margin-top:10px">Подготовить выборку и проверить базовую модель</button>
-<button class="primary" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
+</div>
+<div id="history-testing" class="history-panel hidden" role="region" aria-label="Тестирование">
+<h3>Тестирование моделей</h3>
+<p class="muted">Проверка базовой модели и сравнение вариантов генератора на исторических данных.</p>
+<button class="primary" type="button" onclick="prepareBacktest()">Подготовить выборку и проверить базовую модель</button>
+<button class="primary" type="button" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
 <div id="generatorBacktestReport" class="result"></div>
 <div id="backtestReport" class="result"></div>
-<hr>
-<button onclick="exportData()">Экспорт JSON</button>
-<label>Импорт JSON</label>
+</div>
+<div id="history-backup" class="history-panel hidden" role="region" aria-label="Резервные копии">
+<h3>Резервные копии</h3>
+<p class="muted">Экспортируй копию перед импортом данных из другого файла.</p>
+<button type="button" onclick="exportData()">Экспорт JSON</button>
+<label for="importFile">Импорт JSON</label>
 <input type="file" id="importFile" accept=".json">
-<button onclick="importData()">Загрузить данные</button>
-<div id="historyView" class="result"></div>
+<button type="button" onclick="importData()">Загрузить данные</button>
+</div>
 </div>
 </section>
 
@@ -250,6 +268,15 @@ else b.removeAttribute("aria-current");
 });
 if(id==="history")showHistory();
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
+}
+function historyTab(id,btn){
+const root=document.getElementById("history");
+root.querySelectorAll(".history-panel").forEach(panel=>panel.classList.toggle("hidden",panel.id!==id));
+root.querySelectorAll(".history-tabs button[aria-controls]").forEach(button=>{
+const selected=button.getAttribute("aria-controls")===id;
+button.classList.toggle("active",selected);
+button.setAttribute("aria-pressed",selected?"true":"false");
+});
 }
 function normalize(a){
 if(!Array.isArray(a)||a.length!==3)return null;
@@ -650,6 +677,7 @@ reader.onload=()=>{
 try{
 let obj=JSON.parse(reader.result);
 if(!Array.isArray(obj.matches)||obj.matches.length!==15)throw Error();
+if(!confirm("Импорт заменит текущие 15 матчей и историю тиражей в этом браузере. Перед продолжением убедись, что есть резервная копия. Продолжить?"))return;
 matches=obj.matches;
 data.draws=Array.isArray(obj.draws)?obj.draws:[];
 persist();renderMatches();showHistory();
