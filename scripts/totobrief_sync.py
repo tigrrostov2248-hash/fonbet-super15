@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -139,16 +140,26 @@ def fetch_archive(session: requests.Session) -> list[dict]:
             if last_page and page <= last_page:
                 raise RuntimeError(f"Empty page {page} before advertised last page {last_page}")
             break
+        pending = []
         for row in rows:
             drawing_id = row.get("id")
             if drawing_id is None:
                 raise ValueError(f"Listing page {page} contains a drawing without ID")
             key = str(drawing_id)
-            if key in archive:
-                continue
-            detail_payload = get_json(session, f"{BASE}/community/drawing-info/{key}")
+            if key not in archive:
+                pending.append((key, row))
+
+        def fetch_one(item: tuple[str, dict]) -> tuple[str, dict]:
+            key, row = item
+            with requests.Session() as detail_session:
+                detail_payload = get_json(detail_session, f"{BASE}/community/drawing-info/{key}")
             detail = detail_payload.get("data", detail_payload) if isinstance(detail_payload, dict) else {}
-            archive[key] = normalize_draw(row, detail)
+            return key, normalize_draw(row, detail)
+
+        # Bounded concurrency speeds up the archive without flooding TotoBrief.
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            for key, draw in executor.map(fetch_one, pending):
+                archive[key] = draw
         if last_page and page >= last_page:
             break
         if not last_page and len(rows) < 50:
