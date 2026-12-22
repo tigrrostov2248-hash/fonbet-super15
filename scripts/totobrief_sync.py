@@ -190,9 +190,15 @@ def main() -> None:
     numbers = [draw["number"] for draw in draws if draw["number"]]
     ids = [draw["id"] for draw in draws]
     if len(ids) != len(set(ids)):
-        raise RuntimeError("Duplicate drawing IDs detected")
+        duplicates = sorted({value for value in ids if ids.count(value) > 1})
+        raise RuntimeError(f"Duplicate drawing IDs detected: {duplicates[:20]}")
     if len(numbers) != len(set(numbers)):
-        raise RuntimeError("Duplicate drawing numbers detected")
+        by_number: dict[str, list[str]] = {}
+        for draw in draws:
+            if draw["number"]:
+                by_number.setdefault(draw["number"], []).append(draw["id"])
+        duplicates = {number: drawing_ids for number, drawing_ids in by_number.items() if len(drawing_ids) > 1}
+        raise RuntimeError(f"Duplicate drawing numbers detected (number: TotoBrief IDs): {dict(list(duplicates.items())[:30])}")
     payload = {
         "source": "TotoBrief",
         "sourceId": SOURCE,
