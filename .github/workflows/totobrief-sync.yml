@@ -79,5 +79,10 @@ jobs:
             echo "TotoBrief archive has no changes."
           else
             git commit -m "Update TotoBrief archive data"
-            git push
+            # Other approved branch updates can land while the archive is
+            # downloading. Rebase the generated data commit onto the latest
+            # branch tip instead of failing with a non-fast-forward push.
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
