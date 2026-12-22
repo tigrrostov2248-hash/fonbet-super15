@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "23 */6 * * *"
   push:
-    branches: [feature/totobrief-archive-sync]
+    branches: [main, feature/totobrief-archive-sync]
     paths:
       - "scripts/totobrief_sync.py"
       - "tests/test_totobrief_sync.py"
