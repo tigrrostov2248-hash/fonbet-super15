@@ -54,20 +54,23 @@ def rows_from(payload: Any) -> list[dict]:
 
 
 def as_percentages(quotes: dict, keys: tuple[str, str, str], context: str) -> list[float]:
+    raw = [quotes.get(key) for key in keys]
+    # Older TotoBrief drawings can have no published quote set. Represent
+    # that absence as [], never as fabricated 0% probabilities.
+    if all(value is None for value in raw):
+        return []
+    if any(value is None for value in raw):
+        raise ValueError(f"{context}: incomplete quote set for {keys[0].split('_')[0]}")
     values = []
-    for key in keys:
-        value = quotes.get(key)
-        if value is None:
-            raise ValueError(f"{context}: missing quote {key}")
+    for key, value in zip(keys, raw):
         number = float(value)
         if not 0 <= number <= 100:
             raise ValueError(f"{context}: quote {key} outside 0..100: {number}")
         values.append(round(number, 2))
     total = sum(values)
-    # TotoBrief's historical Pool percentages are not always normalized to
-    # exactly 100 (live archive contains valid published rows totaling 98).
-    # Preserve the source values; reject only implausible totals rather than
-    # silently renormalizing the bookmaker/pool data.
+    if total == 0:
+        return []
+    # Historical Pool totals can vary slightly (e.g. 98%). Preserve source.
     if not 90 <= total <= 110:
         raise ValueError(f"{context}: implausible {keys[0].split('_')[0]} quote sum {total:.2f}")
     return values
