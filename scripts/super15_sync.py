@@ -230,7 +230,8 @@ def parse_live_draw_tables(html):
                 "home": parts[0].strip(),
                 "away": parts[1].strip(),
                 "score": score,
-                "result": result,
+                "liveScore": score,
+                "result": None,
                 "bookmaker": [number(v) for v in values[5:8]],
                 "pool": [number(v) for v in values[8:11]],
             })
