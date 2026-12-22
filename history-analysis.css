@@ -26,3 +26,46 @@
 
 /* UX: visible keyboard focus for scrollable data tables and filter controls */
 .tha-tablewrap:focus-visible,.tha-shell button:focus-visible,.tha-filters input:focus-visible,.tha-filters select:focus-visible,.tha-teamfilters input:focus-visible,.tha-teamfilters select:focus-visible{outline:2px solid #6ab5ff;outline-offset:2px}
+
+
+/* Mobile-first history analytics: no horizontal scrolling; table rows become compact two-column cards. */
+.tha-shell,.tha-shell *{min-width:0}
+.tha-shell{width:100%;max-width:1180px;padding:10px 0 24px;overflow-wrap:anywhere}
+.tha-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:10px 0}
+.tha-tabs button{white-space:normal;min-height:42px;padding:8px 5px;font-size:13px}
+.tha-tablewrap{max-width:100%;overflow:visible}
+.tha-tablewrap table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.tha-tablewrap th,.tha-tablewrap td{overflow-wrap:anywhere;word-break:normal}
+.tha-periods{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 12px}
+.tha-periods span{flex:1 1 190px;background:var(--soft,#101827);border:1px solid var(--border,#30415a);border-radius:8px;padding:8px;font-size:12px;color:var(--muted,#9aabc2)}
+@media(max-width:600px){
+ .tha-shell{padding:8px 0 18px}
+ .tha-head{gap:7px;align-items:center}
+ .tha-head h2{font-size:19px}
+ .tha-head p{font-size:12px;margin:4px 0}
+ .tha-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}
+ .tha-filters label{font-size:11px}
+ .tha-filters input,.tha-filters select{padding:8px 6px;font-size:12px}
+ .tha-filters button{grid-column:1/-1}
+ .tha-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .tha-tabs button{font-size:12px;min-height:40px}
+ .tha-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .tha-card{padding:9px}
+ .tha-card strong{font-size:20px}
+ .tha-panel{padding:9px;margin:8px 0}
+ .tha-panel h3{font-size:15px;margin-bottom:8px}
+ .tha-panel p{font-size:12px}
+ .tha-tablewrap thead{display:none}
+ .tha-tablewrap table,.tha-tablewrap tbody{display:block;width:100%}
+ .tha-tablewrap tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--border,#30415a);border-radius:9px;margin:0 0 8px;overflow:hidden;background:var(--card,#182438)}
+ .tha-tablewrap td{display:block;padding:7px 8px;border-bottom:1px solid var(--border,#30415a);font-size:11px;line-height:1.35;min-height:42px}
+ .tha-tablewrap td:before{content:attr(data-label);display:block;color:var(--muted,#9aabc2);font-size:10px;margin-bottom:3px}
+ .tha-tablewrap td:first-child{position:static;min-width:0;max-width:none;box-shadow:none;background:transparent}
+ .tha-tablewrap td[colspan]{grid-column:1/-1}
+ .tha-barline{grid-template-columns:26px minmax(0,1fr) 82px;gap:5px;font-size:11px}
+ .tha-barline b{font-size:10px}
+ .tha-teamfilters{align-items:stretch;gap:7px}
+ .tha-teamfilters>input{flex:1 1 100%;max-width:none}
+ .tha-teamfilters label{flex:1 1 110px}
+}
+@media(min-width:601px) and (max-width:850px){.tha-tablewrap th,.tha-tablewrap td{padding:7px 6px;font-size:11px}.tha-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
