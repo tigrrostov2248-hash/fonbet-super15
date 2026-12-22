@@ -88,3 +88,33 @@
  .tha-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
  .tha-tablewrap th,.tha-tablewrap td{padding:6px;font-size:11px}
 }
+
+
+/* Mobile v2: neutralize the global main styles inherited by the nested analysis content. */
+#history-analysis main.tha-content{
+  display:block;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:0;
+  padding:0;
+  overflow:visible;
+}
+#history-analysis .tha-shell,
+#history-analysis .tha-shell *,
+#history-analysis .tha-content,
+#history-analysis .tha-content *{
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  #history-analysis{padding:0!important;margin:0!important;overflow-x:clip!important}
+  #history-analysis>.panel{padding:0!important;margin:0!important;border:0!important}
+  #history-analysis main.tha-content{padding:0!important;margin:0!important}
+  #history-analysis .tha-shell{padding:2px 0 8px!important;margin:0!important;width:100%!important;max-width:100%!important}
+  #history-analysis .tha-panel{padding:5px!important;margin:3px 0!important}
+  #history-analysis .tha-tablewrap{width:100%!important;max-width:100%!important;overflow-x:clip!important}
+  #history-analysis .tha-tablewrap table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+  #history-analysis .tha-tablewrap tr{width:100%!important;min-width:0!important;margin:0 0 3px!important}
+  #history-analysis .tha-tablewrap td{min-width:0!important;max-width:100%!important;padding:3px 4px!important;line-height:1.15!important}
+  #history-analysis .tha-tablewrap td:first-child{padding:4px 5px!important}
+}
