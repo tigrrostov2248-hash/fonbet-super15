@@ -159,3 +159,7 @@ test("backup includes Super15 and restore validates all draws before replacing l
   assert.ok(importCode.indexOf("importedDraws.some") < importCode.indexOf("matches=JSON.parse"));
   assert.match(importCode, /persistSuper15\(\)/);
 });
+
+test("draw history table lists newest draw numbers first", () => {
+  assert.match(source, /groups\(rs,r=>r\.draw\)\.sort\(\(a,b\)=>b\.name-a\.name\)/);
+});
