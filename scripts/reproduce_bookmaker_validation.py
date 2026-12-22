@@ -90,7 +90,7 @@ def main():
     dates = sorted({row["date"] for row in rows})
     split_date = dates[(2 * len(dates)) // 3]
     holdout = [row for row in rows if row["date"] >= split_date]
-    print(f"\\nCHRONOLOGICAL HOLDOUT: first 2/3 dates train; test from {split_date}")
+    print(f"\nCHRONOLOGICAL HOLDOUT: first 2/3 dates train; test from {split_date}")
     for i, name in enumerate(MODEL_NAMES):
         if i == 4:
             # The validation report freezes alpha selected on training at 1.00.
@@ -129,7 +129,7 @@ def main():
             out["logloss"].append(model["logloss"] / model["n"] - base["logloss"] / base["n"])
             out["top1"].append(100 * (model["top1"] - base["top1"]) / model["n"])
 
-    print(f"\\nPAIRED CLUSTER BOOTSTRAP: {BOOTSTRAP_REPS} reps, seed={SEED}, "
+    print(f"\nPAIRED CLUSTER BOOTSTRAP: {BOOTSTRAP_REPS} reps, seed={SEED}, "
           f"{len(cluster_rows)} draw clusters")
     for i in range(1, 5):
         d = diffs[i]
