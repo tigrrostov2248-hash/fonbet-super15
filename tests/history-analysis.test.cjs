@@ -116,7 +116,7 @@ test("JSON import asks before replacing browser data", () => {
   const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
   const importCode = html.slice(importStart, importEnd);
   assert.match(importCode, /confirm\(/);
-  assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=obj.matches"));
+  assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=JSON.parse"));
 });
 
 
