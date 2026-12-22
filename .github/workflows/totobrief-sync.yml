@@ -8,6 +8,8 @@ on:
     branches: [feature/totobrief-archive-sync]
     paths:
       - "scripts/totobrief_sync.py"
+      - "tests/test_totobrief_sync.py"
+      - "index.html"
       - ".github/workflows/totobrief-sync.yml"
 
 permissions:
