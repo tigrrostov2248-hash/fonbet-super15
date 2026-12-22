@@ -5,6 +5,8 @@ on:
     branches: [feature/ux-improvements]
     paths:
       - "index.html"
+      - "history-analysis.js"
+      - "history-analysis.css"
       - ".github/workflows/ux-smoke-tests.yml"
   pull_request:
     branches: [main]
@@ -38,3 +40,12 @@ jobs:
           NODE
       - name: Check history analysis module syntax
         run: node --check history-analysis.js
+      - name: Check responsive table and filter styles
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const css = fs.readFileSync("history-analysis.css", "utf8");
+          const required = ["position:sticky", "left:0", "-webkit-overflow-scrolling:touch", "grid-template-columns:repeat(2,minmax(0,1fr))"];
+          const missing = required.filter(token => !css.includes(token));
+          if (missing.length) throw new Error("Missing UX styles: " + missing.join(", "));
+          NODE
