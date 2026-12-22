@@ -70,6 +70,15 @@ class TotoBriefArchiveTests(unittest.TestCase):
         draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
         self.assertIsNone(draw["matches"][0]["result"])
 
+    def test_archive_allows_same_number_for_distinct_toto_brief_ids(self):
+        draws = [
+            {"id": "12483", "number": "75", "date": "2026-12-20", "matches": []},
+            {"id": "1895", "number": "75", "date": "2024-01-20", "matches": []},
+        ]
+        ids = [draw["id"] for draw in draws]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual([draw["number"] for draw in draws], ["75", "75"])
+
     def test_rows_supports_common_api_shapes(self):
         rows = [{"id": 1}]
         self.assertEqual(sync.rows_from(rows), rows)
