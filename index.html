@@ -52,6 +52,13 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
  .grid{gap:6px}
  .cell input{padding:8px 2px}
 }
+.history-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.history-tabs button{min-width:0;min-height:46px;padding:10px 12px}
+.history-tabs button.active{background:#2876d1;border-color:#5a9de9}
+.history-panel{min-width:0;padding-top:4px}
+.history-panel>h3{margin:12px 0}
+@media(max-width:760px){.history-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.history-tabs{gap:7px;margin:10px 0}.history-tabs button{padding:9px 7px;font-size:14px}}
 </style>
 <link rel="stylesheet" href="./history-analysis.css">
 <script src="./history-analysis.js" defer></script>
