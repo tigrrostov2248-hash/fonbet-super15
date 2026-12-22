@@ -104,6 +104,10 @@ def normalize_draw(row: dict, detail: dict) -> dict:
             "home": event.get("home") or "",
             "away": event.get("away") or "",
             "score": event.get("score"),
+            # Preserve the exact source value for audit; result is the strict
+            # normalized 1/X/2 value used by analytics, or None when unknown.
+            "rawResult": raw_result,
+            "eventStatus": event.get("status") or event.get("state") or "",
             "result": result,
             "bookmaker": bookmaker,
             "pool": pool,
