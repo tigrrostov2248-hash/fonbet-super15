@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "history-analysis.js"
       - "history-analysis.css"
+      - "tests/history-analysis.test.cjs"
+      - "super15-data.json"
       - ".github/workflows/ux-smoke-tests.yml"
   pull_request:
     branches: [main]
@@ -40,6 +42,8 @@ jobs:
           NODE
       - name: Check history analysis module syntax
         run: node --check history-analysis.js
+      - name: Run history analysis regression tests
+        run: node --test tests/history-analysis.test.cjs
       - name: Check responsive table and filter styles
         run: |
           node <<'NODE'
