@@ -166,7 +166,7 @@ def main():
             holdout_diffs[i]["logloss"].append(
                 model["logloss"] / model["n"] - base["logloss"] / base["n"])
 
-    print(f"\\nHOLDOUT CLUSTER BOOTSTRAP: {BOOTSTRAP_REPS} reps, seed=20261223, "
+    print(f"\nHOLDOUT CLUSTER BOOTSTRAP: {BOOTSTRAP_REPS} reps, seed=20261223, "
           f"{len(holdout_cluster_rows)} draw clusters")
     for i in range(1, 4):
         d = holdout_diffs[i]
