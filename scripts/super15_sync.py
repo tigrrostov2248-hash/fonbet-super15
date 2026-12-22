@@ -318,15 +318,13 @@ def main():
             if completed % 5 == 0 or completed == len(draws):
                 print(f"Обработано {completed}/{len(draws)}; успешно {len(parsed)}; ошибок {len(failures)}", flush=True)
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
-    live = current_draws(session)
+    try:
+        live = current_draws(session)
+    except Exception as exc:
+        live = []
+        live_sync_warning = str(exc)
+        print(f"Предупреждение: главная Super15 недоступна; используем сохранённые live-данные: {exc}", flush=True)
     print("Текущие/будущие тиражи с главной страницы: " + ", ".join(str(d["number"]) for d in live), flush=True)
-    # Never replace a previously validated archive with a partial refresh.
-    if failures or len(parsed) != len(draws) or any(len(d.get("matches", [])) != 15 for d in parsed):
-        raise RuntimeError(
-            f"Обновление не прошло полную проверку: успешно {len(parsed)}/{len(draws)}, "
-            f"ошибок {len(failures)}. Предыдущий super15-data.json сохранён без изменений."
-        )
-
     # Merge with the last validated local archive. The website may expose only
     # a rolling page (for example, the latest 30 draws); that is NOT a complete
     # replacement for the historical archive already stored in the repository.
@@ -346,6 +344,17 @@ def main():
             previous_draws = candidate
         except Exception as exc:
             raise RuntimeError(f"Не удалось подтвердить целостность предыдущего архива: {exc}") from exc
+
+    if not live:
+        live = [item for item in previous_draws if item.get("status") in ("ongoing", "upcoming")]
+    previous_ids = {str(item.get("id", item.get("number", ""))) for item in previous_draws}
+    parsed_ids = {str(item.get("id", item.get("number", ""))) for item in parsed}
+    unrecoverable = [d for d in draws if str(d.get("id", d.get("number", ""))) not in parsed_ids and str(d.get("id", d.get("number", ""))) not in previous_ids]
+    if unrecoverable:
+        numbers = ", ".join(str(d.get("number")) for d in unrecoverable)
+        raise RuntimeError(f"Нет ранее проверенных записей для тиражей: {numbers}. Архив не перезаписан.")
+    if failures:
+        print(f"Предупреждение: {len(failures)} страниц тиражей не обновились; сохранены ранее проверенные записи.", flush=True)
 
     merged_by_id = {}
     for item in previous_draws:
@@ -388,6 +397,7 @@ def main():
         "completedArchiveCount": len(draws),
         "liveDrawCount": len(live),
         "liveDrawNumbers": [d["number"] for d in live],
+        "liveSyncWarning": locals().get("live_sync_warning"),
         "refreshedCount": len(parsed),
         "retainedPreviousCount": retained,
         "failedCount": len(failures),
