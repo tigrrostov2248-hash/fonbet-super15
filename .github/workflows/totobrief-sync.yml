@@ -32,6 +32,8 @@ jobs:
         run: python -m pip install --disable-pip-version-check requests
       - name: Fetch and validate TotoBrief archive
         run: python scripts/totobrief_sync.py
+      - name: Run TotoBrief archive parser tests
+        run: python -m unittest discover -s tests -p 'test_totobrief_sync.py'
       - name: Commit updated archive
         run: |
           git config user.name "github-actions[bot]"
