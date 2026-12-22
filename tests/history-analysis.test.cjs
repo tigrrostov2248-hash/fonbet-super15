@@ -99,3 +99,22 @@ test("group statistics count only known outcomes", () => {
   assert.equal(groups.find(group => group.name === 1).n, 1);
   assert.equal(groups.find(group => group.name === 2).n, 1);
 });
+
+
+test("history screen exposes separate accessible archive, audit, testing and backup panels", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  for (const id of ["history-archive", "history-audit", "history-testing", "history-backup"]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+    assert.match(html, new RegExp('aria-controls="' + id + '"'));
+  }
+  assert.match(html, /function historyTab\(id,btn\)/);
+});
+
+test("JSON import asks before replacing browser data", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const importStart = html.indexOf("function importData()");
+  const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
+  const importCode = html.slice(importStart, importEnd);
+  assert.match(importCode, /confirm\(/);
+  assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=obj.matches"));
+});
