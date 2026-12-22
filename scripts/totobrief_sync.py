@@ -192,13 +192,8 @@ def main() -> None:
     if len(ids) != len(set(ids)):
         duplicates = sorted({value for value in ids if ids.count(value) > 1})
         raise RuntimeError(f"Duplicate drawing IDs detected: {duplicates[:20]}")
-    if len(numbers) != len(set(numbers)):
-        by_number: dict[str, list[str]] = {}
-        for draw in draws:
-            if draw["number"]:
-                by_number.setdefault(draw["number"], []).append(draw["id"])
-        duplicates = {number: drawing_ids for number, drawing_ids in by_number.items() if len(drawing_ids) > 1}
-        raise RuntimeError(f"Duplicate drawing numbers detected (number: TotoBrief IDs): {dict(list(duplicates.items())[:30])}")
+    # TotoBrief reuses draw numbers across historical seasons/series.
+    # Stable drawing IDs, not human-readable numbers, are the unique key.
     payload = {
         "source": "TotoBrief",
         "sourceId": SOURCE,
