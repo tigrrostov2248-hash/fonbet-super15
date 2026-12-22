@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2026-12-22T19:21:03+00:00",
+  "generatedAt": "2026-12-22T19:46:14+00:00",
   "method": "walk_forward_draw_level",
   "leakagePolicy": "All predictive features for a draw are calculated before adding any result from that draw. Only earlier completed draws are used. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
   "scope": {
-    "draws": 73,
+    "draws": 75,
     "firstDraw": 1,
-    "lastDraw": 73,
-    "featureRows": 1095,
+    "lastDraw": 75,
+    "featureRows": 1125,
     "evaluatedMatches": 1079,
     "matchesWithPool": 1079,
     "historicalWindow": "All validated draws currently present in super15-data.json"
@@ -181,7 +181,7 @@
     }
   },
   "positionDescriptiveAnalysis": {
-    "splitDate": "2026-11-15",
+    "splitDate": "2026-11-16",
     "warning": "Descriptive diagnostics only. Per-position samples are small and should not be used as predictive adjustments without prospective validation.",
     "positions": {
       "1": {
@@ -192,16 +192,16 @@
           "logloss": 1.077297
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 44.44,
-          "brier": 0.650239,
-          "logloss": 1.075521
+          "n": 37,
+          "top1AccuracyPct": 43.24,
+          "brier": 0.652076,
+          "logloss": 1.078106
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 37.84,
-          "brier": 0.653638,
-          "logloss": 1.079025
+          "n": 36,
+          "top1AccuracyPct": 38.89,
+          "brier": 0.651844,
+          "logloss": 1.076465
         }
       },
       "2": {
@@ -212,16 +212,16 @@
           "logloss": 1.063263
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 50.0,
-          "brier": 0.62285,
-          "logloss": 1.033159
+          "n": 37,
+          "top1AccuracyPct": 51.35,
+          "brier": 0.620632,
+          "logloss": 1.030001
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 37.84,
-          "brier": 0.661308,
-          "logloss": 1.092553
+          "n": 36,
+          "top1AccuracyPct": 36.11,
+          "brier": 0.664656,
+          "logloss": 1.097449
         }
       },
       "3": {
@@ -232,16 +232,16 @@
           "logloss": 1.093316
         },
         "earlier": {
-          "n": 35,
-          "top1AccuracyPct": 40.0,
-          "brier": 0.651823,
-          "logloss": 1.077788
+          "n": 36,
+          "top1AccuracyPct": 38.89,
+          "brier": 0.654889,
+          "logloss": 1.082235
         },
         "later": {
-          "n": 35,
-          "top1AccuracyPct": 25.71,
-          "brier": 0.674263,
-          "logloss": 1.108844
+          "n": 34,
+          "top1AccuracyPct": 26.47,
+          "brier": 0.671676,
+          "logloss": 1.105049
         }
       },
       "4": {
@@ -252,16 +252,16 @@
           "logloss": 1.068669
         },
         "earlier": {
-          "n": 35,
-          "top1AccuracyPct": 45.71,
-          "brier": 0.656914,
-          "logloss": 1.083892
+          "n": 36,
+          "top1AccuracyPct": 44.44,
+          "brier": 0.657383,
+          "logloss": 1.08458
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 48.65,
-          "brier": 0.634319,
-          "logloss": 1.054269
+          "n": 36,
+          "top1AccuracyPct": 50.0,
+          "brier": 0.633222,
+          "logloss": 1.052758
         }
       },
       "5": {
@@ -272,16 +272,16 @@
           "logloss": 1.090857
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 30.56,
-          "brier": 0.663483,
-          "logloss": 1.094049
+          "n": 37,
+          "top1AccuracyPct": 29.73,
+          "brier": 0.666568,
+          "logloss": 1.098885
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 37.84,
-          "brier": 0.659357,
-          "logloss": 1.087752
+          "n": 36,
+          "top1AccuracyPct": 38.89,
+          "brier": 0.656072,
+          "logloss": 1.082607
         }
       },
       "6": {
@@ -292,16 +292,16 @@
           "logloss": 1.120913
         },
         "earlier": {
-          "n": 35,
-          "top1AccuracyPct": 40.0,
-          "brier": 0.680891,
-          "logloss": 1.120416
+          "n": 36,
+          "top1AccuracyPct": 38.89,
+          "brier": 0.684194,
+          "logloss": 1.125664
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 29.73,
-          "brier": 0.681719,
-          "logloss": 1.121384
+          "n": 36,
+          "top1AccuracyPct": 30.56,
+          "brier": 0.678439,
+          "logloss": 1.116163
         }
       },
       "7": {
@@ -312,16 +312,16 @@
           "logloss": 1.084641
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 38.89,
-          "brier": 0.64395,
-          "logloss": 1.060912
+          "n": 37,
+          "top1AccuracyPct": 37.84,
+          "brier": 0.647611,
+          "logloss": 1.066644
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 35.14,
-          "brier": 0.672838,
-          "logloss": 1.107728
+          "n": 36,
+          "top1AccuracyPct": 36.11,
+          "brier": 0.669878,
+          "logloss": 1.103138
         }
       },
       "8": {
@@ -332,16 +332,16 @@
           "logloss": 1.074187
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 50.0,
-          "brier": 0.62595,
-          "logloss": 1.039945
+          "n": 37,
+          "top1AccuracyPct": 48.65,
+          "brier": 0.630314,
+          "logloss": 1.046243
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.672772,
-          "logloss": 1.10843
+          "n": 35,
+          "top1AccuracyPct": 34.29,
+          "brier": 0.669497,
+          "logloss": 1.103729
         }
       },
       "9": {
@@ -372,16 +372,16 @@
           "logloss": 1.102167
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 41.67,
-          "brier": 0.66905,
-          "logloss": 1.101284
+          "n": 37,
+          "top1AccuracyPct": 40.54,
+          "brier": 0.672178,
+          "logloss": 1.105924
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 32.43,
-          "brier": 0.669686,
-          "logloss": 1.103025
+          "n": 36,
+          "top1AccuracyPct": 33.33,
+          "brier": 0.666489,
+          "logloss": 1.098304
         }
       },
       "11": {
@@ -392,16 +392,16 @@
           "logloss": 1.093389
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 22.22,
-          "brier": 0.689506,
-          "logloss": 1.127321
+          "n": 37,
+          "top1AccuracyPct": 21.62,
+          "brier": 0.689081,
+          "logloss": 1.126817
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 43.24,
-          "brier": 0.639476,
-          "logloss": 1.060373
+          "n": 36,
+          "top1AccuracyPct": 44.44,
+          "brier": 0.638522,
+          "logloss": 1.059032
         }
       },
       "12": {
@@ -412,16 +412,16 @@
           "logloss": 1.099348
         },
         "earlier": {
-          "n": 36,
-          "top1AccuracyPct": 50.0,
-          "brier": 0.640672,
-          "logloss": 1.06193
+          "n": 37,
+          "top1AccuracyPct": 48.65,
+          "brier": 0.643957,
+          "logloss": 1.066685
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 19.44,
-          "brier": 0.692833,
-          "logloss": 1.136767
+          "n": 35,
+          "top1AccuracyPct": 20.0,
+          "brier": 0.690851,
+          "logloss": 1.133878
         }
       },
       "13": {
@@ -432,16 +432,16 @@
           "logloss": 1.075215
         },
         "earlier": {
-          "n": 34,
-          "top1AccuracyPct": 52.94,
-          "brier": 0.650341,
-          "logloss": 1.07429
+          "n": 35,
+          "top1AccuracyPct": 54.29,
+          "brier": 0.644257,
+          "logloss": 1.065782
         },
         "later": {
-          "n": 35,
-          "top1AccuracyPct": 40.0,
-          "brier": 0.652177,
-          "logloss": 1.076115
+          "n": 34,
+          "top1AccuracyPct": 38.24,
+          "brier": 0.658494,
+          "logloss": 1.084926
         }
       },
       "14": {
@@ -452,16 +452,16 @@
           "logloss": 1.063897
         },
         "earlier": {
-          "n": 35,
-          "top1AccuracyPct": 40.0,
-          "brier": 0.639817,
-          "logloss": 1.058359
+          "n": 36,
+          "top1AccuracyPct": 38.89,
+          "brier": 0.640333,
+          "logloss": 1.058927
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.648022,
-          "logloss": 1.069281
+          "n": 35,
+          "top1AccuracyPct": 34.29,
+          "brier": 0.647726,
+          "logloss": 1.069009
         }
       },
       "15": {
@@ -472,16 +472,16 @@
           "logloss": 1.118112
         },
         "earlier": {
-          "n": 35,
-          "top1AccuracyPct": 34.29,
-          "brier": 0.677189,
-          "logloss": 1.116499
+          "n": 36,
+          "top1AccuracyPct": 33.33,
+          "brier": 0.680028,
+          "logloss": 1.120845
         },
         "later": {
-          "n": 37,
-          "top1AccuracyPct": 29.73,
-          "brier": 0.682081,
-          "logloss": 1.119638
+          "n": 36,
+          "top1AccuracyPct": 30.56,
+          "brier": 0.679378,
+          "logloss": 1.115379
         }
       }
     }
@@ -112081,6 +112081,3035 @@
           0.337406,
           0.325188,
           0.337406
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 1,
+      "match": "Ноттс Каунти — Блэкпул",
+      "home": "Ноттс Каунти",
+      "away": "Блэкпул",
+      "league": "Футбол. Англия. Лига Трофи. 1/16 финала",
+      "actual": null,
+      "bookmaker": [
+        0.49,
+        0.26,
+        0.25
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.598,
+        0.2138,
+        0.1882
+      ],
+      "poolMinusBookmakerPp": [
+        10.8,
+        -4.62,
+        -6.18
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "pool_heavy_favorite_56pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 22,
+          "X": 24,
+          "2": 27
+        },
+        "n": 73,
+        "probabilities": [
+          0.3041,
+          0.328516,
+          0.367384
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 9,
+            "X": 6,
+            "2": 11
+          },
+          "n": 26,
+          "probabilities": [
+            0.3421196096603609,
+            0.2532301150302568,
+            0.4046502753093823
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 1
+        },
+        "n": 1,
+        "probabilities": [
+          0.292452,
+          0.28998,
+          0.417568
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "1",
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.389687,
+          0.275481,
+          0.334832
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 2,
+      "match": "Мэнсфилд Таун — Лейтон Ориент",
+      "home": "Мэнсфилд Таун",
+      "away": "Лейтон Ориент",
+      "league": "Футбол. Англия. 1-я лига",
+      "actual": null,
+      "bookmaker": [
+        0.47,
+        0.27,
+        0.26
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.464,
+        0.2451,
+        0.2909
+      ],
+      "poolMinusBookmakerPp": [
+        -0.6,
+        -2.49,
+        3.09
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 30,
+          "X": 16,
+          "2": 27
+        },
+        "n": 73,
+        "probabilities": [
+          0.402865,
+          0.229751,
+          0.367384
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 16,
+            "X": 3,
+            "2": 10
+          },
+          "n": 29,
+          "probabilities": [
+            0.5035693710392505,
+            0.15161686246023595,
+            0.3448137665005135
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 4,
+          "X": 5,
+          "2": 0
+        },
+        "n": 9,
+        "probabilities": [
+          0.390122,
+          0.447637,
+          0.162242
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.35501,
+          0.345536,
+          0.299454
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 3,
+      "match": "Тонтон Таун — Фром Таун",
+      "home": "Тонтон Таун",
+      "away": "Фром Таун",
+      "league": "Футбол. Англия. Южная лига. Премьер-Лига. Юг",
+      "actual": null,
+      "bookmaker": [
+        0.56,
+        0.22,
+        0.22
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.6382,
+        0.2047,
+        0.1571
+      ],
+      "poolMinusBookmakerPp": [
+        7.82,
+        -1.53,
+        -6.29
+      ],
+      "flags": [
+        "pool_heavy_favorite_56pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 18,
+          "X": 26,
+          "2": 26
+        },
+        "n": 70,
+        "probabilities": [
+          0.264514,
+          0.366793,
+          0.368694
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 3,
+            "X": 12,
+            "2": 2
+          },
+          "n": 17,
+          "probabilities": [
+            0.22528266913809084,
+            0.5843929564411492,
+            0.19032437442075995
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 1
+        },
+        "n": 1,
+        "probabilities": [
+          0.292452,
+          0.28998,
+          0.417568
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 4,
+      "match": "Чарльтон Атлетик U21 — Сток Сити U21",
+      "home": "Чарльтон Атлетик U21",
+      "away": "Сток Сити U21",
+      "league": "Футбол. Англия. До 21 года. Кубок Премьер-лиги. Групповой этап",
+      "actual": null,
+      "bookmaker": [
+        0.53,
+        0.21,
+        0.26
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.6006,
+        0.1851,
+        0.2143
+      ],
+      "poolMinusBookmakerPp": [
+        7.06,
+        -2.49,
+        -4.57
+      ],
+      "flags": [
+        "pool_heavy_favorite_56pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 18,
+          "2": 30
+        },
+        "n": 72,
+        "probabilities": [
+          0.332901,
+          0.257623,
+          0.409476
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 7,
+            "X": 9,
+            "2": 13
+          },
+          "n": 29,
+          "probabilities": [
+            0.26032612779600733,
+            0.3137790246223981,
+            0.42589484758159457
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 5,
+      "match": "ФК Сумгаит — Кяпаз",
+      "home": "ФК Сумгаит",
+      "away": "Кяпаз",
+      "league": "Футбол. Азербайджан. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.36,
+        0.29,
+        0.35
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.3734,
+        0.314,
+        0.3126
+      ],
+      "poolMinusBookmakerPp": [
+        1.34,
+        2.4,
+        -3.74
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 26,
+          "X": 23,
+          "2": 24
+        },
+        "n": 73,
+        "probabilities": [
+          0.353482,
+          0.316171,
+          0.330347
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 7,
+            "X": 10,
+            "2": 8
+          },
+          "n": 25,
+          "probabilities": [
+            0.2918808099530991,
+            0.3821158760917797,
+            0.32600331395512117
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 6,
+      "match": "Эшторил U23 — Визела U23",
+      "home": "Эшторил U23",
+      "away": "Визела U23",
+      "league": "Футбол. Португалия. До 23 лет. Молодежная лига",
+      "actual": null,
+      "bookmaker": [
+        0.46,
+        0.25,
+        0.29
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.593,
+        0.1928,
+        0.2142
+      ],
+      "poolMinusBookmakerPp": [
+        13.3,
+        -5.72,
+        -7.58
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "pool_heavy_favorite_56pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 23,
+          "X": 26,
+          "2": 23
+        },
+        "n": 72,
+        "probabilities": [
+          0.320401,
+          0.357623,
+          0.321976
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 7,
+            "X": 10,
+            "2": 5
+          },
+          "n": 22,
+          "probabilities": [
+            0.321068890948409,
+            0.4203274637009577,
+            0.2586036453506333
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 3,
+          "2": 2
+        },
+        "n": 6,
+        "probabilities": [
+          0.259433,
+          0.400702,
+          0.339865
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.373288,
+          0.308104,
+          0.318608
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 7,
+      "match": "Фамаликан U23 — Академику Визеу U23",
+      "home": "Фамаликан U23",
+      "away": "Академику Визеу U23",
+      "league": "Футбол. Португалия. До 23 лет. Молодежная лига",
+      "actual": null,
+      "bookmaker": [
+        0.46,
+        0.27,
+        0.27
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.5258,
+        0.2591,
+        0.2151
+      ],
+      "poolMinusBookmakerPp": [
+        6.58,
+        -1.09,
+        -5.49
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 20,
+          "X": 16,
+          "2": 37
+        },
+        "n": 73,
+        "probabilities": [
+          0.279408,
+          0.229751,
+          0.490841
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 9,
+            "X": 8,
+            "2": 19
+          },
+          "n": 36,
+          "probabilities": [
+            0.2643651529193698,
+            0.24113236161428933,
+            0.4945024854663409
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 3,
+          "2": 2
+        },
+        "n": 6,
+        "probabilities": [
+          0.259433,
+          0.400702,
+          0.339865
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 1
+          },
+          "recent5": [
+            "2",
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.284832,
+          0.381037,
+          0.334131
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 8,
+      "match": "Фельгейраш 1932 U23 — Спортинг Лиссабон U23",
+      "home": "Фельгейраш 1932 U23",
+      "away": "Спортинг Лиссабон U23",
+      "league": "Футбол. Португалия. До 23 лет. Молодежная лига",
+      "actual": null,
+      "bookmaker": [
+        0.35,
+        0.28,
+        0.37
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.313,
+        0.2745,
+        0.4125
+      ],
+      "poolMinusBookmakerPp": [
+        -3.7,
+        -0.55,
+        4.25
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 28,
+          "X": 22,
+          "2": 22
+        },
+        "n": 72,
+        "probabilities": [
+          0.382901,
+          0.307623,
+          0.309476
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 8,
+            "X": 5,
+            "2": 8
+          },
+          "n": 21,
+          "probabilities": [
+            0.36662299063628523,
+            0.2624077210699562,
+            0.3709692882937586
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 3,
+          "2": 2
+        },
+        "n": 6,
+        "probabilities": [
+          0.259433,
+          0.400702,
+          0.339865
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.317732,
+          0.36366,
+          0.318608
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 9,
+      "match": "Санта-Клара U23 — Риу Аве U23",
+      "home": "Санта-Клара U23",
+      "away": "Риу Аве U23",
+      "league": "Футбол. Португалия. До 23 лет. Молодежная лига",
+      "actual": null,
+      "bookmaker": [
+        0.4,
+        0.25,
+        0.35
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.3766,
+        0.2654,
+        0.358
+      ],
+      "poolMinusBookmakerPp": [
+        -2.34,
+        1.54,
+        0.8
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 23,
+          "X": 31,
+          "2": 17
+        },
+        "n": 71,
+        "probabilities": [
+          0.324457,
+          0.425441,
+          0.250103
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 8,
+            "X": 10,
+            "2": 12
+          },
+          "n": 30,
+          "probabilities": [
+            0.2797912296961124,
+            0.33183747134286135,
+            0.3883712989610263
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 3,
+          "2": 2
+        },
+        "n": 6,
+        "probabilities": [
+          0.259433,
+          0.400702,
+          0.339865
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.317732,
+          0.36366,
+          0.318608
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 10,
+      "match": "Абу Каир Семад — Вади Дегла",
+      "home": "Абу Каир Семад",
+      "away": "Вади Дегла",
+      "league": "Футбол. Египет. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.25,
+        0.33,
+        0.42
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.1995,
+        0.3652,
+        0.4353
+      ],
+      "poolMinusBookmakerPp": [
+        -5.05,
+        3.52,
+        1.53
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 21,
+          "2": 28
+        },
+        "n": 73,
+        "probabilities": [
+          0.328791,
+          0.291479,
+          0.37973
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 9,
+            "X": 6,
+            "2": 8
+          },
+          "n": 23,
+          "probabilities": [
+            0.3752279589823313,
+            0.27773625519447515,
+            0.3470357858231935
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 6,
+          "X": 14,
+          "2": 7
+        },
+        "n": 27,
+        "probabilities": [
+          0.24663,
+          0.474566,
+          0.278803
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 4,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 2
+          },
+          "recent5": [
+            "2",
+            "2",
+            "1",
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 5,
+          "counts": {
+            "1": 0,
+            "X": 5,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "X",
+            "X",
+            "X",
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.257417,
+          0.443095,
+          0.299488
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 11,
+      "match": "Асьют Петролеум — ЕНППИ",
+      "home": "Асьют Петролеум",
+      "away": "ЕНППИ",
+      "league": "Футбол. Египет. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.19,
+        0.29,
+        0.52
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.1408,
+        0.2516,
+        0.6076
+      ],
+      "poolMinusBookmakerPp": [
+        -4.92,
+        -3.84,
+        8.76
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "pool_heavy_favorite_56pct",
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 19,
+          "X": 27,
+          "2": 27
+        },
+        "n": 73,
+        "probabilities": [
+          0.267063,
+          0.365553,
+          0.367384
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 6,
+            "X": 10,
+            "2": 10
+          },
+          "n": 26,
+          "probabilities": [
+            0.25388431554271385,
+            0.37087717385378616,
+            0.37523851060349994
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 6,
+          "X": 14,
+          "2": 7
+        },
+        "n": 27,
+        "probabilities": [
+          0.24663,
+          0.474566,
+          0.278803
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "1",
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 4,
+          "counts": {
+            "1": 2,
+            "X": 1,
+            "2": 1
+          },
+          "recent5": [
+            "2",
+            "1",
+            "X",
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.338191,
+          0.330901,
+          0.330908
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 12,
+      "match": "Нэйшнл Банк — Эль-Кана",
+      "home": "Нэйшнл Банк",
+      "away": "Эль-Кана",
+      "league": "Футбол. Египет. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.53,
+        0.27,
+        0.2
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.6578,
+        0.2123,
+        0.1299
+      ],
+      "poolMinusBookmakerPp": [
+        12.78,
+        -5.77,
+        -7.01
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "pool_heavy_favorite_56pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 27,
+          "2": 21
+        },
+        "n": 72,
+        "probabilities": [
+          0.332901,
+          0.370123,
+          0.296976
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 13,
+            "X": 9,
+            "2": 4
+          },
+          "n": 26,
+          "probabilities": [
+            0.4597666684838903,
+            0.34146540914790385,
+            0.19876792236820584
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 6,
+          "X": 14,
+          "2": 7
+        },
+        "n": 27,
+        "probabilities": [
+          0.24663,
+          0.474566,
+          0.278803
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 3,
+          "counts": {
+            "1": 0,
+            "X": 3,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "X",
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 2
+          },
+          "recent5": [
+            "2",
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.357545,
+          0.385483,
+          0.256972
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 13,
+      "match": "Газль Эль-Махалла — Аль-Мокавлун",
+      "home": "Газль Эль-Махалла",
+      "away": "Аль-Мокавлун",
+      "league": "Футбол. Египет. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.25,
+        0.35,
+        0.4
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.2166,
+        0.4183,
+        0.3651
+      ],
+      "poolMinusBookmakerPp": [
+        -3.34,
+        6.83,
+        -3.49
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 20,
+          "X": 24,
+          "2": 25
+        },
+        "n": 69,
+        "probabilities": [
+          0.293923,
+          0.345582,
+          0.360495
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 7,
+            "X": 4,
+            "2": 12
+          },
+          "n": 23,
+          "probabilities": [
+            0.31071182995007324,
+            0.2132201261622171,
+            0.4760680438877096
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 6,
+          "X": 14,
+          "2": 7
+        },
+        "n": 27,
+        "probabilities": [
+          0.24663,
+          0.474566,
+          0.278803
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 3,
+          "counts": {
+            "1": 3,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "1",
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.443909,
+          0.24912,
+          0.306972
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 14,
+      "match": "ФК Гоа — Мохун Баган",
+      "home": "ФК Гоа",
+      "away": "Мохун Баган",
+      "league": "Футбол. Индия. Суперлига",
+      "actual": null,
+      "bookmaker": [
+        0.26,
+        0.24,
+        0.5
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.2776,
+        0.2381,
+        0.4843
+      ],
+      "poolMinusBookmakerPp": [
+        1.76,
+        -0.19,
+        -1.57
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 27,
+          "X": 23,
+          "2": 21
+        },
+        "n": 71,
+        "probabilities": [
+          0.375089,
+          0.324175,
+          0.300736
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 11,
+            "X": 9,
+            "2": 6
+          },
+          "n": 26,
+          "probabilities": [
+            0.40094313907212564,
+            0.34146540914790385,
+            0.25759145177997056
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 3,
+          "2": 1
+        },
+        "n": 4,
+        "probabilities": [
+          0.219339,
+          0.467485,
+          0.313176
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 74,
+      "drawNumber": 74,
+      "drawDate": "2026-12-22",
+      "matchOrder": 15,
+      "match": "Торос — Нефтяник Альметьевск",
+      "home": "Торос",
+      "away": "Нефтяник Альметьевск",
+      "league": "Хоккей. ВХЛ",
+      "actual": null,
+      "bookmaker": [
+        0.35,
+        0.25,
+        0.4
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.3616,
+        0.2273,
+        0.4111
+      ],
+      "poolMinusBookmakerPp": [
+        1.16,
+        -2.27,
+        1.11
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 73,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 27,
+          "X": 28,
+          "2": 17
+        },
+        "n": 72,
+        "probabilities": [
+          0.370401,
+          0.382623,
+          0.246976
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 8,
+            "X": 12,
+            "2": 7
+          },
+          "n": 27,
+          "probabilities": [
+            0.3037733350986363,
+            0.4174235403151066,
+            0.2788031245862571
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 0,
+          "2": 0
+        },
+        "n": 1,
+        "probabilities": [
+          0.403563,
+          0.28998,
+          0.306457
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 1,
+      "match": "Аль-Ахли Джидда — Аль-Наср Эр-Рияд",
+      "home": "Аль-Ахли Джидда",
+      "away": "Аль-Наср Эр-Рияд",
+      "league": "Футбол. Саудовская Аравия. Суперкубок. Финал",
+      "actual": null,
+      "bookmaker": [
+        0.32,
+        0.25,
+        0.43
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.255174,
+        0.30327,
+        0.441556
+      ],
+      "poolMinusBookmakerPp": [
+        -6.483,
+        5.327,
+        1.156
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 22,
+          "X": 24,
+          "2": 27
+        },
+        "n": 73,
+        "probabilities": [
+          0.3041,
+          0.328516,
+          0.367384
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 9,
+            "X": 6,
+            "2": 11
+          },
+          "n": 26,
+          "probabilities": [
+            0.3421196096603609,
+            0.2532301150302568,
+            0.4046502753093823
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 2,
+      "match": "ОФИ — Астерас Триполис",
+      "home": "ОФИ",
+      "away": "Астерас Триполис",
+      "league": "Футбол. Греция. Кубок. 1/8 финала",
+      "actual": null,
+      "bookmaker": [
+        0.45,
+        0.28,
+        0.27
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.5381,
+        0.2514,
+        0.2105
+      ],
+      "poolMinusBookmakerPp": [
+        8.81,
+        -2.86,
+        -5.95
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 30,
+          "X": 16,
+          "2": 27
+        },
+        "n": 73,
+        "probabilities": [
+          0.402865,
+          0.229751,
+          0.367384
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 16,
+            "X": 3,
+            "2": 10
+          },
+          "n": 29,
+          "probabilities": [
+            0.5035693710392505,
+            0.15161686246023595,
+            0.3448137665005135
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 4,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 2
+          },
+          "recent5": [
+            "1",
+            "2",
+            "2",
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.400036,
+          0.2954,
+          0.304564
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 3,
+      "match": "Кифисиас — Каламата",
+      "home": "Кифисиас",
+      "away": "Каламата",
+      "league": "Футбол. Греция. Кубок. 1/8 финала",
+      "actual": null,
+      "bookmaker": [
+        0.42,
+        0.26,
+        0.32
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.4275,
+        0.3606,
+        0.2119
+      ],
+      "poolMinusBookmakerPp": [
+        0.75,
+        10.06,
+        -10.81
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 18,
+          "X": 26,
+          "2": 26
+        },
+        "n": 70,
+        "probabilities": [
+          0.264514,
+          0.366793,
+          0.368694
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 3,
+            "X": 12,
+            "2": 2
+          },
+          "n": 17,
+          "probabilities": [
+            0.22528266913809084,
+            0.5843929564411492,
+            0.19032437442075995
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 2,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1",
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.403985,
+          0.293605,
+          0.30241
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 4,
+      "match": "Портимоненсе — Лузитания Лороза",
+      "home": "Портимоненсе",
+      "away": "Лузитания Лороза",
+      "league": "Футбол. Португалия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.41,
+        0.29,
+        0.3
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.4341,
+        0.2845,
+        0.2814
+      ],
+      "poolMinusBookmakerPp": [
+        2.41,
+        -0.55,
+        -1.86
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 18,
+          "2": 30
+        },
+        "n": 72,
+        "probabilities": [
+          0.332901,
+          0.257623,
+          0.409476
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 7,
+            "X": 9,
+            "2": 13
+          },
+          "n": 29,
+          "probabilities": [
+            0.26032612779600733,
+            0.3137790246223981,
+            0.42589484758159457
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 5,
+          "2": 1
+        },
+        "n": 8,
+        "probabilities": [
+          0.289504,
+          0.475614,
+          0.234882
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 3,
+          "counts": {
+            "1": 1,
+            "X": 2,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "X",
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.289873,
+          0.372651,
+          0.337476
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 5,
+      "match": "Тондела — Бенфика 2",
+      "home": "Тондела",
+      "away": "Бенфика 2",
+      "league": "Футбол. Португалия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.49,
+        0.25,
+        0.26
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.5178,
+        0.2305,
+        0.2517
+      ],
+      "poolMinusBookmakerPp": [
+        2.78,
+        -1.95,
+        -0.83
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 26,
+          "X": 23,
+          "2": 24
+        },
+        "n": 73,
+        "probabilities": [
+          0.353482,
+          0.316171,
+          0.330347
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 7,
+            "X": 10,
+            "2": 8
+          },
+          "n": 25,
+          "probabilities": [
+            0.2918808099530991,
+            0.3821158760917797,
+            0.32600331395512117
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 5,
+          "2": 1
+        },
+        "n": 8,
+        "probabilities": [
+          0.289504,
+          0.475614,
+          0.234882
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.299454,
+          0.345536,
+          0.35501
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 6,
+      "match": "Сестао Ривер 2 — Индаутксу",
+      "home": "Сестао Ривер 2",
+      "away": "Индаутксу",
+      "league": "Футбол. Испания. Региональный дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.44,
+        0.28,
+        0.28
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.4481,
+        0.2852,
+        0.2667
+      ],
+      "poolMinusBookmakerPp": [
+        0.81,
+        0.52,
+        -1.33
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 23,
+          "X": 26,
+          "2": 23
+        },
+        "n": 72,
+        "probabilities": [
+          0.320401,
+          0.357623,
+          0.321976
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 7,
+            "X": 10,
+            "2": 5
+          },
+          "n": 22,
+          "probabilities": [
+            0.321068890948409,
+            0.4203274637009577,
+            0.2586036453506333
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 7,
+      "match": "Гальдакано — Сантучу",
+      "home": "Гальдакано",
+      "away": "Сантучу",
+      "league": "Футбол. Испания. Региональный дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.4,
+        0.28,
+        0.32
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.4208,
+        0.2789,
+        0.3003
+      ],
+      "poolMinusBookmakerPp": [
+        2.08,
+        -0.11,
+        -1.97
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 20,
+          "X": 16,
+          "2": 37
+        },
+        "n": 73,
+        "probabilities": [
+          0.279408,
+          0.229751,
+          0.490841
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 9,
+            "X": 8,
+            "2": 19
+          },
+          "n": 36,
+          "probabilities": [
+            0.2643651529193698,
+            0.24113236161428933,
+            0.4945024854663409
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 8,
+      "match": "Вилете Бенгела — Петро Луанда",
+      "home": "Вилете Бенгела",
+      "away": "Петро Луанда",
+      "league": "Футбол. Ангола. Суперлига",
+      "actual": null,
+      "bookmaker": [
+        0.28,
+        0.31,
+        0.41
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.276372,
+        0.336266,
+        0.387361
+      ],
+      "poolMinusBookmakerPp": [
+        -0.363,
+        2.627,
+        -2.264
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 28,
+          "X": 22,
+          "2": 22
+        },
+        "n": 72,
+        "probabilities": [
+          0.382901,
+          0.307623,
+          0.309476
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 8,
+            "X": 5,
+            "2": 8
+          },
+          "n": 21,
+          "probabilities": [
+            0.36662299063628523,
+            0.2624077210699562,
+            0.3709692882937586
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 9,
+      "match": "АСФ Бобо-Диуласо — Майя",
+      "home": "АСФ Бобо-Диуласо",
+      "away": "Майя",
+      "league": "Футбол. Буркина-Фасо. Премьер-лига",
+      "actual": null,
+      "bookmaker": [
+        0.36,
+        0.32,
+        0.32
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.316168,
+        0.380762,
+        0.30307
+      ],
+      "poolMinusBookmakerPp": [
+        -4.383,
+        6.076,
+        -1.693
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 23,
+          "X": 31,
+          "2": 17
+        },
+        "n": 71,
+        "probabilities": [
+          0.324457,
+          0.425441,
+          0.250103
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 8,
+            "X": 10,
+            "2": 12
+          },
+          "n": 30,
+          "probabilities": [
+            0.2797912296961124,
+            0.33183747134286135,
+            0.3883712989610263
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 10,
+      "match": "Форсес Армеес — Рахимо",
+      "home": "Форсес Армеес",
+      "away": "Рахимо",
+      "league": "Футбол. Буркина-Фасо. Премьер-лига",
+      "actual": null,
+      "bookmaker": [
+        0.26,
+        0.3,
+        0.44
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.2293,
+        0.2698,
+        0.5009
+      ],
+      "poolMinusBookmakerPp": [
+        -3.07,
+        -3.02,
+        6.09
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 21,
+          "2": 28
+        },
+        "n": 73,
+        "probabilities": [
+          0.328791,
+          0.291479,
+          0.37973
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 9,
+            "X": 6,
+            "2": 8
+          },
+          "n": 23,
+          "probabilities": [
+            0.3752279589823313,
+            0.27773625519447515,
+            0.3470357858231935
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 11,
+      "match": "Реал ду Фасо — Спортинг Каскадес",
+      "home": "Реал ду Фасо",
+      "away": "Спортинг Каскадес",
+      "league": "Футбол. Буркина-Фасо. Премьер-лига",
+      "actual": null,
+      "bookmaker": [
+        0.41,
+        0.31,
+        0.28
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.485151,
+        0.289471,
+        0.225377
+      ],
+      "poolMinusBookmakerPp": [
+        7.515,
+        -2.053,
+        -5.462
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 19,
+          "X": 27,
+          "2": 27
+        },
+        "n": 73,
+        "probabilities": [
+          0.267063,
+          0.365553,
+          0.367384
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 6,
+            "X": 10,
+            "2": 10
+          },
+          "n": 26,
+          "probabilities": [
+            0.25388431554271385,
+            0.37087717385378616,
+            0.37523851060349994
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 12,
+      "match": "Мажестик — АСФА-Йенненга",
+      "home": "Мажестик",
+      "away": "АСФА-Йенненга",
+      "league": "Футбол. Буркина-Фасо. Премьер-лига",
+      "actual": null,
+      "bookmaker": [
+        0.26,
+        0.32,
+        0.42
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.2472,
+        0.3306,
+        0.4222
+      ],
+      "poolMinusBookmakerPp": [
+        -1.28,
+        1.06,
+        0.22
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 27,
+          "2": 21
+        },
+        "n": 72,
+        "probabilities": [
+          0.332901,
+          0.370123,
+          0.296976
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 13,
+            "X": 9,
+            "2": 4
+          },
+          "n": 26,
+          "probabilities": [
+            0.4597666684838903,
+            0.34146540914790385,
+            0.19876792236820584
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.329008,
+          0.326228,
+          0.344764
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 13,
+      "match": "АСМ Атлетикс — Юник Глобал",
+      "home": "АСМ Атлетикс",
+      "away": "Юник Глобал",
+      "league": "Футбол. Гамбия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.23,
+        0.3,
+        0.47
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.2223,
+        0.2834,
+        0.4943
+      ],
+      "poolMinusBookmakerPp": [
+        -0.77,
+        -1.66,
+        2.43
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 20,
+          "X": 24,
+          "2": 25
+        },
+        "n": 69,
+        "probabilities": [
+          0.293923,
+          0.345582,
+          0.360495
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 7,
+            "X": 4,
+            "2": 12
+          },
+          "n": 23,
+          "probabilities": [
+            0.31071182995007324,
+            0.2132201261622171,
+            0.4760680438877096
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 0,
+          "2": 0
+        },
+        "n": 1,
+        "probabilities": [
+          0.403563,
+          0.28998,
+          0.306457
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 14,
+      "match": "Гамбия Армед Форсес — Элит Юнайтед",
+      "home": "Гамбия Армед Форсес",
+      "away": "Элит Юнайтед",
+      "league": "Футбол. Гамбия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.42,
+        0.32,
+        0.26
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.462754,
+        0.287171,
+        0.250075
+      ],
+      "poolMinusBookmakerPp": [
+        4.275,
+        -3.283,
+        -0.993
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 27,
+          "X": 23,
+          "2": 21
+        },
+        "n": 71,
+        "probabilities": [
+          0.375089,
+          0.324175,
+          0.300736
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 11,
+            "X": 9,
+            "2": 6
+          },
+          "n": 26,
+          "probabilities": [
+            0.40094313907212564,
+            0.34146540914790385,
+            0.25759145177997056
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 0,
+          "2": 0
+        },
+        "n": 1,
+        "probabilities": [
+          0.403563,
+          0.28998,
+          0.306457
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
+        ]
+      }
+    },
+    {
+      "drawId": 75,
+      "drawNumber": 75,
+      "drawDate": "2026-12-23",
+      "matchOrder": 15,
+      "match": "Дизель — АКМ",
+      "home": "Дизель",
+      "away": "АКМ",
+      "league": "Хоккей. ВХЛ",
+      "actual": null,
+      "bookmaker": [
+        0.39,
+        0.25,
+        0.36
+      ],
+      "bookmakerTemperatureAlpha": 0.9,
+      "pool": [
+        0.414,
+        0.2276,
+        0.3584
+      ],
+      "poolMinusBookmakerPp": [
+        2.4,
+        -2.24,
+        -0.16
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 74,
+        "priorMatches": 1079
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 27,
+          "X": 28,
+          "2": 17
+        },
+        "n": 72,
+        "probabilities": [
+          0.370401,
+          0.382623,
+          0.246976
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 8,
+            "X": 12,
+            "2": 7
+          },
+          "n": 27,
+          "probabilities": [
+            0.3037733350986363,
+            0.4174235403151066,
+            0.2788031245862571
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 0,
+          "2": 0
+        },
+        "n": 1,
+        "probabilities": [
+          0.403563,
+          0.28998,
+          0.306457
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.336886,
+          0.326228,
+          0.336886
         ]
       }
     }
