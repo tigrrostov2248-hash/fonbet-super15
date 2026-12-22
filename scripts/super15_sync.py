@@ -200,8 +200,8 @@ def parse_live_draw_tables(html):
     """Parse the current and upcoming 15-match tables from the Super15 homepage."""
     soup = BeautifulSoup(html, "html.parser")
     page_text = clean(soup)
-    current_match = re.search(r"Текущий\\s+тираж\\s*№\\s*(\\d+)", page_text, re.I)
-    future_match = re.search(r"Будущий\\s+тираж\\s*№\\s*(\\d+)", page_text, re.I)
+    current_match = re.search(r"Текущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
+    future_match = re.search(r"Будущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
     if not current_match or not future_match:
         raise RuntimeError("На главной странице Super15 не найдены номера текущего и будущего тиражей.")
     numbers = [int(current_match.group(1)), int(future_match.group(1))]
@@ -212,13 +212,13 @@ def parse_live_draw_tables(html):
         parsed = []
         for tr in table.find_all("tr"):
             values = [clean(cell) for cell in tr.find_all(["td", "th"])]
-            if len(values) < 11 or not re.fullmatch(r"\\d{1,2}", values[0]):
+            if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
                 continue
             order = int(values[0])
             if not 1 <= order <= 15:
                 continue
             match_text = values[3]
-            parts = re.split(r"\\s+[—–-]\\s+", match_text, maxsplit=1)
+            parts = re.split(r"\s+[—–-]\s+", match_text, maxsplit=1)
             if len(parts) != 2:
                 continue
             score, result = parse_score(values[4])
@@ -254,7 +254,7 @@ def parse_live_draw_tables(html):
     for draw_number, matches in zip(numbers, candidates[:2]):
         dates = []
         for match in matches:
-            date_match = re.search(r"(\\d{2}\\.\\d{2})", match["time"])
+            date_match = re.search(r"(\d{2}\.\d{2})", match["time"])
             if not date_match:
                 continue
             day, month = map(int, date_match.group(1).split("."))
