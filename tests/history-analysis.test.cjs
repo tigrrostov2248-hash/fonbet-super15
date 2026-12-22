@@ -131,7 +131,8 @@ test("TotoBrief archive is loaded from the scheduled static snapshot and merged 
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /fetch\("\.\/totobrief-data\.json\?ts="/);
   assert.match(html, /source:"TotoBrief fonbet-main"/);
-  assert.match(html, /p:Array\.isArray\(m\.p\)\?m\.p:\[\]/);
+  assert.match(html, /p:\[\]/);
+  assert.match(html, /Array\.isArray\(previous\.matches\?\.\[i\]\?\.p\)/);
   assert.match(html, /Повторная загрузка не создаёт дубликаты/);
 });
 
