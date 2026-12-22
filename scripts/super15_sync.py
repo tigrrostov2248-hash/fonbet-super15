@@ -257,16 +257,15 @@ def parse_live_draw_tables(html):
             date_match = re.search(r"(\\d{2}\\.\\d{2})", match["time"])
             if not date_match:
                 continue
-            candidate = datetime.strptime(
-                date_match.group(1) + f".{today.year}", "%d.%m.%Y"
-            ).date()
-            if candidate < today.replace(year=today.year - 1) if today.month == 2 and today.day == 29 else False:
-                pass
-            if (candidate - today).days < -180:
-                candidate = candidate.replace(year=candidate.year + 1)
-            elif (candidate - today).days > 180:
-                candidate = candidate.replace(year=candidate.year - 1)
-            dates.append(candidate)
+            day, month = map(int, date_match.group(1).split("."))
+            possible_dates = []
+            for year in (today.year - 1, today.year, today.year + 1):
+                try:
+                    possible_dates.append(datetime(year, month, day).date())
+                except ValueError:
+                    continue
+            if possible_dates:
+                dates.append(min(possible_dates, key=lambda value: abs((value - today).days)))
         draw_date = min(dates).isoformat() if dates else today.isoformat()
         has_score = any(match["score"] for match in matches)
         result.append({
