@@ -63,8 +63,13 @@ def as_percentages(quotes: dict, keys: tuple[str, str, str], context: str) -> li
         if not 0 <= number <= 100:
             raise ValueError(f"{context}: quote {key} outside 0..100: {number}")
         values.append(round(number, 2))
-    if not 98.5 <= sum(values) <= 101.5:
-        raise ValueError(f"{context}: invalid probability sum {sum(values):.2f}")
+    total = sum(values)
+    # TotoBrief's historical Pool percentages are not always normalized to
+    # exactly 100 (live archive contains valid published rows totaling 98).
+    # Preserve the source values; reject only implausible totals rather than
+    # silently renormalizing the bookmaker/pool data.
+    if not 90 <= total <= 110:
+        raise ValueError(f"{context}: implausible {keys[0].split('_')[0]} quote sum {total:.2f}")
     return values
 
 
