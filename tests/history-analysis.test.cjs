@@ -127,6 +127,16 @@ test("primary form labels are explicitly associated with their inputs", () => {
   }
 });
 
+test("large TotoBrief snapshot is not duplicated into localStorage", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const persistStart = html.indexOf("function persist()");
+  const persistEnd = html.indexOf("function tab(", persistStart);
+  const persistCode = html.slice(persistStart, persistEnd);
+  assert.match(persistCode, /storedDraws=data\.draws\.filter/);
+  assert.match(persistCode, /includes\("totobrief"\)/);
+  assert.match(persistCode, /localStorage\.setItem\("totolab",JSON\.stringify\(\{draws:storedDraws,matches\}\)\)/);
+});
+
 test("TotoBrief archive is loaded from the scheduled static snapshot and merged without dropping Pinnacle", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /fetch\("\.\/totobrief-data\.json\?ts="/);
