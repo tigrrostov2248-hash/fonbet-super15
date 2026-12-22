@@ -62,13 +62,13 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <small>Версия 2.1 · Аналитика и генератор</small>
 </header>
 <main>
-<nav role="tablist" aria-label="Разделы ТотоЛаб">
-<button class="active" type="button" role="tab" aria-selected="true" aria-controls="draw" onclick="tab('draw',this)">Тираж</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="coupon" onclick="tab('coupon',this)">Купон</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="analysis" onclick="tab('analysis',this)">Аналитика</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="history" onclick="tab('history',this)">История</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="settings" onclick="tab('settings',this)">Настройки</button>
+<nav aria-label="Основная навигация ТотоЛаб">
+<button class="active" type="button" aria-current="page" aria-controls="draw" onclick="tab('draw',this)">Тираж</button>
+<button type="button" aria-controls="coupon" onclick="tab('coupon',this)">Купон</button>
+<button type="button" aria-controls="analysis" onclick="tab('analysis',this)">Аналитика</button>
+<button type="button" aria-controls="history" onclick="tab('history',this)">История</button>
+<button type="button" aria-controls="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
+<button type="button" aria-controls="settings" onclick="tab('settings',this)">Настройки</button>
 </nav>
 
 <section id="draw">
@@ -242,10 +242,11 @@ localStorage.setItem("totolab",JSON.stringify({draws:data.draws,matches}));
 function tab(id,btn){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
-document.querySelectorAll("nav button[role='tab']").forEach(b=>{
+document.querySelectorAll("nav button[aria-controls]").forEach(b=>{
 const selected=b.getAttribute("aria-controls")===id;
 b.classList.toggle("active",selected);
-b.setAttribute("aria-selected",String(selected));
+if(selected)b.setAttribute("aria-current","page");
+else b.removeAttribute("aria-current");
 });
 if(id==="history")showHistory();
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
