@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "history-analysis.js"
+      - "scripts/super15_sync.py"
       - "tests/history-analysis.test.cjs"
+      - "tests/test_super15_sync.py"
       - ".github/workflows/history-analysis-tests.yml"
   push:
     branches: [feature/history-analysis]
@@ -23,3 +25,8 @@ jobs:
         with:
           node-version: 20
       - run: node --test tests/history-analysis.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - run: python -m unittest discover -s tests -p 'test_super15_sync.py'

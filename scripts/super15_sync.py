@@ -195,6 +195,97 @@ def parse_detail(session, draw):
             "matches": rows}
 
 
+
+def parse_live_draw_tables(html):
+    """Parse the current and upcoming 15-match tables from the Super15 homepage."""
+    soup = BeautifulSoup(html, "html.parser")
+    page_text = clean(soup)
+    current_match = re.search(r"Текущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
+    future_match = re.search(r"Будущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
+    if not current_match or not future_match:
+        raise RuntimeError("На главной странице Super15 не найдены номера текущего и будущего тиражей.")
+    numbers = [int(current_match.group(1)), int(future_match.group(1))]
+    candidates = []
+    seen = set()
+
+    for table in soup.find_all("table"):
+        parsed = []
+        for tr in table.find_all("tr"):
+            values = [clean(cell) for cell in tr.find_all(["td", "th"])]
+            if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
+                continue
+            order = int(values[0])
+            if not 1 <= order <= 15:
+                continue
+            match_text = values[3]
+            parts = re.split(r"\s+[—–-]\s+", match_text, maxsplit=1)
+            if len(parts) != 2:
+                continue
+            score, result = parse_score(values[4])
+            parsed.append({
+                "order": order,
+                "time": values[1],
+                "championship": values[2],
+                "name": match_text,
+                "home": parts[0].strip(),
+                "away": parts[1].strip(),
+                "score": score,
+                "liveScore": score,
+                "result": None,
+                "bookmaker": [number(v) for v in values[5:8]],
+                "pool": [number(v) for v in values[8:11]],
+            })
+        parsed.sort(key=lambda row: row["order"])
+        if len(parsed) != 15 or [row["order"] for row in parsed] != list(range(1, 16)):
+            continue
+        signature = tuple((row["name"], row["time"]) for row in parsed)
+        if signature in seen:
+            continue
+        seen.add(signature)
+        candidates.append(parsed)
+
+    if len(candidates) < 2:
+        raise RuntimeError(
+            "На главной странице Super15 не удалось найти две полные таблицы "
+            "по 15 матчей (текущий и будущий тираж)."
+        )
+
+    today = datetime.now().date()
+    result = []
+    for draw_number, matches in zip(numbers, candidates[:2]):
+        dates = []
+        for match in matches:
+            date_match = re.search(r"(\d{2}\.\d{2})", match["time"])
+            if not date_match:
+                continue
+            day, month = map(int, date_match.group(1).split("."))
+            possible_dates = []
+            for year in (today.year - 1, today.year, today.year + 1):
+                try:
+                    possible_dates.append(datetime(year, month, day).date())
+                except ValueError:
+                    continue
+            if possible_dates:
+                dates.append(min(possible_dates, key=lambda value: abs((value - today).days)))
+        draw_date = min(dates).isoformat() if dates else today.isoformat()
+        has_score = any(match["score"] for match in matches)
+        result.append({
+            "id": draw_number,
+            "number": draw_number,
+            "date": draw_date,
+            "archiveRow": [],
+            "url": BASE,
+            "title": "Текущий тираж" if draw_number == numbers[0] else "Будущий тираж",
+            "status": "ongoing" if has_score else "upcoming",
+            "matches": matches,
+        })
+    return result
+
+
+def current_draws(session):
+    body, _ = get_page(session, BASE)
+    return parse_live_draw_tables(body)
+
 def main():
     session = requests.Session()
     session.headers.update(HEADERS)
@@ -227,6 +318,8 @@ def main():
             if completed % 5 == 0 or completed == len(draws):
                 print(f"Обработано {completed}/{len(draws)}; успешно {len(parsed)}; ошибок {len(failures)}", flush=True)
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
+    live = current_draws(session)
+    print("Текущие/будущие тиражи с главной страницы: " + ", ".join(str(d["number"]) for d in live), flush=True)
     # Never replace a previously validated archive with a partial refresh.
     if failures or len(parsed) != len(draws) or any(len(d.get("matches", [])) != 15 for d in parsed):
         raise RuntimeError(
@@ -259,6 +352,10 @@ def main():
         key = str(item.get("id", item.get("number", "")))
         if key:
             merged_by_id[key] = item
+    for item in live:
+        key = str(item.get("id", item.get("number", "")))
+        if key:
+            merged_by_id[key] = item
     for item in parsed:
         key = str(item.get("id", item.get("number", "")))
         if key:
@@ -280,7 +377,7 @@ def main():
     if any(len(d.get("matches", [])) != 15 for d in merged):
         raise RuntimeError("Объединённый архив содержит тираж не из 15 матчей. Предыдущий файл сохранён.")
 
-    retained = max(0, len(merged) - len(parsed))
+    retained = max(0, len(merged) - len(parsed) - len(live))
     payload = {
         "source": "Super15",
         "sourceUrl": ARCHIVE,
@@ -288,6 +385,9 @@ def main():
         "archiveCount": len(merged),
         "parsedCount": len(merged),
         "discoveredCount": len(draws),
+        "completedArchiveCount": len(draws),
+        "liveDrawCount": len(live),
+        "liveDrawNumbers": [d["number"] for d in live],
         "refreshedCount": len(parsed),
         "retainedPreviousCount": retained,
         "failedCount": len(failures),
@@ -297,7 +397,7 @@ def main():
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"Готово: {OUT}, сохранено тиражей {len(merged)}; "
-        f"обновлено с сайта {len(parsed)}/{len(draws)}; "
+        f"обновлено завершённых {len(parsed)}/{len(draws)}; текущих/будущих {len(live)}; "
         f"сохранено из прежнего архива {retained}; "
         f"матчей {sum(len(d['matches']) for d in merged)}; ошибок {len(failures)}"
     )
