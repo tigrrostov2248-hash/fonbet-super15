@@ -90,11 +90,27 @@ def main():
         raise SystemExit("ERROR: evaluated row count does not match stored backtest.")
 
     print("RECOMPUTED WALK-FORWARD METRICS (six-decimal source features)")
+    stored_keys = (
+        "bookmaker", "bookmaker_position_10", "bookmaker_league_10",
+        "bookmaker_team_10", "bookmaker_temperature_walkforward",
+    )
     for i, name in enumerate(MODEL_NAMES):
         result = summarize([row["losses"][i] for row in rows])
+        stored = payload["backtest"]["metrics"][stored_keys[i]]
+        checks = (
+            ("brier", result["brier"], stored["brier"]),
+            ("logloss", result["logloss"], stored["logloss"]),
+            ("top1AccuracyPct", result["top1_pct"], stored["top1AccuracyPct"]),
+        )
+        for metric, calculated, archived in checks:
+            if abs(calculated - archived) > 0.000002:
+                raise SystemExit(
+                    f"ERROR: {name} {metric} mismatch: "
+                    f"recomputed={calculated:.9f}, archived={archived:.9f}"
+                )
         print(f"{name:26s} n={result['n']:4d} "
               f"Brier={result['brier']:.9f} LogLoss={result['logloss']:.9f} "
-              f"Top1={result['top1_pct']:.6f}%")
+              f"Top1={result['top1_pct']:.6f}% [MATCH]")
 
     dates = sorted({row["date"] for row in rows})
     split_date = dates[(2 * len(dates)) // 3]
