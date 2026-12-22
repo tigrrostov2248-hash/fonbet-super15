@@ -41,14 +41,27 @@ class TotoBriefArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected 15 events"):
             sync.normalize_draw({"id": 1}, {"id": 1, "events": [self.sample_event()]})
 
-    def test_rejects_missing_quotes_and_invalid_probability_sum(self):
+    def test_all_zero_historical_pool_quotes_are_marked_unavailable(self):
+        event = self.sample_event()
+        event["quotes"].update(pool_win_1=0, pool_draw=0, pool_win_2=0)
+        draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+        self.assertEqual(draw["matches"][0]["pool"], [])
+
+    def test_all_missing_quote_set_is_marked_unavailable(self):
+        event = self.sample_event()
+        event["quotes"] = {}
+        draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+        self.assertEqual(draw["matches"][0]["bookmaker"], [])
+        self.assertEqual(draw["matches"][0]["pool"], [])
+
+    def test_rejects_partial_quote_sets_and_invalid_probability_sum(self):
         event = self.sample_event()
         del event["quotes"]["bk_draw"]
-        with self.assertRaisesRegex(ValueError, "missing quote"):
+        with self.assertRaisesRegex(ValueError, "incomplete quote set"):
             sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
         event = self.sample_event()
         event["quotes"]["bk_win_1"] = 90
-        with self.assertRaisesRegex(ValueError, "invalid probability sum"):
+        with self.assertRaisesRegex(ValueError, "implausible"):
             sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
 
     def test_unpublished_result_is_kept_as_null_not_guessed(self):
