@@ -1,0 +1,55 @@
+name: UX smoke checks
+
+on:
+  push:
+    branches: [feature/ux-improvements]
+    paths:
+      - "index.html"
+      - "history-analysis.js"
+      - "history-analysis.css"
+      - "tests/history-analysis.test.cjs"
+      - "super15-data.json"
+      - ".github/workflows/ux-smoke-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/ux-smoke-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check inline JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1])
+            .filter(source => source.trim());
+          if (!scripts.length) throw new Error("No inline scripts found");
+          scripts.forEach((source, index) => {
+            const file = "/tmp/totolab-inline-" + index + ".js";
+            fs.writeFileSync(file, source);
+            require("node:child_process").execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
+          });
+          NODE
+      - name: Check history analysis module syntax
+        run: node --check history-analysis.js
+      - name: Run history analysis regression tests
+        run: node --test tests/history-analysis.test.cjs
+      - name: Check responsive table and filter styles
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const css = fs.readFileSync("history-analysis.css", "utf8");
+          const required = ["position:sticky", "left:0", "-webkit-overflow-scrolling:touch", "grid-template-columns:repeat(2,minmax(0,1fr))"];
+          const missing = required.filter(token => !css.includes(token));
+          if (missing.length) throw new Error("Missing UX styles: " + missing.join(", "));
+          NODE

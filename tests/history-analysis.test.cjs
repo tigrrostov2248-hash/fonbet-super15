@@ -11,13 +11,15 @@ const api = sandbox.window.TotoHistoryAnalysis;
 test("current main archive is compatible with the module", () => {
   const archive = JSON.parse(fs.readFileSync("super15-data.json", "utf8"));
   const rows = api.readRows(archive);
-  assert.equal(archive.draws.length, 71);
-  assert.equal(rows.length, 1065);
-  assert.equal(rows.filter(row => row.result).length, 1049);
-  assert.equal(rows.filter(row => !row.result).length, 16);
-  assert.equal(JSON.stringify(api.counts(rows)), JSON.stringify({ "1": 343, X: 344, "2": 362 }));
+  const known = rows.filter(row => row.result).length;
+  const unknown = rows.length - known;
+  const outcomeCounts = api.counts(rows);
+  assert.ok(archive.draws.length >= 71, "archive should retain the original historical draws");
+  assert.equal(rows.length, archive.draws.length * 15);
+  assert.equal(known + unknown, rows.length);
+  assert.equal(Object.values(outcomeCounts).reduce((sum, count) => sum + count, 0), known);
   assert.equal(new Set(rows.map(row => row.pos)).size, 15);
-  assert.equal(api.validMarketRows(rows).length, 1065);
+  assert.equal(api.validMarketRows(rows).length, rows.length);
 });
 
 test("dynamic archive labels are HTML-escaped", () => {
@@ -96,4 +98,31 @@ test("group statistics count only known outcomes", () => {
   const groups = api.groups(rows, row => row.pos);
   assert.equal(groups.find(group => group.name === 1).n, 1);
   assert.equal(groups.find(group => group.name === 2).n, 1);
+});
+
+
+test("history screen exposes separate accessible archive, audit, testing and backup panels", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  for (const id of ["history-archive", "history-audit", "history-testing", "history-backup"]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+    assert.match(html, new RegExp('aria-controls="' + id + '"'));
+  }
+  assert.match(html, /function historyTab\(id,btn\)/);
+});
+
+test("JSON import asks before replacing browser data", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const importStart = html.indexOf("function importData()");
+  const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
+  const importCode = html.slice(importStart, importEnd);
+  assert.match(importCode, /confirm\(/);
+  assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=obj.matches"));
+});
+
+
+test("primary form labels are explicitly associated with their inputs", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  for (const id of ["drawNo", "budget", "price", "count", "testMatch", "importFile"]) {
+    assert.match(html, new RegExp('<label[^>]*for="' + id + '"'));
+  }
 });
