@@ -1,0 +1,69 @@
+import importlib.util
+import unittest
+from pathlib import Path
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "totobrief_sync.py"
+spec = importlib.util.spec_from_file_location("totobrief_sync", MODULE_PATH)
+sync = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sync)
+
+
+class TotoBriefArchiveTests(unittest.TestCase):
+    def sample_event(self, order=1):
+        return {
+            "id": 100 + order,
+            "order": order,
+            "name": "Home – Away",
+            "championship": "League",
+            "start_at": "2026-12-20T12:00:00Z",
+            "score": "2:1",
+            "result": "1",
+            "quotes": {
+                "bk_win_1": 45, "bk_draw": 28, "bk_win_2": 27,
+                "pool_win_1": 50, "pool_draw": 25, "pool_win_2": 25,
+            },
+        }
+
+    def test_normalizes_exactly_15_events_and_keeps_source_fields(self):
+        events = [self.sample_event(i) for i in range(15, 0, -1)]
+        draw = sync.normalize_draw(
+            {"id": 7, "number": 71, "date": "2026-12-19"},
+            {"id": 7, "number": 71, "events": events, "status": "completed"},
+        )
+        self.assertEqual(len(draw["matches"]), 15)
+        self.assertEqual(draw["matches"][0]["order"], 1)
+        self.assertEqual(draw["matches"][0]["name"], "Home — Away")
+        self.assertEqual(draw["matches"][0]["result"], "1")
+        self.assertEqual(draw["matches"][0]["bookmaker"], [45.0, 28.0, 27.0])
+        self.assertEqual(draw["matches"][0]["pool"], [50.0, 25.0, 25.0])
+
+    def test_rejects_draw_with_missing_match(self):
+        with self.assertRaisesRegex(ValueError, "expected 15 events"):
+            sync.normalize_draw({"id": 1}, {"id": 1, "events": [self.sample_event()]})
+
+    def test_rejects_missing_quotes_and_invalid_probability_sum(self):
+        event = self.sample_event()
+        del event["quotes"]["bk_draw"]
+        with self.assertRaisesRegex(ValueError, "missing quote"):
+            sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+        event = self.sample_event()
+        event["quotes"]["bk_win_1"] = 90
+        with self.assertRaisesRegex(ValueError, "invalid probability sum"):
+            sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+
+    def test_unpublished_result_is_kept_as_null_not_guessed(self):
+        event = self.sample_event()
+        event["result"] = None
+        draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+        self.assertIsNone(draw["matches"][0]["result"])
+
+    def test_rows_supports_common_api_shapes(self):
+        rows = [{"id": 1}]
+        self.assertEqual(sync.rows_from(rows), rows)
+        self.assertEqual(sync.rows_from({"data": rows}), rows)
+        self.assertEqual(sync.rows_from({"data": {"data": rows}}), rows)
+        self.assertEqual(sync.rows_from({"drawings": rows}), rows)
+
+
+if __name__ == "__main__":
+    unittest.main()
