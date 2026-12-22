@@ -36,7 +36,8 @@ class LiveDrawParserTests(unittest.TestCase):
         self.assertEqual([draw["status"] for draw in draws], ["ongoing", "upcoming"])
         self.assertEqual([draw["date"] for draw in draws], [today.isoformat(), tomorrow.isoformat()])
         self.assertEqual([len(draw["matches"]) for draw in draws], [15, 15])
-        self.assertEqual(draws[0]["matches"][0]["result"], "1")
+        self.assertIsNone(draws[0]["matches"][0]["result"])
+        self.assertEqual(draws[0]["matches"][0]["liveScore"], "1:0")
         self.assertIsNone(draws[1]["matches"][0]["result"])
 
 
