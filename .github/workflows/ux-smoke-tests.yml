@@ -26,12 +26,12 @@ jobs:
           node <<'NODE'
           const fs = require("node:fs");
           const html = fs.readFileSync("index.html", "utf8");
-          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
             .map(match => match[1])
             .filter(source => source.trim());
           if (!scripts.length) throw new Error("No inline scripts found");
           scripts.forEach((source, index) => {
-            const file = `/tmp/totolab-inline-${index}.js`;
+            const file = "/tmp/totolab-inline-" + index + ".js";
             fs.writeFileSync(file, source);
             require("node:child_process").execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
           });
