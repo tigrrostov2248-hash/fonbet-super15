@@ -1,0 +1,40 @@
+name: UX smoke checks
+
+on:
+  push:
+    branches: [feature/ux-improvements]
+    paths:
+      - "index.html"
+      - ".github/workflows/ux-smoke-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/ux-smoke-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check inline JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1])
+            .filter(source => source.trim());
+          if (!scripts.length) throw new Error("No inline scripts found");
+          scripts.forEach((source, index) => {
+            const file = `/tmp/totolab-inline-${index}.js`;
+            fs.writeFileSync(file, source);
+            require("node:child_process").execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
+          });
+          NODE
+      - name: Check history analysis module syntax
+        run: node --check history-analysis.js
