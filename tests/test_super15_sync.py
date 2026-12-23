@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from scripts.super15_sync import parse_live_draw_tables
+from scripts.super15_sync import parse_live_draw_tables, summarize_archive_status
 
 
 def make_table(day, prefix, first_score="—"):
@@ -43,3 +43,23 @@ class LiveDrawParserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArchiveStatusSummaryTests(unittest.TestCase):
+    def test_summary_uses_final_merged_statuses_not_stale_live_candidates(self):
+        merged = [
+            {"number": 74, "status": "completed", "matches": [{}] * 15},
+            {"number": 75, "status": "upcoming", "matches": [{}] * 15},
+            {"number": 7, "status": "partial", "matches": [{}] * 15},
+            {"number": 76, "status": "ongoing", "matches": [{}] * 15},
+        ]
+
+        summary = summarize_archive_status(merged)
+
+        self.assertEqual(summary["completed"], 1)
+        self.assertEqual(summary["partial"], 1)
+        self.assertEqual(
+            [draw["number"] for draw in summary["live_draws"]],
+            [75, 76],
+        )
+        self.assertNotIn(74, [draw["number"] for draw in summary["live_draws"]])
