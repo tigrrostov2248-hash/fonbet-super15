@@ -45,10 +45,13 @@ function audit(payload){
  return {draws:draws.length,complete,matches,book,pool,pinnacle,issues};
 }
 function crossAudit(toto,super15){
- const byNumber=new Map();\n for(const item of toto.draws||[]){const key=String(item.number);if(!byNumber.has(key))byNumber.set(key,[]);byNumber.get(key).push(item);}
+ const byNumber=new Map();
+ for(const item of toto.draws||[]){const key=String(item.number);if(!byNumber.has(key))byNumber.set(key,[]);byNumber.get(key).push(item);}
  const rows=[];
  for(const d of super15.draws||[]){
-  const candidates=byNumber.get(String(d.number))||[];if(!candidates.length)continue;\n  const targetDate=Date.parse(d.date||"");\n  const other=candidates.slice().sort((x,y)=>{const dx=Math.abs(Date.parse(x.date||"")-targetDate),dy=Math.abs(Date.parse(y.date||"")-targetDate);return (Number.isFinite(dx)?dx:Infinity)-(Number.isFinite(dy)?dy:Infinity);})[0];
+  const candidates=byNumber.get(String(d.number))||[];if(!candidates.length)continue;
+  const targetDate=Date.parse(d.date||"");
+  const other=candidates.slice().sort((x,y)=>{const dx=Math.abs(Date.parse(x.date||"")-targetDate),dy=Math.abs(Date.parse(y.date||"")-targetDate);return (Number.isFinite(dx)?dx:Infinity)-(Number.isFinite(dy)?dy:Infinity);})[0];
   const a=d.matches||[],b=other.matches||[];let matched=0,review=[];
   for(let i=0;i<15;i++){
    const left=a[i],right=b[i];
