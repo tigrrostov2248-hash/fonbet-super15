@@ -74,6 +74,26 @@ def metric_finish(bucket):
     }
 
 
+
+def is_completed_draw(draw):
+    """Only a fully resolved 15-match draw may update predictive history."""
+    if not isinstance(draw, dict):
+        return False
+    status = str(draw.get("status") or "").lower()
+    if status in ("partial", "ongoing", "upcoming", "live", "scheduled", "pending", "future"):
+        return False
+    matches = draw.get("matches")
+    return (
+        isinstance(matches, list)
+        and len(matches) == 15
+        and all(
+            isinstance(match, dict)
+            and str(match.get("result") or "").upper() in SIGNS
+            for match in matches
+        )
+    )
+
+
 def team_key(value):
     return " ".join(str(value or "").lower().replace("ё", "е").split())
 
@@ -427,9 +447,11 @@ def main():
     evaluated = 0
     pool_evaluated = 0
 
-    # A whole draw is forecast using only completed draws before it.
-    # No result from the current draw is added until all 15 feature rows exist.
+    # A whole draw is forecast using only earlier fully completed draws.
+    # Partial/live/upcoming draws may be evaluated when results are known, but never train later draws.
+    completed_draws_before = 0
     for draw in draws:
+        draw_complete = is_completed_draw(draw)
         current_rows = []
         temperature_alpha = select_temperature(calibration_history)
         prior_n = sum(global_counts)
@@ -501,7 +523,7 @@ def main():
                 "poolMinusBookmakerPp": gap,
                 "flags": flags,
                 "historyAvailableBeforeDraw": {
-                    "completedDraws": sum(1 for d in draws if str(d.get("date") or "") < str(draw.get("date") or "")),
+                    "completedDraws": completed_draws_before,
                     "priorMatches": prior_n,
                 },
                 "positionHistory": {
@@ -536,11 +558,14 @@ def main():
             metric_add(metrics["bookmaker_team_10"], blend(book, team_prob, 0.10), actual)
             metric_add(metrics["bookmaker_temperature_walkforward"],
                        temperature_transform(book, temperature_alpha), actual)
-            calibration_history.append((book, actual))
+            if draw_complete:
+                calibration_history.append((book, actual))
             if pool is not None:
                 pool_evaluated += 1
 
-        # Only now incorporate this draw's results into history for later draws.
+        # Only a fully completed 15-match draw may update history for later draws.
+        if not draw_complete:
+            continue
         for index, match in enumerate(draw.get("matches", [])):
             result = str(match.get("result", "")).upper()
             if result not in SIGNS:
@@ -564,6 +589,7 @@ def main():
                 team_counts[away][away_y] += 1
                 team_away_counts[away][away_y] += 1
                 team_recent[away].append(SIGNS[away_y])
+        completed_draws_before += 1
 
     payload = {
         "schemaVersion": 1,
@@ -571,9 +597,12 @@ def main():
         "sourceArchive": "super15-data.json",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method": "walk_forward_draw_level",
-        "leakagePolicy": "All predictive features for a draw are calculated before adding any result from that draw. Only earlier completed draws are used. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
+        "leakagePolicy": "All predictive features for a draw are calculated before adding any result from that draw. Only earlier fully resolved 15-match draws update predictive history; partial/live/upcoming draws are excluded from training. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
         "scope": {
             "draws": len(draws),
+            "completedDraws": sum(1 for d in draws if is_completed_draw(d)),
+            "partialDraws": sum(1 for d in draws if str(d.get("status") or "").lower() == "partial"),
+            "liveDraws": sum(1 for d in draws if str(d.get("status") or "").lower() in ("ongoing", "upcoming", "live", "scheduled", "pending", "future")),
             "firstDraw": draws[0].get("number"),
             "lastDraw": draws[-1].get("number"),
             "featureRows": len(feature_rows),
