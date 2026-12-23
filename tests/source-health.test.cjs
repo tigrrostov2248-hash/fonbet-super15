@@ -10,7 +10,7 @@ const super15=JSON.parse(fs.readFileSync("super15-data.json","utf8"));
 test("both archives have exactly 15 ordered events in every draw",()=>{
  for(const archive of [toto,super15]) for(const draw of archive.draws){
   assert.equal(draw.matches.length,15,"draw "+draw.number);
-  assert.deepEqual(draw.matches.map(x=>x.order).sort((a,b)=>a-b),Array.from({length:15},(_,i)=>i+1));
+  assert.equal(JSON.stringify(draw.matches.map(x=>x.order).sort((a,b)=>a-b)),JSON.stringify(Array.from({length:15},(_,i)=>i+1)));
  }
 });
 test("source market fields remain separate; Pinnacle is never inferred",()=>{
