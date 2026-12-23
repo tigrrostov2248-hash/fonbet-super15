@@ -192,6 +192,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </section>
 
 <section id="history-analysis" class="hidden">
+<div class="panel"><h3>Состояние источников данных</h3><pre id="source-health" style="white-space:pre-wrap;overflow-wrap:anywhere">Проверка…</pre><button type="button" onclick="TotoSourceHealth.load()">Проверить снова</button></div>
 <div class="panel"><div id="history-analysis-root"></div></div>
 </section>
 
@@ -1374,5 +1375,6 @@ box.textContent="Прямое чтение Super15 из браузера не у
 // Подтягиваем актуальную серверную копию TotoBrief при открытии приложения.
 loadTotoBriefArchive();
 </script>
+<script src="./source-health.js?v=stage4-1" defer></script>
 </body>
 </html>
