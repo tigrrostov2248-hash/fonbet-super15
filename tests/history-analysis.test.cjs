@@ -181,3 +181,43 @@ test("draw windows compare the latest 20 draws with the preceding 20 chronologic
   assert.equal(windows.previous[0].draw, 6);
   assert.equal(windows.previous[19].draw, 25);
 });
+
+
+test("draw windows support 20/50/100/200 and compare only complete previous windows", () => {
+  const rows = [];
+  for (let draw = 1; draw <= 74; draw++) {
+    rows.push({ draw, date: "2026-10-" + String(draw).padStart(2, "0"), pos: 1, result: draw % 4 === 0 ? null : draw % 3 === 0 ? "X" : draw % 2 ? "1" : "2" });
+  }
+  rows.push({ draw: 75, date: "2026-12-23", pos: 1, result: null });
+  for (const size of [20, 50, 100, 200]) {
+    const w = api.drawWindows(rows, size);
+    assert.equal(w.availableDraws, 74);
+    assert.equal(w.requestedDraws, size);
+    assert.equal(w.latestDraws, Math.min(size, 74));
+    assert.equal(w.latest.every(row => row.result), true);
+    assert.equal(w.latest.some(row => row.draw === 75), false);
+    if (74 >= size * 2) {
+      assert.equal(w.previousDraws, size);
+      assert.equal(w.previous.length > 0, true);
+    } else {
+      assert.equal(w.previousDraws, 0);
+      assert.equal(w.previous.length, 0);
+      assert.equal(w.previousLabel, "недостаточно данных");
+    }
+  }
+});
+
+test("partial matches are excluded individually while their draw remains in the selected window", () => {
+  const rows = [
+    { draw: 1, date: "2026-10-01", result: "1" },
+    { draw: 1, date: "2026-10-01", result: null },
+    { draw: 2, date: "2026-10-02", result: "X" },
+    { draw: 3, date: "2026-10-03", result: null }
+  ];
+  const w = api.drawWindows(rows, 2);
+  assert.equal(w.availableDraws, 2);
+  assert.equal(w.latestDraws, 2);
+  assert.equal(w.latest.length, 2);
+  assert.equal(w.latest.some(row => row.result === null), false);
+  assert.equal(w.previousDraws, 0);
+});
