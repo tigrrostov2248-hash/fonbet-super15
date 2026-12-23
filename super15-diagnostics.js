@@ -14,7 +14,7 @@ function isCorrectedWalkForward(data){
 function metricsAvailable(data){return isCorrectedWalkForward(data)&&!!data?.backtest?.metrics;}
 function table(headers,rows){
  const body=rows||'<tr><td colspan="'+headers.length+'" class="s15d-empty">Нет данных</td></tr>';
- const labeled=body.replace(/<tr>([\\s\\S]*?)<\\/tr>/g,(row,inner)=>{let i=0;const cells=inner.replace(/<td([^>]*)>/g,(_,attrs)=>'<td data-label="'+esc(headers[i++]||"")+'"'+attrs+'>');return "<tr>"+cells+"</tr>";});
+ const labeled=body.replace(/<tr>([\s\S]*?)<\/tr>/g,(row,inner)=>{let i=0;const cells=inner.replace(/<td([^>]*)>/g,(_,attrs)=>'<td data-label="'+esc(headers[i++]||"")+'"'+attrs+'>');return "<tr>"+cells+"</tr>";});
  return '<div class="s15d-tablewrap"><table><thead><tr>'+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+labeled+"</tbody></table></div>";
 }
 function stat(label,value,note=""){return '<article class="s15d-stat"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong><small>'+esc(note)+'</small></article>';}
