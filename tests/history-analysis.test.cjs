@@ -237,6 +237,6 @@ test("draw windows exclude live and upcoming draws even when they already contai
   ];
   const w = api.drawWindows(rows, 20);
   assert.equal(w.availableDraws, 3);
-  assert.deepEqual(w.latest.map(row => row.draw), [1, 2, 5]);
+  assert.equal(JSON.stringify(w.latest.map(row => row.draw)), JSON.stringify([1, 2, 5]));
   assert.equal(w.latest.some(row => row.drawStatus === "live" || row.drawStatus === "upcoming"), false);
 });
