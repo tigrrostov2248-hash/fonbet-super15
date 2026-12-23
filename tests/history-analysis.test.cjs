@@ -35,6 +35,7 @@ test("readRows keeps partial matches and strictly validates numeric odds", () =>
     draws: [{
       number: 7,
       date: "2026-10-14",
+      status: "partial",
       matches: [
         { order: 1, championship: "Лига", name: "A — B", home: "A", away: "B", result: "1", bookmaker: [40, 30, 30], pool: [42, 28, 30] },
         { order: 2, championship: "Лига", name: "C — D", home: "C", away: "D", result: null, bookmaker: [35, 32, 33], pool: [34, 33, 33] },
@@ -43,6 +44,7 @@ test("readRows keeps partial matches and strictly validates numeric odds", () =>
     }]
   });
   assert.equal(rows.length, 3);
+  assert.equal(rows[0].drawStatus, "partial");
   assert.equal(rows[1].result, null);
   assert.equal(rows[2].book, null);
   assert.equal(JSON.stringify(api.counts(rows)), JSON.stringify({ "1": 1, X: 1, "2": 0 }));
@@ -220,4 +222,19 @@ test("partial matches are excluded individually while their draw remains in the 
   assert.equal(w.latest.length, 2);
   assert.equal(w.latest.some(row => row.result === null), false);
   assert.equal(w.previousDraws, 0);
+});
+
+
+test("draw windows exclude live and upcoming draws even when they already contain partial results", () => {
+  const rows = [
+    { draw: 1, date: "2026-10-01", drawStatus: "completed", result: "1" },
+    { draw: 2, date: "2026-10-02", drawStatus: "partial", result: "X" },
+    { draw: 3, date: "2026-10-03", drawStatus: "live", result: "2" },
+    { draw: 4, date: "2026-10-04", drawStatus: "upcoming", result: "1" },
+    { draw: 5, date: "2026-10-05", result: "2" }
+  ];
+  const w = api.drawWindows(rows, 20);
+  assert.equal(w.availableDraws, 3);
+  assert.deepEqual(w.latest.map(row => row.draw), [1, 2, 5]);
+  assert.equal(w.latest.some(row => row.drawStatus === "live" || row.drawStatus === "upcoming"), false);
 });
