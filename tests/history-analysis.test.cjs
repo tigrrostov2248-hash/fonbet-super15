@@ -181,3 +181,13 @@ test("draw windows compare the latest 20 draws with the preceding 20 chronologic
   assert.equal(windows.previous[0].draw, 6);
   assert.equal(windows.previous[19].draw, 25);
 });
+
+test("Super15 browser import preserves ongoing live scores without marking results final", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const loaderStart = html.indexOf("async function loadSuper15Archive()");
+  const loaderEnd = html.indexOf("\\nasync function testSuper15Access()", loaderStart);
+  const loader = html.slice(loaderStart, loaderEnd);
+  assert.match(loader, /score:m\\.score\\|\\|m\\.liveScore\\|\\|null/);
+  assert.match(loader, /liveScore:m\\.liveScore\\|\\|null/);
+  assert.match(loader, /result:m\\.result\\|\\|null/);
+});
