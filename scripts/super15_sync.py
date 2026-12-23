@@ -278,7 +278,14 @@ def parse_live_draw_tables(html):
             current.append(row)
         if len(current) == 15 and [x["order"] for x in current] == list(range(1, 16)):
             markdown_candidates.append(current)
-        for parsed in markdown_candidates:\n            signature = tuple((row["name"], row["time"]) for row in parsed)\n            if signature in seen:\n                continue\n            seen.add(signature)\n            candidates.append(parsed)\n            if len(candidates) >= 2:\n                break
+        for parsed in markdown_candidates:
+            signature = tuple((row["name"], row["time"]) for row in parsed)
+            if signature in seen:
+                continue
+            seen.add(signature)
+            candidates.append(parsed)
+            if len(candidates) >= 2:
+                break
 
     if len(candidates) < 2:
         raise RuntimeError(
