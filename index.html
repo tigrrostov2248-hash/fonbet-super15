@@ -1329,7 +1329,7 @@ for(const draw of payload.draws){
 if(!draw||draw.id==null||!Array.isArray(draw.matches)||draw.matches.length!==15)throw new Error("Тираж №"+(draw?.number||"?")+" не содержит 15 матчей.");
 const matches=draw.matches.map((m,i)=>{
 if(!m||!m.name||!Array.isArray(m.bookmaker)||m.bookmaker.length!==3||!Array.isArray(m.pool)||m.pool.length!==3)throw new Error("Ошибка данных в матче "+(i+1)+" тиража №"+draw.number+".");
-return {name:m.name,b:m.bookmaker,p:[],pool:m.pool,result:m.result||null,score:m.score||null,championship:m.championship||"",startAt:m.time||""};
+return {name:m.name,b:m.bookmaker,p:[],pool:m.pool,result:m.result||null,score:m.score||m.liveScore||null,liveScore:m.liveScore||null,championship:m.championship||"",startAt:m.time||""};
 });
 incoming.push({id:"super15-"+draw.id,source:"Super15",number:String(draw.number),date:draw.date||null,status:draw.status||null,url:draw.url||"",matches});
 }
