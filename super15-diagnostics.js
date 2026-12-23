@@ -6,6 +6,7 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const fmt=(v,d=1)=>Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
 const pct=v=>Number.isFinite(Number(v))?fmt(Number(v),1)+"%":"—";
 const count=v=>new Intl.NumberFormat("ru-RU").format(Number(v)||0);
+const countOrDash=v=>v===null||v===undefined||v===""?"—":count(v);
 const SIGNS=["1","X","2"];
 function isCorrectedWalkForward(data){
  const policy=String(data?.leakagePolicy||"").toLowerCase();
@@ -67,7 +68,7 @@ function render(data,drawNo,posNo){
  const scope=data.scope||{}, corrected=isCorrectedWalkForward(data);
  const generated=data.generatedAt?new Date(data.generatedAt).toLocaleString("ru-RU"):"не указано";
  const warning=corrected?'<div class="s15d-ok"><strong>Walk-forward методика обновлена.</strong> В обучающую историю входят только полностью завершённые тиражи.</div>':'<div class="s15d-warning"><strong>Важное ограничение методики.</strong> Артефакт ещё не подтверждает исключение частичных тиражей из walk-forward обучения. Описательные разделы можно изучать, но backtest и признаки нельзя использовать для настройки прогнозов.</div>';
- const meta='<div class="s15d-stats">'+stat("Тиражей в архиве",count(scope.draws))+stat("Завершённых тиражей",count(scope.completedDraws??"—"))+stat("Частичных тиражей",count(scope.partialDraws??"—"))+stat("Строк признаков",count(scope.featureRows))+stat("Матчей с результатом",count(scope.evaluatedMatches))+stat("Сборка",generated)+'</div>';
+ const meta='<div class="s15d-stats">'+stat("Тиражей в архиве",count(scope.draws))+stat("Завершённых тиражей",countOrDash(scope.completedDraws))+stat("Частичных тиражей",countOrDash(scope.partialDraws))+stat("Строк признаков",count(scope.featureRows))+stat("Матчей с результатом",count(scope.evaluatedMatches))+stat("Сборка",generated)+'</div>';
  const all=data.drawCalibrationResearch?.allMatches||{};
  const drawSummary='<section class="s15d-panel"><h3>Общая картина ничьих</h3><div class="s15d-stats">'+stat("Матчей",count(all.matches))+stat("Фактическая доля X",pct(all.observedDrawPct))+stat("Средняя X букмекера",pct(all.meanBookmakerXPct))+stat("Разница",((all.differencePp>0?"+":"")+fmt(all.differencePp)+" п.п."))+'</div></section>';
  const pool=data.poolDescriptiveAnalysis?.allMatches||{};
