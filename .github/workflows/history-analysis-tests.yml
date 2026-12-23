@@ -4,7 +4,11 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "history-analysis.js"\n      - "source-health.js"\n      - "tests/source-health.test.cjs"\n      - "totobrief-data.json"\n      - "super15-data.json"
+      - "history-analysis.js"
+      - "source-health.js"
+      - "tests/source-health.test.cjs"
+      - "totobrief-data.json"
+      - "super15-data.json"
       - "scripts/super15_sync.py"
       - "tests/history-analysis.test.cjs"
       - "tests/test_super15_sync.py"
