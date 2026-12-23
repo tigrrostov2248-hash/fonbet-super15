@@ -41,5 +41,38 @@ class LiveDrawParserTests(unittest.TestCase):
         self.assertIsNone(draws[1]["matches"][0]["result"])
 
 
+    def test_markdown_relay_tables_are_parsed(self):
+        today = datetime.now().date()
+        tomorrow = today + timedelta(days=1)
+
+        def markdown_table(day, prefix, score="—"):
+            lines = [
+                "| № | Время | Турнир | Матч | Счёт | БК П1 | БК X | БК П2 | Pool П1 | Pool X | Pool П2 |",
+                "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+            ]
+            for order in range(1, 16):
+                result = score if order == 1 else "—"
+                lines.append(
+                    f"| {order} | {day} 19:00 | Футбол. Тестовая лига | "
+                    f"[{prefix} хозяева {order}](https://example.test/a) — "
+                    f"[{prefix} гости {order}](https://example.test/b) | "
+                    f"{result} | 40 | 30 | 30 | 42 | 28 | 30 |"
+                )
+            return "\\n".join(lines)
+
+        markdown = (
+            "Текущий тираж №74\\nБудущий тираж №75\\n\\n"
+            + markdown_table(today.strftime("%d.%m"), "Текущий", "1:0")
+            + "\\n\\n"
+            + markdown_table(tomorrow.strftime("%d.%m"), "Будущий")
+        )
+        draws = parse_live_draw_tables(markdown)
+        self.assertEqual([draw["number"] for draw in draws], [74, 75])
+        self.assertEqual([len(draw["matches"]) for draw in draws], [15, 15])
+        self.assertEqual(draws[0]["matches"][0]["home"], "Текущий хозяева 1")
+        self.assertEqual(draws[0]["matches"][0]["liveScore"], "1:0")
+        self.assertIsNone(draws[0]["matches"][0]["result"])
+
+
 if __name__ == "__main__":
     unittest.main()
