@@ -252,12 +252,12 @@ def parse_live_draw_tables(html):
             if "|" not in line:
                 continue
             cells = [clean_markdown(cell.strip()) for cell in line.strip().strip("|").split("|")]
-            if len(cells) < 11 or not re.fullmatch(r"\\d{1,2}", cells[0]):
+            if len(cells) < 11 or not re.fullmatch(r"\d{1,2}", cells[0]):
                 continue
             order = int(cells[0])
             if not 1 <= order <= 15:
                 continue
-            parts = re.split(r"\\s+[—–-]\\s+", cells[3], maxsplit=1)
+            parts = re.split(r"\s+[—–-]\s+", cells[3], maxsplit=1)
             if len(parts) != 2:
                 continue
             score, result = parse_score(cells[4])
