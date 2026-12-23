@@ -188,7 +188,9 @@ test("draw windows compare the latest 20 draws with the preceding 20 chronologic
 test("draw windows support 20/50/100/200 and compare only complete previous windows", () => {
   const rows = [];
   for (let draw = 1; draw <= 74; draw++) {
-    rows.push({ draw, date: "2026-10-" + String(draw).padStart(2, "0"), pos: 1, result: draw % 4 === 0 ? null : draw % 3 === 0 ? "X" : draw % 2 ? "1" : "2" });
+    const date = "2026-10-" + String(draw).padStart(2, "0");
+    rows.push({ draw, date, pos: 1, result: draw % 3 === 0 ? "X" : draw % 2 ? "1" : "2" });
+    rows.push({ draw, date, pos: 2, result: null });
   }
   rows.push({ draw: 75, date: "2026-12-23", pos: 1, result: null });
   for (const size of [20, 50, 100, 200]) {
