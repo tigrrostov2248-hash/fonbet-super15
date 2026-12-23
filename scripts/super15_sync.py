@@ -244,6 +244,42 @@ def parse_live_draw_tables(html):
         seen.add(signature)
         candidates.append(parsed)
 
+    # Text relays such as r.jina.ai may return Markdown instead of HTML tables.
+    # Parse the same 11-column structure without changing source attribution.
+    if len(candidates) < 2:
+        markdown_rows = []
+        for line in html.splitlines():
+            if "|" not in line:
+                continue
+            cells = [clean_markdown(cell.strip()) for cell in line.strip().strip("|").split("|")]
+            if len(cells) < 11 or not re.fullmatch(r"\\d{1,2}", cells[0]):
+                continue
+            order = int(cells[0])
+            if not 1 <= order <= 15:
+                continue
+            parts = re.split(r"\\s+[—–-]\\s+", cells[3], maxsplit=1)
+            if len(parts) != 2:
+                continue
+            score, result = parse_score(cells[4])
+            markdown_rows.append({
+                "order": order, "time": cells[1], "championship": cells[2],
+                "name": cells[3], "home": parts[0].strip(), "away": parts[1].strip(),
+                "score": score, "liveScore": score, "result": None,
+                "bookmaker": [number(v) for v in cells[5:8]],
+                "pool": [number(v) for v in cells[8:11]],
+            })
+        markdown_candidates = []
+        current = []
+        for row in markdown_rows:
+            if row["order"] == 1 and current:
+                if len(current) == 15 and [x["order"] for x in current] == list(range(1, 16)):
+                    markdown_candidates.append(current)
+                current = []
+            current.append(row)
+        if len(current) == 15 and [x["order"] for x in current] == list(range(1, 16)):
+            markdown_candidates.append(current)
+        candidates.extend(markdown_candidates[:max(0, 2 - len(candidates))])
+
     if len(candidates) < 2:
         raise RuntimeError(
             "На главной странице Super15 не удалось найти две полные таблицы "
