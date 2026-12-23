@@ -58,12 +58,12 @@ class LiveDrawParserTests(unittest.TestCase):
                     f"[{prefix} гости {order}](https://example.test/b) | "
                     f"{result} | 40 | 30 | 30 | 42 | 28 | 30 |"
                 )
-            return "\\n".join(lines)
+            return "\n".join(lines)
 
         markdown = (
-            "Текущий тираж №74\\nБудущий тираж №75\\n\\n"
+            "Текущий тираж №74\nБудущий тираж №75\n\n"
             + markdown_table(today.strftime("%d.%m"), "Текущий", "1:0")
-            + "\\n\\n"
+            + "\n\n"
             + markdown_table(tomorrow.strftime("%d.%m"), "Будущий")
         )
         draws = parse_live_draw_tables(markdown)
