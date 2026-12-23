@@ -240,3 +240,20 @@ test("draw windows exclude live and upcoming draws even when they already contai
   assert.equal(JSON.stringify(w.latest.map(row => row.draw)), JSON.stringify([1, 2, 5]));
   assert.equal(w.latest.some(row => row.drawStatus === "live" || row.drawStatus === "upcoming"), false);
 });
+
+
+test("current Super15 archive windows exclude upcoming draw 75 and retain only known outcomes", () => {
+  const archive = JSON.parse(fs.readFileSync("super15-data.json", "utf8"));
+  const rows = api.readRows(archive);
+  const recent = api.drawWindows(rows, 20);
+  const long = api.drawWindows(rows, 100);
+  assert.equal(recent.availableDraws, 74);
+  assert.equal(recent.latestDraws, 20);
+  assert.equal(recent.previousDraws, 20);
+  assert.equal(recent.latest[recent.latest.length - 1].draw, 74);
+  assert.equal(recent.latest.every(row => row.result), true);
+  assert.equal(recent.latest.some(row => row.draw === 75), false);
+  assert.equal(long.latestDraws, 74);
+  assert.equal(long.previousDraws, 0);
+  assert.equal(long.previousLabel, "недостаточно данных");
+});
