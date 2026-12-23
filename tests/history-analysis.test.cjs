@@ -185,9 +185,9 @@ test("draw windows compare the latest 20 draws with the preceding 20 chronologic
 test("Super15 browser import preserves ongoing live scores without marking results final", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const loaderStart = html.indexOf("async function loadSuper15Archive()");
-  const loaderEnd = html.indexOf("\\nasync function testSuper15Access()", loaderStart);
+  const loaderEnd = html.indexOf("async function testSuper15Access()", loaderStart);
   const loader = html.slice(loaderStart, loaderEnd);
-  assert.match(loader, /score:m\\.score\\|\\|m\\.liveScore\\|\\|null/);
-  assert.match(loader, /liveScore:m\\.liveScore\\|\\|null/);
-  assert.match(loader, /result:m\\.result\\|\\|null/);
+  assert.ok(loader.includes("score:m.score||m.liveScore||null"));
+  assert.ok(loader.includes("liveScore:m.liveScore||null"));
+  assert.ok(loader.includes("result:m.result||null"));
 });
