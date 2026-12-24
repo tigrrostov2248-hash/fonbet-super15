@@ -1,0 +1,32 @@
+global.window = {};
+require("../strategy-5-10.js");
+const assert = require("node:assert/strict");
+const api = window.TotoStrategy510;
+assert.deepEqual(api.parseColumn("1X21X2121X21212"), ["1","X","2","1","X","2","1","2","1","X","2","1","2","1","2"]);
+assert.equal(api.parseColumn("1X21"), null);
+assert.equal(api.parseColumn("1X21X2121X2121Z"), null);
+assert.equal(api.validProbVector([40,30,30]), true);
+assert.equal(api.validProbVector([40,30,10]), false);
+assert.equal(api.validProbVector([101,0,0]), false);
+assert.equal(api.parseColumn("1 X 2 1 X 2 1 2 1 X 2 1 2 1 2").length, 15);
+const a = [..."1X21X2121X21212"];
+const b = a.slice(); b[4] = b[4] === "1" ? "X" : "1";
+const c = [..."2X21X2121X21212"];
+const out = api.pairCompress([a,b,c]);
+assert.equal(out.groups.length, 1);
+assert.equal(out.groups[0].match, 5);
+assert.deepEqual(out.groups[0].covered, [1,2]);
+assert.equal(out.singles.length, 1);
+assert.equal(out.covered, 3);
+
+const records=[{forecast:{singles:[{index:1,sign:"1"}],doubles:[{index:2,signs:["X","2"]}]},result:["1","1",..."XXXXXXXXXXXXX"],columns:[["1","X",..."XXXXXXXXXXXXX"]]}];
+const learning=api.analyzeLearning(records);
+assert.equal(learning.draws,1);
+assert.equal(learning.singleTotal,1);
+assert.equal(learning.singleHits,1);
+assert.equal(learning.doubleTotal,1);
+assert.equal(learning.doubleHits,0);
+assert.equal(learning.columns,1);
+assert.equal(learning.topErrorMatches[0].match,2);
+
+console.log("Strategy 5+10 tests passed");
