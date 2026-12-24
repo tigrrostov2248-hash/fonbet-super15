@@ -436,6 +436,7 @@ return {
 name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-]\s*/g," — "),
 b:quoteSet(["bk_win_1","bk_draw","bk_win_2"],"Bookmaker"),
 p:[],
+odds:(()=>{const keys=["norm_win_1","norm_draw","norm_win_2"];const raw=keys.map(k=>q[k]);return raw.every(v=>v===null||v===undefined)?[]:raw.every(v=>Number.isFinite(Number(v))&&Number(v)>1)?raw.map(Number):[];})(),
 pool:quoteSet(["pool_win_1","pool_draw","pool_win_2"],"Pool"),
 eventId:event.id??null,
 championship:event.championship||"",
