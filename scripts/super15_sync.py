@@ -326,8 +326,18 @@ def parse_live_draw_tables(html):
 
 
 def current_draws(session):
-    body, _ = get_page(session, BASE)
-    return parse_live_draw_tables(body)
+    # The origin homepage can return a partial HTML shell with table markup
+    # but without the current/upcoming draw labels. If parsing that response
+    # fails, retry through the text/proxy relays before falling back to the
+    # previously validated live snapshot.
+    errors = []
+    for proxies_only in (False, True):
+        try:
+            body, _ = get_page(session, BASE, proxies_only=proxies_only)
+            return parse_live_draw_tables(body)
+        except Exception as exc:
+            errors.append(("proxy" if proxies_only else "direct") + ": " + str(exc))
+    raise RuntimeError("Не удалось разобрать текущий и будущий тираж Super15: " + " | ".join(errors))
 
 def main():
     session = requests.Session()

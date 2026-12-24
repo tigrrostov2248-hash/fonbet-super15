@@ -1,7 +1,9 @@
 import unittest
 from datetime import datetime, timedelta
 
-from scripts.super15_sync import parse_live_draw_tables
+from unittest.mock import patch
+
+from scripts.super15_sync import current_draws, parse_live_draw_tables
 
 
 def make_table(day, prefix, first_score="—"):
@@ -72,6 +74,46 @@ class LiveDrawParserTests(unittest.TestCase):
         self.assertEqual(draws[0]["matches"][0]["home"], "Текущий хозяева 1")
         self.assertEqual(draws[0]["matches"][0]["liveScore"], "1:0")
         self.assertIsNone(draws[0]["matches"][0]["result"])
+
+    def test_current_draws_retries_proxy_when_direct_html_is_incomplete(self):
+        today = datetime.now().date()
+        tomorrow = today + timedelta(days=1)
+
+        def markdown_table(day, prefix):
+            lines = [
+                "| № | Время | Турнир | Матч | Счёт | БК П1 | БК X | БК П2 | Pool П1 | Pool X | Pool П2 |",
+                "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+            ]
+            for order in range(1, 16):
+                lines.append(
+                    f"| {order} | {day} 19:00 | Футбол. Тестовая лига | "
+                    f"{prefix} хозяева {order} — {prefix} гости {order} | — | "
+                    "40 | 30 | 30 | 42 | 28 | 30 |"
+                )
+            return "\n".join(lines)
+
+        markdown = (
+            "Текущий тираж №76\nБудущий тираж №77\n\n"
+            + markdown_table(today.strftime("%d.%m"), "Текущий")
+            + "\n\n"
+            + markdown_table(tomorrow.strftime("%d.%m"), "Будущий")
+        )
+        # Simulate the origin returning an incomplete shell; the proxy relay
+        # returns the full Markdown tables that the existing parser supports.
+        with patch(
+            "scripts.super15_sync.get_page",
+            side_effect=[
+                ("<html><body><table><tr><td>placeholder</td></tr></table></body></html>", False),
+                (markdown, True),
+            ],
+        ) as mocked:
+            draws = current_draws(object())
+
+        self.assertEqual([draw["number"] for draw in draws], [76, 77])
+        self.assertEqual([len(draw["matches"]) for draw in draws], [15, 15])
+        self.assertEqual(mocked.call_count, 2)
+        self.assertFalse(mocked.call_args_list[0].kwargs["proxies_only"])
+        self.assertTrue(mocked.call_args_list[1].kwargs["proxies_only"])
 
 
 if __name__ == "__main__":

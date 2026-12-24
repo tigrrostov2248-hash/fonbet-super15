@@ -1,0 +1,22 @@
+name: Source health tests
+
+on:
+  pull_request:
+    paths:
+      - "source-health.js"
+      - "tests/source-health.test.cjs"
+      - "totobrief-data.json"
+      - "super15-data.json"
+      - ".github/workflows/source-health-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  source-health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate source archives and cross-source matching
+        run: node --test tests/source-health.test.cjs
