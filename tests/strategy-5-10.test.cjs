@@ -18,4 +18,15 @@ assert.equal(out.groups[0].match, 5);
 assert.deepEqual(out.groups[0].covered, [1,2]);
 assert.equal(out.singles.length, 1);
 assert.equal(out.covered, 3);
+
+const records=[{forecast:{singles:[{index:1,sign:"1"}],doubles:[{index:2,signs:["X","2"]}]},result:["1","1",..."XXXXXXXXXXXXX"],columns:[["1","X",..."XXXXXXXXXXXXX"]]}];
+const learning=api.analyzeLearning(records);
+assert.equal(learning.draws,1);
+assert.equal(learning.singleTotal,1);
+assert.equal(learning.singleHits,1);
+assert.equal(learning.doubleTotal,1);
+assert.equal(learning.doubleHits,0);
+assert.equal(learning.columns,1);
+assert.equal(learning.topErrorMatches[0].match,2);
+
 console.log("Strategy 5+10 tests passed");
