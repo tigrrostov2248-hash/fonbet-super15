@@ -12,6 +12,9 @@ on:
       - "tests/history-analysis.test.cjs"
       - "tests/super15-diagnostics.test.cjs"
       - "super15-data.json"
+      - "strategy-5-10.js"
+      - "strategy-5-10.css"
+      - "tests/strategy-5-10.test.cjs"
       - ".github/workflows/ux-smoke-tests.yml"
   pull_request:
     branches: [main]
@@ -20,6 +23,9 @@ on:
       - "super15-diagnostics.js"
       - "super15-diagnostics.css"
       - "tests/super15-diagnostics.test.cjs"
+      - "strategy-5-10.js"
+      - "strategy-5-10.css"
+      - "tests/strategy-5-10.test.cjs"
       - ".github/workflows/ux-smoke-tests.yml"
   workflow_dispatch:
 
@@ -50,8 +56,12 @@ jobs:
         run: node --check history-analysis.js
       - name: Check Super15 diagnostics module syntax
         run: node --check super15-diagnostics.js
+      - name: Check Strategy 5+10 module syntax
+        run: node --check strategy-5-10.js
       - name: Run history analysis regression tests
         run: node --test tests/history-analysis.test.cjs tests/super15-diagnostics.test.cjs
+      - name: Run Strategy 5+10 tests
+        run: node tests/strategy-5-10.test.cjs
       - name: Check responsive table and filter styles
         run: |
           node <<'NODE'
