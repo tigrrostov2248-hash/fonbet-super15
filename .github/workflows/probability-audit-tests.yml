@@ -1,0 +1,22 @@
+name: Probability audit tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/probability_audit.py"
+      - "tests/test_probability_audit.py"
+      - ".github/workflows/probability-audit-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  probability-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run probability audit tests
+        run: python -m unittest discover -s tests -p "test_probability_audit.py" -v
+      - name: Build probability audit from current archives
+        run: python scripts/probability_audit.py
