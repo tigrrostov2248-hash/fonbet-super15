@@ -3,7 +3,7 @@
 "use strict";
 function normalizeName(value){
  return String(value||"").toLowerCase().replace(/[ё]/g,"е")
-  .replace(/^(?:фк|футбольный клуб|fc|cf|sc|club)\\s+/i,"")
+  .replace(/^(?:фк|футбольный клуб|fc|cf|sc|club)\s+/i,"")
   .replace(/[^a-zа-я0-9]/g,"");
 }
 function similarity(left,right){
@@ -81,7 +81,7 @@ function crossAudit(toto,super15){
   let matched=0,review=[];
   for(let i=0;i<15;i++){
    const left=a[i],right=b[i];
-   const parts=x=>String(x||"").split(/\\s+[—–-]\\s+/);
+   const parts=x=>String(x||"").split(/\s+[—–-]\s+/);
    const lp=parts(left?.name),rp=parts(right?.name);
    const score=lp.length===2&&rp.length===2
     ?(similarity(lp[0],rp[0])+similarity(lp[1],rp[1]))/2
@@ -117,7 +117,7 @@ async function load(){
    if(a.invalidBookmaker||a.invalidPool||a.invalidPinnacle)lines.push("ВНИМАНИЕ: найдены некорректные наборы вероятностей.");
    if(a.issues.length)lines.push("Ошибки структуры: "+a.issues.length+"; "+a.issues.slice(0,3).join("; "));
    if(a.pinnacle===0)lines.push("Pinnacle отсутствует; не заменяется Bookmaker или Pool.");
-   return lines.join("\\n");
+   return lines.join("\n");
   }catch(e){return name+": ошибка чтения архива — "+e.message;}
  }));
  const cross=payloads.TotoBrief&&payloads.Super15?crossAudit(payloads.TotoBrief,payloads.Super15):[];
@@ -126,7 +126,7 @@ async function load(){
    ?"№"+x.number+": нет соответствующего тиража по дате (ближайшая запись TotoBrief отличается на "+(x.dateDifferenceHours??"неизвестно")+" ч.)"
    :"№"+x.number+": "+x.matched+"/15 совпадений названий (Super15 ID "+x.superId+" / TotoBrief ID "+x.totoId+")"+
     (x.review.length?"; проверить позиции: "+x.review.map(y=>y.position).join(", "):""))];
- root.textContent=results.join("\\n\\n")+"\\n\\n"+crossLines.join("\\n");
+ root.textContent=results.join("\n\n")+"\n\n"+crossLines.join("\n");
 }
 window.TotoSourceHealth={audit,crossAudit,load};
 if(typeof document!=="undefined"){
