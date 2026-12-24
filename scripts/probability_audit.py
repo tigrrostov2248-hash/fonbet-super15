@@ -103,7 +103,7 @@ def audit_archives(archives):
     provenance_counts = Counter()
     source_comparison = {"bookmaker_vs_pool": {"comparableRows": 0, "warning": "Pool timestamps are not verified; this comparison is descriptive only."},
                          "pinnacle": {"availableRows": 0, "status": "not_present_in_archives"}}
-    quality = {}
+    comparison_rows = []
 
     for source_name, archive in archives.items():
         draws = archive.get("draws", []) if isinstance(archive, dict) else []
@@ -139,12 +139,40 @@ def audit_archives(archives):
                 for market in ("bookmaker", "pool", "pinnacle"):
                     classification = prov.get(market, {}).get("classification", "unverified")
                     provenance_counts[f"{source_name}.{market}.{classification}"] += 1
-                if normalize_1x2(match.get("bookmaker")) and normalize_1x2(match.get("pool")):
+                book_p = normalize_1x2(match.get("bookmaker"))
+                pool_p = normalize_1x2(match.get("pool"))
+                if book_p and pool_p:
                     source_comparison["bookmaker_vs_pool"]["comparableRows"] += 1
+                    if result in SIGNS:
+                        comparison_rows.append((book_p, pool_p, SIGNS.index(result)))
 
         for market in ("bookmaker", "pool"):
             stats[market]["sumBuckets"] = dict(stats[market]["sumBuckets"])
         source_stats[source_name] = stats
+
+    if comparison_rows:
+        n = len(comparison_rows)
+        metrics = {}
+        for market_index, market_name in enumerate(("bookmaker", "pool")):
+            brier = logloss = top1 = 0.0
+            for book_p, pool_p, actual in comparison_rows:
+                probs = book_p if market_index == 0 else pool_p
+                brier += sum((probs[i] - (1.0 if i == actual else 0.0)) ** 2 for i in range(3))
+                logloss -= math.log(max(1e-15, probs[actual]))
+                top1 += int(max(range(3), key=lambda i: probs[i]) == actual)
+            metrics[market_name] = {
+                "n": n,
+                "brier": round(brier / n, 6),
+                "logLoss": round(logloss / n, 6),
+                "top1AccuracyPct": round(100 * top1 / n, 2),
+            }
+        source_comparison["bookmaker_vs_pool"].update({
+            "scoredComparableRows": n,
+            "metrics": metrics,
+            "interpretation": "Matched-row historical comparison only; not evidence of pre-match predictive value because Pool capture time is unverified."
+        })
+    else:
+        source_comparison["bookmaker_vs_pool"]["scoredComparableRows"] = 0
 
     # All completed outcomes are descriptive labels; never feed these frequencies
     # into a prediction without a chronological train/test boundary.
