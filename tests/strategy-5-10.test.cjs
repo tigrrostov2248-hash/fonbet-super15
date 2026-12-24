@@ -1,0 +1,18 @@
+global.window = {};
+require("../strategy-5-10.js");
+const assert = require("node:assert/strict");
+const api = window.TotoStrategy510;
+assert.deepEqual(api.parseColumn("1X21X2121X21212"), ["1","X","2","1","X","2","1","2","1","X","2","1","2","1","2"]);
+assert.equal(api.parseColumn("1X21"), null);
+assert.equal(api.parseColumn("1X21X2121X2121Z"), null);
+assert.equal(api.parseColumn("1 X 2 1 X 2 1 2 1 X 2 1 2 1 2").length, 15);
+const a = [..."1X21X2121X21212"];
+const b = a.slice(); b[4] = b[4] === "1" ? "X" : "1";
+const c = [..."2X21X2121X21212"];
+const out = api.pairCompress([a,b,c]);
+assert.equal(out.groups.length, 1);
+assert.equal(out.groups[0].match, 5);
+assert.deepEqual(out.groups[0].covered, [1,2]);
+assert.equal(out.singles.length, 1);
+assert.equal(out.covered, 3);
+console.log("Strategy 5+10 tests passed");
