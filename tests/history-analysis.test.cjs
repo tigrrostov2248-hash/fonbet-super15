@@ -201,5 +201,5 @@ test("history windows exclude partial and live draws while accepting fully resol
  ]};
  const rows=api.readRows(archive), windows=api.drawWindows(rows,20);
  assert.equal(windows.availableDraws,1);
- assert.deepEqual(windows.latest.map(x=>x.draw),Array(15).fill(1));
+ assert.equal(Array.from(windows.latest,x=>x.draw).join(","),Array(15).fill(1).join(","));
 });
