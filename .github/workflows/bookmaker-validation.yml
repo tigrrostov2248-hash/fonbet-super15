@@ -1,0 +1,34 @@
+name: Super15 bookmaker validation
+
+on:
+  push:
+    branches: ["review/bookmaker-validation-73"]
+    paths:
+      - "scripts/reproduce_bookmaker_validation.py"
+      - "super15-analytics.json"
+      - ".github/workflows/bookmaker-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/reproduce_bookmaker_validation.py"
+      - "super15-analytics.json"
+      - ".github/workflows/bookmaker-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile scripts/reproduce_bookmaker_validation.py
+      - name: Reproduce metrics and bootstrap intervals
+        run: python scripts/reproduce_bookmaker_validation.py
