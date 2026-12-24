@@ -1,0 +1,18 @@
+name: Strategy 5+10 tests
+on:
+  pull_request:
+    paths:
+      - "strategy-5-10.js"
+      - "tests/strategy-5-10.test.cjs"
+      - ".github/workflows/strategy-5-10-tests.yml"
+  workflow_dispatch:
+jobs:
+  strategy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Strategy 5+10 tests
+        run: node tests/strategy-5-10.test.cjs
