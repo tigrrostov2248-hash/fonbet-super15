@@ -325,6 +325,15 @@ def parse_live_draw_tables(html):
     return result
 
 
+
+def summarize_archive_status(draws):
+    """Count statuses from the final merged archive, not transient candidates."""
+    completed = sum(1 for draw in draws if draw.get("status") == "completed")
+    partial = sum(1 for draw in draws if draw.get("status") == "partial")
+    live_draws = [draw for draw in draws if draw.get("status") in ("ongoing", "upcoming")]
+    return {"completed": completed, "partial": partial, "live_draws": live_draws}
+
+
 def current_draws(session):
     # The origin homepage can return a partial HTML shell with table markup
     # but without the current/upcoming draw labels. If parsing that response
@@ -440,6 +449,7 @@ def main():
         raise RuntimeError("Объединённый архив содержит тираж не из 15 матчей. Предыдущий файл сохранён.")
 
     retained = max(0, len(merged) - len(parsed) - len(live))
+    status_summary = summarize_archive_status(merged)
     payload = {
         "source": "Super15",
         "sourceUrl": ARCHIVE,
@@ -447,9 +457,10 @@ def main():
         "archiveCount": len(merged),
         "parsedCount": len(merged),
         "discoveredCount": len(draws),
-        "completedArchiveCount": len(draws),
-        "liveDrawCount": len(live),
-        "liveDrawNumbers": [d["number"] for d in live],
+        "completedArchiveCount": status_summary["completed"],
+        "partialArchiveCount": status_summary["partial"],
+        "liveDrawCount": len(status_summary["live_draws"]),
+        "liveDrawNumbers": [int(d.get("number", d.get("id"))) for d in status_summary["live_draws"]],
         "liveSyncWarning": locals().get("live_sync_warning"),
         "refreshedCount": len(parsed),
         "retainedPreviousCount": retained,
