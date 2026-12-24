@@ -495,7 +495,7 @@ function copyTotoProbe(){
 const raw=localStorage.getItem("totolab_api_probe");
 if(!raw){alert("Сначала нажми «Проверить TotoBrief».");return;}
 const report=JSON.parse(raw);
-const text=JSON.stringify({source:report.source,latestDraw:report.latestDraw,drawKeys:report.drawKeys,eventCount:report.eventCount,firstEvent:report.firstEvent,firstEventKeys:report.firstEventKeys,sample:report.sample},null,2);
+const text=JSON.stringify({source:report.source,latestDraw:report.latestDraw,drawKeys:report.drawKeys,eventCount:report.eventCount,firstEvent:report.firstEvent,firstEventKeys:report.firstEventKeys,quoteKeys:report.quoteKeys,quoteSamples:report.quoteSamples,sample:report.sample},null,2);
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(text).then(()=>alert("Структура API скопирована. Вставь её сюда в чат." )).catch(()=>prompt("Скопируй структуру API:",text));
 }else prompt("Скопируй структуру API:",text);
@@ -521,10 +521,12 @@ if(!latest.id)throw new Error("Нет ID последнего тиража. По
 const dr=await fetch(base+"/community/drawing-info/"+encodeURIComponent(latest.id),{headers:{Accept:"application/json"}});
 if(!dr.ok)throw new Error("Подробности тиража: HTTP "+dr.status);
 const detail=await dr.json(),draw=detail.data||detail,events=Array.isArray(draw.events)?draw.events:[];
-const report={checkedAt:new Date().toISOString(),source,latestDraw:{id:draw.id??latest.id,number:draw.number??latest.number,name:draw.name??latest.name},drawKeys:Object.keys(draw),eventCount:events.length,firstEvent:events[0]||null,firstEventKeys:events[0]?Object.keys(events[0]):[],sample:events.slice(0,2)};
+const quoteKeys=[...new Set(events.flatMap(event=>Object.keys(event.quotes||{})))].sort();
+const quoteSamples=events.map((event,i)=>({order:event.order??i+1,name:event.name||event.name_en||("Матч "+(i+1)),quotes:event.quotes||{}}));
+const report={checkedAt:new Date().toISOString(),source,latestDraw:{id:draw.id??latest.id,number:draw.number??latest.number,name:draw.name??latest.name},drawKeys:Object.keys(draw),eventCount:events.length,firstEvent:events[0]||null,firstEventKeys:events[0]?Object.keys(events[0]):[],quoteKeys,quoteSamples,sample:events.slice(0,2)};
 localStorage.setItem("totolab_api_probe",JSON.stringify(report));
 box.style.color="#8de0b8";
-box.textContent="API доступен. Источник: "+source+"\nПоследний тираж: №"+(report.latestDraw.number??"не указан")+"\nID: "+report.latestDraw.id+"\nСобытий: "+events.length+"\nПоля события: "+(report.firstEventKeys.join(", ")||"не обнаружены")+"\n\nДиагностика сохранена. Рабочая форма и история не изменялись.";
+box.textContent="API доступен. Источник: "+source+"\nПоследний тираж: №"+(report.latestDraw.number??"не указан")+"\nID: "+report.latestDraw.id+"\nСобытий: "+events.length+"\nПоля события: "+(report.firstEventKeys.join(", ")||"не обнаружены")+"\nПоля котировок во всех матчах: "+(report.quoteKeys.join(", ")||"не обнаружены")+"\n\nДиагностика всех 15 матчей сохранена. Рабочая форма и история не изменялись.";
 }catch(error){
 box.style.color="#ffb4a9";
 const msg=String(error&&error.message||error);
