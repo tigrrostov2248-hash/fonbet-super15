@@ -216,7 +216,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <section id="settings" class="hidden">
 <div class="panel">
 <h3>Настройки</h3>
-<p>Bookmaker + Pinnacle: 50/50, если доступны оба источника. При отсутствии одного используется второй.</p>
+<p>Основная модель: Bookmaker + Pinnacle 50/50, если оба доступны. Обычный прогноз на 15 матчей усредняет все доступные валидные источники отдельно после нормализации.</p>
 <p>Бюджет: 1000 ₽.</p>
 <p>Цена колонки: 50 ₽.</p>
 <p>Хранение: локально в браузере.</p>
@@ -645,6 +645,7 @@ return;
 }
 parsed.sort((a,b)=>a.number-b.number);
 matches=parsed.map(x=>x.match);
+localStorage.removeItem("totolab_forecast15");
 persist();
 renderMatches();
 status.style.color="#8de0b8";
