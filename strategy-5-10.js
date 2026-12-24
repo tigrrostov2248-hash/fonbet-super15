@@ -4,6 +4,7 @@ const KEY="totolab_strategy510_v1",SIGNS=["1","X","2"],$=(id,root=document)=>roo
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
 const write=s=>localStorage.setItem(KEY,JSON.stringify(s));
+function validProbVector(a){return Array.isArray(a)&&a.length===3&&a.every(v=>Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=100)&&a.reduce((n,v)=>n+Number(v),0)>=90&&a.reduce((n,v)=>n+Number(v),0)<=110;}
 function parseColumn(raw){const s=String(raw||"").trim().toUpperCase();if(!s)return null;const a=/[;,\s|]/.test(s)?s.split(/[;,\s|]+/).filter(Boolean):[...s];return a.length===15&&!a.some(x=>!SIGNS.includes(x))?a:null;}
 function pairCompress(columns){const used=new Set(),groups=[],singles=[];for(let i=0;i<columns.length;i++){if(used.has(i))continue;let found=-1,match=-1;for(let j=i+1;j<columns.length;j++){if(used.has(j))continue;let diff=[];for(let k=0;k<15;k++)if(columns[i][k]!==columns[j][k])diff.push(k);if(diff.length===1){found=j;match=diff[0];break;}}if(found>=0){used.add(i);used.add(found);groups.push({a:columns[i].slice(),b:columns[found].slice(),match:match+1,covered:[i+1,found+1]});}else{used.add(i);singles.push({column:columns[i],number:i+1});}}return {groups,singles,covered:groups.length*2+singles.length};}
 function mount(rootId,getMatches,getModel){const root=$(rootId);if(!root)return;let state=read();
@@ -26,7 +27,7 @@ h+='<p class="s510-muted">Объединение эквивалентно дву
 root.addEventListener("click",e=>{const btn=e.target.closest("[data-action]");if(!btn)return;const action=btn.dataset.action;
 if(action==="generate"){
 const ms=getMatches()||[];if(ms.length!==15){picks.textContent="Не удалось получить 15 матчей из текущего тиража.";return;}
-const candidates=[];ms.forEach((m,i)=>{const x=getModel(m);if(!x||!x.b||!x.p||!x.market)return;const book=x.b.map(v=>v*100),estimate=x.market.map(v=>v*100);let best=null;for(let j=0;j<3;j++){const edge=estimate[j]-book[j];if(!best||edge>best.edge)best={j,edge};}if(best&&best.edge>0.01)candidates.push({index:i+1,name:m.name||("Матч "+(i+1)),sign:SIGNS[best.j],estimate:estimate[best.j],book:book[best.j],edge:best.edge});});
+const candidates=[];ms.forEach((m,i)=>{if(!validProbVector(m.b)||!validProbVector(m.p))return;const x=getModel(m);if(!x||!x.b||!x.p||!x.market)return;const book=x.b.map(v=>v*100),estimate=x.market.map(v=>v*100);let best=null;for(let j=0;j<3;j++){const edge=estimate[j]-book[j];if(!best||edge>best.edge)best={j,edge};}if(best&&best.edge>0.01)candidates.push({index:i+1,name:m.name||("Матч "+(i+1)),sign:SIGNS[best.j],estimate:estimate[best.j],book:book[best.j],edge:best.edge});});
 candidates.sort((a,b)=>b.edge-a.edge);if(candidates.length<5){picks.innerHTML='<p class="s510-warn">Найдено только '+candidates.length+' матчей с положительным отклонением средней оценки Bookmaker + Pinnacle от Bookmaker. Для пяти обоснованных ординаров этого недостаточно. Проверь данные источников; программа не будет искусственно назначать преимущество.</p>';return;}
 const singles=candidates.slice(0,5),singleSet=new Set(singles.map(x=>x.index)),doubles=[];
 ms.forEach((m,i)=>{if(singleSet.has(i+1))return;const x=getModel(m);if(!x?.market)return;const order=x.market.map((v,j)=>({j,p:v*100})).sort((a,b)=>b.p-a.p);doubles.push({index:i+1,name:m.name||("Матч "+(i+1)),signs:order.slice(0,2).map(v=>SIGNS[v.j]),cover:order[0].p+order[1].p});});
@@ -44,5 +45,5 @@ state.result=r;state.resultReport=html;write(state);resultsView.innerHTML=html;
 }
 });
 }
-window.TotoStrategy510={mount,parseColumn,pairCompress};
+window.TotoStrategy510={mount,parseColumn,pairCompress,validProbVector};
 })();
