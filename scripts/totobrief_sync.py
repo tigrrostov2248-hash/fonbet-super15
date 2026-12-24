@@ -24,6 +24,7 @@ HEADERS = {"Accept": "application/json", "User-Agent": "TotoLab-Archive-Sync/1.0
 QUOTE_KEYS = {
     "bookmaker": ("bk_win_1", "bk_draw", "bk_win_2"),
     "pool": ("pool_win_1", "pool_draw", "pool_win_2"),
+    "odds": ("norm_win_1", "norm_draw", "norm_win_2"),
 }
 
 
@@ -76,6 +77,19 @@ def as_percentages(quotes: dict, keys: tuple[str, str, str], context: str) -> li
     return values
 
 
+def as_decimal_odds(quotes: dict, keys: tuple[str, str, str], context: str) -> list[float]:
+    """Preserve decimal Fonbet odds separately; these are not probabilities."""
+    raw = [quotes.get(key) for key in keys]
+    if all(value is None for value in raw):
+        return []
+    if any(value is None for value in raw):
+        raise ValueError(f"{context}: incomplete decimal odds set")
+    values = [float(value) for value in raw]
+    if any(not (value > 1.0 and value < 1000.0) for value in values):
+        raise ValueError(f"{context}: invalid decimal odds")
+    return [round(value, 3) for value in values]
+
+
 def normalize_draw(row: dict, detail: dict) -> dict:
     events = detail.get("events")
     if not isinstance(events, list) or len(events) != 15:
@@ -93,6 +107,7 @@ def normalize_draw(row: dict, detail: dict) -> dict:
         quotes = event.get("quotes") or {}
         bookmaker = as_percentages(quotes, QUOTE_KEYS["bookmaker"], context)
         pool = as_percentages(quotes, QUOTE_KEYS["pool"], context)
+        odds = as_decimal_odds(quotes, QUOTE_KEYS["odds"], context)
         raw_result = event.get("result")
         result = str(raw_result).strip().upper() if raw_result is not None else None
         if result not in ("1", "X", "2"):
@@ -111,6 +126,7 @@ def normalize_draw(row: dict, detail: dict) -> dict:
             "result": result,
             "bookmaker": bookmaker,
             "pool": pool,
+            "odds": odds,
             "eventId": event.get("id"),
             "startAt": event.get("start_at") or "",
         })
