@@ -10,9 +10,12 @@ const countOrDash=v=>v===null||v===undefined||v===""?"—":count(v);
 const SIGNS=["1","X","2"];
 function isCorrectedWalkForward(data){
  const policy=String(data?.leakagePolicy||"").toLowerCase();
- return policy.includes("fully resolved 15-match draws update predictive history")&&Number.isFinite(Number(data?.scope?.completedDraws));
+ return policy.includes("only earlier fully resolved 15-match draws update historical features")&&Number.isFinite(Number(data?.scope?.completedDraws));
 }
-function metricsAvailable(data){return isCorrectedWalkForward(data)&&!!data?.backtest?.metrics;}
+function metricsAvailable(data){
+ if(!isCorrectedWalkForward(data)||!data?.backtest?.metrics)return false;
+ return Object.values(data.backtest.metrics).some(metric=>Number(metric?.n)>0);
+}
 function table(headers,rows){
  const body=rows||'<tr><td colspan="'+headers.length+'" class="s15d-empty">Нет данных</td></tr>';
  const labeled=body.replace(/<tr>([\s\S]*?)<\/tr>/g,(row,inner)=>{let i=0;const cells=inner.replace(/<td([^>]*)>/g,(_,attrs)=>'<td data-label="'+esc(headers[i++]||"")+'"'+attrs+'>');return "<tr>"+cells+"</tr>";});
@@ -57,9 +60,13 @@ function renderProbabilityAudit(audit){
  return '<section class="s15d-panel"><h3>Математика вероятностей 1 / X / 2</h3><p>Проверка источников и качества котировок. Валидные тройки нормализуются пропорционально до 100%; исходные значения архива не переписываются.</p>'+table(["Архив","Матчей","БК валид./нет/ошибка","Pool валид./нет/ошибка","Pinnacle валид./нет/ошибка"],sourceRows)+'<h4>Частота фактических исходов</h4>'+table(["Архив","Матчей с исходом","1","X","2"],frequencyRows)+'<h4>Сравнение Bookmaker и Pool на совпадающих строках</h4>'+table(["Архив","Источник","n","Brier ↓","LogLoss ↓","Top-1 ↑"],byArchiveRows||comparisonRows)+'<p>'+esc(comp.warning||"Pool без подтверждённой временной метки остаётся описательным.")+'</p><h4>Происхождение котировок</h4>'+table(["Архив / рынок / статус","Матчей"],provenance)+'<div class="s15d-warning"><strong>Ограничение предматчевых данных.</strong><p>Только явная временная метка котировки, строго более ранняя времени начала матча, подтверждает предматчевой статус. Текущие архивы таких меток не содержат. Pinnacle отсутствует и не заменяется другими источниками.</p></div></section>';
 }
 function renderBacktest(data){
- if(!metricsAvailable(data))return '<section class="s15d-panel"><h3>Сравнение моделей — временно закрыто</h3><div class="s15d-warning"><strong>Нельзя использовать старые backtest-цифры.</strong><p>Ожидается исправление walk-forward: в историю должны попадать только полностью завершённые тиражи из 15 матчей. После принятия исправления и автоматической пересборки super15-analytics.json раздел покажет обновлённые метрики.</p></div></section>';
+ if(!metricsAvailable(data)){
+  const descriptive=data.backtest?.archiveDescriptiveMetrics||{};
+  const rows=Object.entries(descriptive).map(([name,v])=>'<tr><td>'+esc(name)+'</td><td>'+count(v.n)+'</td><td>'+fmt(v.brier,4)+'</td><td>'+fmt(v.logloss,4)+'</td><td>'+pct(v.top1AccuracyPct)+'</td></tr>').join("");
+  return '<section class="s15d-panel"><h3>Сравнение моделей — временно закрыто</h3><div class="s15d-warning"><strong>Предматчевый backtest пока недоступен.</strong><p>В архивах нет явных временных меток фиксации букмекерских котировок до начала матчей. Поэтому эти котировки не допускаются в предматчевое обучение, калибровку или backtest. Это не ошибка расчёта, а защита от использования послематчевых данных.</p></div><h4>Архивная оценка (только описательно)</h4>'+table(["Вариант","Матчей","Brier ↓","LogLoss ↓","Top-1 ↑"],rows)+'<p>'+esc(data.backtest?.note||"")+'</p></section>';
+ }
  const m=data.backtest.metrics||{}, rows=Object.entries(m).map(([name,v])=>'<tr><td>'+esc(name)+'</td><td>'+count(v.n)+'</td><td>'+fmt(v.brier,4)+'</td><td>'+fmt(v.logloss,4)+'</td><td>'+pct(v.top1AccuracyPct)+'</td></tr>').join("");
- return '<section class="s15d-panel"><h3>Walk-forward: сравнение моделей</h3><p>Методика прошла проверку: только более ранние полностью завершённые тиражи пополняют историю. Метрики остаются исследовательскими и не меняют генератор.</p>'+table(["Вариант","Матчей","Brier ↓","LogLoss ↓","Точность top-1 ↑"],rows)+'<p>'+esc(data.backtest.note||"")+'</p></section>';
+ return '<section class="s15d-panel"><h3>Walk-forward: сравнение моделей</h3><p>Предматчевых котировок с подтверждённой временной меткой: '+count(data.backtest.preMatchVerifiedMatches)+'. Метрики остаются исследовательскими и не меняют генератор.</p>'+table(["Вариант","Матчей","Brier ↓","LogLoss ↓","Точность top-1 ↑"],rows)+'<p>'+esc(data.backtest.note||"")+'</p></section>';
 }
 function renderFeature(data,drawNo,posNo){
  const features=Array.isArray(data.features)?data.features:[];
@@ -75,7 +82,7 @@ function renderFeature(data,drawNo,posNo){
  const probs=a=>Array.isArray(a)?a.map((v,i)=>SIGNS[i]+" "+pct(Number(v)*100)).join(" · "):"—";
  const countsText=c=>SIGNS.map(s=>s+" "+count(c?.[s])).join(" · ");
  const t=f.teamHistory||{}, ph=f.positionHistory||{}, lh=f.leagueHistory||{};
- return '<section class="s15d-panel"><h3>Разбор признаков матча</h3><p>Просмотр сохранённых исследовательских признаков. Это не готовый прогноз и не корректировка вероятностей.</p><div class="s15d-feature-controls"><label>Тираж<select data-fdraw>'+opts+'</select></label><label>Матч<select data-fpos>'+posOpts+'</select></label></div><h4>№ '+esc(f.drawNumber)+' · '+esc(f.match||"Матч "+f.matchOrder)+'</h4><div class="s15d-feature-grid">'+stat("Дата",f.drawDate||"—")+stat("Лига",f.league||"—")+stat("Фактический исход",f.actual||"—")+stat("Букмекер",probs(f.bookmaker))+stat("Pool (только описательно)",probs(f.pool))+stat("История до матча",count(f.historyAvailableBeforeDraw?.completedDraws)+" завершённых тиражей","Предыдущих матчей: "+count(f.historyAvailableBeforeDraw?.priorMatches))+stat("Позиция: выборка",count(ph.n),countsText(ph.counts))+stat("Лига: выборка",count(lh.n),countsText(lh.counts))+stat("Команда дома: матчи",count(t.home?.matches),countsText(t.home?.counts))+stat("Команда в гостях: матчи",count(t.away?.matches),countsText(t.away?.counts))+'</div><p><strong>Флаги:</strong> '+esc((f.flags||[]).join(", ")||"нет")+'</p><p><strong>Последние результаты команд:</strong> дома '+esc((t.home?.recent5||[]).join(" · ")||"нет истории")+'; в гостях '+esc((t.away?.recent5||[]).join(" · ")||"нет истории")+'</p></section>';
+ return '<section class="s15d-panel"><h3>Разбор признаков матча</h3><p>Просмотр сохранённых исследовательских признаков. Это не готовый прогноз и не корректировка вероятностей.</p><div class="s15d-feature-controls"><label>Тираж<select data-fdraw>'+opts+'</select></label><label>Матч<select data-fpos>'+posOpts+'</select></label></div><h4>№ '+esc(f.drawNumber)+' · '+esc(f.match||"Матч "+f.matchOrder)+'</h4><div class="s15d-feature-grid">'+stat("Дата",f.drawDate||"—")+stat("Лига",f.league||"—")+stat("Фактический исход",f.actual||"—")+stat("Букмекер · "+(f.quoteProvenance?.bookmaker==="verified_pre_match"?"предматчевые":"время фиксации не подтверждено"),probs(f.bookmaker))+stat("Pool (только описательно)",probs(f.pool))+stat("История до матча",count(f.historyAvailableBeforeDraw?.completedDraws)+" завершённых тиражей","Предыдущих матчей: "+count(f.historyAvailableBeforeDraw?.priorMatches))+stat("Позиция: выборка",count(ph.n),countsText(ph.counts))+stat("Лига: выборка",count(lh.n),countsText(lh.counts))+stat("Команда дома: матчи",count(t.home?.matches),countsText(t.home?.counts))+stat("Команда в гостях: матчи",count(t.away?.matches),countsText(t.away?.counts))+'</div><p><strong>Флаги:</strong> '+esc((f.flags||[]).join(", ")||"нет")+'</p><p><strong>Последние результаты команд:</strong> дома '+esc((t.home?.recent5||[]).join(" · ")||"нет истории")+'; в гостях '+esc((t.away?.recent5||[]).join(" · ")||"нет истории")+'</p></section>';
 }
 function render(data,drawNo,posNo,audit){
  const scope=data.scope||{}, corrected=isCorrectedWalkForward(data);
