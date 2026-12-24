@@ -30,6 +30,31 @@ def norm(values):
     return normalized if abs(sum(normalized) - 1.0) <= 1e-12 else None
 
 
+def _aware_datetime(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def is_verified_pre_match_quote(match, market="bookmaker"):
+    """A quote is predictive input only with an explicit capture time before kickoff."""
+    kickoff = _aware_datetime(match.get("startAt") or match.get("start_at") or match.get("kickoffAt"))
+    timestamp_keys = {
+        "bookmaker": ("bookmakerCapturedAt", "bookmakerTimestamp", "bookmakerUpdatedAt"),
+        "pool": ("poolCapturedAt", "poolTimestamp", "poolUpdatedAt"),
+        "pinnacle": ("pinnacleCapturedAt", "pinnacleTimestamp", "pinnacleUpdatedAt"),
+    }
+    if kickoff is None or market not in timestamp_keys:
+        return False
+    captured_value = next((match.get(key) for key in timestamp_keys[market] if match.get(key)), None)
+    captured = _aware_datetime(captured_value)
+    return captured is not None and captured < kickoff
+
+
 def blend(a, b, weight):
     return [x * (1 - weight) + y * weight for x, y in zip(a, b)]
 
@@ -455,6 +480,11 @@ def main():
                      "bookmaker_league_10", "bookmaker_team_10",
                      "bookmaker_temperature_walkforward")
     }
+    predictive_metrics = {
+        name: {"n": 0, "brier": 0.0, "logloss": 0.0, "top1": 0}
+        for name in metrics
+    }
+    predictive_evaluated = 0
     calibration_history = []
     feature_rows = []
     evaluated = 0
@@ -560,21 +590,40 @@ def main():
                         "matchPerspectivePrior": [round(x, 6) for x in team_prob],
                     },
                 }
-                current_rows.append((feature, actual, book, pool, pos_prior, league_prob, team_prob, draw_complete))
+                bookmaker_pre_match = is_verified_pre_match_quote(match, "bookmaker")
+                pool_pre_match = is_verified_pre_match_quote(match, "pool")
+                feature["quoteProvenance"] = {
+                    "bookmaker": "verified_pre_match" if bookmaker_pre_match else "unverified",
+                    "pool": "verified_pre_match" if pool_pre_match else "unverified",
+                }
+                current_rows.append((feature, actual, book, pool, pos_prior, league_prob, team_prob,
+                                     draw_complete, bookmaker_pre_match))
 
-        for feature, actual, book, pool, pos_prior, league_prob, team_prob, draw_complete in current_rows:
+        for feature, actual, book, pool, pos_prior, league_prob, team_prob, draw_complete, bookmaker_pre_match in current_rows:
             feature_rows.append(feature)
             if actual is None or book is None:
                 continue
             evaluated += 1
+            # Historical archive scores are descriptive because quote capture time
+            # is not guaranteed to precede kickoff.
             metric_add(metrics["bookmaker"], book, actual)
             metric_add(metrics["bookmaker_position_10"], blend(book, pos_prior, 0.10), actual)
             metric_add(metrics["bookmaker_league_10"], blend(book, league_prob, 0.10), actual)
             metric_add(metrics["bookmaker_team_10"], blend(book, team_prob, 0.10), actual)
             metric_add(metrics["bookmaker_temperature_walkforward"],
                        temperature_transform(book, temperature_alpha), actual)
-            if draw_complete:
-                calibration_history.append((book, actual))
+            # Only explicitly timestamped pre-kickoff quotes may enter predictive
+            # backtests or temperature calibration.
+            if bookmaker_pre_match:
+                predictive_evaluated += 1
+                metric_add(predictive_metrics["bookmaker"], book, actual)
+                metric_add(predictive_metrics["bookmaker_position_10"], blend(book, pos_prior, 0.10), actual)
+                metric_add(predictive_metrics["bookmaker_league_10"], blend(book, league_prob, 0.10), actual)
+                metric_add(predictive_metrics["bookmaker_team_10"], blend(book, team_prob, 0.10), actual)
+                metric_add(predictive_metrics["bookmaker_temperature_walkforward"],
+                           temperature_transform(book, temperature_alpha), actual)
+                if draw_complete:
+                    calibration_history.append((book, actual))
             if pool is not None:
                 pool_evaluated += 1
 
@@ -613,7 +662,7 @@ def main():
         "sourceArchive": "super15-data.json",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method": "walk_forward_date_batch",
-        "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Predictive features for every draw on a date are calculated before any result from that date is added. Only earlier fully resolved 15-match draws update predictive history; partial/live/upcoming draws are excluded from training and calibration. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
+        "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training. A bookmaker/Pool/Pinnacle quote is eligible for predictive backtests only when its explicit timezone-aware capture timestamp is earlier than kickoff; current archive quotes without that provenance are descriptive only and excluded from predictive backtests and calibration.",
         "scope": {
             "draws": len(draws),
             "dateBatches": len(date_batches),
@@ -642,9 +691,11 @@ def main():
         "bookmakerCalibrationAnalysis": bookmaker_calibration_analysis(feature_rows),
         "drawCalibrationResearch": draw_calibration_research(feature_rows),
         "backtest": {
-            "baseline": "Bookmaker probabilities from the archived draw",
-            "metrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
-            "note": "Walk-forward comparison using only lagged position, league, team history, and a bookmaker probability-temperature exponent selected on earlier matches only. Same-draw pool data is excluded because its capture timestamp is not verified. No generator changes are made.",
+            "baseline": "Only bookmaker probabilities with verified pre-kickoff capture timestamps",
+            "metrics": {name: metric_finish(bucket) for name, bucket in predictive_metrics.items()},
+            "preMatchVerifiedMatches": predictive_evaluated,
+            "archiveDescriptiveMetrics": {name: metric_finish(bucket) for name, bucket in metrics.items()},
+            "note": "Predictive metrics and temperature calibration use only explicit timezone-aware bookmaker capture timestamps earlier than kickoff. The current archives have no such verified timestamps, so predictive metrics remain unavailable. archiveDescriptiveMetrics score stored historical quote snapshots after the fact and must not be interpreted as pre-match predictive performance. Pool remains descriptive only. No generator changes are made.",
         },
         "features": feature_rows,
     }
