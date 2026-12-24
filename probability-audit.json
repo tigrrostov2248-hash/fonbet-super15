@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T21:06:44+00:00",
+  "policy": {
+    "normalization": "Valid 1/X/2 vectors are normalized proportionally to sum exactly 100%; raw source values remain unchanged in archives.",
+    "preMatchRule": "Only explicit timezone-aware per-market capture timestamps earlier than kickoff qualify as verified pre-match data.",
+    "futureLeakage": "Outcome frequencies are descriptive only. Predictive use requires strictly earlier completed draws and date-batched walk-forward evaluation.",
+    "pool": "Pool has no verified capture timestamps in current archives; descriptive comparison only, excluded from predictive conclusions.",
+    "pinnacle": "Pinnacle is not present in current archives and is never substituted with another source."
+  },
+  "sources": {
+    "super15": {
+      "draws": 76,
+      "matches": 1140,
+      "bookmaker": {
+        "valid": 1140,
+        "missing": 0,
+        "invalid": 0,
+        "sumBuckets": {
+          "100": 1140
+        }
+      },
+      "pool": {
+        "valid": 1140,
+        "missing": 0,
+        "invalid": 0,
+        "sumBuckets": {
+          "100": 1140
+        }
+      },
+      "pinnacle": {
+        "valid": 0,
+        "missing": 1140,
+        "invalid": 0
+      }
+    },
+    "totobrief": {
+      "draws": 671,
+      "matches": 10065,
+      "bookmaker": {
+        "valid": 10065,
+        "missing": 0,
+        "invalid": 0,
+        "sumBuckets": {
+          "100": 10065
+        }
+      },
+      "pool": {
+        "valid": 10020,
+        "missing": 45,
+        "invalid": 0,
+        "sumBuckets": {
+          "100": 10005,
+          "98": 8,
+          "99": 7
+        }
+      },
+      "pinnacle": {
+        "valid": 0,
+        "missing": 10065,
+        "invalid": 0
+      }
+    }
+  },
+  "outcomeFrequencies": {
+    "super15": {
+      "matches": 1109,
+      "counts": {
+        "1": 367,
+        "X": 363,
+        "2": 379
+      },
+      "frequencyPct": {
+        "1": 33.09,
+        "X": 32.73,
+        "2": 34.17
+      },
+      "wilson95Pct": {
+        "1": [
+          30.39,
+          35.92
+        ],
+        "X": [
+          30.03,
+          35.55
+        ],
+        "2": [
+          31.44,
+          37.02
+        ]
+      }
+    },
+    "totobrief": {
+      "matches": 9774,
+      "counts": {
+        "1": 3476,
+        "X": 2828,
+        "2": 3470
+      },
+      "frequencyPct": {
+        "1": 35.56,
+        "X": 28.93,
+        "2": 35.5
+      },
+      "wilson95Pct": {
+        "1": [
+          34.62,
+          36.52
+        ],
+        "X": [
+          28.04,
+          29.84
+        ],
+        "2": [
+          34.56,
+          36.46
+        ]
+      }
+    }
+  },
+  "topChoiceCalibration": {
+    "super15": {
+      "40_50": {
+        "n": 459,
+        "meanTopProbabilityPct": 42.62,
+        "observedTopOutcomePct": 41.83,
+        "wilson95Pct": [
+          37.4,
+          46.39
+        ]
+      },
+      "30_40": {
+        "n": 625,
+        "meanTopProbabilityPct": 37.2,
+        "observedTopOutcomePct": 34.4,
+        "wilson95Pct": [
+          30.78,
+          38.21
+        ]
+      },
+      "50_60": {
+        "n": 22,
+        "meanTopProbabilityPct": 52.32,
+        "observedTopOutcomePct": 31.82,
+        "wilson95Pct": [
+          16.36,
+          52.68
+        ]
+      },
+      "60_70": {
+        "n": 3,
+        "meanTopProbabilityPct": 63.0,
+        "observedTopOutcomePct": 66.67,
+        "wilson95Pct": [
+          20.77,
+          93.85
+        ]
+      }
+    },
+    "totobrief": {
+      "30_40": {
+        "n": 4785,
+        "meanTopProbabilityPct": 37.38,
+        "observedTopOutcomePct": 35.61,
+        "wilson95Pct": [
+          34.27,
+          36.98
+        ]
+      },
+      "40_50": {
+        "n": 4676,
+        "meanTopProbabilityPct": 42.51,
+        "observedTopOutcomePct": 42.22,
+        "wilson95Pct": [
+          40.81,
+          43.64
+        ]
+      },
+      "50_60": {
+        "n": 230,
+        "meanTopProbabilityPct": 52.55,
+        "observedTopOutcomePct": 50.87,
+        "wilson95Pct": [
+          44.45,
+          57.26
+        ]
+      },
+      "60_70": {
+        "n": 23,
+        "meanTopProbabilityPct": 62.16,
+        "observedTopOutcomePct": 73.91,
+        "wilson95Pct": [
+          53.53,
+          87.45
+        ]
+      },
+      "90_100": {
+        "n": 17,
+        "meanTopProbabilityPct": 92.18,
+        "observedTopOutcomePct": 100.0,
+        "wilson95Pct": [
+          81.57,
+          100.0
+        ]
+      },
+      "70_80": {
+        "n": 8,
+        "meanTopProbabilityPct": 76.5,
+        "observedTopOutcomePct": 62.5,
+        "wilson95Pct": [
+          30.57,
+          86.32
+        ]
+      },
+      "80_90": {
+        "n": 35,
+        "meanTopProbabilityPct": 84.31,
+        "observedTopOutcomePct": 91.43,
+        "wilson95Pct": [
+          77.62,
+          97.04
+        ]
+      }
+    }
+  },
+  "sourceComparison": {
+    "bookmaker_vs_pool": {
+      "comparableRows": 11160,
+      "warning": "Pool timestamps are not verified; this comparison is descriptive only.",
+      "scoredComparableRows": 10883,
+      "metrics": {
+        "bookmaker": {
+          "n": 10883,
+          "brier": 0.654545,
+          "logLoss": 1.080409,
+          "top1AccuracyPct": 39.35
+        },
+        "pool": {
+          "n": 10883,
+          "brier": 0.667937,
+          "logLoss": 1.099702,
+          "top1AccuracyPct": 38.87
+        }
+      },
+      "interpretation": "Matched-row historical comparison only; not evidence of pre-match predictive value because Pool capture time is unverified.",
+      "byArchive": {
+        "super15": {
+          "scoredComparableRows": 1109,
+          "metrics": {
+            "bookmaker": {
+              "n": 1109,
+              "brier": 0.661643,
+              "logLoss": 1.091107,
+              "top1AccuracyPct": 37.51
+            },
+            "pool": {
+              "n": 1109,
+              "brier": 0.674829,
+              "logLoss": 1.109461,
+              "top1AccuracyPct": 38.23
+            }
+          }
+        },
+        "totobrief": {
+          "scoredComparableRows": 9774,
+          "metrics": {
+            "bookmaker": {
+              "n": 9774,
+              "brier": 0.65374,
+              "logLoss": 1.079195,
+              "top1AccuracyPct": 39.55
+            },
+            "pool": {
+              "n": 9774,
+              "brier": 0.667155,
+              "logLoss": 1.098595,
+              "top1AccuracyPct": 38.94
+            }
+          }
+        }
+      }
+    },
+    "pinnacle": {
+      "availableRows": 0,
+      "status": "not_present_in_archives"
+    }
+  },
+  "preMatchProvenance": {
+    "super15.bookmaker.unverified": 1140,
+    "super15.pool.unverified": 1140,
+    "super15.pinnacle.unverified": 1140,
+    "totobrief.bookmaker.unverified": 10065,
+    "totobrief.pool.unverified": 10065,
+    "totobrief.pinnacle.unverified": 10065
+  }
+}
