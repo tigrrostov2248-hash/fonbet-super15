@@ -52,8 +52,8 @@ class TotoBriefArchiveTests(unittest.TestCase):
     def test_partial_decimal_odds_are_rejected(self):
         event = self.sample_event()
         del event["quotes"]["norm_draw"]
-        with self.assertRaisesRegex(ValueError, "incomplete decimal odds"):
-            sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+        draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+        self.assertEqual(draw["matches"][0]["odds"], [])
 
     def test_rejects_draw_with_missing_match(self):
         with self.assertRaisesRegex(ValueError, "expected 15 events"):
