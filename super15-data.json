@@ -1,26 +1,21 @@
 {
   "source": "Super15",
   "sourceUrl": "https://super15.ru/tiraj.php",
-  "updatedAt": "2026-12-24T19:02:13+00:00",
+  "updatedAt": "2026-12-24T20:48:37+00:00",
   "archiveCount": 76,
   "parsedCount": 76,
   "discoveredCount": 30,
-  "completedArchiveCount": 30,
+  "completedArchiveCount": 62,
+  "partialArchiveCount": 13,
   "liveDrawCount": 1,
   "liveDrawNumbers": [
     76
   ],
   "liveSyncWarning": "Не удалось разобрать текущий и будущий тираж Super15: direct: На главной странице Super15 не найдены номера текущего и будущего тиражей. | proxy: На главной странице Super15 не найдены номера текущего и будущего тиражей.",
-  "refreshedCount": 29,
-  "retainedPreviousCount": 46,
-  "failedCount": 1,
-  "failures": [
-    {
-      "id": 72,
-      "number": 72,
-      "error": "Не удалось получить страницу Super15: api.allorigins.win: 500 Server Error: Internal Server Error for url: https://api.allorigins.win/raw?url=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D72 | corsproxy.io: 401 Client Error: Unauthorized for url: https://corsproxy.io/?url=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D72 | api.codetabs.com: 521 Server Error: <none> for url: https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D72 | r.jina.ai: 429 Client Error: Too Many Requests for url: https://r.jina.ai/http://super15.ru/tiraj.php?id=72"
-    }
-  ],
+  "refreshedCount": 30,
+  "retainedPreviousCount": 45,
+  "failedCount": 0,
+  "failures": [],
   "draws": [
     {
       "id": 1,
