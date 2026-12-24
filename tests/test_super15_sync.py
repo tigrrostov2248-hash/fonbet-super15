@@ -90,12 +90,12 @@ class LiveDrawParserTests(unittest.TestCase):
                     f"{prefix} хозяева {order} — {prefix} гости {order} | — | "
                     "40 | 30 | 30 | 42 | 28 | 30 |"
                 )
-            return "\\n".join(lines)
+            return "\n".join(lines)
 
         markdown = (
-            "Текущий тираж №76\\nБудущий тираж №77\\n\\n"
+            "Текущий тираж №76\nБудущий тираж №77\n\n"
             + markdown_table(today.strftime("%d.%m"), "Текущий")
-            + "\\n\\n"
+            + "\n\n"
             + markdown_table(tomorrow.strftime("%d.%m"), "Будущий")
         )
         # Simulate the origin returning an incomplete shell; the proxy relay
