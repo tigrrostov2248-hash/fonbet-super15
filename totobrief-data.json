@@ -1,23 +1,23 @@
 {
   "source": "TotoBrief",
   "sourceId": "fonbet-main",
-  "updatedAt": "2026-12-24T13:31:00.828322+00:00",
-  "drawCount": 670,
-  "matchCount": 10050,
+  "updatedAt": "2026-12-24T18:09:31.268545+00:00",
+  "drawCount": 671,
+  "matchCount": 10065,
   "draws": [
     {
-      "id": "12488",
-      "number": "76",
-      "date": "2026-12-24T15:00:00.000000Z",
+      "id": "12491",
+      "number": "77",
+      "date": "2026-12-26T15:00:00.000000Z",
       "source": "TotoBrief fonbet-main",
       "status": "active",
-      "jackpot": 120732834,
-      "poolSum": 15350071,
+      "jackpot": 2000000,
+      "poolSum": 373168,
       "matches": [
         {
           "order": 1,
-          "name": "Аль-Иттихад Александрия — ЗЕД",
-          "championship": "Футбол. Египет. Премьер-Лига",
+          "name": "Престон Норт Энд — Дерби Каунти",
+          "championship": "Футбол. Англия. Чемпионшип",
           "home": "",
           "away": "",
           "score": null,
@@ -25,14 +25,370 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            28.0,
-            36.0,
+            39.0,
+            29.0,
+            32.0
+          ],
+          "pool": [
+            43.93,
+            24.05,
+            32.02
+          ],
+          "eventId": 186168,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 2,
+          "name": "Кортрейк — Серкль Брюгге",
+          "championship": "Футбол. Бельгия. Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            39.0,
+            26.0,
+            35.0
+          ],
+          "pool": [
+            38.37,
+            25.93,
+            35.7
+          ],
+          "eventId": 186169,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 3,
+          "name": "Ла-Лувьер — СК Беверен",
+          "championship": "Футбол. Бельгия. Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            34.0,
+            27.0,
+            39.0
+          ],
+          "pool": [
+            34.39,
+            28.13,
+            37.48
+          ],
+          "eventId": 186170,
+          "startAt": "2026-12-26 19:45:00"
+        },
+        {
+          "order": 4,
+          "name": "Сент-Джонстон — Абердин",
+          "championship": "Футбол. Шотландия. Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            40.0,
+            27.0,
+            33.0
+          ],
+          "pool": [
+            49.06,
+            24.88,
+            26.06
+          ],
+          "eventId": 186171,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 5,
+          "name": "Данди — Сент-Миррен",
+          "championship": "Футбол. Шотландия. Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            37.0,
+            27.0,
             36.0
           ],
           "pool": [
-            28.09,
-            38.73,
-            33.18
+            42.12,
+            28.86,
+            29.02
+          ],
+          "eventId": 186172,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 6,
+          "name": "Унион Туарга — Ренессанс Земамра",
+          "championship": "Футбол. Марокко. Высшая лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            38.0,
+            33.0,
+            29.0
+          ],
+          "pool": [
+            49.49,
+            28.07,
+            22.44
+          ],
+          "eventId": 186173,
+          "startAt": "2026-12-26 16:00:00"
+        },
+        {
+          "order": 7,
+          "name": "КОДМ Мекнес — Магреб Фес",
+          "championship": "Футбол. Марокко. Высшая лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            30.0,
+            33.0,
+            37.0
+          ],
+          "pool": [
+            27.75,
+            31.89,
+            40.36
+          ],
+          "eventId": 186174,
+          "startAt": "2026-12-26 20:00:00"
+        },
+        {
+          "order": 8,
+          "name": "Солфорд Сити — Гримсби Таун",
+          "championship": "Футбол. Англия. 2-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            40.0,
+            27.0,
+            33.0
+          ],
+          "pool": [
+            44.79,
+            23.07,
+            32.14
+          ],
+          "eventId": 186175,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 9,
+          "name": "Бристоль Роверс — Уолсолл",
+          "championship": "Футбол. Англия. 2-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            38.0,
+            26.0,
+            36.0
+          ],
+          "pool": [
+            44.86,
+            24.28,
+            30.86
+          ],
+          "eventId": 186176,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 10,
+          "name": "Эксетер Сити — Ньюпорт Каунти",
+          "championship": "Футбол. Англия. 2-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            38.0,
+            31.0,
+            31.0
+          ],
+          "pool": [
+            45.01,
+            27.95,
+            27.04
+          ],
+          "eventId": 186177,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 11,
+          "name": "Чорли — Моркам",
+          "championship": "Футбол. Англия. Национальная лига. Север",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            37.0,
+            26.0,
+            37.0
+          ],
+          "pool": [
+            38.33,
+            24.69,
+            36.98
+          ],
+          "eventId": 186178,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 12,
+          "name": "Воркшоп Таун — Хенсфорд Таун",
+          "championship": "Футбол. Англия. Национальная лига. Север",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            35.0,
+            28.0,
+            37.0
+          ],
+          "pool": [
+            27.19,
+            30.78,
+            42.03
+          ],
+          "eventId": 186179,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 13,
+          "name": "Кингз Линн Таун — Сполдинг Юнайтед",
+          "championship": "Футбол. Англия. Национальная лига. Север",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            40.0,
+            26.0,
+            34.0
+          ],
+          "pool": [
+            49.39,
+            23.99,
+            26.62
+          ],
+          "eventId": 186180,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 14,
+          "name": "Илкстон Таун — Олфретон Таун",
+          "championship": "Футбол. Англия. Северная Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            37.0,
+            25.0,
+            38.0
+          ],
+          "pool": [
+            30.89,
+            26.95,
+            42.16
+          ],
+          "eventId": 186181,
+          "startAt": "2026-12-26 15:00:00"
+        },
+        {
+          "order": 15,
+          "name": "Адама Сити — Бахр-Дар Кенема",
+          "championship": "Футбол. Эфиопия. Премьер-лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            36.0,
+            33.0,
+            31.0
+          ],
+          "pool": [
+            43.24,
+            31.86,
+            24.9
+          ],
+          "eventId": 186182,
+          "startAt": "2026-12-26 15:00:00"
+        }
+      ]
+    },
+    {
+      "id": "12488",
+      "number": "76",
+      "date": "2026-12-24T15:00:00.000000Z",
+      "source": "TotoBrief fonbet-main",
+      "status": "expected",
+      "jackpot": 120732834,
+      "poolSum": 23988570,
+      "matches": [
+        {
+          "order": 1,
+          "name": "Аль-Иттихад Александрия — ЗЕД",
+          "championship": "Футбол. Египет. Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": "2:0",
+          "rawResult": "1",
+          "eventStatus": "",
+          "result": "1",
+          "bookmaker": [
+            27.0,
+            36.0,
+            37.0
+          ],
+          "pool": [
+            27.89,
+            39.06,
+            33.05
           ],
           "eventId": 186123,
           "startAt": "2026-12-24 15:00:00"
@@ -48,14 +404,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            29.0,
+            26.0,
             31.0,
-            40.0
+            43.0
           ],
           "pool": [
-            26.58,
-            33.31,
-            40.11
+            25.29,
+            33.11,
+            41.6
           ],
           "eventId": 186124,
           "startAt": "2026-12-24 18:00:00"
@@ -71,14 +427,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            32.0,
-            29.0,
-            39.0
+            60.0,
+            27.0,
+            13.0
           ],
           "pool": [
-            27.91,
-            26.92,
-            45.17
+            28.23,
+            26.79,
+            44.98
           ],
           "eventId": 186125,
           "startAt": "2026-12-24 17:00:00"
@@ -94,14 +450,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            31.0,
-            34.0,
-            35.0
+            33.0,
+            35.0,
+            32.0
           ],
           "pool": [
-            31.21,
-            36.02,
-            32.77
+            29.87,
+            36.92,
+            33.21
           ],
           "eventId": 186126,
           "startAt": "2026-12-24 18:00:00"
@@ -117,14 +473,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            41.0,
-            30.0,
-            29.0
+            39.0,
+            35.0,
+            26.0
           ],
           "pool": [
-            46.45,
-            28.64,
-            24.91
+            46.95,
+            28.43,
+            24.62
           ],
           "eventId": 186127,
           "startAt": "2026-12-24 17:30:00"
@@ -140,14 +496,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            45.0,
-            30.0,
-            25.0
+            43.0,
+            34.0,
+            23.0
           ],
           "pool": [
-            52.64,
-            26.6,
-            20.76
+            51.76,
+            27.09,
+            21.15
           ],
           "eventId": 186128,
           "startAt": "2026-12-24 17:30:00"
@@ -158,19 +514,19 @@
           "championship": "Футбол. Ирак. Старз Лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "0:1",
+          "rawResult": "2",
           "eventStatus": "",
-          "result": null,
+          "result": "2",
           "bookmaker": [
-            21.0,
-            29.0,
-            50.0
+            15.0,
+            26.0,
+            59.0
           ],
           "pool": [
-            24.34,
-            31.25,
-            44.41
+            21.88,
+            29.62,
+            48.5
           ],
           "eventId": 186129,
           "startAt": "2026-12-24 15:30:00"
@@ -181,19 +537,19 @@
           "championship": "Футбол. Ирак. Старз Лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "1:1",
+          "rawResult": "X",
           "eventStatus": "",
-          "result": null,
+          "result": "X",
           "bookmaker": [
             30.0,
-            34.0,
-            36.0
+            35.0,
+            35.0
           ],
           "pool": [
-            24.1,
-            31.9,
-            44.0
+            26.45,
+            33.14,
+            40.41
           ],
           "eventId": 186130,
           "startAt": "2026-12-24 15:30:00"
@@ -204,19 +560,19 @@
           "championship": "Футбол. Буркина-Фасо. Премьер-лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "1:2",
+          "rawResult": "2",
           "eventStatus": "",
-          "result": null,
+          "result": "2",
           "bookmaker": [
-            34.0,
-            31.0,
+            33.0,
+            32.0,
             35.0
           ],
           "pool": [
-            43.26,
-            28.95,
-            27.79
+            41.42,
+            29.55,
+            29.03
           ],
           "eventId": 186131,
           "startAt": "2026-12-24 15:30:00"
@@ -227,19 +583,19 @@
           "championship": "Футбол. Буркина-Фасо. Премьер-лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "2:0",
+          "rawResult": "1",
           "eventStatus": "",
-          "result": null,
+          "result": "1",
           "bookmaker": [
-            32.0,
+            30.0,
             34.0,
-            34.0
+            36.0
           ],
           "pool": [
-            30.97,
-            37.55,
-            31.48
+            28.78,
+            38.69,
+            32.53
           ],
           "eventId": 186132,
           "startAt": "2026-12-24 15:30:00"
@@ -250,19 +606,19 @@
           "championship": "Футбол. Буркина-Фасо. Премьер-лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "0:2",
+          "rawResult": "2",
           "eventStatus": "",
-          "result": null,
+          "result": "2",
           "bookmaker": [
             40.0,
             31.0,
             29.0
           ],
           "pool": [
-            46.58,
-            29.97,
-            23.45
+            46.24,
+            29.98,
+            23.78
           ],
           "eventId": 186133,
           "startAt": "2026-12-24 15:30:00"
@@ -273,19 +629,19 @@
           "championship": "Футбол. Иордания. До 21 года. Кубок",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "0:1",
+          "rawResult": "2",
           "eventStatus": "",
-          "result": null,
+          "result": "2",
           "bookmaker": [
-            58.0,
-            26.0,
-            16.0
+            55.0,
+            24.0,
+            21.0
           ],
           "pool": [
-            55.72,
-            20.62,
-            23.66
+            59.52,
+            20.75,
+            19.73
           ],
           "eventId": 186134,
           "startAt": "2026-12-24 16:00:00"
@@ -302,13 +658,13 @@
           "result": null,
           "bookmaker": [
             24.0,
-            26.0,
-            50.0
+            25.0,
+            51.0
           ],
           "pool": [
-            21.63,
-            23.54,
-            54.83
+            21.26,
+            22.79,
+            55.95
           ],
           "eventId": 186135,
           "startAt": "2026-12-24 20:00:00"
@@ -319,19 +675,19 @@
           "championship": "Футбол. Израиль. Женщины. Премьер-Лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "1:1",
+          "rawResult": "X",
           "eventStatus": "",
-          "result": null,
+          "result": "X",
           "bookmaker": [
-            38.0,
-            25.0,
-            37.0
+            39.0,
+            27.0,
+            34.0
           ],
           "pool": [
-            35.9,
-            24.27,
-            39.83
+            38.2,
+            24.42,
+            37.38
           ],
           "eventId": 186136,
           "startAt": "2026-12-24 16:00:00"
@@ -342,19 +698,19 @@
           "championship": "Футбол. Израиль. Женщины. Премьер-Лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "1:2",
+          "rawResult": "2",
           "eventStatus": "",
-          "result": null,
+          "result": "2",
           "bookmaker": [
-            54.0,
-            24.0,
-            22.0
+            51.0,
+            25.0,
+            24.0
           ],
           "pool": [
-            57.27,
-            21.24,
-            21.49
+            58.24,
+            21.35,
+            20.41
           ],
           "eventId": 186137,
           "startAt": "2026-12-24 16:00:00"
