@@ -21,6 +21,7 @@ class TotoBriefArchiveTests(unittest.TestCase):
             "quotes": {
                 "bk_win_1": 45, "bk_draw": 28, "bk_win_2": 27,
                 "pool_win_1": 50, "pool_draw": 25, "pool_win_2": 25,
+                "norm_win_1": 2.4, "norm_draw": 3.3, "norm_win_2": 2.9,
             },
         }
 
@@ -38,6 +39,21 @@ class TotoBriefArchiveTests(unittest.TestCase):
         self.assertEqual(draw["matches"][0]["eventStatus"], "")
         self.assertEqual(draw["matches"][0]["bookmaker"], [45.0, 28.0, 27.0])
         self.assertEqual(draw["matches"][0]["pool"], [50.0, 25.0, 25.0])
+        self.assertEqual(draw["matches"][0]["odds"], [2.4, 3.3, 2.9])
+
+    def test_missing_decimal_odds_are_not_fabricated(self):
+        event = self.sample_event()
+        event["quotes"].pop("norm_win_1")
+        event["quotes"].pop("norm_draw")
+        event["quotes"].pop("norm_win_2")
+        draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+        self.assertEqual(draw["matches"][0]["odds"], [])
+
+    def test_partial_decimal_odds_are_rejected(self):
+        event = self.sample_event()
+        del event["quotes"]["norm_draw"]
+        with self.assertRaisesRegex(ValueError, "incomplete decimal odds"):
+            sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
 
     def test_rejects_draw_with_missing_match(self):
         with self.assertRaisesRegex(ValueError, "expected 15 events"):
