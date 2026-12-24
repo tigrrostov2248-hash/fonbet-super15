@@ -74,6 +74,21 @@ def metric_finish(bucket):
     }
 
 
+
+def is_completed_draw(draw):
+    """Only a fully resolved 15-match draw may update predictive history."""
+    if not isinstance(draw, dict):
+        return False
+    status = str(draw.get("status") or "").lower()
+    if status in ("partial", "ongoing", "upcoming", "live", "scheduled", "pending", "future", "in_progress", "in-progress", "active"):
+        return False
+    matches = draw.get("matches")
+    return isinstance(matches, list) and len(matches) == 15 and all(
+        isinstance(match, dict) and str(match.get("result") or "").upper() in SIGNS
+        for match in matches
+    )
+
+
 def team_key(value):
     return " ".join(str(value or "").lower().replace("ё", "е").split())
 
@@ -441,12 +456,14 @@ def main():
     # All draws sharing a calendar date form one batch. No same-date result
     # is available to any other draw on that date because intraday order is unknown.
     date_batches = group_draws_by_date(draws)
+    completed_draws_before = 0
     for draw_group in date_batches:
         current_rows = []
         temperature_alpha = select_temperature(calibration_history)
         prior_n = sum(global_counts)
         global_prior = ([x / prior_n for x in global_counts] if prior_n else [1/3, 1/3, 1/3])
         for draw in draw_group:
+            draw_complete = is_completed_draw(draw)
             draw_id = draw.get("id", draw.get("number"))
             for index, match in enumerate(draw.get("matches", [])):
                 actual = SIGNS.index(str(match.get("result", "")).upper()) if str(match.get("result", "")).upper() in SIGNS else None
@@ -514,7 +531,7 @@ def main():
                     "poolMinusBookmakerPp": gap,
                     "flags": flags,
                     "historyAvailableBeforeDraw": {
-                        "completedDraws": sum(1 for d in draws if str(d.get("date") or "") < str(draw.get("date") or "")),
+                        "completedDraws": completed_draws_before,
                         "priorMatches": prior_n,
                     },
                     "positionHistory": {
@@ -536,9 +553,9 @@ def main():
                         "matchPerspectivePrior": [round(x, 6) for x in team_prob],
                     },
                 }
-                current_rows.append((feature, actual, book, pool, pos_prior, league_prob, team_prob))
+                current_rows.append((feature, actual, book, pool, pos_prior, league_prob, team_prob, draw_complete))
 
-        for feature, actual, book, pool, pos_prior, league_prob, team_prob in current_rows:
+        for feature, actual, book, pool, pos_prior, league_prob, team_prob, draw_complete in current_rows:
             feature_rows.append(feature)
             if actual is None or book is None:
                 continue
@@ -549,12 +566,15 @@ def main():
             metric_add(metrics["bookmaker_team_10"], blend(book, team_prob, 0.10), actual)
             metric_add(metrics["bookmaker_temperature_walkforward"],
                        temperature_transform(book, temperature_alpha), actual)
-            calibration_history.append((book, actual))
+            if draw_complete:
+                calibration_history.append((book, actual))
             if pool is not None:
                 pool_evaluated += 1
 
         # Only now incorporate this draw's results into history for later draws.
         for draw in draw_group:
+            if not is_completed_draw(draw):
+                continue
             for index, match in enumerate(draw.get("matches", [])):
                 result = str(match.get("result", "")).upper()
                 if result not in SIGNS:
@@ -578,6 +598,7 @@ def main():
                     team_counts[away][away_y] += 1
                     team_away_counts[away][away_y] += 1
                     team_recent[away].append(SIGNS[away_y])
+            completed_draws_before += 1
 
     payload = {
         "schemaVersion": 1,
@@ -585,10 +606,13 @@ def main():
         "sourceArchive": "super15-data.json",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method": "walk_forward_date_batch",
-        "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Predictive features for every draw on a date are calculated before any result from that date is added. Only earlier calendar dates are used. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
+        "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Predictive features for every draw on a date are calculated before any result from that date is added. Only earlier fully resolved 15-match draws update predictive history; partial/live/upcoming draws are excluded from training and calibration. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
         "scope": {
             "draws": len(draws),
             "dateBatches": len(date_batches),
+            "completedDraws": sum(1 for d in draws if is_completed_draw(d)),
+            "partialDraws": sum(1 for d in draws if str(d.get("status") or "").lower() == "partial"),
+            "liveDraws": sum(1 for d in draws if str(d.get("status") or "").lower() in ("ongoing", "upcoming", "live", "scheduled", "pending", "future", "in_progress", "in-progress", "active")),
             "sameDateMultiDrawBatches": sum(1 for group in date_batches if len(group) > 1),
             "firstDraw": draws[0].get("number"),
             "lastDraw": draws[-1].get("number"),

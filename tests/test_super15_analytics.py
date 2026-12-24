@@ -35,3 +35,16 @@ class DateBatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CompletedDrawEligibilityTests(unittest.TestCase):
+    def test_only_fully_resolved_15_match_draws_train(self):
+        from scripts.super15_analytics import is_completed_draw
+        def draw(status, resolved):
+            return {"status": status, "matches": [{"result": (("1", "X", "2")[i % 3] if i < resolved else None)} for i in range(15)]}
+        self.assertTrue(is_completed_draw(draw("completed", 15)))
+        self.assertFalse(is_completed_draw(draw("partial", 14)))
+        self.assertFalse(is_completed_draw(draw("ongoing", 15)))
+        self.assertFalse(is_completed_draw(draw("upcoming", 0)))
+        self.assertTrue(is_completed_draw(draw("", 15)))
+        self.assertFalse(is_completed_draw({"status": "completed", "matches": [{}] * 14}))

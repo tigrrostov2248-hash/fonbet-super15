@@ -60,8 +60,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 @media(max-width:760px){.history-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.history-tabs{gap:7px;margin:10px 0}.history-tabs button{padding:9px 7px;font-size:14px}}
 </style>
-<link rel="stylesheet" href="./history-analysis.css?v=20261222-2">
-<script src="./history-analysis.js" defer></script>
+<link rel="stylesheet" href="./history-analysis.css?v=20261225-1">
+<link rel="stylesheet" href="./super15-diagnostics.css?v=20261225-1">
+<script src="./history-analysis.js?v=20261225-1" defer></script>
+<script src="./super15-diagnostics.js?v=20261225-1" defer></script>
 </head>
 <body>
 <header>
@@ -76,6 +78,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button type="button" aria-controls="history" onclick="tab('history',this)">История</button>
 <button type="button" aria-controls="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
 <button type="button" aria-controls="settings" onclick="tab('settings',this)">Настройки</button>
+<button type="button" aria-controls="super15-diagnostics" onclick="tab('super15-diagnostics',this)">Диагностика Super15</button>
 </nav>
 
 <section id="draw">
@@ -196,6 +199,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <div class="panel"><div id="history-analysis-root"></div></div>
 </section>
 
+<section id="super15-diagnostics" class="hidden">
+<div class="panel"><div id="super15-diagnostics-root"></div></div>
+</section>
+
 <section id="settings" class="hidden">
 <div class="panel">
 <h3>Настройки</h3>
@@ -278,6 +285,7 @@ else b.removeAttribute("aria-current");
 });
 if(id==="history")showHistory();
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
+if(id==="super15-diagnostics"&&!window.__super15DiagnosticsMounted){TotoSuper15Diagnostics.mount("super15-diagnostics-root");window.__super15DiagnosticsMounted=true;}
 }
 function historyTab(id,btn){
 const root=document.getElementById("history");

@@ -118,3 +118,18 @@ class LiveDrawParserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArchiveStatusSummaryTests(unittest.TestCase):
+    def test_summary_counts_final_merged_statuses(self):
+        from scripts.super15_sync import summarize_archive_status
+        merged = [
+            {"number": 74, "status": "completed"},
+            {"number": 75, "status": "upcoming"},
+            {"number": 7, "status": "partial"},
+            {"number": 76, "status": "ongoing"},
+        ]
+        summary = summarize_archive_status(merged)
+        self.assertEqual(summary["completed"], 1)
+        self.assertEqual(summary["partial"], 1)
+        self.assertEqual([d["number"] for d in summary["live_draws"]], [75, 76])

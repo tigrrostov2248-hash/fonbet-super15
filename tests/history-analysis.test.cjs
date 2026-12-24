@@ -191,3 +191,15 @@ test("Super15 browser import preserves ongoing live scores without marking resul
   assert.ok(loader.includes("liveScore:m.liveScore||null"));
   assert.ok(loader.includes("result:m.result||null"));
 });
+
+
+test("history windows exclude partial and live draws while accepting fully resolved draws",()=>{
+ const archive={draws:[
+  {number:1,date:"2026-01-01",status:"completed",matches:Array.from({length:15},(_,i)=>({order:i+1,result:i%3===0?"X":i%2?"1":"2"}))},
+  {number:2,date:"2026-01-02",status:"partial",matches:Array.from({length:15},(_,i)=>({order:i+1,result:i<10?"1":null}))},
+  {number:3,date:"2026-01-03",status:"upcoming",matches:Array.from({length:15},(_,i)=>({order:i+1,result:null}))}
+ ]};
+ const rows=api.readRows(archive), windows=api.drawWindows(rows,20);
+ assert.equal(windows.availableDraws,1);
+ assert.equal(Array.from(windows.latest,x=>x.draw).join(","),Array(15).fill(1).join(","));
+});
