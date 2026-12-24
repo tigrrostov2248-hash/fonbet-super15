@@ -83,7 +83,7 @@ def as_decimal_odds(quotes: dict, keys: tuple[str, str, str], context: str) -> l
     if all(value is None for value in raw):
         return []
     if any(value is None for value in raw):
-        raise ValueError(f"{context}: incomplete decimal odds set")
+        return []
     values = [float(value) for value in raw]
     if any(not (value > 1.0 and value < 1000.0) for value in values):
         raise ValueError(f"{context}: invalid decimal odds")
