@@ -71,8 +71,7 @@ state.result=r;state.resultReport=html;archiveActive();write(state);resultsView.
 function acceptForecast(forecast){
 if(!forecast||!Array.isArray(forecast.entries)||forecast.entries.length!==15)return false;
 localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
-const button=document.querySelector("#strategy-510-root [data-action=generate]");
-if(button)button.click();
+if(typeof document!=="undefined"){const button=document.querySelector("#strategy-510-root [data-action=generate]");if(button)button.click();}
 return true;
 }
 window.TotoStrategy510={mount,parseColumn,pairCompress,validProbVector,analyzeLearning,acceptForecast};
