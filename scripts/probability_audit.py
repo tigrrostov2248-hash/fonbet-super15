@@ -104,6 +104,7 @@ def audit_archives(archives):
     source_comparison = {"bookmaker_vs_pool": {"comparableRows": 0, "warning": "Pool timestamps are not verified; this comparison is descriptive only."},
                          "pinnacle": {"availableRows": 0, "status": "not_present_in_archives"}}
     comparison_rows = []
+    comparison_rows_by_archive = defaultdict(list)
 
     for source_name, archive in archives.items():
         draws = archive.get("draws", []) if isinstance(archive, dict) else []
@@ -144,7 +145,9 @@ def audit_archives(archives):
                 if book_p and pool_p:
                     source_comparison["bookmaker_vs_pool"]["comparableRows"] += 1
                     if result in SIGNS:
-                        comparison_rows.append((book_p, pool_p, SIGNS.index(result)))
+                        item = (book_p, pool_p, SIGNS.index(result))
+                        comparison_rows.append(item)
+                        comparison_rows_by_archive[source_name].append(item)
 
         for market in ("bookmaker", "pool"):
             stats[market]["sumBuckets"] = dict(stats[market]["sumBuckets"])
@@ -173,6 +176,26 @@ def audit_archives(archives):
         })
     else:
         source_comparison["bookmaker_vs_pool"]["scoredComparableRows"] = 0
+
+    per_archive_metrics = {}
+    for archive_name, rows in comparison_rows_by_archive.items():
+        n = len(rows)
+        market_metrics = {}
+        for market_index, market_name in enumerate(("bookmaker", "pool")):
+            brier = logloss = top1 = 0.0
+            for book_p, pool_p, actual in rows:
+                probs = book_p if market_index == 0 else pool_p
+                brier += sum((probs[i] - (1.0 if i == actual else 0.0)) ** 2 for i in range(3))
+                logloss -= math.log(max(1e-15, probs[actual]))
+                top1 += int(max(range(3), key=lambda i: probs[i]) == actual)
+            market_metrics[market_name] = {
+                "n": n,
+                "brier": round(brier / n, 6),
+                "logLoss": round(logloss / n, 6),
+                "top1AccuracyPct": round(100 * top1 / n, 2),
+            }
+        per_archive_metrics[archive_name] = {"scoredComparableRows": n, "metrics": market_metrics}
+    source_comparison["bookmaker_vs_pool"]["byArchive"] = per_archive_metrics
 
     # All completed outcomes are descriptive labels; never feed these frequencies
     # into a prediction without a chronological train/test boundary.
