@@ -14,13 +14,20 @@ SIGNS = ("1", "X", "2")
 
 
 def norm(values):
+    """Normalize a valid 1/X/2 percentage vector; reject malformed source data."""
     if not isinstance(values, list) or len(values) != 3:
         return None
-    vals = [float(x) for x in values]
-    if any(not math.isfinite(x) or x < 0 for x in vals):
+    try:
+        vals = [float(x) for x in values]
+    except (TypeError, ValueError):
+        return None
+    if any(not math.isfinite(x) or x < 0 or x > 100 for x in vals):
         return None
     total = sum(vals)
-    return [x / total for x in vals] if total > 0 else None
+    if total <= 0 or not 90 <= total <= 110:
+        return None
+    normalized = [x / total for x in vals]
+    return normalized if abs(sum(normalized) - 1.0) <= 1e-12 else None
 
 
 def blend(a, b, weight):
