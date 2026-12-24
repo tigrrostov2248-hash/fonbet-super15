@@ -46,6 +46,28 @@ class ProbabilityVectorValidationTests(unittest.TestCase):
                        [101, 0, 0], [10, 10, 10], [50, 30, 9]):
             self.assertIsNone(analytics.norm(values))
 
+
+class QuoteProvenanceTests(unittest.TestCase):
+    def test_unverified_quotes_are_not_predictive_inputs(self):
+        self.assertFalse(analytics.is_verified_pre_match_quote({
+            "startAt": "2026-12-26T15:00:00Z",
+            "bookmaker": [50, 30, 20],
+        }, "bookmaker"))
+
+    def test_explicit_capture_before_kickoff_is_eligible(self):
+        match = {
+            "startAt": "2026-12-26T15:00:00Z",
+            "bookmakerCapturedAt": "2026-12-26T14:59:00Z",
+        }
+        self.assertTrue(analytics.is_verified_pre_match_quote(match, "bookmaker"))
+
+    def test_capture_at_or_after_kickoff_is_not_eligible(self):
+        match = {
+            "startAt": "2026-12-26T15:00:00Z",
+            "bookmakerCapturedAt": "2026-12-26T15:00:00Z",
+        }
+        self.assertFalse(analytics.is_verified_pre_match_quote(match, "bookmaker"))
+
 if __name__ == "__main__":
     unittest.main()
 
