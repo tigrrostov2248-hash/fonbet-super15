@@ -66,7 +66,8 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <link rel="stylesheet" href="./strategy-5-10.css?v=20261225-1">
 <script src="./history-analysis.js?v=20261225-1" defer></script>
 <script src="./super15-diagnostics.js?v=20261225-1" defer></script>
-<script src="./strategy-5-10.js?v=20261225-1" defer></script>
+<script src="./forecast-15.js?v=20261225-2" defer></script>
+<script src="./strategy-5-10.js?v=20261225-2" defer></script>
 </head>
 <body>
 <header>
@@ -319,28 +320,7 @@ if(!b&&!p)return null;
 let market=b&&p?b.map((v,i)=>(v+p[i])/2):(b||p).slice();
 return {b,p,pool,market,source:b&&p?"Bookmaker + Pinnacle":b?"Bookmaker":"Pinnacle"};
 }
-function validSourceVector(a){
-if(!Array.isArray(a)||a.length!==3)return false;
-const v=a.map(Number);
-return v.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&v.reduce((x,y)=>x+y,0)>=90&&v.reduce((x,y)=>x+y,0)<=110;
-}
-function normalizedSource(a){return validSourceVector(a)?normalize(a):null;}
-function buildForecast15(rows){
-if(!Array.isArray(rows)||rows.length!==15)return {ok:false,error:"Для прогноза нужны ровно 15 матчей."};
-const entries=[],missing=[];
-rows.forEach((m,i)=>{
-const sources=[];
-for(const [key,label] of [["b","Bookmaker"],["p","Pinnacle"],["pool","Pool"]]){
-const v=normalizedSource(m[key]);if(v)sources.push({label,values:v});
-}
-if(!sources.length){missing.push(i+1);return;}
-const probs=[0,1,2].map(j=>sources.reduce((sum,x)=>sum+x.values[j],0)/sources.length);
-const order=probs.map((prob,j)=>({j,prob})).sort((a,b)=>b.prob-a.prob);
-entries.push({index:i+1,name:m.name||("Матч "+(i+1)),probs,sign:signs[order[0].j],second:signs[order[1].j],confidence:order[0].prob,margin:order[0].prob-order[1].prob,sources:sources.map(x=>x.label),pinnacle: sources.some(x=>x.label==="Pinnacle")});
-});
-if(missing.length)return {ok:false,error:"Не хватает корректных вероятностей для матчей: "+missing.join(", ")+". Прогноз не сформирован частично."};
-return {ok:true,entries,method:"Равное среднее нормализованных доступных источников (Pool, Bookmaker, Pinnacle)",createdAt:new Date().toISOString()};
-}
+function buildForecast15(rows){return window.TotoForecast15.build(rows);}
 function generateForecast15(){
 const status=document.getElementById("forecast15Status"),view=document.getElementById("forecast15View");
 const result=buildForecast15(matches);
