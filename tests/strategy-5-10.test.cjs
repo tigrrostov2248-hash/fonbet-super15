@@ -13,6 +13,15 @@ assert.equal(api.validProbVector([101,0,0]), false);
 const forecast = { entries: Array.from({length:15}, (_,i) => ({index:i+1,probs:[0.4,0.3,0.3]})) };
 assert.equal(api.acceptForecast(forecast), true);
 assert.equal(JSON.parse(saved.totolab_forecast15).entries.length, 15);
+const strategySource={entries:Array.from({length:15},(_,i)=>({index:i+1,name:"Match "+(i+1),sign:"1",confidence:0.5,margin:i/100,probs:[0.5,0.3,0.2],sources:["Bookmaker","Pool"]}))};
+const strategy=api.buildStrategyFromForecast(strategySource);
+assert.equal(strategy.ok,true);
+assert.equal(strategy.singles.length,5);
+assert.equal(strategy.doubles.length,10);
+assert.equal(strategy.singles[0].index,15);
+assert.deepEqual(strategy.doubles[0].signs,["1","X"]);
+assert.equal(api.buildStrategyFromForecast({entries:[]}).ok,false);
+
 assert.equal(api.parseColumn("1 X 2 1 X 2 1 2 1 X 2 1 2 1 2").length, 15);
 const a = [..."1X21X2121X21212"];
 const b = a.slice(); b[4] = b[4] === "1" ? "X" : "1";
