@@ -2,7 +2,8 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const c=require("../walk-forward-calibration.js");
 test("reject invalid or missing probabilities",()=>{
-  assert.equal(c.probabilities([50,30,10]),null);
+  assert.equal(c.probabilities([50,30,9]),null);
+  assert.equal(c.probabilities([48,26,24]).reduce((a,b)=>a+b,0),1);
   assert.equal(c.probabilities([50,null,50]),null);
   assert.equal(c.probabilities([50,30,20]).reduce((a,b)=>a+b,0),1);
 });
