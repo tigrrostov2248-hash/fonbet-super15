@@ -11,9 +11,17 @@ test("walk-forward metrics stay hidden until corrected leakage policy is present
  const stale={leakagePolicy:"Only earlier completed draws are used.",scope:{draws:75},backtest:{metrics:{bookmaker:{n:100}}}};
  assert.equal(api.isCorrectedWalkForward(stale),false);
  assert.equal(api.metricsAvailable(stale),false);
- const fixed={leakagePolicy:"Only earlier fully resolved 15-match draws update predictive history; partial/live/upcoming draws are excluded from training.",scope:{completedDraws:61},backtest:{metrics:{bookmaker:{n:100}}}};
+ const fixed={leakagePolicy:"Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training.",scope:{completedDraws:61},backtest:{metrics:{bookmaker:{n:100}}}};
  assert.equal(api.isCorrectedWalkForward(fixed),true);
  assert.equal(api.metricsAvailable(fixed),true);
+});
+
+test("predictive metrics remain unavailable when quote provenance is not verified",()=>{
+ const data={leakagePolicy:"Only earlier fully resolved 15-match draws update historical features.",scope:{completedDraws:62},backtest:{metrics:{bookmaker:{n:0}}}};
+ assert.equal(api.isCorrectedWalkForward(data),true);
+ assert.equal(api.metricsAvailable(data),false);
+ data.backtest.metrics.bookmaker.n=100;
+ assert.equal(api.metricsAvailable(data),true);
 });
 
 test("HTML content is escaped before it is inserted into the diagnostics view",()=>{
