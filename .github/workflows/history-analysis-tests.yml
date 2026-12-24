@@ -11,6 +11,8 @@ on:
       - "super15-data.json"
       - "scripts/super15_sync.py"
       - "scripts/super15_analytics.py"
+      - "super15-diagnostics.js"
+      - "tests/super15-diagnostics.test.cjs"
       - "tests/history-analysis.test.cjs"
       - "tests/test_super15_sync.py"
       - "tests/test_super15_analytics.py"
@@ -30,7 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --test tests/history-analysis.test.cjs tests/source-health.test.cjs
+      - run: node --test tests/history-analysis.test.cjs tests/source-health.test.cjs tests/super15-diagnostics.test.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
