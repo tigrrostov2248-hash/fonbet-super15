@@ -59,6 +59,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 .history-panel>h3{margin:12px 0}
 @media(max-width:760px){.history-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.history-tabs{gap:7px;margin:10px 0}.history-tabs button{padding:9px 7px;font-size:14px}}
+.source-value{background:#101827;border:1px solid #30415a;border-radius:7px;padding:10px 3px;min-height:42px;text-align:center;font-weight:600;color:#dce8f8;overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="./history-analysis.css?v=20261225-1">
 <link rel="stylesheet" href="./super15-diagnostics.css?v=20261225-1">
@@ -112,9 +113,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <span class="tag">Pinnacle</span>
 <span class="tag">Pool отдельно</span>
 </div>
-<p class="muted">Вероятности вводятся в процентах. Если доступны оба источника, модель объединяет Bookmaker и Pinnacle поровну. Если один источник отсутствует, используется второй. Pool анализируется отдельно.</p>
+<p class="muted">Данные источников загружаются только для чтения. Pool, Bookmaker и Pinnacle хранятся отдельно; отсутствующий источник отмечается как «нет данных». Коэффициенты Fonbet norm_* показываются отдельно и не считаются вероятностями.</p>
 <div id="progressText">Заполнено: 0 из 15</div>
 <div class="progress"><div class="bar" id="progressBar"></div></div>
+<div class="panel" style="margin:12px 0;padding:12px;background:#142033"><h3>Обычный прогноз на 15 матчей</h3><p class="muted">Расчёт по доступным валидным источникам. Каждый источник нормализуется отдельно; отсутствующие данные не заменяются нулями.</p><button class="primary" type="button" onclick="generateForecast15()">Сформировать прогноз на 15 матчей</button><button type="button" onclick="transferForecast15()" style="margin-left:6px">Передать прогноз в Стратегию 5+10</button><div id="forecast15Status" class="result muted">Прогноз ещё не сформирован.</div><div id="forecast15View" class="result"></div></div>
 <hr>
 <h3>Массовый ввод 15 матчей</h3>
 <p class="muted">Можно вводить 9 полей без Pool: №;команда 1;команда 2;B1;BX;B2;Pin1;PinX;Pin2. Или 12 полей с Pool: №;команда 1;команда 2;P1;PX;P2;B1;BX;B2;Pin1;PinX;Pin2. Для каждого матча отдельная строка.</p>
@@ -313,9 +315,52 @@ return sum? v.map(x=>x/sum):null;
 function model(m){
 let b=normalize(m.b),p=normalize(m.p),pool=normalize(m.pool);
 if(!b&&!p)return null;
-// Если один источник отсутствует, используем доступный; не подменяем пропуски нулями.
+// Сохраняем прежнюю модель основного раздела: Bookmaker/Pinnacle. Pool остаётся отдельным источником.
 let market=b&&p?b.map((v,i)=>(v+p[i])/2):(b||p).slice();
 return {b,p,pool,market,source:b&&p?"Bookmaker + Pinnacle":b?"Bookmaker":"Pinnacle"};
+}
+function validSourceVector(a){
+if(!Array.isArray(a)||a.length!==3)return false;
+const v=a.map(Number);
+return v.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&v.reduce((x,y)=>x+y,0)>=90&&v.reduce((x,y)=>x+y,0)<=110;
+}
+function normalizedSource(a){return validSourceVector(a)?normalize(a):null;}
+function buildForecast15(rows){
+if(!Array.isArray(rows)||rows.length!==15)return {ok:false,error:"Для прогноза нужны ровно 15 матчей."};
+const entries=[],missing=[];
+rows.forEach((m,i)=>{
+const sources=[];
+for(const [key,label] of [["b","Bookmaker"],["p","Pinnacle"],["pool","Pool"]]){
+const v=normalizedSource(m[key]);if(v)sources.push({label,values:v});
+}
+if(!sources.length){missing.push(i+1);return;}
+const probs=[0,1,2].map(j=>sources.reduce((sum,x)=>sum+x.values[j],0)/sources.length);
+const order=probs.map((prob,j)=>({j,prob})).sort((a,b)=>b.prob-a.prob);
+entries.push({index:i+1,name:m.name||("Матч "+(i+1)),probs,sign:signs[order[0].j],second:signs[order[1].j],confidence:order[0].prob,margin:order[0].prob-order[1].prob,sources:sources.map(x=>x.label),pinnacle: sources.some(x=>x.label==="Pinnacle")});
+});
+if(missing.length)return {ok:false,error:"Не хватает корректных вероятностей для матчей: "+missing.join(", ")+". Прогноз не сформирован частично."};
+return {ok:true,entries,method:"Равное среднее нормализованных доступных источников (Pool, Bookmaker, Pinnacle)",createdAt:new Date().toISOString()};
+}
+function generateForecast15(){
+const status=document.getElementById("forecast15Status"),view=document.getElementById("forecast15View");
+const result=buildForecast15(matches);
+if(!result.ok){status.textContent=result.error;view.innerHTML="";return;}
+const draw=document.getElementById("drawNo").value||"без номера";
+const forecast={...result,draw};
+localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
+status.textContent="Прогноз готов: 15/15 матчей. Pinnacle: "+(result.entries.filter(x=>x.pinnacle).length)+"/15. Метод: равное среднее доступных источников; это базовый консенсус, не обученная модель.";
+view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>1</th><th>X</th><th>2</th><th>Источники</th></tr></thead><tbody>'+result.entries.map(x=>'<tr><td>'+x.index+'</td><td>'+escapeHtml(x.name)+'</td><td><b>'+x.sign+'</b></td>'+x.probs.map(v=>'<td>'+ (v*100).toFixed(1)+'%</td>').join("")+'<td>'+x.sources.join(" + ")+'</td></tr>').join("")+'</tbody></table></div><p class="muted">Коэффициенты Fonbet norm_* не включены в расчёт вероятностей. Состав источников указан отдельно для каждого матча.</p>';
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function transferForecast15(){
+const raw=localStorage.getItem("totolab_forecast15");
+if(!raw){generateForecast15();}
+const stored=localStorage.getItem("totolab_forecast15");
+if(!stored){alert("Сначала сформируй полный прогноз на 15 матчей.");return;}
+const forecast=JSON.parse(stored);
+if(!Array.isArray(forecast.entries)||forecast.entries.length!==15){alert("Прогноз неполный. Передача отменена.");return;}
+tab("strategy-510",document.querySelector('nav button[aria-controls="strategy-510"]'));
+if(window.TotoStrategy510?.acceptForecast)window.TotoStrategy510.acceptForecast(forecast);
 }
 async function loadTotoBriefArchive(){
 const box=document.getElementById("archiveStatus");
@@ -473,6 +518,7 @@ name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-
 pool:[q.pool_win_1,q.pool_draw,q.pool_win_2].map(v=>Number(Number(v).toFixed(2))),
 b:[q.bk_win_1,q.bk_draw,q.bk_win_2].map(v=>Number(Number(v).toFixed(2))),
 p:[],
+odds:["norm_win_1","norm_draw","norm_win_2"].every(k=>Number.isFinite(Number(q[k]))&&Number(q[k])>0)?["norm_win_1","norm_draw","norm_win_2"].map(k=>Number(q[k])):[],
 eventId:event.id??null,
 championship:event.championship||"",
 startAt:event.start_at||"",
@@ -481,11 +527,12 @@ score:event.score??null
 };
 });
 matches=imported;
+localStorage.removeItem("totolab_forecast15");
 document.getElementById("drawNo").value=String(draw.number??latest.number??"");
 persist();
 renderMatches();
 box.style.color="#8de0b8";
-box.textContent="Загружен тираж №"+(draw.number??latest.number??"?")+" из "+source+".\nМатчей: 15/15.\nPool и Bookmaker: загружены.\nPinnacle: оставлен пустым (отдельный источник).\nИстория сохранённых тиражей не изменялась.\n\nТеперь можно проверить данные в форме и нажать «Сохранить тираж», если хотите добавить этот вариант в историю.";
+box.textContent="Загружен тираж №"+(draw.number??latest.number??"?")+" из "+source+".\nМатчей: 15/15.\nPool и Bookmaker: загружены.\nPinnacle: нет данных в ответе TotoBrief; не подменялся.\nКоэффициенты norm_* сохранены отдельно и не считаются вероятностями.\nИстория сохранённых тиражей не изменялась.\n\nДля прогноза нажми «Сформировать прогноз на 15 матчей».";
 }catch(error){
 box.style.color="#ffb4a9";
 box.textContent="Автозагрузка не выполнена. Текущая форма не изменена.\n"+String(error&&error.message||error);
@@ -556,32 +603,16 @@ name.value=m.name||"";
 name.oninput=()=>{m.name=name.value;persist()};
 div.appendChild(name);
 [["b","Bookmaker %"],["p","Pinnacle %"],["pool","Pool %"]].forEach(([key,heading])=>{
-let h=document.createElement("div");
-h.className="head";
-h.textContent=heading;
-div.appendChild(h);
-let grid=document.createElement("div");
-grid.className="grid";
-grid.setAttribute("role","group");
-grid.setAttribute("aria-label",heading+" — матч "+(i+1));
-signs.forEach((s,j)=>{
-let cell=document.createElement("div");
-cell.className="cell";
-let input=document.createElement("input");
-input.type="number";input.min="0";input.max="100";input.step="0.1";
-input.inputMode="decimal";
-input.autocomplete="off";
-input.setAttribute("aria-label",heading+" — "+s+" — матч "+(i+1));
-input.placeholder=s;
-input.value=m[key][j]||"";
-input.oninput=()=>{
-m[key][j]=Math.max(0,Number(input.value)||0);
-persist();updateProgress();
-};
-cell.appendChild(input);grid.appendChild(cell);
-});
+let h=document.createElement("div");h.className="head";h.textContent=heading;div.appendChild(h);
+let grid=document.createElement("div");grid.className="grid";grid.setAttribute("role","group");grid.setAttribute("aria-label",heading+" — матч "+(i+1));
+signs.forEach((sign,j)=>{let cell=document.createElement("div");cell.className="cell";let value=document.createElement("div");value.className="source-value";value.textContent=Array.isArray(m[key])&&m[key].length===3&&Number.isFinite(Number(m[key][j]))&&Number(m[key][j])>0?Number(m[key][j]).toFixed(2)+"%":"нет данных";value.setAttribute("aria-label",heading+" — "+sign+" — "+(value.textContent));cell.appendChild(value);grid.appendChild(cell);});
 div.appendChild(grid);
 });
+if(Array.isArray(m.odds)&&m.odds.length===3&&m.odds.some(v=>Number(v)>0)){
+let h=document.createElement("div");h.className="head";h.textContent="Коэффициенты Fonbet (norm_*) — не вероятности";div.appendChild(h);
+let grid=document.createElement("div");grid.className="grid";
+m.odds.forEach((v,j)=>{let cell=document.createElement("div");cell.className="cell";let value=document.createElement("div");value.className="source-value";value.textContent=Number.isFinite(Number(v))&&Number(v)>0?Number(v).toFixed(2):"нет данных";value.setAttribute("aria-label","Коэффициент Fonbet "+signs[j]);cell.appendChild(value);grid.appendChild(cell);});div.appendChild(grid);
+}
 box.appendChild(div);
 });
 updateProgress();
