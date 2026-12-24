@@ -52,6 +52,9 @@ class SourceAuditTests(unittest.TestCase):
         self.assertEqual(report["sources"]["sample"]["pinnacle"]["valid"], 0)
         self.assertEqual(report["outcomeFrequencies"]["sample"]["matches"], 2)
         self.assertEqual(report["sourceComparison"]["bookmaker_vs_pool"]["comparableRows"], 2)
+        self.assertEqual(report["sourceComparison"]["bookmaker_vs_pool"]["scoredComparableRows"], 1)
+        self.assertEqual(report["sourceComparison"]["bookmaker_vs_pool"]["byArchive"]["sample"]["scoredComparableRows"], 1)
+        self.assertEqual(report["sourceComparison"]["bookmaker_vs_pool"]["byArchive"]["sample"]["metrics"]["bookmaker"]["n"], 1)
         self.assertEqual(report["sources"]["sample"]["bookmaker"]["missing"], 0)
 
 
