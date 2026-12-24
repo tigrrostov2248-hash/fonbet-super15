@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "history-analysis.js"
       - "history-analysis.css"
+      - "super15-diagnostics.js"
+      - "super15-diagnostics.css"
       - "tests/history-analysis.test.cjs"
       - "super15-data.json"
       - ".github/workflows/ux-smoke-tests.yml"
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "super15-diagnostics.js"
+      - "super15-diagnostics.css"
       - ".github/workflows/ux-smoke-tests.yml"
   workflow_dispatch:
 
@@ -42,13 +46,17 @@ jobs:
           NODE
       - name: Check history analysis module syntax
         run: node --check history-analysis.js
+      - name: Check Super15 diagnostics module syntax
+        run: node --check super15-diagnostics.js
       - name: Run history analysis regression tests
-        run: node --test tests/history-analysis.test.cjs
+        run: node --test tests/history-analysis.test.cjs tests/super15-diagnostics.test.cjs
       - name: Check responsive table and filter styles
         run: |
           node <<'NODE'
           const fs = require("node:fs");
           const css = fs.readFileSync("history-analysis.css", "utf8");
+          const diagnosticsCss = fs.readFileSync("super15-diagnostics.css", "utf8");
+          for (const token of ["s15d-stats", "s15d-feature-grid", "data-label"]) { if (!diagnosticsCss.includes(token)) throw new Error("Missing diagnostics style token: " + token); }
           const required = ["position:sticky", "left:0", "-webkit-overflow-scrolling:touch", "grid-template-columns:repeat(2,minmax(0,1fr))"];
           const missing = required.filter(token => !css.includes(token));
           if (missing.length) throw new Error("Missing UX styles: " + missing.join(", "));
