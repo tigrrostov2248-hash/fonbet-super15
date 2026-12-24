@@ -84,9 +84,17 @@ def as_decimal_odds(quotes: dict, keys: tuple[str, str, str], context: str) -> l
         return []
     if any(value is None for value in raw):
         return []
-    values = [float(value) for value in raw]
-    if any(not (value > 1.0 and value < 1000.0) for value in values):
-        raise ValueError(f"{context}: invalid decimal odds")
+    # Historical archive entries can contain malformed decimal odds
+    # (zero, text, NaN, infinity, or values outside a plausible range).
+    # Odds are auxiliary metadata: mark the set unavailable and keep valid
+    # Pool/Bookmaker probabilities and the rest of the archive intact.
+    try:
+        values = [float(value) for value in raw]
+    except (TypeError, ValueError, OverflowError):
+        return []
+    import math
+    if any(not math.isfinite(value) or not (1.0 < value < 1000.0) for value in values):
+        return []
     return [round(value, 3) for value in values]
 
 
