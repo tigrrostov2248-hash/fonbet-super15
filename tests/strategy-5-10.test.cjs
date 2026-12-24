@@ -6,7 +6,7 @@ assert.deepEqual(api.parseColumn("1X21X2121X21212"), ["1","X","2","1","X","2","1
 assert.equal(api.parseColumn("1X21"), null);
 assert.equal(api.parseColumn("1X21X2121X2121Z"), null);
 assert.equal(api.validProbVector([40,30,30]), true);
-assert.equal(api.validProbVector([40,30,20]), false);
+assert.equal(api.validProbVector([40,30,10]), false);
 assert.equal(api.validProbVector([101,0,0]), false);
 assert.equal(api.parseColumn("1 X 2 1 X 2 1 2 1 X 2 1 2 1 2").length, 15);
 const a = [..."1X21X2121X21212"];
