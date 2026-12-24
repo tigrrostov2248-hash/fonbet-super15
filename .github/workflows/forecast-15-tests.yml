@@ -1,0 +1,18 @@
+name: Forecast 15 tests
+on:
+  pull_request:
+    paths:
+      - "forecast-15.js"
+      - "tests/forecast-15.test.cjs"
+      - ".github/workflows/forecast-15-tests.yml"
+  workflow_dispatch:
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run forecast tests
+        run: node tests/forecast-15.test.cjs
