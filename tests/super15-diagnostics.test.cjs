@@ -11,9 +11,17 @@ test("walk-forward metrics stay hidden until corrected leakage policy is present
  const stale={leakagePolicy:"Only earlier completed draws are used.",scope:{draws:75},backtest:{metrics:{bookmaker:{n:100}}}};
  assert.equal(api.isCorrectedWalkForward(stale),false);
  assert.equal(api.metricsAvailable(stale),false);
- const fixed={leakagePolicy:"Only earlier fully resolved 15-match draws update predictive history; partial/live/upcoming draws are excluded from training.",scope:{completedDraws:61},backtest:{metrics:{bookmaker:{n:100}}}};
+ const fixed={leakagePolicy:"Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training.",scope:{completedDraws:61},backtest:{metrics:{bookmaker:{n:100}}}};
  assert.equal(api.isCorrectedWalkForward(fixed),true);
  assert.equal(api.metricsAvailable(fixed),true);
+});
+
+test("predictive metrics remain unavailable when quote provenance is not verified",()=>{
+ const data={leakagePolicy:"Only earlier fully resolved 15-match draws update historical features.",scope:{completedDraws:62},backtest:{metrics:{bookmaker:{n:0}}}};
+ assert.equal(api.isCorrectedWalkForward(data),true);
+ assert.equal(api.metricsAvailable(data),false);
+ data.backtest.metrics.bookmaker.n=100;
+ assert.equal(api.metricsAvailable(data),true);
 });
 
 test("HTML content is escaped before it is inserted into the diagnostics view",()=>{
@@ -35,4 +43,18 @@ test("feature explorer escapes archived team and league names",()=>{
  assert.match(html,/&lt;img src=x&gt;/);
  assert.match(html,/&lt;script&gt;/);
  assert.doesNotMatch(html,/<script>/);
+});
+
+test("probability audit UI displays source coverage and warns about unverified timestamps",()=>{
+ const audit={
+  sources:{super15:{matches:15,bookmaker:{valid:15,missing:0,invalid:0},pool:{valid:14,missing:1,invalid:0},pinnacle:{valid:0,missing:15,invalid:0}}},
+  outcomeFrequencies:{super15:{matches:15,counts:{"1":6,"X":4,"2":5},frequencyPct:{"1":40,"X":26.7,"2":33.3}}},
+  sourceComparison:{bookmaker_vs_pool:{comparableRows:14,scoredComparableRows:14,warning:"Pool timestamps unverified",metrics:{bookmaker:{n:14,brier:.6,logLoss:1.1,top1AccuracyPct:40},pool:{n:14,brier:.7,logLoss:1.2,top1AccuracyPct:35}}}},
+  preMatchProvenance:{"super15.bookmaker.unverified":15}
+ };
+ const html=api.renderProbabilityAudit(audit);
+ assert.match(html,/Математика вероятностей 1 \/ X \/ 2/);
+ assert.match(html,/Pinnacle/);
+ assert.match(html,/Pool timestamps unverified/);
+ assert.match(html,/явная временная метка/);
 });

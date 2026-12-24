@@ -5,8 +5,9 @@
   function probabilities(values){
     if(!Array.isArray(values)||values.length!==3||values.some(v=>typeof v!=="number"||!Number.isFinite(v)||v<0||v>100))return null;
     const sum=values.reduce((a,b)=>a+b,0);
-    if(Math.abs(sum-100)>0.05)return null;
-    return values.map(v=>v/sum);
+    if(sum<90||sum>110)return null;
+    const normalized=values.map(v=>v/sum);
+    return Math.abs(normalized.reduce((a,b)=>a+b,0)-1)<=1e-12?normalized:null;
   }
   function score(p,result){
     const i=outcomes.indexOf(result);

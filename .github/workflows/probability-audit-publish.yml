@@ -1,0 +1,48 @@
+name: Build probability audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "super15-data.json"
+      - "totobrief-data.json"
+      - "scripts/probability_audit.py"
+      - ".github/workflows/probability-audit-publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probability-audit-publish
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build probability audit
+        run: python scripts/probability_audit.py
+      - name: Commit audit artifact
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probability-audit.json
+          if git diff --cached --quiet; then
+            echo "Probability audit has no changes."
+          else
+            git commit -m "Refresh probability source audit"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying."
+            done
+            exit 1
+          fi

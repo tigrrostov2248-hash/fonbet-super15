@@ -10,9 +10,12 @@ const countOrDash=v=>v===null||v===undefined||v===""?"—":count(v);
 const SIGNS=["1","X","2"];
 function isCorrectedWalkForward(data){
  const policy=String(data?.leakagePolicy||"").toLowerCase();
- return policy.includes("fully resolved 15-match draws update predictive history")&&Number.isFinite(Number(data?.scope?.completedDraws));
+ return policy.includes("only earlier fully resolved 15-match draws update historical features")&&Number.isFinite(Number(data?.scope?.completedDraws));
 }
-function metricsAvailable(data){return isCorrectedWalkForward(data)&&!!data?.backtest?.metrics;}
+function metricsAvailable(data){
+ if(!isCorrectedWalkForward(data)||!data?.backtest?.metrics)return false;
+ return Object.values(data.backtest.metrics).some(metric=>Number(metric?.n)>0);
+}
 function table(headers,rows){
  const body=rows||'<tr><td colspan="'+headers.length+'" class="s15d-empty">Нет данных</td></tr>';
  const labeled=body.replace(/<tr>([\s\S]*?)<\/tr>/g,(row,inner)=>{let i=0;const cells=inner.replace(/<td([^>]*)>/g,(_,attrs)=>'<td data-label="'+esc(headers[i++]||"")+'"'+attrs+'>');return "<tr>"+cells+"</tr>";});
@@ -43,10 +46,27 @@ function renderDrawResearch(data){
  const testHtml='<div class="s15d-callout"><strong>Временная проверка без подбора на тесте</strong><p>Обучающий диапазон: '+esc(train.band||"—")+' · n='+count(train.matches)+' · разница '+fmt(train.differencePp)+' п.п.</p><p>Неприкосновенный тест '+esc(test.from||"")+" — "+esc(test.to||"")+': n='+count(test.matches)+', фактическая X '+pct(test.observedDrawPct)+', средняя X БК '+pct(test.meanBookmakerXPct)+', разница '+(test.differencePp>0?"+":"")+fmt(test.differencePp)+' п.п.</p><p>95% интервал разницы: '+fmt(test.differenceWilson95Pp?.[0])+'…'+fmt(test.differenceWilson95Pp?.[1])+' п.п. Если интервал включает ноль, устойчивое преимущество не подтверждено.</p></div>';
  return '<section class="s15d-panel"><h3>Диапазоны вероятности ничьей</h3><p>'+esc(r.warning||"Описательное исследование вероятностей ничьей.")+'</p>'+table(["Диапазон X БК","Матчей","Факт X","Средняя X БК","Разница","95% интервал разницы"],bandRows(r.bookmakerXProbabilityBands))+testHtml+'<details><summary>Как выбирался диапазон на обучающей части</summary>'+table(["Диапазон","Матчей","Факт X","Средняя X БК","Разница"],training)+'</details></section>';
 }
+function renderProbabilityAudit(audit){
+ if(!audit||!audit.sources)return "";
+ const sourceRows=Object.entries(audit.sources).map(([name,v])=>{
+  const b=v.bookmaker||{},p=v.pool||{},pin=v.pinnacle||{};
+  return '<tr><td>'+esc(name)+'</td><td>'+count(v.matches)+'</td><td>'+count(b.valid)+' / '+count(b.missing)+' / '+count(b.invalid)+'</td><td>'+count(p.valid)+' / '+count(p.missing)+' / '+count(p.invalid)+'</td><td>'+count(pin.valid)+' / '+count(pin.missing)+' / '+count(pin.invalid)+'</td></tr>';
+ }).join("");
+ const frequencyRows=Object.entries(audit.outcomeFrequencies||{}).map(([name,v])=>'<tr><td>'+esc(name)+'</td><td>'+count(v.matches)+'</td>'+SIGNS.map(s=>'<td>'+count(v.counts?.[s])+' · '+pct(v.frequencyPct?.[s])+'</td>').join("")+'</tr>').join("");
+ const comp=audit.sourceComparison?.bookmaker_vs_pool||{}, metrics=comp.metrics||{};
+ const comparisonRows=["bookmaker","pool"].map(k=>{const m=metrics[k]||{};return '<tr><td>'+esc(k)+'</td><td>'+count(m.n)+'</td><td>'+fmt(m.brier,4)+'</td><td>'+fmt(m.logLoss,4)+'</td><td>'+pct(m.top1AccuracyPct)+'</td></tr>';}).join("");
+ const byArchiveRows=Object.entries(comp.byArchive||{}).map(([archive,v])=>["bookmaker","pool"].map(k=>{const m=v.metrics?.[k]||{};return '<tr><td>'+esc(archive)+'</td><td>'+esc(k)+'</td><td>'+count(m.n)+'</td><td>'+fmt(m.brier,4)+'</td><td>'+fmt(m.logLoss,4)+'</td><td>'+pct(m.top1AccuracyPct)+'</td></tr>';}).join("")).join("");
+ const provenance=Object.entries(audit.preMatchProvenance||{}).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+count(v)+'</td></tr>').join("");
+ return '<section class="s15d-panel"><h3>Математика вероятностей 1 / X / 2</h3><p>Проверка источников и качества котировок. Валидные тройки нормализуются пропорционально до 100%; исходные значения архива не переписываются.</p>'+table(["Архив","Матчей","БК валид./нет/ошибка","Pool валид./нет/ошибка","Pinnacle валид./нет/ошибка"],sourceRows)+'<h4>Частота фактических исходов</h4>'+table(["Архив","Матчей с исходом","1","X","2"],frequencyRows)+'<h4>Сравнение Bookmaker и Pool на совпадающих строках</h4>'+table(["Архив","Источник","n","Brier ↓","LogLoss ↓","Top-1 ↑"],byArchiveRows||comparisonRows)+'<p>'+esc(comp.warning||"Pool без подтверждённой временной метки остаётся описательным.")+'</p><h4>Происхождение котировок</h4>'+table(["Архив / рынок / статус","Матчей"],provenance)+'<div class="s15d-warning"><strong>Ограничение предматчевых данных.</strong><p>Только явная временная метка котировки, строго более ранняя времени начала матча, подтверждает предматчевой статус. Текущие архивы таких меток не содержат. Pinnacle отсутствует и не заменяется другими источниками.</p></div></section>';
+}
 function renderBacktest(data){
- if(!metricsAvailable(data))return '<section class="s15d-panel"><h3>Сравнение моделей — временно закрыто</h3><div class="s15d-warning"><strong>Нельзя использовать старые backtest-цифры.</strong><p>Ожидается исправление walk-forward: в историю должны попадать только полностью завершённые тиражи из 15 матчей. После принятия исправления и автоматической пересборки super15-analytics.json раздел покажет обновлённые метрики.</p></div></section>';
+ if(!metricsAvailable(data)){
+  const descriptive=data.backtest?.archiveDescriptiveMetrics||{};
+  const rows=Object.entries(descriptive).map(([name,v])=>'<tr><td>'+esc(name)+'</td><td>'+count(v.n)+'</td><td>'+fmt(v.brier,4)+'</td><td>'+fmt(v.logloss,4)+'</td><td>'+pct(v.top1AccuracyPct)+'</td></tr>').join("");
+  return '<section class="s15d-panel"><h3>Сравнение моделей — временно закрыто</h3><div class="s15d-warning"><strong>Предматчевый backtest пока недоступен.</strong><p>В архивах нет явных временных меток фиксации букмекерских котировок до начала матчей. Поэтому эти котировки не допускаются в предматчевое обучение, калибровку или backtest. Это не ошибка расчёта, а защита от использования послематчевых данных.</p></div><h4>Архивная оценка (только описательно)</h4>'+table(["Вариант","Матчей","Brier ↓","LogLoss ↓","Top-1 ↑"],rows)+'<p>'+esc(data.backtest?.note||"")+'</p></section>';
+ }
  const m=data.backtest.metrics||{}, rows=Object.entries(m).map(([name,v])=>'<tr><td>'+esc(name)+'</td><td>'+count(v.n)+'</td><td>'+fmt(v.brier,4)+'</td><td>'+fmt(v.logloss,4)+'</td><td>'+pct(v.top1AccuracyPct)+'</td></tr>').join("");
- return '<section class="s15d-panel"><h3>Walk-forward: сравнение моделей</h3><p>Методика прошла проверку: только более ранние полностью завершённые тиражи пополняют историю. Метрики остаются исследовательскими и не меняют генератор.</p>'+table(["Вариант","Матчей","Brier ↓","LogLoss ↓","Точность top-1 ↑"],rows)+'<p>'+esc(data.backtest.note||"")+'</p></section>';
+ return '<section class="s15d-panel"><h3>Walk-forward: сравнение моделей</h3><p>Предматчевых котировок с подтверждённой временной меткой: '+count(data.backtest.preMatchVerifiedMatches)+'. Метрики остаются исследовательскими и не меняют генератор.</p>'+table(["Вариант","Матчей","Brier ↓","LogLoss ↓","Точность top-1 ↑"],rows)+'<p>'+esc(data.backtest.note||"")+'</p></section>';
 }
 function renderFeature(data,drawNo,posNo){
  const features=Array.isArray(data.features)?data.features:[];
@@ -62,9 +82,9 @@ function renderFeature(data,drawNo,posNo){
  const probs=a=>Array.isArray(a)?a.map((v,i)=>SIGNS[i]+" "+pct(Number(v)*100)).join(" · "):"—";
  const countsText=c=>SIGNS.map(s=>s+" "+count(c?.[s])).join(" · ");
  const t=f.teamHistory||{}, ph=f.positionHistory||{}, lh=f.leagueHistory||{};
- return '<section class="s15d-panel"><h3>Разбор признаков матча</h3><p>Просмотр сохранённых исследовательских признаков. Это не готовый прогноз и не корректировка вероятностей.</p><div class="s15d-feature-controls"><label>Тираж<select data-fdraw>'+opts+'</select></label><label>Матч<select data-fpos>'+posOpts+'</select></label></div><h4>№ '+esc(f.drawNumber)+' · '+esc(f.match||"Матч "+f.matchOrder)+'</h4><div class="s15d-feature-grid">'+stat("Дата",f.drawDate||"—")+stat("Лига",f.league||"—")+stat("Фактический исход",f.actual||"—")+stat("Букмекер",probs(f.bookmaker))+stat("Pool (только описательно)",probs(f.pool))+stat("История до матча",count(f.historyAvailableBeforeDraw?.completedDraws)+" завершённых тиражей","Предыдущих матчей: "+count(f.historyAvailableBeforeDraw?.priorMatches))+stat("Позиция: выборка",count(ph.n),countsText(ph.counts))+stat("Лига: выборка",count(lh.n),countsText(lh.counts))+stat("Команда дома: матчи",count(t.home?.matches),countsText(t.home?.counts))+stat("Команда в гостях: матчи",count(t.away?.matches),countsText(t.away?.counts))+'</div><p><strong>Флаги:</strong> '+esc((f.flags||[]).join(", ")||"нет")+'</p><p><strong>Последние результаты команд:</strong> дома '+esc((t.home?.recent5||[]).join(" · ")||"нет истории")+'; в гостях '+esc((t.away?.recent5||[]).join(" · ")||"нет истории")+'</p></section>';
+ return '<section class="s15d-panel"><h3>Разбор признаков матча</h3><p>Просмотр сохранённых исследовательских признаков. Это не готовый прогноз и не корректировка вероятностей.</p><div class="s15d-feature-controls"><label>Тираж<select data-fdraw>'+opts+'</select></label><label>Матч<select data-fpos>'+posOpts+'</select></label></div><h4>№ '+esc(f.drawNumber)+' · '+esc(f.match||"Матч "+f.matchOrder)+'</h4><div class="s15d-feature-grid">'+stat("Дата",f.drawDate||"—")+stat("Лига",f.league||"—")+stat("Фактический исход",f.actual||"—")+stat("Букмекер · "+(f.quoteProvenance?.bookmaker==="verified_pre_match"?"предматчевые":"время фиксации не подтверждено"),probs(f.bookmaker))+stat("Pool (только описательно)",probs(f.pool))+stat("История до матча",count(f.historyAvailableBeforeDraw?.completedDraws)+" завершённых тиражей","Предыдущих матчей: "+count(f.historyAvailableBeforeDraw?.priorMatches))+stat("Позиция: выборка",count(ph.n),countsText(ph.counts))+stat("Лига: выборка",count(lh.n),countsText(lh.counts))+stat("Команда дома: матчи",count(t.home?.matches),countsText(t.home?.counts))+stat("Команда в гостях: матчи",count(t.away?.matches),countsText(t.away?.counts))+'</div><p><strong>Флаги:</strong> '+esc((f.flags||[]).join(", ")||"нет")+'</p><p><strong>Последние результаты команд:</strong> дома '+esc((t.home?.recent5||[]).join(" · ")||"нет истории")+'; в гостях '+esc((t.away?.recent5||[]).join(" · ")||"нет истории")+'</p></section>';
 }
-function render(data,drawNo,posNo){
+function render(data,drawNo,posNo,audit){
  const scope=data.scope||{}, corrected=isCorrectedWalkForward(data);
  const generated=data.generatedAt?new Date(data.generatedAt).toLocaleString("ru-RU"):"не указано";
  const warning=corrected?'<div class="s15d-ok"><strong>Walk-forward методика обновлена.</strong> В обучающую историю входят только полностью завершённые тиражи.</div>':'<div class="s15d-warning"><strong>Важное ограничение методики.</strong> Артефакт ещё не подтверждает исключение частичных тиражей из walk-forward обучения. Описательные разделы можно изучать, но backtest и признаки нельзя использовать для настройки прогнозов.</div>';
@@ -73,7 +93,7 @@ function render(data,drawNo,posNo){
  const drawSummary='<section class="s15d-panel"><h3>Общая картина ничьих</h3><div class="s15d-stats">'+stat("Матчей",count(all.matches))+stat("Фактическая доля X",pct(all.observedDrawPct))+stat("Средняя X букмекера",pct(all.meanBookmakerXPct))+stat("Разница",((all.differencePp>0?"+":"")+fmt(all.differencePp)+" п.п."))+'</div></section>';
  const pool=data.poolDescriptiveAnalysis?.allMatches||{};
  const poolNote='<section class="s15d-panel"><h3>Pool — отдельный источник</h3><p>Временные метки фиксации Pool до начала матча не подтверждены. Поэтому эти данные доступны только для описательного сравнения и исключены из прогнозных выводов.</p><div class="s15d-stats">'+stat("Сравнимых матчей",count(pool.n))+stat("Top-1 БК",pct(pool.bookmakerTop1Pct))+stat("Top-1 Pool",pct(pool.poolTop1Pct))+stat("Brier БК / Pool",fmt(pool.bookmakerBrier,3)+" / "+fmt(pool.poolBrier,3))+'</div></section>';
- return '<div class="s15d-shell"><header class="s15d-head"><div><small>ТОТОЛАБ · ИССЛЕДОВАНИЕ</small><h2>Диагностика Super15</h2><p>Исследовательские показатели архива. Раздел ничего не меняет в купоне и генераторе.</p></div><button type="button" data-refresh>Обновить</button></header><div class="s15d-status">Файл аналитики: '+esc(data.sourceArchive||"super15-analytics.json")+' · '+esc(data.method||"")+'</div>'+warning+meta+drawSummary+renderCalibration(data)+renderDrawResearch(data)+renderPositions(data)+renderLeagues(data)+poolNote+renderBacktest(data)+renderFeature(data,drawNo,posNo)+'<footer>Статистика описывает архивную выборку. Ни один сигнал не становится правилом прогноза без отдельной временной проверки на новых данных.</footer></div>';
+ return '<div class="s15d-shell"><header class="s15d-head"><div><small>ТОТОЛАБ · ИССЛЕДОВАНИЕ</small><h2>Диагностика Super15</h2><p>Исследовательские показатели архива. Раздел ничего не меняет в купоне и генераторе.</p></div><button type="button" data-refresh>Обновить</button></header><div class="s15d-status">Файл аналитики: '+esc(data.sourceArchive||"super15-analytics.json")+' · '+esc(data.method||"")+'</div>'+warning+meta+drawSummary+renderCalibration(data)+renderDrawResearch(data)+renderPositions(data)+renderLeagues(data)+poolNote+renderProbabilityAudit(audit)+renderBacktest(data)+renderFeature(data,drawNo,posNo)+'<footer>Статистика описывает архивную выборку. Ни один сигнал не становится правилом прогноза без отдельной временной проверки на новых данных.</footer></div>';
 }
 function mount(id){
  const root=document.getElementById(id);if(!root)throw Error("Не найден контейнер "+id);
@@ -85,7 +105,12 @@ function mount(id){
    if(!response.ok)throw Error("HTTP "+response.status);
    payload=await response.json();
    if(payload.source!=="Super15"||!payload.scope||!Array.isArray(payload.features))throw Error("Структура аналитики не прошла проверку.");
-   root.innerHTML=render(payload,drawNo,posNo);
+   let probabilityAudit=null;
+   try{
+    const auditResponse=await fetch("./probability-audit.json?diag="+Date.now(),{cache:"no-store"});
+    if(auditResponse.ok)probabilityAudit=await auditResponse.json();
+   }catch(_){}
+   root.innerHTML=render(payload,drawNo,posNo,probabilityAudit);
    const d=$("[data-fdraw]",root),p=$("[data-fpos]",root);
    if(d)drawNo=d.value;if(p)posNo=p.value;
   }catch(e){root.innerHTML='<div class="s15d-shell"><h2>Диагностика Super15</h2><div class="s15d-warning">Не удалось загрузить аналитический архив: '+esc(e.message||e)+'</div><button data-refresh>Повторить загрузку</button></div>';}
@@ -95,5 +120,5 @@ function mount(id){
  load();
  return {refresh:load,getData:()=>payload};
 }
-window.TotoSuper15Diagnostics={mount,isCorrectedWalkForward,metricsAvailable,render,escapeHtml:esc};
+window.TotoSuper15Diagnostics={mount,isCorrectedWalkForward,metricsAvailable,render,renderProbabilityAudit,escapeHtml:esc};
 })();
