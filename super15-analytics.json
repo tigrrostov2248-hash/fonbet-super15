@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2026-12-23T19:09:11+00:00",
+  "generatedAt": "2026-12-24T01:22:55+00:00",
   "method": "walk_forward_draw_level",
   "leakagePolicy": "All predictive features for a draw are calculated before adding any result from that draw. Only earlier completed draws are used. Same-draw pool values have no verified timestamp and are descriptive only; they are excluded from predictive backtests.",
   "scope": {
@@ -10,8 +10,8 @@
     "firstDraw": 1,
     "lastDraw": 76,
     "featureRows": 1140,
-    "evaluatedMatches": 1094,
-    "matchesWithPool": 1094,
+    "evaluatedMatches": 1109,
+    "matchesWithPool": 1109,
     "historicalWindow": "All validated draws currently present in super15-data.json"
   },
   "availableFields": {
@@ -38,145 +38,145 @@
   "poolDescriptiveAnalysis": {
     "warning": "Descriptive only. Archived Pool capture time is unverified; these statistics are not evidence of pre-match predictive value and are excluded from the walk-forward model.",
     "allMatches": {
-      "n": 1094,
+      "n": 1109,
       "outcomePct": {
-        "1": 33.0,
-        "X": 32.91,
-        "2": 34.1
+        "1": 33.09,
+        "X": 32.73,
+        "2": 34.17
       },
-      "bookmakerTop1Pct": 37.57,
-      "poolTop1Pct": 38.21,
-      "bookmakerBrier": 0.661108,
-      "poolBrier": 0.6742,
-      "bookmakerLogLoss": 1.090314,
-      "poolLogLoss": 1.108399
+      "bookmakerTop1Pct": 37.51,
+      "poolTop1Pct": 38.23,
+      "bookmakerBrier": 0.661643,
+      "poolBrier": 0.674829,
+      "bookmakerLogLoss": 1.091107,
+      "poolLogLoss": 1.109461
     },
     "groups": {
       "gap_under_3pp": {
-        "n": 142,
+        "n": 144,
         "outcomePct": {
-          "1": 38.03,
-          "X": 23.24,
-          "2": 38.73
+          "1": 38.89,
+          "X": 22.92,
+          "2": 38.19
         },
-        "bookmakerTop1Pct": 45.07,
-        "poolTop1Pct": 45.07,
-        "bookmakerBrier": 0.641506,
-        "poolBrier": 0.64191,
-        "bookmakerLogLoss": 1.061791,
-        "poolLogLoss": 1.062904
+        "bookmakerTop1Pct": 45.14,
+        "poolTop1Pct": 45.14,
+        "bookmakerBrier": 0.642124,
+        "poolBrier": 0.64255,
+        "bookmakerLogLoss": 1.062863,
+        "poolLogLoss": 1.063978
       },
       "gap_3_to_5pp": {
-        "n": 215,
+        "n": 221,
         "outcomePct": {
-          "1": 34.42,
-          "X": 32.56,
-          "2": 33.02
+          "1": 34.39,
+          "X": 32.58,
+          "2": 33.03
         },
-        "bookmakerTop1Pct": 39.53,
-        "poolTop1Pct": 39.53,
-        "bookmakerBrier": 0.654567,
-        "poolBrier": 0.659008,
-        "bookmakerLogLoss": 1.081727,
-        "poolLogLoss": 1.089037
+        "bookmakerTop1Pct": 38.91,
+        "poolTop1Pct": 39.37,
+        "bookmakerBrier": 0.655976,
+        "poolBrier": 0.660108,
+        "bookmakerLogLoss": 1.08353,
+        "poolLogLoss": 1.090496
       },
       "gap_5_to_8pp": {
-        "n": 291,
+        "n": 295,
         "outcomePct": {
-          "1": 31.62,
-          "X": 36.08,
-          "2": 32.3
+          "1": 31.53,
+          "X": 35.59,
+          "2": 32.88
         },
-        "bookmakerTop1Pct": 33.68,
-        "poolTop1Pct": 37.11,
-        "bookmakerBrier": 0.673685,
-        "poolBrier": 0.680851,
-        "bookmakerLogLoss": 1.10838,
-        "poolLogLoss": 1.118736
+        "bookmakerTop1Pct": 34.24,
+        "poolTop1Pct": 37.63,
+        "bookmakerBrier": 0.67277,
+        "poolBrier": 0.679504,
+        "bookmakerLogLoss": 1.107079,
+        "poolLogLoss": 1.116978
       },
       "gap_8_to_12pp": {
-        "n": 271,
+        "n": 273,
         "outcomePct": {
-          "1": 30.63,
-          "X": 33.21,
-          "2": 36.16
+          "1": 30.77,
+          "X": 32.97,
+          "2": 36.26
         },
-        "bookmakerTop1Pct": 40.22,
-        "poolTop1Pct": 37.64,
-        "bookmakerBrier": 0.653206,
-        "poolBrier": 0.668191,
-        "bookmakerLogLoss": 1.078336,
-        "poolLogLoss": 1.098007
+        "bookmakerTop1Pct": 39.93,
+        "poolTop1Pct": 37.36,
+        "bookmakerBrier": 0.654708,
+        "poolBrier": 0.670778,
+        "bookmakerLogLoss": 1.080616,
+        "poolLogLoss": 1.102189
       },
       "gap_12pp_plus": {
-        "n": 175,
+        "n": 176,
         "outcomePct": {
-          "1": 33.14,
-          "X": 35.43,
-          "2": 31.43
+          "1": 32.95,
+          "X": 35.8,
+          "2": 31.25
         },
-        "bookmakerTop1Pct": 31.43,
-        "poolTop1Pct": 33.71,
-        "bookmakerBrier": 0.676375,
-        "poolBrier": 0.71731,
-        "bookmakerLogLoss": 1.112518,
-        "poolLogLoss": 1.168006
+        "bookmakerTop1Pct": 31.25,
+        "poolTop1Pct": 33.52,
+        "bookmakerBrier": 0.676835,
+        "poolBrier": 0.718172,
+        "bookmakerLogLoss": 1.11323,
+        "poolLogLoss": 1.169171
       },
       "pool_favorite_agrees": {
-        "n": 831,
+        "n": 844,
         "outcomePct": {
-          "1": 32.61,
-          "X": 32.01,
-          "2": 35.38
+          "1": 32.58,
+          "X": 31.87,
+          "2": 35.55
         },
-        "bookmakerTop1Pct": 39.83,
-        "poolTop1Pct": 39.83,
-        "bookmakerBrier": 0.657367,
-        "poolBrier": 0.672893,
-        "bookmakerLogLoss": 1.084934,
-        "poolLogLoss": 1.106169
+        "bookmakerTop1Pct": 39.81,
+        "poolTop1Pct": 39.81,
+        "bookmakerBrier": 0.657869,
+        "poolBrier": 0.673579,
+        "bookmakerLogLoss": 1.085649,
+        "poolLogLoss": 1.107326
       },
       "pool_favorite_differs": {
-        "n": 263,
+        "n": 265,
         "outcomePct": {
-          "1": 34.22,
-          "X": 35.74,
-          "2": 30.04
+          "1": 34.72,
+          "X": 35.47,
+          "2": 29.81
         },
-        "bookmakerTop1Pct": 30.42,
-        "poolTop1Pct": 33.08,
-        "bookmakerBrier": 0.672931,
-        "poolBrier": 0.678331,
-        "bookmakerLogLoss": 1.107315,
-        "poolLogLoss": 1.115443
+        "bookmakerTop1Pct": 30.19,
+        "poolTop1Pct": 33.21,
+        "bookmakerBrier": 0.67366,
+        "poolBrier": 0.67881,
+        "bookmakerLogLoss": 1.108488,
+        "poolLogLoss": 1.116261
       },
       "pool_draw_28_to_32pct": {
-        "n": 326,
+        "n": 331,
         "outcomePct": {
-          "1": 34.66,
-          "X": 31.6,
-          "2": 33.74
+          "1": 34.44,
+          "X": 31.42,
+          "2": 34.14
         },
-        "bookmakerTop1Pct": 37.12,
-        "poolTop1Pct": 39.57,
-        "bookmakerBrier": 0.658606,
-        "poolBrier": 0.662128,
-        "bookmakerLogLoss": 1.086687,
-        "poolLogLoss": 1.092431
+        "bookmakerTop1Pct": 36.56,
+        "poolTop1Pct": 39.27,
+        "bookmakerBrier": 0.660411,
+        "poolBrier": 0.664626,
+        "bookmakerLogLoss": 1.089214,
+        "poolLogLoss": 1.096153
       },
       "bookmaker_draw_28_to_32pct": {
-        "n": 633,
+        "n": 639,
         "outcomePct": {
-          "1": 30.81,
-          "X": 33.49,
-          "2": 35.7
+          "1": 30.67,
+          "X": 33.65,
+          "2": 35.68
         },
-        "bookmakerTop1Pct": 36.18,
-        "poolTop1Pct": 35.55,
-        "bookmakerBrier": 0.665374,
-        "poolBrier": 0.688266,
-        "bookmakerLogLoss": 1.096461,
-        "poolLogLoss": 1.1281
+        "bookmakerTop1Pct": 35.84,
+        "poolTop1Pct": 35.37,
+        "bookmakerBrier": 0.666136,
+        "poolBrier": 0.689192,
+        "bookmakerLogLoss": 1.097483,
+        "poolLogLoss": 1.129353
       }
     }
   },
@@ -186,10 +186,10 @@
     "positions": {
       "1": {
         "all": {
-          "n": 74,
-          "top1AccuracyPct": 40.54,
-          "brier": 0.654705,
-          "logloss": 1.081473
+          "n": 75,
+          "top1AccuracyPct": 41.33,
+          "brier": 0.652728,
+          "logloss": 1.07862
         },
         "earlier": {
           "n": 38,
@@ -198,18 +198,18 @@
           "logloss": 1.068507
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 36.11,
-          "brier": 0.664722,
-          "logloss": 1.095158
+          "n": 37,
+          "top1AccuracyPct": 37.84,
+          "brier": 0.660443,
+          "logloss": 1.089005
         }
       },
       "2": {
         "all": {
-          "n": 74,
-          "top1AccuracyPct": 43.24,
-          "brier": 0.645032,
-          "logloss": 1.067098
+          "n": 75,
+          "top1AccuracyPct": 42.67,
+          "brier": 0.648643,
+          "logloss": 1.072466
         },
         "earlier": {
           "n": 38,
@@ -218,18 +218,18 @@
           "logloss": 1.025105
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.674378,
-          "logloss": 1.111424
+          "n": 37,
+          "top1AccuracyPct": 32.43,
+          "brier": 0.680903,
+          "logloss": 1.121107
         }
       },
       "3": {
         "all": {
-          "n": 71,
-          "top1AccuracyPct": 32.39,
-          "brier": 0.66747,
-          "logloss": 1.099243
+          "n": 72,
+          "top1AccuracyPct": 31.94,
+          "brier": 0.671419,
+          "logloss": 1.105005
         },
         "earlier": {
           "n": 36,
@@ -238,18 +238,18 @@
           "logloss": 1.082235
         },
         "later": {
-          "n": 35,
-          "top1AccuracyPct": 25.71,
-          "brier": 0.680411,
-          "logloss": 1.116737
+          "n": 36,
+          "top1AccuracyPct": 25.0,
+          "brier": 0.68795,
+          "logloss": 1.127776
         }
       },
       "4": {
         "all": {
-          "n": 73,
-          "top1AccuracyPct": 46.58,
-          "brier": 0.65023,
-          "logloss": 1.076077
+          "n": 74,
+          "top1AccuracyPct": 45.95,
+          "brier": 0.650841,
+          "logloss": 1.076933
         },
         "earlier": {
           "n": 37,
@@ -258,18 +258,18 @@
           "logloss": 1.078077
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 47.22,
-          "brier": 0.647533,
-          "logloss": 1.074021
+          "n": 37,
+          "top1AccuracyPct": 45.95,
+          "brier": 0.648827,
+          "logloss": 1.075789
         }
       },
       "5": {
         "all": {
-          "n": 74,
-          "top1AccuracyPct": 35.14,
-          "brier": 0.660781,
-          "logloss": 1.089922
+          "n": 75,
+          "top1AccuracyPct": 34.67,
+          "brier": 0.662069,
+          "logloss": 1.091895
         },
         "earlier": {
           "n": 38,
@@ -278,18 +278,18 @@
           "logloss": 1.096131
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 38.89,
-          "brier": 0.656617,
-          "logloss": 1.083368
+          "n": 37,
+          "top1AccuracyPct": 37.84,
+          "brier": 0.659341,
+          "logloss": 1.087544
         }
       },
       "6": {
         "all": {
-          "n": 73,
-          "top1AccuracyPct": 35.62,
-          "brier": 0.678233,
-          "logloss": 1.116497
+          "n": 74,
+          "top1AccuracyPct": 36.49,
+          "brier": 0.673749,
+          "logloss": 1.110246
         },
         "earlier": {
           "n": 37,
@@ -298,18 +298,18 @@
           "logloss": 1.12778
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.670672,
-          "logloss": 1.1049
+          "n": 37,
+          "top1AccuracyPct": 35.14,
+          "brier": 0.661908,
+          "logloss": 1.092712
         }
       },
       "7": {
         "all": {
-          "n": 74,
-          "top1AccuracyPct": 36.49,
-          "brier": 0.660419,
-          "logloss": 1.087186
+          "n": 75,
+          "top1AccuracyPct": 36.0,
+          "brier": 0.660928,
+          "logloss": 1.087883
         },
         "earlier": {
           "n": 38,
@@ -318,18 +318,18 @@
           "logloss": 1.069395
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 36.11,
-          "brier": 0.671978,
-          "logloss": 1.105966
+          "n": 37,
+          "top1AccuracyPct": 35.14,
+          "brier": 0.672697,
+          "logloss": 1.10687
         }
       },
       "8": {
         "all": {
-          "n": 73,
-          "top1AccuracyPct": 41.1,
-          "brier": 0.649805,
-          "logloss": 1.074659
+          "n": 74,
+          "top1AccuracyPct": 40.54,
+          "brier": 0.652427,
+          "logloss": 1.078871
         },
         "earlier": {
           "n": 37,
@@ -338,18 +338,18 @@
           "logloss": 1.046243
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.669839,
-          "logloss": 1.103866
+          "n": 37,
+          "top1AccuracyPct": 32.43,
+          "brier": 0.674541,
+          "logloss": 1.111499
         }
       },
       "9": {
         "all": {
-          "n": 72,
-          "top1AccuracyPct": 34.72,
-          "brier": 0.673958,
-          "logloss": 1.111706
+          "n": 73,
+          "top1AccuracyPct": 34.25,
+          "brier": 0.675447,
+          "logloss": 1.113434
         },
         "earlier": {
           "n": 37,
@@ -358,18 +358,18 @@
           "logloss": 1.083318
         },
         "later": {
-          "n": 35,
-          "top1AccuracyPct": 31.43,
-          "brier": 0.693451,
-          "logloss": 1.141716
+          "n": 36,
+          "top1AccuracyPct": 30.56,
+          "brier": 0.695928,
+          "logloss": 1.144387
         }
       },
       "10": {
         "all": {
-          "n": 74,
-          "top1AccuracyPct": 36.49,
-          "brier": 0.669724,
-          "logloss": 1.102254
+          "n": 75,
+          "top1AccuracyPct": 36.0,
+          "brier": 0.671469,
+          "logloss": 1.105015
         },
         "earlier": {
           "n": 38,
@@ -378,18 +378,18 @@
           "logloss": 1.107642
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.665967,
-          "logloss": 1.096568
+          "n": 37,
+          "top1AccuracyPct": 32.43,
+          "brier": 0.669605,
+          "logloss": 1.102318
         }
       },
       "11": {
         "all": {
-          "n": 74,
-          "top1AccuracyPct": 33.78,
-          "brier": 0.659195,
-          "logloss": 1.086449
+          "n": 75,
+          "top1AccuracyPct": 34.67,
+          "brier": 0.657864,
+          "logloss": 1.084518
         },
         "earlier": {
           "n": 38,
@@ -398,18 +398,18 @@
           "logloss": 1.120627
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 44.44,
-          "brier": 0.632283,
-          "logloss": 1.050371
+          "n": 37,
+          "top1AccuracyPct": 45.95,
+          "brier": 0.630314,
+          "logloss": 1.047432
         }
       },
       "12": {
         "all": {
-          "n": 73,
-          "top1AccuracyPct": 34.25,
-          "brier": 0.669159,
-          "logloss": 1.101727
+          "n": 74,
+          "top1AccuracyPct": 35.14,
+          "brier": 0.667932,
+          "logloss": 1.099914
         },
         "earlier": {
           "n": 38,
@@ -418,18 +418,18 @@
           "logloss": 1.066241
         },
         "later": {
-          "n": 35,
-          "top1AccuracyPct": 17.14,
-          "brier": 0.696777,
-          "logloss": 1.140254
+          "n": 36,
+          "top1AccuracyPct": 19.44,
+          "brier": 0.693489,
+          "logloss": 1.135457
         }
       },
       "13": {
         "all": {
-          "n": 70,
-          "top1AccuracyPct": 45.71,
-          "brier": 0.651337,
-          "logloss": 1.074853
+          "n": 71,
+          "top1AccuracyPct": 45.07,
+          "brier": 0.652921,
+          "logloss": 1.076671
         },
         "earlier": {
           "n": 36,
@@ -438,18 +438,18 @@
           "logloss": 1.06871
         },
         "later": {
-          "n": 34,
-          "top1AccuracyPct": 38.24,
-          "brier": 0.656765,
-          "logloss": 1.081357
+          "n": 35,
+          "top1AccuracyPct": 37.14,
+          "brier": 0.659823,
+          "logloss": 1.08486
         }
       },
       "14": {
         "all": {
-          "n": 72,
-          "top1AccuracyPct": 36.11,
-          "brier": 0.647336,
-          "logloss": 1.068375
+          "n": 73,
+          "top1AccuracyPct": 35.62,
+          "brier": 0.649164,
+          "logloss": 1.071177
         },
         "earlier": {
           "n": 37,
@@ -458,18 +458,18 @@
           "logloss": 1.058681
         },
         "later": {
-          "n": 35,
-          "top1AccuracyPct": 34.29,
-          "brier": 0.654686,
-          "logloss": 1.078622
+          "n": 36,
+          "top1AccuracyPct": 33.33,
+          "brier": 0.658189,
+          "logloss": 1.084021
         }
       },
       "15": {
         "all": {
-          "n": 73,
-          "top1AccuracyPct": 31.51,
-          "brier": 0.679227,
-          "logloss": 1.117177
+          "n": 74,
+          "top1AccuracyPct": 32.43,
+          "brier": 0.677186,
+          "logloss": 1.114128
         },
         "earlier": {
           "n": 37,
@@ -478,17 +478,17 @@
           "logloss": 1.120516
         },
         "later": {
-          "n": 36,
-          "top1AccuracyPct": 30.56,
-          "brier": 0.678478,
-          "logloss": 1.113744
+          "n": 37,
+          "top1AccuracyPct": 32.43,
+          "brier": 0.674416,
+          "logloss": 1.107741
         }
       }
     }
   },
   "bookmakerCalibrationAnalysis": {
     "warning": "Descriptive calibration diagnostic on archived bookmaker probabilities. Small bins are noisy; do not use as a model adjustment without a separate walk-forward test.",
-    "sampleSize": 1094,
+    "sampleSize": 1109,
     "topChoiceConfidence": {
       "under_30": {
         "n": 0
@@ -499,24 +499,24 @@
         "observedPct": 23.53
       },
       "35_to_40": {
-        "n": 601,
-        "meanPredictedPct": 37.28,
-        "observedPct": 34.78
+        "n": 608,
+        "meanPredictedPct": 37.29,
+        "observedPct": 34.7
       },
       "40_to_45": {
-        "n": 365,
-        "meanPredictedPct": 41.7,
-        "observedPct": 40.27
+        "n": 368,
+        "meanPredictedPct": 41.69,
+        "observedPct": 40.49
       },
       "45_to_50": {
-        "n": 89,
-        "meanPredictedPct": 46.36,
-        "observedPct": 48.31
+        "n": 91,
+        "meanPredictedPct": 46.37,
+        "observedPct": 47.25
       },
       "50_to_60": {
-        "n": 19,
-        "meanPredictedPct": 52.42,
-        "observedPct": 31.58
+        "n": 22,
+        "meanPredictedPct": 52.32,
+        "observedPct": 31.82
       },
       "60_plus": {
         "n": 3,
@@ -527,34 +527,34 @@
     "classProbabilityBins": {
       "1": {
         "under_30": {
-          "n": 102,
-          "meanPredictedPct": 26.73,
-          "observedPct": 24.51
+          "n": 106,
+          "meanPredictedPct": 26.69,
+          "observedPct": 25.47
         },
         "30_to_35": {
-          "n": 288,
-          "meanPredictedPct": 32.31,
-          "observedPct": 26.39
+          "n": 290,
+          "meanPredictedPct": 32.3,
+          "observedPct": 26.55
         },
         "35_to_40": {
-          "n": 424,
-          "meanPredictedPct": 36.84,
-          "observedPct": 36.08
+          "n": 427,
+          "meanPredictedPct": 36.85,
+          "observedPct": 36.07
         },
         "40_to_45": {
-          "n": 207,
-          "meanPredictedPct": 41.58,
-          "observedPct": 33.82
+          "n": 209,
+          "meanPredictedPct": 41.57,
+          "observedPct": 33.97
         },
         "45_to_50": {
-          "n": 59,
-          "meanPredictedPct": 46.39,
-          "observedPct": 55.93
+          "n": 60,
+          "meanPredictedPct": 46.4,
+          "observedPct": 55.0
         },
         "50_to_60": {
-          "n": 13,
-          "meanPredictedPct": 52.31,
-          "observedPct": 30.77
+          "n": 16,
+          "meanPredictedPct": 52.19,
+          "observedPct": 31.25
         },
         "60_plus": {
           "n": 1,
@@ -564,19 +564,19 @@
       },
       "X": {
         "under_30": {
-          "n": 681,
+          "n": 689,
           "meanPredictedPct": 27.05,
-          "observedPct": 30.69
+          "observedPct": 30.62
         },
         "30_to_35": {
-          "n": 381,
-          "meanPredictedPct": 31.18,
-          "observedPct": 35.17
+          "n": 387,
+          "meanPredictedPct": 31.19,
+          "observedPct": 34.88
         },
         "35_to_40": {
-          "n": 30,
-          "meanPredictedPct": 36.3,
-          "observedPct": 53.33
+          "n": 31,
+          "meanPredictedPct": 36.35,
+          "observedPct": 51.61
         },
         "40_to_45": {
           "n": 2,
@@ -595,29 +595,29 @@
       },
       "2": {
         "under_30": {
-          "n": 165,
-          "meanPredictedPct": 26.67,
-          "observedPct": 20.61
+          "n": 171,
+          "meanPredictedPct": 26.59,
+          "observedPct": 21.64
         },
         "30_to_35": {
-          "n": 345,
+          "n": 347,
           "meanPredictedPct": 32.11,
-          "observedPct": 33.62
+          "observedPct": 33.72
         },
         "35_to_40": {
-          "n": 390,
-          "meanPredictedPct": 36.79,
-          "observedPct": 34.1
+          "n": 395,
+          "meanPredictedPct": 36.8,
+          "observedPct": 33.92
         },
         "40_to_45": {
-          "n": 156,
+          "n": 157,
           "meanPredictedPct": 41.85,
-          "observedPct": 48.72
+          "observedPct": 49.04
         },
         "45_to_50": {
-          "n": 30,
-          "meanPredictedPct": 46.3,
-          "observedPct": 33.33
+          "n": 31,
+          "meanPredictedPct": 46.32,
+          "observedPct": 32.26
         },
         "50_to_60": {
           "n": 6,
@@ -634,111 +634,111 @@
   },
   "drawCalibrationResearch": {
     "warning": "Descriptive calibration, not causal proof. All valid matches are included in each probability band. Wilson intervals quantify sampling uncertainty; overlapping league/period analyses are exploratory. Archived Pool capture timestamps are unverified, so Pool results are descriptive only and never predictive inputs.",
-    "sampleSize": 1094,
+    "sampleSize": 1109,
     "allMatches": {
-      "matches": 1094,
-      "draws": 360,
-      "observedDrawPct": 32.91,
-      "meanBookmakerXPct": 28.77,
-      "differencePp": 4.14,
+      "matches": 1109,
+      "draws": 363,
+      "observedDrawPct": 32.73,
+      "meanBookmakerXPct": 28.78,
+      "differencePp": 3.95,
       "observedDrawWilson95Pct": [
-        30.19,
-        35.75
+        30.03,
+        35.55
       ],
       "differenceWilson95Pp": [
-        1.42,
-        6.98
+        1.25,
+        6.77
       ]
     },
     "bookmakerXProbabilityBands": {
       "under_25": {
-        "matches": 49,
+        "matches": 50,
         "draws": 17,
-        "observedDrawPct": 34.69,
-        "meanBookmakerXPct": 23.22,
-        "differencePp": 11.47,
+        "observedDrawPct": 34.0,
+        "meanBookmakerXPct": 23.24,
+        "differencePp": 10.76,
         "observedDrawWilson95Pct": [
-          22.92,
-          48.69
+          22.44,
+          47.85
         ],
         "differenceWilson95Pp": [
-          -0.3,
-          25.47
+          -0.8,
+          24.61
         ]
       },
       "25_to_under_28": {
-        "matches": 318,
+        "matches": 322,
         "draws": 88,
-        "observedDrawPct": 27.67,
+        "observedDrawPct": 27.33,
         "meanBookmakerXPct": 26.31,
-        "differencePp": 1.36,
+        "differencePp": 1.02,
         "observedDrawWilson95Pct": [
-          23.04,
-          32.83
+          22.75,
+          32.44
         ],
         "differenceWilson95Pp": [
-          -3.27,
-          6.52
+          -3.56,
+          6.13
         ]
       },
       "28_to_under_31": {
-        "matches": 463,
-        "draws": 146,
-        "observedDrawPct": 31.53,
+        "matches": 467,
+        "draws": 149,
+        "observedDrawPct": 31.91,
         "meanBookmakerXPct": 28.92,
-        "differencePp": 2.62,
+        "differencePp": 2.99,
         "observedDrawWilson95Pct": [
-          27.47,
-          35.9
+          27.84,
+          36.27
         ],
         "differenceWilson95Pp": [
-          -1.45,
-          6.98
+          -1.08,
+          7.35
         ]
       },
       "31_to_under_34": {
-        "matches": 206,
+        "matches": 209,
         "draws": 83,
-        "observedDrawPct": 40.29,
+        "observedDrawPct": 39.71,
         "meanBookmakerXPct": 31.67,
-        "differencePp": 8.62,
+        "differencePp": 8.04,
         "observedDrawWilson95Pct": [
-          33.83,
-          47.11
+          33.32,
+          46.47
         ],
         "differenceWilson95Pp": [
-          2.16,
-          15.44
+          1.65,
+          14.8
         ]
       },
       "34_to_under_37": {
-        "matches": 43,
+        "matches": 45,
         "draws": 19,
-        "observedDrawPct": 44.19,
-        "meanBookmakerXPct": 34.53,
-        "differencePp": 9.65,
+        "observedDrawPct": 42.22,
+        "meanBookmakerXPct": 34.51,
+        "differencePp": 7.71,
         "observedDrawWilson95Pct": [
-          30.43,
-          58.89
+          28.97,
+          56.7
         ],
         "differenceWilson95Pp": [
-          -4.1,
-          24.36
+          -5.54,
+          22.19
         ]
       },
       "37_plus": {
-        "matches": 15,
+        "matches": 16,
         "draws": 7,
-        "observedDrawPct": 46.67,
-        "meanBookmakerXPct": 38.13,
-        "differencePp": 8.53,
+        "observedDrawPct": 43.75,
+        "meanBookmakerXPct": 38.12,
+        "differencePp": 5.62,
         "observedDrawWilson95Pct": [
-          24.81,
-          69.88
+          23.1,
+          66.82
         ],
         "differenceWilson95Pp": [
-          -13.32,
-          31.75
+          -15.02,
+          28.69
         ]
       }
     },
@@ -746,117 +746,117 @@
       {
         "period": 1,
         "from": "2026-10-07",
-        "to": "2026-10-31",
-        "matches": 335,
-        "draws": 102,
-        "observedDrawPct": 30.45,
-        "meanBookmakerXPct": 28.86,
-        "differencePp": 1.59,
+        "to": "2026-11-01",
+        "matches": 349,
+        "draws": 105,
+        "observedDrawPct": 30.09,
+        "meanBookmakerXPct": 28.88,
+        "differencePp": 1.2,
         "observedDrawWilson95Pct": [
-          25.76,
-          35.57
+          25.51,
+          35.09
         ],
         "differenceWilson95Pp": [
-          -3.1,
-          6.71
+          -3.37,
+          6.21
         ]
       },
       {
         "period": 2,
-        "from": "2026-11-01",
-        "to": "2026-11-27",
-        "matches": 327,
-        "draws": 105,
-        "observedDrawPct": 32.11,
-        "meanBookmakerXPct": 28.56,
-        "differencePp": 3.55,
+        "from": "2026-11-02",
+        "to": "2026-11-28",
+        "matches": 328,
+        "draws": 107,
+        "observedDrawPct": 32.62,
+        "meanBookmakerXPct": 28.54,
+        "differencePp": 4.09,
         "observedDrawWilson95Pct": [
-          27.28,
-          37.35
+          27.77,
+          37.87
         ],
         "differenceWilson95Pp": [
-          -1.28,
-          8.79
+          -0.77,
+          9.33
         ]
       },
       {
         "period": 3,
-        "from": "2026-11-28",
-        "to": "2026-12-22",
-        "matches": 325,
-        "draws": 110,
-        "observedDrawPct": 33.85,
+        "from": "2026-11-29",
+        "to": "2026-12-23",
+        "matches": 321,
+        "draws": 108,
+        "observedDrawPct": 33.64,
         "meanBookmakerXPct": 28.53,
-        "differencePp": 5.31,
+        "differencePp": 5.12,
         "observedDrawWilson95Pct": [
-          28.92,
-          39.15
+          28.7,
+          38.98
         ],
         "differenceWilson95Pp": [
-          0.39,
-          10.62
+          0.17,
+          10.45
         ]
       }
     ],
     "favoriteProbabilityBands": {
       "under_40": {
-        "matches": 620,
-        "draws": 213,
-        "observedDrawPct": 34.35,
-        "meanBookmakerXPct": 29.61,
-        "differencePp": 4.75,
+        "matches": 627,
+        "draws": 214,
+        "observedDrawPct": 34.13,
+        "meanBookmakerXPct": 29.64,
+        "differencePp": 4.49,
         "observedDrawWilson95Pct": [
-          30.72,
-          38.18
+          30.53,
+          37.93
         ],
         "differenceWilson95Pp": [
-          1.11,
-          8.57
+          0.89,
+          8.29
         ]
       },
       "40_to_under_45": {
-        "matches": 363,
+        "matches": 366,
         "draws": 113,
-        "observedDrawPct": 31.13,
-        "meanBookmakerXPct": 28.02,
-        "differencePp": 3.11,
+        "observedDrawPct": 30.87,
+        "meanBookmakerXPct": 28.01,
+        "differencePp": 2.86,
         "observedDrawWilson95Pct": [
-          26.58,
-          36.07
+          26.36,
+          35.79
         ],
         "differenceWilson95Pp": [
-          -1.44,
-          8.05
+          -1.65,
+          7.78
         ]
       },
       "45_to_under_50": {
-        "matches": 89,
-        "draws": 26,
-        "observedDrawPct": 29.21,
-        "meanBookmakerXPct": 27.0,
-        "differencePp": 2.21,
+        "matches": 91,
+        "draws": 28,
+        "observedDrawPct": 30.77,
+        "meanBookmakerXPct": 27.05,
+        "differencePp": 3.71,
         "observedDrawWilson95Pct": [
-          20.78,
-          39.36
+          22.23,
+          40.87
         ],
         "differenceWilson95Pp": [
-          -6.22,
-          12.36
+          -4.82,
+          13.82
         ]
       },
       "50_plus": {
-        "matches": 22,
+        "matches": 25,
         "draws": 8,
-        "observedDrawPct": 36.36,
-        "meanBookmakerXPct": 24.82,
-        "differencePp": 11.55,
+        "observedDrawPct": 32.0,
+        "meanBookmakerXPct": 24.96,
+        "differencePp": 7.04,
         "observedDrawWilson95Pct": [
-          19.73,
-          57.05
+          17.2,
+          51.59
         ],
         "differenceWilson95Pp": [
-          -5.09,
-          32.23
+          -7.76,
+          26.63
         ]
       }
     },
@@ -882,54 +882,54 @@
       {
         "bookmakerXBand": "under_28",
         "favoriteBand": "40_to_under_45",
-        "matches": 164,
+        "matches": 166,
         "draws": 50,
-        "observedDrawPct": 30.49,
-        "meanBookmakerXPct": 26.02,
-        "differencePp": 4.46,
+        "observedDrawPct": 30.12,
+        "meanBookmakerXPct": 26.01,
+        "differencePp": 4.11,
         "observedDrawWilson95Pct": [
-          23.96,
-          37.91
+          23.66,
+          37.48
         ],
         "differenceWilson95Pp": [
-          -2.06,
-          11.89
+          -2.35,
+          11.47
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "under_28",
         "favoriteBand": "45_plus",
-        "matches": 70,
+        "matches": 73,
         "draws": 19,
-        "observedDrawPct": 27.14,
-        "meanBookmakerXPct": 24.93,
-        "differencePp": 2.21,
+        "observedDrawPct": 26.03,
+        "meanBookmakerXPct": 24.97,
+        "differencePp": 1.05,
         "observedDrawWilson95Pct": [
-          18.12,
-          38.54
+          17.34,
+          37.11
         ],
         "differenceWilson95Pp": [
-          -6.81,
-          13.61
+          -7.63,
+          12.14
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "28_to_under_31",
         "favoriteBand": "under_40",
-        "matches": 284,
-        "draws": 94,
-        "observedDrawPct": 33.1,
+        "matches": 286,
+        "draws": 95,
+        "observedDrawPct": 33.22,
         "meanBookmakerXPct": 28.98,
-        "differencePp": 4.12,
+        "differencePp": 4.24,
         "observedDrawWilson95Pct": [
-          27.88,
-          38.77
+          28.01,
+          38.87
         ],
         "differenceWilson95Pp": [
-          -1.1,
-          9.79
+          -0.97,
+          9.89
         ],
         "sampleWarning": null
       },
@@ -954,54 +954,54 @@
       {
         "bookmakerXBand": "28_to_under_31",
         "favoriteBand": "45_plus",
-        "matches": 33,
-        "draws": 13,
-        "observedDrawPct": 39.39,
-        "meanBookmakerXPct": 28.7,
-        "differencePp": 10.7,
+        "matches": 35,
+        "draws": 15,
+        "observedDrawPct": 42.86,
+        "meanBookmakerXPct": 28.74,
+        "differencePp": 14.11,
         "observedDrawWilson95Pct": [
-          24.68,
-          56.32
+          27.98,
+          59.14
         ],
         "differenceWilson95Pp": [
-          -4.02,
-          27.62
+          -0.76,
+          30.4
         ],
         "sampleWarning": "Small sample; do not use as a predictive rule."
       },
       {
         "bookmakerXBand": "31_to_under_34",
         "favoriteBand": "under_40",
-        "matches": 152,
+        "matches": 154,
         "draws": 61,
-        "observedDrawPct": 40.13,
+        "observedDrawPct": 39.61,
         "meanBookmakerXPct": 31.7,
-        "differencePp": 8.43,
+        "differencePp": 7.91,
         "observedDrawWilson95Pct": [
-          32.68,
-          48.07
+          32.23,
+          47.5
         ],
         "differenceWilson95Pp": [
-          0.98,
-          16.37
+          0.53,
+          15.8
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "31_to_under_34",
         "favoriteBand": "40_to_under_45",
-        "matches": 47,
+        "matches": 48,
         "draws": 20,
-        "observedDrawPct": 42.55,
-        "meanBookmakerXPct": 31.55,
-        "differencePp": 11.0,
+        "observedDrawPct": 41.67,
+        "meanBookmakerXPct": 31.56,
+        "differencePp": 10.1,
         "observedDrawWilson95Pct": [
-          29.51,
-          56.72
+          28.85,
+          55.72
         ],
         "differenceWilson95Pp": [
-          -2.04,
-          25.17
+          -2.71,
+          24.16
         ],
         "sampleWarning": "Small sample; do not use as a predictive rule."
       },
@@ -1026,18 +1026,18 @@
       {
         "bookmakerXBand": "34_plus",
         "favoriteBand": "under_40",
-        "matches": 51,
+        "matches": 54,
         "draws": 22,
-        "observedDrawPct": 43.14,
-        "meanBookmakerXPct": 35.61,
-        "differencePp": 7.53,
+        "observedDrawPct": 40.74,
+        "meanBookmakerXPct": 35.59,
+        "differencePp": 5.15,
         "observedDrawWilson95Pct": [
-          30.5,
-          56.73
+          28.68,
+          54.03
         ],
         "differenceWilson95Pp": [
-          -5.11,
-          21.12
+          -6.91,
+          18.44
         ],
         "sampleWarning": null
       },
@@ -1082,55 +1082,55 @@
       {
         "period": 1,
         "from": "2026-10-07",
-        "to": "2026-10-31",
-        "matches": 88,
-        "draws": 35,
-        "observedDrawPct": 39.77,
-        "meanBookmakerXPct": 31.67,
-        "differencePp": 8.1,
+        "to": "2026-11-01",
+        "matches": 93,
+        "draws": 36,
+        "observedDrawPct": 38.71,
+        "meanBookmakerXPct": 31.66,
+        "differencePp": 7.05,
         "observedDrawWilson95Pct": [
-          30.18,
-          50.22
+          29.45,
+          48.87
         ],
         "differenceWilson95Pp": [
-          -1.49,
-          18.55
+          -2.21,
+          17.21
         ]
       },
       {
         "period": 2,
-        "from": "2026-11-01",
-        "to": "2026-11-27",
-        "matches": 60,
-        "draws": 27,
-        "observedDrawPct": 45.0,
-        "meanBookmakerXPct": 31.68,
-        "differencePp": 13.32,
+        "from": "2026-11-02",
+        "to": "2026-11-28",
+        "matches": 61,
+        "draws": 28,
+        "observedDrawPct": 45.9,
+        "meanBookmakerXPct": 31.64,
+        "differencePp": 14.26,
         "observedDrawWilson95Pct": [
-          33.09,
-          57.51
+          34.01,
+          58.28
         ],
         "differenceWilson95Pp": [
-          1.41,
-          25.83
+          2.37,
+          26.64
         ]
       },
       {
         "period": 3,
-        "from": "2026-11-28",
-        "to": "2026-12-22",
-        "matches": 58,
-        "draws": 21,
-        "observedDrawPct": 36.21,
-        "meanBookmakerXPct": 31.66,
-        "differencePp": 4.55,
+        "from": "2026-11-29",
+        "to": "2026-12-23",
+        "matches": 55,
+        "draws": 19,
+        "observedDrawPct": 34.55,
+        "meanBookmakerXPct": 31.75,
+        "differencePp": 2.8,
         "observedDrawWilson95Pct": [
-          25.05,
-          49.07
+          23.36,
+          47.75
         ],
         "differenceWilson95Pp": [
-          -6.61,
-          17.41
+          -8.39,
+          16.0
         ]
       }
     ],
@@ -1153,18 +1153,18 @@
       },
       {
         "league": "Футбол.Испания",
-        "matches": 82,
+        "matches": 84,
         "draws": 27,
-        "observedDrawPct": 32.93,
-        "meanBookmakerXPct": 29.66,
-        "differencePp": 3.27,
+        "observedDrawPct": 32.14,
+        "meanBookmakerXPct": 29.61,
+        "differencePp": 2.54,
         "observedDrawWilson95Pct": [
-          23.72,
-          43.66
+          23.13,
+          42.72
         ],
         "differenceWilson95Pp": [
-          -5.94,
-          14.0
+          -6.48,
+          13.11
         ]
       },
       {
@@ -1249,18 +1249,18 @@
       },
       {
         "league": "Футбол.Португалия",
-        "matches": 31,
-        "draws": 14,
-        "observedDrawPct": 45.16,
-        "meanBookmakerXPct": 28.0,
-        "differencePp": 17.16,
+        "matches": 33,
+        "draws": 15,
+        "observedDrawPct": 45.45,
+        "meanBookmakerXPct": 28.12,
+        "differencePp": 17.33,
         "observedDrawWilson95Pct": [
-          29.16,
-          62.23
+          29.84,
+          62.01
         ],
         "differenceWilson95Pp": [
-          1.16,
-          34.23
+          1.72,
+          33.89
         ]
       },
       {
@@ -1313,48 +1313,48 @@
         ]
       },
       "pool_x_2_to_5pp_below_book": {
-        "matches": 293,
-        "draws": 94,
-        "observedDrawPct": 32.08,
-        "meanBookmakerXPct": 28.54,
-        "differencePp": 3.54,
+        "matches": 296,
+        "draws": 95,
+        "observedDrawPct": 32.09,
+        "meanBookmakerXPct": 28.52,
+        "differencePp": 3.57,
         "observedDrawWilson95Pct": [
-          27.0,
-          37.63
+          27.03,
+          37.61
         ],
         "differenceWilson95Pp": [
-          -1.54,
+          -1.49,
           9.09
         ]
       },
       "pool_x_within_2pp": {
-        "matches": 483,
-        "draws": 160,
-        "observedDrawPct": 33.13,
-        "meanBookmakerXPct": 28.33,
-        "differencePp": 4.79,
+        "matches": 493,
+        "draws": 161,
+        "observedDrawPct": 32.66,
+        "meanBookmakerXPct": 28.39,
+        "differencePp": 4.26,
         "observedDrawWilson95Pct": [
-          29.08,
-          37.44
+          28.67,
+          36.92
         ],
         "differenceWilson95Pp": [
-          0.75,
-          9.11
+          0.28,
+          8.53
         ]
       },
       "pool_x_2_to_5pp_above_book": {
-        "matches": 172,
-        "draws": 50,
-        "observedDrawPct": 29.07,
-        "meanBookmakerXPct": 29.46,
-        "differencePp": -0.39,
+        "matches": 174,
+        "draws": 51,
+        "observedDrawPct": 29.31,
+        "meanBookmakerXPct": 29.43,
+        "differencePp": -0.12,
         "observedDrawWilson95Pct": [
-          22.8,
-          36.25
+          23.05,
+          36.46
         ],
         "differenceWilson95Pp": [
-          -6.66,
-          6.79
+          -6.38,
+          7.03
         ]
       },
       "pool_x_5pp_or_more_above_book": {
@@ -1390,48 +1390,48 @@
         ]
       },
       "pool_x_2_to_5pp_below_book": {
-        "matches": 263,
-        "draws": 81,
-        "observedDrawPct": 30.8,
+        "matches": 265,
+        "draws": 82,
+        "observedDrawPct": 30.94,
         "meanBookmakerXPct": 28.42,
-        "differencePp": 2.38,
+        "differencePp": 2.53,
         "observedDrawWilson95Pct": [
-          25.53,
-          36.62
+          25.68,
+          36.75
         ],
         "differenceWilson95Pp": [
-          -2.89,
-          8.2
+          -2.74,
+          8.33
         ]
       },
       "pool_x_within_2pp": {
-        "matches": 449,
-        "draws": 147,
-        "observedDrawPct": 32.74,
-        "meanBookmakerXPct": 28.42,
-        "differencePp": 4.32,
+        "matches": 456,
+        "draws": 148,
+        "observedDrawPct": 32.46,
+        "meanBookmakerXPct": 28.44,
+        "differencePp": 4.02,
         "observedDrawWilson95Pct": [
-          28.56,
-          37.21
+          28.32,
+          36.88
         ],
         "differenceWilson95Pp": [
-          0.14,
-          8.79
+          -0.12,
+          8.44
         ]
       },
       "pool_x_2_to_5pp_above_book": {
-        "matches": 145,
-        "draws": 41,
-        "observedDrawPct": 28.28,
-        "meanBookmakerXPct": 29.07,
-        "differencePp": -0.79,
+        "matches": 147,
+        "draws": 42,
+        "observedDrawPct": 28.57,
+        "meanBookmakerXPct": 29.04,
+        "differencePp": -0.47,
         "observedDrawWilson95Pct": [
-          21.58,
-          36.09
+          21.89,
+          36.35
         ],
         "differenceWilson95Pp": [
-          -7.49,
-          7.02
+          -7.15,
+          7.31
         ]
       },
       "pool_x_5pp_or_more_above_book": {
@@ -1452,89 +1452,89 @@
     },
     "walkForwardHoldout": {
       "selectionRule": "First two-thirds of calendar dates; choose the bookmaker-X band with the largest observed-minus-mean-bookmaker gap among fixed bands with at least 50 training matches. Evaluate unchanged band on final third.",
-      "splitDate": "2026-11-28",
+      "splitDate": "2026-11-29",
       "trainingCandidates": [
         {
           "band": "25_to_under_28",
-          "matches": 208,
-          "draws": 47,
-          "observedDrawPct": 22.6,
-          "meanBookmakerXPct": 26.3,
-          "differencePp": -3.71,
+          "matches": 213,
+          "draws": 49,
+          "observedDrawPct": 23.0,
+          "meanBookmakerXPct": 26.31,
+          "differencePp": -3.31,
           "observedDrawWilson95Pct": [
-            17.44,
-            28.75
+            17.86,
+            29.11
           ],
           "differenceWilson95Pp": [
-            -8.86,
-            2.45
+            -8.45,
+            2.8
           ]
         },
         {
           "band": "28_to_under_31",
-          "matches": 306,
-          "draws": 98,
-          "observedDrawPct": 32.03,
-          "meanBookmakerXPct": 28.92,
-          "differencePp": 3.11,
+          "matches": 310,
+          "draws": 99,
+          "observedDrawPct": 31.94,
+          "meanBookmakerXPct": 28.91,
+          "differencePp": 3.03,
           "observedDrawWilson95Pct": [
-            27.05,
-            37.45
+            26.99,
+            37.32
           ],
           "differenceWilson95Pp": [
-            -1.87,
-            8.53
+            -1.92,
+            8.41
           ]
         },
         {
           "band": "31_to_under_34",
-          "matches": 148,
-          "draws": 62,
-          "observedDrawPct": 41.89,
-          "meanBookmakerXPct": 31.68,
-          "differencePp": 10.22,
+          "matches": 154,
+          "draws": 64,
+          "observedDrawPct": 41.56,
+          "meanBookmakerXPct": 31.65,
+          "differencePp": 9.91,
           "observedDrawWilson95Pct": [
-            34.25,
-            49.95
+            34.07,
+            49.46
           ],
           "differenceWilson95Pp": [
-            2.57,
-            18.27
+            2.42,
+            17.81
           ]
         }
       ],
       "selectedOnTraining": {
         "band": "31_to_under_34",
-        "matches": 148,
-        "draws": 62,
-        "observedDrawPct": 41.89,
-        "meanBookmakerXPct": 31.68,
-        "differencePp": 10.22,
+        "matches": 154,
+        "draws": 64,
+        "observedDrawPct": 41.56,
+        "meanBookmakerXPct": 31.65,
+        "differencePp": 9.91,
         "observedDrawWilson95Pct": [
-          34.25,
-          49.95
+          34.07,
+          49.46
         ],
         "differenceWilson95Pp": [
-          2.57,
-          18.27
+          2.42,
+          17.81
         ]
       },
       "untouchedTest": {
-        "from": "2026-11-28",
-        "to": "2026-12-22",
+        "from": "2026-11-29",
+        "to": "2026-12-23",
         "band": "31_to_under_34",
-        "matches": 58,
-        "draws": 21,
-        "observedDrawPct": 36.21,
-        "meanBookmakerXPct": 31.66,
-        "differencePp": 4.55,
+        "matches": 55,
+        "draws": 19,
+        "observedDrawPct": 34.55,
+        "meanBookmakerXPct": 31.75,
+        "differencePp": 2.8,
         "observedDrawWilson95Pct": [
-          25.05,
-          49.07
+          23.36,
+          47.75
         ],
         "differenceWilson95Pp": [
-          -6.61,
-          17.41
+          -8.39,
+          16.0
         ]
       }
     }
@@ -1543,34 +1543,34 @@
     "baseline": "Bookmaker probabilities from the archived draw",
     "metrics": {
       "bookmaker": {
-        "n": 1094,
-        "brier": 0.661108,
-        "logloss": 1.090314,
-        "top1AccuracyPct": 37.569
+        "n": 1109,
+        "brier": 0.661643,
+        "logloss": 1.091107,
+        "top1AccuracyPct": 37.511
       },
       "bookmaker_position_10": {
-        "n": 1094,
-        "brier": 0.660844,
-        "logloss": 1.089974,
-        "top1AccuracyPct": 37.294
+        "n": 1109,
+        "brier": 0.661266,
+        "logloss": 1.090584,
+        "top1AccuracyPct": 37.241
       },
       "bookmaker_league_10": {
-        "n": 1094,
-        "brier": 0.661371,
-        "logloss": 1.090877,
-        "top1AccuracyPct": 37.477
+        "n": 1109,
+        "brier": 0.6618,
+        "logloss": 1.091514,
+        "top1AccuracyPct": 37.421
       },
       "bookmaker_team_10": {
-        "n": 1094,
-        "brier": 0.661298,
-        "logloss": 1.090689,
-        "top1AccuracyPct": 37.569
+        "n": 1109,
+        "brier": 0.661781,
+        "logloss": 1.091402,
+        "top1AccuracyPct": 37.511
       },
       "bookmaker_temperature_walkforward": {
-        "n": 1094,
-        "brier": 0.661289,
-        "logloss": 1.090604,
-        "top1AccuracyPct": 37.569
+        "n": 1109,
+        "brier": 0.66172,
+        "logloss": 1.091242,
+        "top1AccuracyPct": 37.511
       }
     },
     "note": "Walk-forward comparison using only lagged position, league, team history, and a bookmaker probability-temperature exponent selected on earlier matches only. Same-draw pool data is excluded because its capture timestamp is not verified. No generator changes are made."
@@ -113623,11 +113623,11 @@
       "home": "Аль-Ахли Джидда",
       "away": "Аль-Наср Эр-Рияд",
       "league": "Футбол. Саудовская Аравия. Суперкубок. Финал",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
         0.32,
-        0.25,
-        0.43
+        0.26,
+        0.42
       ],
       "bookmakerTemperatureAlpha": 0.85,
       "pool": [
@@ -113637,8 +113637,8 @@
       ],
       "poolMinusBookmakerPp": [
         -5.18,
-        2.36,
-        2.82
+        1.36,
+        3.82
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -113720,10 +113720,10 @@
       "home": "ОФИ",
       "away": "Астерас Триполис",
       "league": "Футбол. Греция. Кубок. 1/8 финала",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.49,
-        0.28,
+        0.5,
+        0.27,
         0.23
       ],
       "bookmakerTemperatureAlpha": 0.85,
@@ -113733,14 +113733,13 @@
         0.1725
       ],
       "poolMinusBookmakerPp": [
-        9.41,
-        -3.66,
+        8.41,
+        -2.66,
         -5.75
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
-        "pool_heavy_favorite_56pct",
-        "bookmaker_draw_28_32pct"
+        "pool_heavy_favorite_56pct"
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 74,
@@ -113828,11 +113827,11 @@
       "home": "Кифисиас",
       "away": "Каламата",
       "league": "Футбол. Греция. Кубок. 1/8 финала",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.52,
+        0.53,
         0.25,
-        0.23
+        0.22
       ],
       "bookmakerTemperatureAlpha": 0.85,
       "pool": [
@@ -113841,9 +113840,9 @@
         0.2001
       ],
       "poolMinusBookmakerPp": [
-        -1.13,
+        -2.13,
         4.12,
-        -2.99
+        -1.99
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -113928,11 +113927,11 @@
       "home": "Портимоненсе",
       "away": "Лузитания Лороза",
       "league": "Футбол. Португалия. 2-й дивизион",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
-        0.38,
+        0.32,
         0.31,
-        0.31
+        0.37
       ],
       "bookmakerTemperatureAlpha": 0.85,
       "pool": [
@@ -113941,9 +113940,9 @@
         0.3359
       ],
       "poolMinusBookmakerPp": [
-        -2.84,
+        3.16,
         0.25,
-        2.59
+        -3.41
       ],
       "flags": [
         "bookmaker_draw_28_32pct",
@@ -114032,11 +114031,11 @@
       "home": "Тондела",
       "away": "Бенфика 2",
       "league": "Футбол. Португалия. 2-й дивизион",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.49,
-        0.24,
-        0.27
+        0.38,
+        0.29,
+        0.33
       ],
       "bookmakerTemperatureAlpha": 0.85,
       "pool": [
@@ -114045,11 +114044,14 @@
         0.2454
       ],
       "poolMinusBookmakerPp": [
-        1.13,
-        1.33,
-        -2.46
+        12.13,
+        -3.67,
+        -8.46
       ],
-      "flags": [],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "bookmaker_draw_28_32pct"
+      ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 74,
         "priorMatches": 1094
@@ -114133,11 +114135,11 @@
       "home": "Сестао Ривер 2",
       "away": "Индаутксу",
       "league": "Футбол. Испания. Региональный дивизион",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.52,
-        0.25,
-        0.23
+        0.26,
+        0.22
       ],
       "bookmakerTemperatureAlpha": 0.85,
       "pool": [
@@ -114147,8 +114149,8 @@
       ],
       "poolMinusBookmakerPp": [
         3.26,
-        0.41,
-        -3.67
+        -0.59,
+        -2.67
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -114230,7 +114232,7 @@
       "home": "Гальдакано",
       "away": "Сантучу",
       "league": "Футбол. Испания. Региональный дивизион",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
         0.39,
         0.29,
@@ -114329,11 +114331,11 @@
       "home": "Вилете Бенгела",
       "away": "Петро Луанда",
       "league": "Футбол. Ангола. Суперлига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
-        0.28,
-        0.31,
-        0.41
+        0.25,
+        0.38,
+        0.37
       ],
       "bookmakerTemperatureAlpha": 0.85,
       "pool": [
@@ -114342,13 +114344,11 @@
         0.378
       ],
       "poolMinusBookmakerPp": [
-        -3.4,
-        6.6,
-        -3.2
+        -0.4,
+        -0.4,
+        0.8
       ],
-      "flags": [
-        "bookmaker_draw_28_32pct"
-      ],
+      "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 74,
         "priorMatches": 1094
@@ -114428,11 +114428,11 @@
       "home": "АСФ Бобо-Диуласо",
       "away": "Майя",
       "league": "Футбол. Буркина-Фасо. Премьер-лига",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.45,
+        0.47,
         0.29,
-        0.26
+        0.24
       ],
       "bookmakerTemperatureAlpha": 0.85,
       "pool": [
@@ -114441,9 +114441,9 @@
         0.2264
       ],
       "poolMinusBookmakerPp": [
-        -0.58,
+        -2.58,
         3.94,
-        -3.36
+        -1.36
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -114527,7 +114527,7 @@
       "home": "Форсес Армеес",
       "away": "Рахимо",
       "league": "Футбол. Буркина-Фасо. Премьер-лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.27,
         0.34,
@@ -114626,7 +114626,7 @@
       "home": "Реал ду Фасо",
       "away": "Спортинг Каскадес",
       "league": "Футбол. Буркина-Фасо. Премьер-лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.39,
         0.33,
@@ -114723,7 +114723,7 @@
       "home": "Мажестик",
       "away": "АСФА-Йенненга",
       "league": "Футбол. Буркина-Фасо. Премьер-лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
         0.28,
         0.34,
@@ -114820,7 +114820,7 @@
       "home": "АСМ Атлетикс",
       "away": "Юник Глобал",
       "league": "Футбол. Гамбия. 2-й дивизион",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
         0.23,
         0.3,
@@ -114919,7 +114919,7 @@
       "home": "Гамбия Армед Форсес",
       "away": "Элит Юнайтед",
       "league": "Футбол. Гамбия. 2-й дивизион",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
         0.4,
         0.32,
@@ -115018,7 +115018,7 @@
       "home": "Дизель",
       "away": "АКМ",
       "league": "Хоккей. ВХЛ",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.41,
         0.24,
@@ -115135,32 +115135,32 @@
       "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 22,
           "X": 25,
-          "2": 27
+          "2": 28
         },
-        "n": 74,
+        "n": 75,
         "probabilities": [
-          0.300486,
-          0.336982,
-          0.362532
+          0.296957,
+          0.332754,
+          0.370289
         ],
         "transition": {
-          "previousResult": "X",
+          "previousResult": "2",
           "counts": {
             "1": 9,
             "X": 7,
-            "2": 8
+            "2": 11
           },
-          "n": 24,
+          "n": 27,
           "probabilities": [
-            0.36374542961608775,
-            0.3010169104204753,
-            0.3352376599634369
+            0.3327837176349349,
+            0.2748164369444802,
+            0.3923998454205848
           ]
         }
       },
@@ -115172,9 +115172,9 @@
         },
         "n": 31,
         "probabilities": [
-          0.221535,
-          0.503398,
-          0.275067
+          0.221729,
+          0.50304,
+          0.275231
         ]
       },
       "teamHistory": {
@@ -115205,9 +115205,9 @@
           ]
         },
         "matchPerspectivePrior": [
-          0.296529,
-          0.440325,
-          0.263146
+          0.297121,
+          0.439112,
+          0.263767
         ]
       }
     },
@@ -115243,32 +115243,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 30,
           "X": 17,
-          "2": 27
+          "2": 28
         },
-        "n": 74,
+        "n": 75,
         "probabilities": [
-          0.398047,
-          0.239421,
-          0.362532
+          0.393343,
+          0.236368,
+          0.370289
         ],
         "transition": {
-          "previousResult": "X",
+          "previousResult": "2",
           "counts": {
-            "1": 3,
-            "X": 6,
-            "2": 7
+            "1": 10,
+            "X": 7,
+            "2": 10
           },
-          "n": 16,
+          "n": 27,
           "probabilities": [
-            0.23499390615478366,
-            0.3596892138939671,
-            0.4053168799512492
+            0.3613551462063635,
+            0.2748164369444802,
+            0.36382841684915623
           ]
         }
       },
@@ -115280,9 +115280,9 @@
         },
         "n": 31,
         "probabilities": [
-          0.221535,
-          0.503398,
-          0.275067
+          0.221729,
+          0.50304,
+          0.275231
         ]
       },
       "teamHistory": {
@@ -115312,9 +115312,9 @@
           ]
         },
         "matchPerspectivePrior": [
-          0.256374,
-          0.392197,
-          0.351429
+          0.257037,
+          0.390864,
+          0.352099
         ]
       }
     },
@@ -115349,32 +115349,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 18,
           "X": 27,
-          "2": 26
+          "2": 27
         },
-        "n": 71,
+        "n": 72,
         "probabilities": [
-          0.261264,
-          0.375095,
-          0.363641
+          0.258093,
+          0.370232,
+          0.371675
         ],
         "transition": {
-          "previousResult": "X",
+          "previousResult": "2",
           "counts": {
-            "1": 8,
-            "X": 6,
-            "2": 12
+            "1": 7,
+            "X": 8,
+            "2": 11
           },
           "n": 26,
           "probabilities": [
-            0.3129368749327885,
-            0.2538982686310356,
-            0.4331648564361759
+            0.2837479446241977,
+            0.31231103803108257,
+            0.40394101734471966
           ]
         }
       },
@@ -115386,9 +115386,9 @@
         },
         "n": 0,
         "probabilities": [
-          0.329982,
-          0.329068,
-          0.340951
+          0.330929,
+          0.327322,
+          0.341749
         ]
       },
       "teamHistory": {
@@ -115413,9 +115413,9 @@
           ]
         },
         "matchPerspectivePrior": [
-          0.37208,
-          0.310786,
-          0.317134
+          0.372909,
+          0.309137,
+          0.317954
         ]
       }
     },
@@ -115451,32 +115451,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
-          "1": 24,
+          "1": 25,
           "X": 19,
           "2": 30
         },
-        "n": 73,
+        "n": 74,
         "probabilities": [
-          0.328887,
-          0.267068,
-          0.404045
+          0.337164,
+          0.263641,
+          0.399195
         ],
         "transition": {
-          "previousResult": "X",
+          "previousResult": "1",
           "counts": {
-            "1": 6,
-            "X": 2,
-            "2": 10
+            "1": 11,
+            "X": 6,
+            "2": 7
           },
-          "n": 18,
+          "n": 24,
           "probabilities": [
-            0.3323020672198003,
-            0.17817465897904655,
-            0.4895232738011531
+            0.42648219116321007,
+            0.2693304779080252,
+            0.30418733092876465
           ]
         }
       },
@@ -115488,9 +115488,9 @@
         },
         "n": 14,
         "probabilities": [
-          0.438175,
-          0.392388,
-          0.169437
+          0.43852,
+          0.391753,
+          0.169727
         ]
       },
       "teamHistory": {
@@ -115517,9 +115517,9 @@
           ]
         },
         "matchPerspectivePrior": [
-          0.298192,
-          0.34806,
-          0.353748
+          0.298968,
+          0.346508,
+          0.354524
         ]
       }
     },
@@ -115554,32 +115554,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 27,
-          "X": 23,
+          "X": 24,
           "2": 24
         },
-        "n": 74,
+        "n": 75,
         "probabilities": [
-          0.361462,
-          0.312592,
-          0.325946
+          0.357198,
+          0.320706,
+          0.322096
         ],
         "transition": {
-          "previousResult": "1",
+          "previousResult": "X",
           "counts": {
-            "1": 8,
+            "1": 6,
             "X": 10,
-            "2": 8
+            "2": 7
           },
-          "n": 26,
+          "n": 23,
           "probabilities": [
-            0.3129368749327885,
-            0.371545327454565,
-            0.3155177976126465
+            0.2789493586200878,
+            0.4070508159050583,
+            0.31399982547485383
           ]
         }
       },
@@ -115591,9 +115591,9 @@
         },
         "n": 4,
         "probabilities": [
-          0.303321,
-          0.302712,
-          0.393967
+          0.303953,
+          0.301548,
+          0.3945
         ]
       },
       "teamHistory": {
@@ -115616,9 +115616,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -115655,32 +115655,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
-          "1": 24,
+          "1": 25,
           "X": 26,
           "2": 23
         },
-        "n": 73,
+        "n": 74,
         "probabilities": [
-          0.328887,
-          0.353488,
-          0.317625
+          0.337164,
+          0.349007,
+          0.313829
         ],
         "transition": {
           "previousResult": "1",
           "counts": {
-            "1": 9,
+            "1": 10,
             "X": 7,
             "2": 7
           },
-          "n": 23,
+          "n": 24,
           "probabilities": [
-            0.3754791531520906,
-            0.3107271333372648,
-            0.31379371351064456
+            0.39523219116321007,
+            0.3005804779080252,
+            0.30418733092876465
           ]
         }
       },
@@ -115692,9 +115692,9 @@
         },
         "n": 4,
         "probabilities": [
-          0.303321,
-          0.302712,
-          0.393967
+          0.303953,
+          0.301548,
+          0.3945
         ]
       },
       "teamHistory": {
@@ -115723,9 +115723,9 @@
           ]
         },
         "matchPerspectivePrior": [
-          0.318373,
-          0.363254,
-          0.318373
+          0.319071,
+          0.361858,
+          0.319071
         ]
       }
     },
@@ -115760,32 +115760,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 20,
           "X": 17,
-          "2": 37
+          "2": 38
         },
-        "n": 74,
+        "n": 75,
         "probabilities": [
-          0.276096,
-          0.239421,
-          0.484483
+          0.272861,
+          0.236368,
+          0.490771
         ],
         "transition": {
-          "previousResult": "X",
+          "previousResult": "2",
           "counts": {
-            "1": 4,
-            "X": 4,
-            "2": 8
+            "1": 9,
+            "X": 9,
+            "2": 19
           },
-          "n": 16,
+          "n": 37,
           "probabilities": [
-            0.27666057282145035,
-            0.27635588056063376,
-            0.4469835466179159
+            0.25883178038272714,
+            0.25819056206792906,
+            0.48297765754934374
           ]
         }
       },
@@ -115797,9 +115797,9 @@
         },
         "n": 10,
         "probabilities": [
-          0.424436,
-          0.312919,
-          0.262645
+          0.424857,
+          0.312143,
+          0.263
         ]
       },
       "teamHistory": {
@@ -115826,9 +115826,9 @@
           ]
         },
         "matchPerspectivePrior": [
-          0.409303,
-          0.292505,
-          0.298192
+          0.410079,
+          0.290953,
+          0.298968
         ]
       }
     },
@@ -115864,32 +115864,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
-          "1": 29,
+          "1": 30,
           "X": 22,
           "2": 22
         },
-        "n": 73,
+        "n": 74,
         "probabilities": [
-          0.390615,
-          0.304105,
-          0.305279
+          0.398139,
+          0.300227,
+          0.301634
         ],
         "transition": {
           "previousResult": "1",
           "counts": {
-            "1": 12,
+            "1": 13,
             "X": 9,
             "2": 7
           },
-          "n": 28,
+          "n": 29,
           "probabilities": [
-            0.4066626041031891,
-            0.32312614259597805,
-            0.2702112533008328
+            0.4229035166816952,
+            0.3140155484609948,
+            0.26308093485731
           ]
         }
       },
@@ -115901,9 +115901,9 @@
         },
         "n": 10,
         "probabilities": [
-          0.424436,
-          0.312919,
-          0.262645
+          0.424857,
+          0.312143,
+          0.263
         ]
       },
       "teamHistory": {
@@ -115926,9 +115926,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -115964,46 +115964,46 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 24,
-          "X": 31,
+          "X": 32,
           "2": 17
         },
-        "n": 72,
+        "n": 73,
         "probabilities": [
-          0.332998,
-          0.420407,
-          0.246595
+          0.328981,
+          0.42739,
+          0.24363
         ],
         "transition": {
-          "previousResult": "1",
+          "previousResult": "X",
           "counts": {
-            "1": 6,
-            "X": 14,
-            "2": 3
+            "1": 9,
+            "X": 10,
+            "2": 12
           },
-          "n": 23,
+          "n": 31,
           "probabilities": [
-            0.2787049596037035,
-            0.536533584950168,
-            0.18476145544612846
+            0.2986520542877621,
+            0.3235532126424822,
+            0.37779473306975564
           ]
         }
       },
       "leagueHistory": {
         "counts": {
-          "1": 0,
-          "X": 0,
-          "2": 0
+          "1": 2,
+          "X": 1,
+          "2": 1
         },
-        "n": 0,
+        "n": 4,
         "probabilities": [
-          0.329982,
-          0.329068,
-          0.340951
+          0.387286,
+          0.301548,
+          0.311166
         ]
       },
       "teamHistory": {
@@ -116026,9 +116026,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -116064,46 +116064,46 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
-          "1": 24,
+          "1": 25,
           "X": 22,
           "2": 28
         },
-        "n": 74,
+        "n": 75,
         "probabilities": [
-          0.324876,
-          0.300397,
-          0.374727
+          0.333102,
+          0.296609,
+          0.370289
         ],
         "transition": {
-          "previousResult": "X",
+          "previousResult": "1",
           "counts": {
-            "1": 5,
-            "X": 5,
-            "2": 11
+            "1": 9,
+            "X": 7,
+            "2": 8
           },
-          "n": 21,
+          "n": 24,
           "probabilities": [
-            0.26344323267982095,
-            0.26319107356742105,
-            0.47336569375275794
+            0.36398219116321007,
+            0.3005804779080252,
+            0.33543733092876465
           ]
         }
       },
       "leagueHistory": {
         "counts": {
-          "1": 0,
-          "X": 0,
-          "2": 0
+          "1": 2,
+          "X": 1,
+          "2": 1
         },
-        "n": 0,
+        "n": 4,
         "probabilities": [
-          0.329982,
-          0.329068,
-          0.340951
+          0.387286,
+          0.301548,
+          0.311166
         ]
       },
       "teamHistory": {
@@ -116126,9 +116126,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -116164,46 +116164,46 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
-          "1": 19,
+          "1": 20,
           "X": 27,
           "2": 28
         },
-        "n": 74,
+        "n": 75,
         "probabilities": [
-          0.263901,
-          0.361372,
-          0.374727
+          0.272861,
+          0.35685,
+          0.370289
         ],
         "transition": {
-          "previousResult": "2",
+          "previousResult": "1",
           "counts": {
-            "1": 6,
-            "X": 11,
-            "2": 10
+            "1": 7,
+            "X": 6,
+            "2": 6
           },
-          "n": 27,
+          "n": 19,
           "probabilities": [
-            0.24685296422042308,
-            0.3895011752415774,
-            0.36364586053799947
+            0.3573122265638045,
+            0.3192064923354373,
+            0.32348128110075813
           ]
         }
       },
       "leagueHistory": {
         "counts": {
-          "1": 0,
-          "X": 0,
-          "2": 0
+          "1": 2,
+          "X": 1,
+          "2": 1
         },
-        "n": 0,
+        "n": 4,
         "probabilities": [
-          0.329982,
-          0.329068,
-          0.340951
+          0.387286,
+          0.301548,
+          0.311166
         ]
       },
       "teamHistory": {
@@ -116226,9 +116226,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -116264,32 +116264,32 @@
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 24,
           "X": 28,
-          "2": 21
+          "2": 22
         },
-        "n": 73,
+        "n": 74,
         "probabilities": [
-          0.328887,
-          0.37818,
-          0.292933
+          0.324969,
+          0.373397,
+          0.301634
         ],
         "transition": {
-          "previousResult": "X",
+          "previousResult": "2",
           "counts": {
-            "1": 13,
-            "X": 10,
-            "2": 4
+            "1": 5,
+            "X": 6,
+            "2": 10
           },
-          "n": 27,
+          "n": 21,
           "probabilities": [
-            0.4468529642204231,
-            0.3609297466701488,
-            0.19221728910942806
+            0.26370448680078357,
+            0.2971922514847175,
+            0.4391032617144989
           ]
         }
       },
@@ -116301,9 +116301,9 @@
         },
         "n": 0,
         "probabilities": [
-          0.329982,
-          0.329068,
-          0.340951
+          0.330929,
+          0.327322,
+          0.341749
         ]
       },
       "teamHistory": {
@@ -116326,9 +116326,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -116361,32 +116361,32 @@
       "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 20,
-          "X": 25,
+          "X": 26,
           "2": 25
         },
-        "n": 70,
+        "n": 71,
         "probabilities": [
-          0.290255,
-          0.354263,
-          0.355482
+          0.286676,
+          0.36226,
+          0.351063
         ],
         "transition": {
           "previousResult": "X",
           "counts": {
             "1": 7,
-            "X": 5,
+            "X": 6,
             "2": 12
           },
-          "n": 24,
+          "n": 25,
           "probabilities": [
-            0.30124542961608775,
-            0.23851691042047532,
-            0.4602376599634369
+            0.2923463671885673,
+            0.2611689482744487,
+            0.4464846845369839
           ]
         }
       },
@@ -116398,9 +116398,9 @@
         },
         "n": 0,
         "probabilities": [
-          0.329982,
-          0.329068,
-          0.340951
+          0.330929,
+          0.327322,
+          0.341749
         ]
       },
       "teamHistory": {
@@ -116423,9 +116423,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -116458,32 +116458,32 @@
       "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
           "1": 28,
           "X": 23,
-          "2": 21
+          "2": 22
         },
-        "n": 72,
+        "n": 73,
         "probabilities": [
-          0.382998,
-          0.320407,
-          0.296595
+          0.378363,
+          0.316279,
+          0.305358
         ],
         "transition": {
-          "previousResult": "1",
+          "previousResult": "2",
           "counts": {
             "1": 12,
-            "X": 9,
-            "2": 6
+            "X": 5,
+            "2": 4
           },
-          "n": 27,
+          "n": 21,
           "probabilities": [
-            0.4182815356489945,
-            0.33235831809872024,
-            0.24936014625228517
+            0.5050837971456111,
+            0.26270949286402784,
+            0.232206709990361
           ]
         }
       },
@@ -116495,9 +116495,9 @@
         },
         "n": 2,
         "probabilities": [
-          0.263985,
-          0.363254,
-          0.372761
+          0.264743,
+          0.361858,
+          0.373399
         ]
       },
       "teamHistory": {
@@ -116520,9 +116520,9 @@
           "recent5": []
         },
         "matchPerspectivePrior": [
-          0.335466,
-          0.329068,
-          0.335466
+          0.336339,
+          0.327322,
+          0.336339
         ]
       }
     },
@@ -116555,32 +116555,32 @@
       "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 75,
-        "priorMatches": 1094
+        "priorMatches": 1109
       },
       "positionHistory": {
         "counts": {
-          "1": 28,
+          "1": 29,
           "X": 28,
           "2": 17
         },
-        "n": 73,
+        "n": 74,
         "probabilities": [
-          0.37827,
-          0.37818,
-          0.243551
+          0.385944,
+          0.373397,
+          0.240658
         ],
         "transition": {
           "previousResult": "1",
           "counts": {
-            "1": 12,
+            "1": 13,
             "X": 8,
             "2": 7
           },
-          "n": 27,
+          "n": 28,
           "probabilities": [
-            0.4182815356489945,
-            0.3037868895272917,
-            0.2779315748237137
+            0.4346508365895201,
+            0.2949604248071335,
+            0.27038873860334633
           ]
         }
       },
@@ -116592,9 +116592,9 @@
         },
         "n": 2,
         "probabilities": [
-          0.263985,
-          0.363254,
-          0.372761
+          0.264743,
+          0.361858,
+          0.373399
         ]
       },
       "teamHistory": {
@@ -116619,9 +116619,9 @@
           ]
         },
         "matchPerspectivePrior": [
-          0.37208,
-          0.310786,
-          0.317134
+          0.372909,
+          0.309137,
+          0.317954
         ]
       }
     }
