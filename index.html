@@ -13,7 +13,7 @@ header{padding:20px;background:#182438;border-bottom:1px solid #30415a}
 h1{font-size:22px;margin:0 0 6px}
 small,.muted{color:#9aabc2}
 main{padding:16px;max-width:1120px;margin:auto}
-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
 button{background:#263750;color:#fff;border:1px solid #405571;border-radius:9px;padding:11px 13px;min-height:44px;cursor:pointer;font:inherit;line-height:1.25;transition:background .15s,border-color .15s}
 button:hover{background:#314968}
 button.active{background:#2876d1;border-color:#5a9de9}
@@ -62,8 +62,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </style>
 <link rel="stylesheet" href="./history-analysis.css?v=20261225-1">
 <link rel="stylesheet" href="./super15-diagnostics.css?v=20261225-1">
+<link rel="stylesheet" href="./strategy-5-10.css?v=20261225-1">
 <script src="./history-analysis.js?v=20261225-1" defer></script>
 <script src="./super15-diagnostics.js?v=20261225-1" defer></script>
+<script src="./strategy-5-10.js?v=20261225-1" defer></script>
 </head>
 <body>
 <header>
@@ -79,6 +81,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button type="button" aria-controls="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
 <button type="button" aria-controls="settings" onclick="tab('settings',this)">Настройки</button>
 <button type="button" aria-controls="super15-diagnostics" onclick="tab('super15-diagnostics',this)">Диагностика Super15</button>
+<button type="button" aria-controls="strategy-510" onclick="tab('strategy-510',this)">Стратегия 5+10</button>
 </nav>
 
 <section id="draw">
@@ -203,6 +206,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <div class="panel"><div id="super15-diagnostics-root"></div></div>
 </section>
 
+<section id="strategy-510" class="hidden">
+<div class="panel"><div id="strategy-510-root"></div></div>
+</section>
+
 <section id="settings" class="hidden">
 <div class="panel">
 <h3>Настройки</h3>
@@ -286,6 +293,7 @@ else b.removeAttribute("aria-current");
 if(id==="history")showHistory();
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
 if(id==="super15-diagnostics"&&!window.__super15DiagnosticsMounted){TotoSuper15Diagnostics.mount("super15-diagnostics-root");window.__super15DiagnosticsMounted=true;}
+if(id==="strategy-510"&&!window.__strategy510Mounted){TotoStrategy510.mount("strategy-510-root",()=>matches,m=>model(m));window.__strategy510Mounted=true;}
 }
 function historyTab(id,btn){
 const root=document.getElementById("history");
