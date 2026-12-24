@@ -33,6 +33,19 @@ class DateBatchTests(unittest.TestCase):
         self.assertEqual(analytics.group_draws_by_date([]), [])
 
 
+
+class ProbabilityVectorValidationTests(unittest.TestCase):
+    def test_valid_vectors_are_normalized_to_one_hundred_percent(self):
+        for values in ([47, 28, 25], [48, 26, 24], [39, 29, 32]):
+            normalized = analytics.norm(list(values))
+            self.assertIsNotNone(normalized)
+            self.assertAlmostEqual(sum(normalized), 1.0, places=12)
+
+    def test_invalid_vectors_are_rejected(self):
+        for values in (None, [], [50, 50], [50, None, 50], [-1, 50, 51],
+                       [101, 0, 0], [10, 10, 10], [50, 30, 9]):
+            self.assertIsNone(analytics.norm(values))
+
 if __name__ == "__main__":
     unittest.main()
 
