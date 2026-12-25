@@ -254,7 +254,73 @@ def parse_live_draw_tables(html):
         candidates.append(parsed)
 
     # Text relays such as r.jina.ai may return Markdown instead of HTML tables.
-    # Parse the same 11-column structure without changing source attribution.
+    # Parse pipe-delimited rows using the same 11-column schema.
+    if len(candidates) < len(numbers):
+        markdown_rows = []
+        for line in str(html).splitlines():
+            line = line.strip()
+            if not (line.startswith("|") and line.endswith("|")):
+                if markdown_rows:
+                    parsed = []
+                    for raw_values in markdown_rows:
+                        values = [re.sub(r"\\[([^\\]]+)\\]\\([^)]+\\)", r"\\1", value.strip())
+                                  for value in raw_values]
+                        if len(values) < 11 or not re.fullmatch(r"\\d{1,2}", values[0]):
+                            continue
+                        order = int(values[0])
+                        if not 1 <= order <= 15:
+                            continue
+                        parts = re.split(r"\\s+[—–-]\\s+", values[3], maxsplit=1)
+                        if len(parts) != 2:
+                            continue
+                        score, _ = parse_score(values[4])
+                        parsed.append({
+                            "order": order, "time": values[1], "championship": values[2],
+                            "name": values[3], "home": parts[0].strip(), "away": parts[1].strip(),
+                            "score": score, "liveScore": score, "result": None,
+                            "bookmaker": [number(v) for v in values[5:8]],
+                            "pool": [number(v) for v in values[8:11]],
+                        })
+                    parsed.sort(key=lambda row: row["order"])
+                    if len(parsed) == 15 and [row["order"] for row in parsed] == list(range(1, 16)):
+                        signature = tuple((row["name"], row["time"]) for row in parsed)
+                        if signature not in seen:
+                            seen.add(signature)
+                            candidates.append(parsed)
+                    markdown_rows = []
+                continue
+            values = [value.strip() for value in line.strip("|").split("|")]
+            if values and all(re.fullmatch(r":?-{3,}:?", value.replace(" ", "")) for value in values):
+                continue
+            markdown_rows.append(values)
+        if markdown_rows:
+            parsed = []
+            for raw_values in markdown_rows:
+                values = [re.sub(r"\\[([^\\]]+)\\]\\([^)]+\\)", r"\\1", value.strip())
+                          for value in raw_values]
+                if len(values) < 11 or not re.fullmatch(r"\\d{1,2}", values[0]):
+                    continue
+                order = int(values[0])
+                if not 1 <= order <= 15:
+                    continue
+                parts = re.split(r"\\s+[—–-]\\s+", values[3], maxsplit=1)
+                if len(parts) != 2:
+                    continue
+                score, _ = parse_score(values[4])
+                parsed.append({
+                    "order": order, "time": values[1], "championship": values[2],
+                    "name": values[3], "home": parts[0].strip(), "away": parts[1].strip(),
+                    "score": score, "liveScore": score, "result": None,
+                    "bookmaker": [number(v) for v in values[5:8]],
+                    "pool": [number(v) for v in values[8:11]],
+                })
+            parsed.sort(key=lambda row: row["order"])
+            if len(parsed) == 15 and [row["order"] for row in parsed] == list(range(1, 16)):
+                signature = tuple((row["name"], row["time"]) for row in parsed)
+                if signature not in seen:
+                    seen.add(signature)
+                    candidates.append(parsed)
+
     if len(candidates) < len(numbers):
         raise RuntimeError(
             f"На главной Super15 найдено полных таблиц {len(candidates)}, "
