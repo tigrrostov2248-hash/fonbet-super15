@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const KEY="totolab_strategy510_v1",SIGNS=["1","X","2"],$=(id,root=document)=>root.getElementById(id);
+const KEY="totolab_strategy510_v1",SIGNS=["1","X","2"],$=(id,root=document)=>typeof root.getElementById==="function"?root.getElementById(id):root.querySelector("#"+id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
 const write=s=>localStorage.setItem(KEY,JSON.stringify(s));
