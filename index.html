@@ -68,6 +68,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <script src="./super15-diagnostics.js?v=20261225-1" defer></script>
 <script src="./forecast-15.js?v=20261225-2" defer></script>
 <script src="./strategy-5-10.js?v=20261225-2" defer></script>
+<script src="./stage6-signals.js?v=20261225-1" defer></script>
 </head>
 <body>
 <header>
@@ -126,6 +127,12 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <div id="bulkStatus" class="result muted"></div>
 <hr>
 <div id="matches"></div>
+<div class="panel" style="margin-top:14px">
+<h3>Диагностика Super15 для текущего тиража</h3>
+<p class="muted">Позиционные карманы, переходы, форма команд, статистика лиг, расхождения Pool и Bookmaker, паттерны и Combo. Диагностика не изменяет вероятности и не заменяет источники.</p>
+<button type="button" class="primary" id="stage6DiagnosticsButton" onclick="runStage6Diagnostics()">Провести диагностику 15 матчей</button>
+<div id="stage6DiagnosticsView" class="result muted">Нажми кнопку, чтобы сопоставить текущие 15 матчей с архивом Super15.</div>
+</div>
 <button class="primary" onclick="saveDraw()">Сохранить тираж</button>
 </div>
 </section>
@@ -330,6 +337,35 @@ const forecast={...result,draw};
 localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
 status.textContent="Прогноз готов: 15/15 матчей. Pinnacle: "+(result.entries.filter(x=>x.pinnacle).length)+"/15. Метод: равное среднее доступных источников; это базовый консенсус, не обученная модель.";
 view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>1</th><th>X</th><th>2</th><th>Источники</th></tr></thead><tbody>'+result.entries.map(x=>'<tr><td>'+x.index+'</td><td>'+escapeHtml(x.name)+'</td><td><b>'+x.sign+'</b></td>'+x.probs.map(v=>'<td>'+ (v*100).toFixed(1)+'%</td>').join("")+'<td>'+x.sources.join(" + ")+'</td></tr>').join("")+'</tbody></table></div><p class="muted">Коэффициенты Fonbet norm_* не включены в расчёт вероятностей. Состав источников указан отдельно для каждого матча.</p>';
+}
+async function runStage6Diagnostics(){
+const view=document.getElementById("stage6DiagnosticsView"),button=document.getElementById("stage6DiagnosticsButton");
+if(!view)return;
+if(!window.TotoStage6Signals){view.textContent="Модуль диагностики ещё не загружен. Обнови страницу и попробуй снова.";return;}
+if(!Array.isArray(matches)||matches.length!==15){view.textContent="Для анализа нужны все 15 матчей.";return;}
+button.disabled=true;button.textContent="Анализирую…";view.textContent="Загружаю архив и рассчитываю диагностические показатели…";
+try{
+if(!Array.isArray(super15Archive)||!super15Archive.length)await loadSuper15Archive();
+if(!Array.isArray(super15Archive)||!super15Archive.length)throw new Error("Архив Super15 пока не загружен. Проверь доступ к архиву и повтори попытку.");
+const now=new Date(),asOfDate=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+const drawNumber=document.getElementById("drawNo")?.value||null;
+const report=window.TotoStage6Signals.analyzeDraw(matches,super15Archive,{asOfDate,excludeDrawNumber:drawNumber,positionWindow:20,comboWindow:15});
+const combo=report.combo.expected?report.combo.expected.map(x=>Number(x).toFixed(1)).join(" / "):"нет данных";
+let html='<div class="result muted">Завершённых исторических тиражей до '+escapeHtml(asOfDate)+': <b>'+report.historyDraws+'</b>. Окно позиций: последние 20 завершённых тиражей. Combo: <b>'+combo+'</b> (П1 / X / П2).<br>Pool-разница и паттерны — описательные сигналы; прогнозные вероятности не меняются. Отсутствующий Pinnacle не подменяется.</div>';
+html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px;margin-top:10px">';
+for(const x of report.rows){
+const gap=x.poolBookmakerGapPp?x.poolBookmakerGapPp.map(v=>(v>0?"+":"")+v.toFixed(1)).join(" / ")+" п.п.":"нет пары Pool/БК";
+const position=x.positionHistory;
+const transition=position.transitionN?("после "+position.lastOutcome+": "+position.transitionCounts["1"]+"/"+position.transitionCounts.X+"/"+position.transitionCounts["2"]+" (n="+position.transitionN+")"):"переходов недостаточно";
+const home=x.homeHistory,away=x.awayHistory,league=x.leagueHistory;
+const flags=x.signals.length?x.signals.map(s=>s.code).join(" · "):"специальные флаги не выявлены";
+const form=v=>v.n?v.recent5.join(" · ")+" (n="+v.n+")":"нет истории";
+html+='<article class="panel" style="margin:0;padding:12px"><b>Матч '+x.position+'. '+escapeHtml(x.name)+'</b><p class="muted">Источники: БК '+(x.quality.bookmakerAvailable?"есть":"нет")+' · Pool '+(x.quality.poolAvailable?"есть":"нет")+' · Pinnacle '+(x.quality.pinnacleAvailable?"есть":"нет")+'</p><p>Pool − БК: <b>'+escapeHtml(gap)+'</b></p><p>Позиция №'+x.position+': n='+position.n+'; двойное покрытие двух частых исходов '+(position.topTwoCoverage===null?"—":(position.topTwoCoverage*100).toFixed(1)+"%")+' ('+position.topTwo.join("/") +'); '+escapeHtml(transition)+'</p><p>Дом: '+escapeHtml(form(home))+' · Гости: '+escapeHtml(form(away))+'</p><p>Лига: n='+league.n+'; 1/X/2 '+(league.n?["1","X","2"].map(s=>(league.frequencies[s]*100).toFixed(0)+"%").join("/"):"нет данных")+'</p><p class="muted">Сигналы: '+escapeHtml(flags)+'</p><small class="muted">'+(x.quality.teamSampleSufficient?"Выборка команд: достаточная для предварительного контекста.":"Малая выборка команд.")+' '+(x.quality.leagueSampleSufficient?"Выборка лиги: от 10 матчей.":"Малая выборка лиги.")+'</small></article>';
+}
+html+='</div><p class="muted">Показатели описывают архив и не доказывают преимущество. Следующий шаг — проверить каждый сигнал на временной отложенной выборке; только после этого обсуждать его влияние на стратегию 5+10.</p>';
+view.innerHTML=html;
+}catch(error){view.textContent="Не удалось выполнить диагностику: "+String(error?.message||error);}
+finally{button.disabled=false;button.textContent="Провести диагностику 15 матчей";}
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function transferForecast15(){
