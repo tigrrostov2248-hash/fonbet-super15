@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2026-12-25T20:41:53+00:00",
+  "generatedAt": "2026-12-25T20:58:33+00:00",
   "method": "walk_forward_date_batch",
   "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training. A bookmaker/Pool/Pinnacle quote is eligible for predictive backtests only when its explicit timezone-aware capture timestamp is earlier than kickoff; current archive quotes without that provenance are descriptive only and excluded from predictive backtests and calibration.",
   "scope": {
-    "draws": 76,
-    "dateBatches": 76,
+    "draws": 77,
+    "dateBatches": 77,
     "completedDraws": 63,
     "partialDraws": 13,
-    "liveDraws": 0,
+    "liveDraws": 1,
     "sameDateMultiDrawBatches": 0,
     "firstDraw": 1,
-    "lastDraw": 76,
-    "featureRows": 1140,
+    "lastDraw": 77,
+    "featureRows": 1155,
     "evaluatedMatches": 1124,
     "matchesWithPool": 1124,
     "historicalWindow": "All validated draws currently present in super15-data.json"
@@ -120913,6 +120913,1575 @@
           0.368339,
           0.318877,
           0.312784
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 1,
+      "match": "Престон Норт Энд — Дерби Каунти",
+      "home": "Престон Норт Энд",
+      "away": "Дерби Каунти",
+      "league": "Футбол. Англия. Чемпионшип",
+      "actual": null,
+      "bookmaker": [
+        0.37,
+        0.28,
+        0.35
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.382,
+        0.2831,
+        0.3349
+      ],
+      "poolMinusBookmakerPp": [
+        1.2,
+        0.31,
+        -1.51
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 15,
+          "X": 22,
+          "2": 26
+        },
+        "n": 63,
+        "probabilities": [
+          0.248826,
+          0.347537,
+          0.403637
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 3,
+            "X": 6,
+            "2": 5
+          },
+          "n": 14,
+          "probabilities": [
+            0.25757575757575757,
+            0.39432419432419435,
+            0.3481000481000481
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 11,
+          "X": 8,
+          "2": 14
+        },
+        "n": 33,
+        "probabilities": [
+          0.333333,
+          0.260369,
+          0.406298
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 2
+          },
+          "recent5": [
+            "2",
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 3,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 1
+          },
+          "recent5": [
+            "X",
+            "2",
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.299615,
+          0.300808,
+          0.399577
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 2,
+      "match": "Кортрейк — Серкль Брюгге",
+      "home": "Кортрейк",
+      "away": "Серкль Брюгге",
+      "league": "Футбол. Бельгия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.37,
+        0.26,
+        0.37
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3196,
+        0.2675,
+        0.4129
+      ],
+      "poolMinusBookmakerPp": [
+        -5.04,
+        0.75,
+        4.29
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 23,
+          "X": 15,
+          "2": 25
+        },
+        "n": 63,
+        "probabilities": [
+          0.361502,
+          0.248946,
+          0.389552
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 6,
+            "X": 7,
+            "2": 11
+          },
+          "n": 24,
+          "probabilities": [
+            0.2708333333333333,
+            0.3023478835978836,
+            0.42681878306878307
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 3,
+          "X": 2,
+          "2": 3
+        },
+        "n": 8,
+        "probabilities": [
+          0.354167,
+          0.292196,
+          0.353638
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 1
+          },
+          "recent5": [
+            "2",
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.331058,
+          0.332375,
+          0.336567
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 3,
+      "match": "Ла-Лувьер — СК Беверен",
+      "home": "Ла-Лувьер",
+      "away": "СК Беверен",
+      "league": "Футбол. Бельгия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.34,
+        0.27,
+        0.39
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3381,
+        0.2816,
+        0.3803
+      ],
+      "poolMinusBookmakerPp": [
+        -0.19,
+        1.16,
+        -0.97
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 16,
+          "X": 25,
+          "2": 22
+        },
+        "n": 63,
+        "probabilities": [
+          0.262911,
+          0.389791,
+          0.347299
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 2,
+            "X": 10,
+            "2": 3
+          },
+          "n": 15,
+          "probabilities": [
+            0.20289855072463767,
+            0.5510927076144467,
+            0.24600874166091558
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 3,
+          "X": 2,
+          "2": 3
+        },
+        "n": 8,
+        "probabilities": [
+          0.354167,
+          0.292196,
+          0.353638
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.295826,
+          0.352792,
+          0.351382
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 4,
+      "match": "Сент-Джонстон — Абердин",
+      "home": "Сент-Джонстон",
+      "away": "Абердин",
+      "league": "Футбол. Шотландия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.4,
+        0.27,
+        0.33
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.4657,
+        0.2699,
+        0.2644
+      ],
+      "poolMinusBookmakerPp": [
+        6.57,
+        -0.01,
+        -6.56
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 25,
+          "X": 15,
+          "2": 23
+        },
+        "n": 63,
+        "probabilities": [
+          0.389671,
+          0.248946,
+          0.361383
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 14,
+            "X": 4,
+            "2": 6
+          },
+          "n": 24,
+          "probabilities": [
+            0.5208333333333334,
+            0.20859788359788362,
+            0.27056878306878307
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 2,
+          "2": 1
+        },
+        "n": 4,
+        "probabilities": [
+          0.305556,
+          0.389594,
+          0.30485
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.295826,
+          0.352792,
+          0.351382
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 5,
+      "match": "Данди — Сент-Миррен",
+      "home": "Данди",
+      "away": "Сент-Миррен",
+      "league": "Футбол. Шотландия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.37,
+        0.27,
+        0.36
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.4118,
+        0.2731,
+        0.3151
+      ],
+      "poolMinusBookmakerPp": [
+        4.18,
+        0.31,
+        -4.49
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 25,
+          "X": 20,
+          "2": 18
+        },
+        "n": 63,
+        "probabilities": [
+          0.389671,
+          0.319368,
+          0.290961
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 8,
+            "X": 9,
+            "2": 7
+          },
+          "n": 24,
+          "probabilities": [
+            0.3333333333333333,
+            0.3648478835978836,
+            0.30181878306878307
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 2,
+          "2": 1
+        },
+        "n": 4,
+        "probabilities": [
+          0.305556,
+          0.389594,
+          0.30485
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.332804,
+          0.334392,
+          0.332804
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 6,
+      "match": "Унион Туарга — Ренессанс Земамра",
+      "home": "Унион Туарга",
+      "away": "Ренессанс Земамра",
+      "league": "Футбол. Марокко. Высшая лига",
+      "actual": null,
+      "bookmaker": [
+        0.37,
+        0.34,
+        0.29
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.439256,
+        0.315768,
+        0.244976
+      ],
+      "poolMinusBookmakerPp": [
+        6.926,
+        -2.423,
+        -4.502
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 21,
+          "2": 18
+        },
+        "n": 63,
+        "probabilities": [
+          0.375587,
+          0.333453,
+          0.290961
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 10,
+            "X": 7,
+            "2": 6
+          },
+          "n": 23,
+          "probabilities": [
+            0.4086021505376344,
+            0.31210104113329923,
+            0.2792968083290664
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 8,
+          "X": 6,
+          "2": 1
+        },
+        "n": 15,
+        "probabilities": [
+          0.463768,
+          0.37718,
+          0.159052
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 3,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 2
+          },
+          "recent5": [
+            "X",
+            "2",
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.26889,
+          0.371225,
+          0.359885
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 7,
+      "match": "КОДМ Мекнес — Магреб Фес",
+      "home": "КОДМ Мекнес",
+      "away": "Магреб Фес",
+      "league": "Футбол. Марокко. Высшая лига",
+      "actual": null,
+      "bookmaker": [
+        0.29,
+        0.32,
+        0.39
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.321968,
+        0.30447,
+        0.373563
+      ],
+      "poolMinusBookmakerPp": [
+        3.197,
+        -1.553,
+        -1.644
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 15,
+          "X": 15,
+          "2": 33
+        },
+        "n": 63,
+        "probabilities": [
+          0.248826,
+          0.248946,
+          0.502228
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 9,
+            "X": 6,
+            "2": 17
+          },
+          "n": 32,
+          "probabilities": [
+            0.29166666666666663,
+            0.2168783068783069,
+            0.4914550264550265
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 8,
+          "X": 6,
+          "2": 1
+        },
+        "n": 15,
+        "probabilities": [
+          0.463768,
+          0.37718,
+          0.159052
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "1",
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 2,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.316243,
+          0.367513,
+          0.316243
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 8,
+      "match": "Солфорд Сити — Гримсби Таун",
+      "home": "Солфорд Сити",
+      "away": "Гримсби Таун",
+      "league": "Футбол. Англия. 2-я лига",
+      "actual": null,
+      "bookmaker": [
+        0.4,
+        0.28,
+        0.32
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.451155,
+        0.255374,
+        0.293471
+      ],
+      "poolMinusBookmakerPp": [
+        5.115,
+        -2.463,
+        -2.653
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 26,
+          "X": 18,
+          "2": 19
+        },
+        "n": 63,
+        "probabilities": [
+          0.403756,
+          0.291199,
+          0.305045
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 10,
+            "X": 3,
+            "2": 4
+          },
+          "n": 17,
+          "probabilities": [
+            0.5066666666666666,
+            0.22700529100529102,
+            0.2663280423280423
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 1,
+          "2": 1
+        },
+        "n": 3,
+        "probabilities": [
+          0.333333,
+          0.334103,
+          0.332564
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.314286,
+          0.37137,
+          0.314345
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 9,
+      "match": "Бристоль Роверс — Уолсолл",
+      "home": "Бристоль Роверс",
+      "away": "Уолсолл",
+      "league": "Футбол. Англия. 2-я лига",
+      "actual": null,
+      "bookmaker": [
+        0.38,
+        0.26,
+        0.36
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.4096,
+        0.2616,
+        0.3288
+      ],
+      "poolMinusBookmakerPp": [
+        2.96,
+        0.16,
+        -3.12
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 17,
+          "X": 30,
+          "2": 16
+        },
+        "n": 63,
+        "probabilities": [
+          0.276995,
+          0.460213,
+          0.262792
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 7,
+            "X": 7,
+            "2": 1
+          },
+          "n": 15,
+          "probabilities": [
+            0.42028985507246375,
+            0.4206579250057511,
+            0.15905221992178514
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 1,
+          "2": 1
+        },
+        "n": 3,
+        "probabilities": [
+          0.333333,
+          0.334103,
+          0.332564
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.332804,
+          0.334392,
+          0.332804
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 10,
+      "match": "Эксетер Сити — Ньюпорт Каунти",
+      "home": "Эксетер Сити",
+      "away": "Ньюпорт Каунти",
+      "league": "Футбол. Англия. 2-я лига",
+      "actual": null,
+      "bookmaker": [
+        0.38,
+        0.31,
+        0.31
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.4219,
+        0.2883,
+        0.2898
+      ],
+      "poolMinusBookmakerPp": [
+        4.19,
+        -2.17,
+        -2.02
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 19,
+          "2": 20
+        },
+        "n": 63,
+        "probabilities": [
+          0.375587,
+          0.305284,
+          0.31913
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 9,
+            "X": 7,
+            "2": 7
+          },
+          "n": 23,
+          "probabilities": [
+            0.3763440860215054,
+            0.31210104113329923,
+            0.31155487284519545
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 1,
+          "2": 1
+        },
+        "n": 3,
+        "probabilities": [
+          0.333333,
+          0.334103,
+          0.332564
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.332804,
+          0.334392,
+          0.332804
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 11,
+      "match": "Чорли — Моркам",
+      "home": "Чорли",
+      "away": "Моркам",
+      "league": "Футбол. Англия. Национальная лига. Север",
+      "actual": null,
+      "bookmaker": [
+        0.39,
+        0.26,
+        0.35
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3876,
+        0.2779,
+        0.3345
+      ],
+      "poolMinusBookmakerPp": [
+        -0.24,
+        1.79,
+        -1.55
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 17,
+          "X": 24,
+          "2": 22
+        },
+        "n": 63,
+        "probabilities": [
+          0.276995,
+          0.375706,
+          0.347299
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 4,
+            "X": 11,
+            "2": 6
+          },
+          "n": 21,
+          "probabilities": [
+            0.22988505747126434,
+            0.4715562853493888,
+            0.2985586571793468
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 3,
+          "X": 3,
+          "2": 3
+        },
+        "n": 9,
+        "probabilities": [
+          0.333333,
+          0.333831,
+          0.332835
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.314345,
+          0.37137,
+          0.314286
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 12,
+      "match": "Воркшоп Таун — Хенсфорд Таун",
+      "home": "Воркшоп Таун",
+      "away": "Хенсфорд Таун",
+      "league": "Футбол. Англия. Национальная лига. Север",
+      "actual": null,
+      "bookmaker": [
+        0.36,
+        0.27,
+        0.37
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.298,
+        0.2817,
+        0.4203
+      ],
+      "poolMinusBookmakerPp": [
+        -6.2,
+        1.17,
+        5.03
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 20,
+          "X": 25,
+          "2": 18
+        },
+        "n": 63,
+        "probabilities": [
+          0.319249,
+          0.389791,
+          0.290961
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 5,
+            "X": 3,
+            "2": 9
+          },
+          "n": 17,
+          "probabilities": [
+            0.30666666666666664,
+            0.22700529100529102,
+            0.4663280423280423
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 3,
+          "X": 3,
+          "2": 3
+        },
+        "n": 9,
+        "probabilities": [
+          0.333333,
+          0.333831,
+          0.332835
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.314345,
+          0.315814,
+          0.369841
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 13,
+      "match": "Кингз Линн Таун — Сполдинг Юнайтед",
+      "home": "Кингз Линн Таун",
+      "away": "Сполдинг Юнайтед",
+      "league": "Футбол. Англия. Национальная лига. Север",
+      "actual": null,
+      "bookmaker": [
+        0.43,
+        0.26,
+        0.31
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.4765,
+        0.2371,
+        0.2864
+      ],
+      "poolMinusBookmakerPp": [
+        4.65,
+        -2.29,
+        -2.36
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 20,
+          "X": 24,
+          "2": 19
+        },
+        "n": 63,
+        "probabilities": [
+          0.319249,
+          0.375706,
+          0.305045
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 7,
+            "X": 9,
+            "2": 3
+          },
+          "n": 19,
+          "probabilities": [
+            0.35802469135802467,
+            0.43241230648638057,
+            0.20956300215559476
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 3,
+          "X": 3,
+          "2": 3
+        },
+        "n": 9,
+        "probabilities": [
+          0.333333,
+          0.333831,
+          0.332835
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.314286,
+          0.37137,
+          0.314345
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 14,
+      "match": "Илкстон Таун — Олфретон Таун",
+      "home": "Илкстон Таун",
+      "away": "Олфретон Таун",
+      "league": "Футбол. Англия. Северная Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.32,
+        0.27,
+        0.41
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3051,
+        0.2903,
+        0.4046
+      ],
+      "poolMinusBookmakerPp": [
+        -1.49,
+        2.03,
+        -0.54
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 18,
+          "2": 21
+        },
+        "n": 63,
+        "probabilities": [
+          0.375587,
+          0.291199,
+          0.333214
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 3,
+            "X": 5,
+            "2": 9
+          },
+          "n": 17,
+          "probabilities": [
+            0.22666666666666666,
+            0.307005291005291,
+            0.4663280423280423
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 1,
+          "2": 0
+        },
+        "n": 3,
+        "probabilities": [
+          0.424242,
+          0.334103,
+          0.241655
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.3699,
+          0.315814,
+          0.314286
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 77,
+      "drawNumber": 77,
+      "drawDate": "2026-12-26",
+      "matchOrder": 15,
+      "match": "Адама Сити — Бахр-Дар Кенема",
+      "home": "Адама Сити",
+      "away": "Бахр-Дар Кенема",
+      "league": "Футбол. Эфиопия. Премьер-лига",
+      "actual": null,
+      "bookmaker": [
+        0.34,
+        0.35,
+        0.31
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.4245,
+        0.3333,
+        0.2422
+      ],
+      "poolMinusBookmakerPp": [
+        8.45,
+        -1.67,
+        -6.78
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "balanced_bookmaker_line"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 63,
+        "priorMatches": 945
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 25,
+          "2": 14
+        },
+        "n": 63,
+        "probabilities": [
+          0.375587,
+          0.389791,
+          0.234623
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 5,
+            "X": 5,
+            "2": 3
+          },
+          "n": 13,
+          "probabilities": [
+            0.36507936507936506,
+            0.3654824892920131,
+            0.26943814562862184
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 0,
+          "2": 1
+        },
+        "n": 2,
+        "probabilities": [
+          0.366667,
+          0.267513,
+          0.36582
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.332804,
+          0.334392,
+          0.332804
         ]
       },
       "quoteProvenance": {

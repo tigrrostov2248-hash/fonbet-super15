@@ -1,19 +1,32 @@
 {
   "source": "Super15",
   "sourceUrl": "https://super15.ru/tiraj.php",
-  "updatedAt": "2026-12-25T20:41:53+00:00",
-  "archiveCount": 76,
-  "parsedCount": 76,
+  "updatedAt": "2026-12-25T20:58:33+00:00",
+  "archiveCount": 77,
+  "parsedCount": 77,
   "discoveredCount": 30,
   "completedArchiveCount": 63,
   "partialArchiveCount": 13,
-  "liveDrawCount": 0,
-  "liveDrawNumbers": [],
-  "liveSyncWarning": "Не удалось разобрать текущий и будущий тираж Super15: direct: На главной странице Super15 не найдено обозначений тиражей. | proxy: На главной странице Super15 не найдено обозначений тиражей.",
-  "refreshedCount": 30,
-  "retainedPreviousCount": 46,
-  "failedCount": 0,
-  "failures": [],
+  "liveDrawCount": 1,
+  "liveDrawNumbers": [
+    77
+  ],
+  "liveSyncWarning": null,
+  "refreshedCount": 28,
+  "retainedPreviousCount": 48,
+  "failedCount": 2,
+  "failures": [
+    {
+      "id": 67,
+      "number": 67,
+      "error": "Не удалось получить страницу Super15: api.allorigins.win: 408 Client Error: Request Timeout for url: https://api.allorigins.win/raw?url=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D67 | corsproxy.io: 401 Client Error: Unauthorized for url: https://corsproxy.io/?url=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D67 | api.codetabs.com: 521 Server Error: <none> for url: https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D67 | r.jina.ai: 429 Client Error: Too Many Requests for url: https://r.jina.ai/http://super15.ru/tiraj.php?id=67"
+    },
+    {
+      "id": 75,
+      "number": 75,
+      "error": "Не удалось получить страницу Super15: api.allorigins.win: no table rows or archive links | corsproxy.io: 401 Client Error: Unauthorized for url: https://corsproxy.io/?url=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D75 | api.codetabs.com: 521 Server Error: <none> for url: https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D75 | r.jina.ai: 429 Client Error: Too Many Requests for url: https://r.jina.ai/http://super15.ru/tiraj.php?id=75"
+    }
+  ],
   "draws": [
     {
       "id": 1,
@@ -24163,6 +24176,332 @@
             58.24,
             21.35,
             20.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "number": 77,
+      "date": "2026-12-26",
+      "archiveRow": [],
+      "url": "https://super15.ru/",
+      "title": "Текущий тираж",
+      "status": "upcoming",
+      "matches": [
+        {
+          "order": 1,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. Чемпионшип",
+          "name": "Престон Норт Энд — Дерби Каунти",
+          "home": "Престон Норт Энд",
+          "away": "Дерби Каунти",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            37.0,
+            28.0,
+            35.0
+          ],
+          "pool": [
+            38.2,
+            28.31,
+            33.49
+          ]
+        },
+        {
+          "order": 2,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Бельгия. Премьер-Лига",
+          "name": "Кортрейк — Серкль Брюгге",
+          "home": "Кортрейк",
+          "away": "Серкль Брюгге",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            37.0,
+            26.0,
+            37.0
+          ],
+          "pool": [
+            31.96,
+            26.75,
+            41.29
+          ]
+        },
+        {
+          "order": 3,
+          "time": "26.12 13:45",
+          "championship": "Футбол. Бельгия. Премьер-Лига",
+          "name": "Ла-Лувьер — СК Беверен",
+          "home": "Ла-Лувьер",
+          "away": "СК Беверен",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            34.0,
+            27.0,
+            39.0
+          ],
+          "pool": [
+            33.81,
+            28.16,
+            38.03
+          ]
+        },
+        {
+          "order": 4,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Шотландия. Премьер-Лига",
+          "name": "Сент-Джонстон — Абердин",
+          "home": "Сент-Джонстон",
+          "away": "Абердин",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            40.0,
+            27.0,
+            33.0
+          ],
+          "pool": [
+            46.57,
+            26.99,
+            26.44
+          ]
+        },
+        {
+          "order": 5,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Шотландия. Премьер-Лига",
+          "name": "Данди — Сент-Миррен",
+          "home": "Данди",
+          "away": "Сент-Миррен",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            37.0,
+            27.0,
+            36.0
+          ],
+          "pool": [
+            41.18,
+            27.31,
+            31.51
+          ]
+        },
+        {
+          "order": 6,
+          "time": "26.12 10:00",
+          "championship": "Футбол. Марокко. Высшая лига",
+          "name": "Унион Туарга — Ренессанс Земамра",
+          "home": "Унион Туарга",
+          "away": "Ренессанс Земамра",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            37.0,
+            34.0,
+            29.0
+          ],
+          "pool": [
+            43.93,
+            31.58,
+            24.5
+          ]
+        },
+        {
+          "order": 7,
+          "time": "26.12 14:00",
+          "championship": "Футбол. Марокко. Высшая лига",
+          "name": "КОДМ Мекнес — Магреб Фес",
+          "home": "КОДМ Мекнес",
+          "away": "Магреб Фес",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            29.0,
+            32.0,
+            39.0
+          ],
+          "pool": [
+            32.2,
+            30.45,
+            37.36
+          ]
+        },
+        {
+          "order": 8,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. 2-я лига",
+          "name": "Солфорд Сити — Гримсби Таун",
+          "home": "Солфорд Сити",
+          "away": "Гримсби Таун",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            40.0,
+            28.0,
+            32.0
+          ],
+          "pool": [
+            45.12,
+            25.54,
+            29.35
+          ]
+        },
+        {
+          "order": 9,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. 2-я лига",
+          "name": "Бристоль Роверс — Уолсолл",
+          "home": "Бристоль Роверс",
+          "away": "Уолсолл",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            38.0,
+            26.0,
+            36.0
+          ],
+          "pool": [
+            40.96,
+            26.16,
+            32.88
+          ]
+        },
+        {
+          "order": 10,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. 2-я лига",
+          "name": "Эксетер Сити — Ньюпорт Каунти",
+          "home": "Эксетер Сити",
+          "away": "Ньюпорт Каунти",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            38.0,
+            31.0,
+            31.0
+          ],
+          "pool": [
+            42.19,
+            28.83,
+            28.98
+          ]
+        },
+        {
+          "order": 11,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. Национальная лига. Север",
+          "name": "Чорли — Моркам",
+          "home": "Чорли",
+          "away": "Моркам",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            39.0,
+            26.0,
+            35.0
+          ],
+          "pool": [
+            38.76,
+            27.79,
+            33.45
+          ]
+        },
+        {
+          "order": 12,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. Национальная лига. Север",
+          "name": "Воркшоп Таун — Хенсфорд Таун",
+          "home": "Воркшоп Таун",
+          "away": "Хенсфорд Таун",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            36.0,
+            27.0,
+            37.0
+          ],
+          "pool": [
+            29.8,
+            28.17,
+            42.03
+          ]
+        },
+        {
+          "order": 13,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. Национальная лига. Север",
+          "name": "Кингз Линн Таун — Сполдинг Юнайтед",
+          "home": "Кингз Линн Таун",
+          "away": "Сполдинг Юнайтед",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            43.0,
+            26.0,
+            31.0
+          ],
+          "pool": [
+            47.65,
+            23.71,
+            28.64
+          ]
+        },
+        {
+          "order": 14,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Англия. Северная Премьер-Лига",
+          "name": "Илкстон Таун — Олфретон Таун",
+          "home": "Илкстон Таун",
+          "away": "Олфретон Таун",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            32.0,
+            27.0,
+            41.0
+          ],
+          "pool": [
+            30.51,
+            29.03,
+            40.46
+          ]
+        },
+        {
+          "order": 15,
+          "time": "26.12 09:00",
+          "championship": "Футбол. Эфиопия. Премьер-лига",
+          "name": "Адама Сити — Бахр-Дар Кенема",
+          "home": "Адама Сити",
+          "away": "Бахр-Дар Кенема",
+          "score": null,
+          "liveScore": null,
+          "result": null,
+          "bookmaker": [
+            34.0,
+            35.0,
+            31.0
+          ],
+          "pool": [
+            42.45,
+            33.33,
+            24.22
           ]
         }
       ]
