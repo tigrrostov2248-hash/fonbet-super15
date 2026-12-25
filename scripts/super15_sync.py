@@ -263,14 +263,14 @@ def parse_live_draw_tables(html):
                 if markdown_rows:
                     parsed = []
                     for raw_values in markdown_rows:
-                        values = [re.sub(r"\\[([^\\]]+)\\]\\([^)]+\\)", r"\\1", value.strip())
+                        values = [re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value.strip())
                                   for value in raw_values]
-                        if len(values) < 11 or not re.fullmatch(r"\\d{1,2}", values[0]):
+                        if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
                             continue
                         order = int(values[0])
                         if not 1 <= order <= 15:
                             continue
-                        parts = re.split(r"\\s+[—–-]\\s+", values[3], maxsplit=1)
+                        parts = re.split(r"\s+[—–-]\s+", values[3], maxsplit=1)
                         if len(parts) != 2:
                             continue
                         score, _ = parse_score(values[4])
@@ -296,14 +296,14 @@ def parse_live_draw_tables(html):
         if markdown_rows:
             parsed = []
             for raw_values in markdown_rows:
-                values = [re.sub(r"\\[([^\\]]+)\\]\\([^)]+\\)", r"\\1", value.strip())
+                values = [re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value.strip())
                           for value in raw_values]
-                if len(values) < 11 or not re.fullmatch(r"\\d{1,2}", values[0]):
+                if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
                     continue
                 order = int(values[0])
                 if not 1 <= order <= 15:
                     continue
-                parts = re.split(r"\\s+[—–-]\\s+", values[3], maxsplit=1)
+                parts = re.split(r"\s+[—–-]\s+", values[3], maxsplit=1)
                 if len(parts) != 2:
                     continue
                 score, _ = parse_score(values[4])
