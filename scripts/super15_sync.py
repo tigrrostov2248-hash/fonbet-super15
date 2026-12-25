@@ -404,7 +404,7 @@ def parse_active_draw_number(html):
     hits = {
         int(value)
         for value in re.findall(
-            r"Активный\\s+тираж\\s*(?:№|#)?\\s*(\\d+)", page_text, re.I
+            r"Активный\s+тираж\s*(?:№|#)?\s*(\d+)", page_text, re.I
         )
     }
     if len(hits) != 1:
