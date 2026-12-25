@@ -21,6 +21,12 @@ def make_table(day, prefix, first_score="—"):
 
 
 class LiveDrawParserTests(unittest.TestCase):
+
+    def test_missing_live_labels_report_page_preview_for_diagnosis(self):
+        html = "<html><head><title>Super15</title></head><body><h1>Архив тиражей</h1><p>Список прошлых тиражей</p></body></html>"
+        with self.assertRaisesRegex(RuntimeError, "text_preview"):
+            parse_live_draw_tables(html)
+
     def test_current_and_upcoming_draws_are_read_from_homepage(self):
         today = datetime.now().date()
         tomorrow = today + timedelta(days=1)
