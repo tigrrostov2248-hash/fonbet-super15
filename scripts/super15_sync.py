@@ -213,7 +213,15 @@ def parse_live_draw_tables(html):
             seen_labels.add(item)
             numbers.append(item)
     if not numbers:
-        raise RuntimeError("На главной странице Super15 не найдено обозначений тиражей.")
+        title = clean(soup.title) if soup.title else ""
+        buttons = [clean(node) for node in soup.find_all(["button", "h1", "h2", "h3"]) if clean(node)]
+        preview = re.sub(r"\\s+", " ", page_text[:700])
+        raise RuntimeError(
+            "На главной странице Super15 не найдено обозначений тиражей. "
+            f"HTML={len(html)} символов; text={len(page_text)} символов; "
+            f"title={title!r}; buttons/headings={buttons[:12]!r}; "
+            f"text_preview={preview!r}; html_preview={html[:500]!r}"
+        )
     candidates = []
     seen = set()
 
