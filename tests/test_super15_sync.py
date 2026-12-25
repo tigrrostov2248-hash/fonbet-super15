@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 from unittest.mock import patch
 
-from scripts.super15_sync import current_draws, parse_live_draw_tables
+from scripts.super15_sync import current_draws, parse_active_draw_number, parse_live_draw_tables
 
 
 def make_table(day, prefix, first_score="—"):
@@ -21,6 +21,12 @@ def make_table(day, prefix, first_score="—"):
 
 
 class LiveDrawParserTests(unittest.TestCase):
+
+    def test_missing_live_labels_report_page_preview_for_diagnosis(self):
+        html = "<html><head><title>Super15</title></head><body><h1>Архив тиражей</h1><p>Список прошлых тиражей</p></body></html>"
+        with self.assertRaisesRegex(RuntimeError, "text_preview"):
+            parse_live_draw_tables(html)
+
     def test_current_and_upcoming_draws_are_read_from_homepage(self):
         today = datetime.now().date()
         tomorrow = today + timedelta(days=1)
@@ -105,6 +111,68 @@ class LiveDrawParserTests(unittest.TestCase):
         self.assertEqual(draws[0]["matches"][0]["home"], "Текущий хозяева 1")
         self.assertEqual(draws[0]["matches"][0]["liveScore"], "1:0")
         self.assertIsNone(draws[0]["matches"][0]["result"])
+
+    def test_markdown_relay_uses_single_unambiguous_draw_heading(self):
+        today = datetime.now().date()
+        lines = [
+            "| № | Время | Турнир | Матч | Счёт | БК П1 | БК X | БК П2 | Pool П1 | Pool X | Pool П2 |",
+            "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for order in range(1, 16):
+            lines.append(
+                f"| {order} | {today.strftime('%d.%m')} 19:00 | Футбол. Тестовая лига | "
+                f"Команда хозяева {order} — Команда гости {order} | — | "
+                "40 | 30 | 30 | 42 | 28 | 30 |"
+            )
+        markdown = "\n".join(lines) + "\n\n## Тираж №79"
+        draws = parse_live_draw_tables(markdown)
+        self.assertEqual([draw["number"] for draw in draws], [79])
+        self.assertEqual(draws[0]["status"], "upcoming")
+        self.assertEqual(len(draws[0]["matches"]), 15)
+
+    def test_multiple_generic_draw_headings_are_not_guessed(self):
+        html = "<html><body><h2>Тираж №79</h2><h2>Тираж №80</h2></body></html>"
+        with self.assertRaisesRegex(RuntimeError, "text_preview"):
+            parse_live_draw_tables(html)
+
+    def test_pockets_active_draw_number_is_parsed_only_when_unambiguous(self):
+        self.assertEqual(
+            parse_active_draw_number("<html><body><h2>Активный тираж №77</h2></body></html>"),
+            77,
+        )
+        with self.assertRaisesRegex(RuntimeError, "ровно один"):
+            parse_active_draw_number(
+                "<html><body>Активный тираж №77 Активный тираж №78</body></html>"
+            )
+
+    def test_current_draws_uses_pockets_number_for_single_homepage_table(self):
+        today = datetime.now().date()
+        rows = [
+            "| № | Время | Турнир | Матч | Счёт | БК П1 | БК X | БК П2 | Pool П1 | Pool X | Pool П2 |",
+            "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for order in range(1, 16):
+            rows.append(
+                f"| {order} | {today.strftime('%d.%m')} 19:00 | Футбол. Тестовая лига | "
+                f"Хозяева {order} — Гости {order} | — | 40 | 30 | 30 | 42 | 28 | 30 |"
+            )
+        homepage = "\n".join(rows)
+        pockets = "## Аналитика карманов\nАктивный тираж №77"
+        with patch(
+            "scripts.super15_sync.get_page",
+            side_effect=[
+                ("<html><body>partial shell</body></html>", False),
+                (homepage, True),
+                (pockets, True),
+            ],
+        ) as mocked:
+            draws = current_draws(object())
+
+        self.assertEqual([draw["number"] for draw in draws], [77])
+        self.assertEqual(len(draws[0]["matches"]), 15)
+        self.assertEqual(mocked.call_count, 3)
+        self.assertTrue(mocked.call_args_list[2].kwargs["proxies_only"])
+        self.assertTrue(mocked.call_args_list[2].args[1].endswith("/pockets.php"))
 
     def test_current_draws_retries_proxy_when_direct_html_is_incomplete(self):
         today = datetime.now().date()

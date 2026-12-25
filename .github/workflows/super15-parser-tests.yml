@@ -1,0 +1,43 @@
+name: Super15 parser tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/super15_sync.py"
+      - "tests/test_super15_sync.py"
+      - ".github/workflows/super15-parser-tests.yml"
+
+jobs:
+  parser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Run Super15 parser tests
+        run: python -m unittest discover -s tests -p "test_super15_sync.py" -v
+      - name: Probe live Super15 homepage (diagnostic, non-blocking)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import re
+          import requests
+          from scripts.super15_sync import BASE, HEADERS, current_draws, get_page
+          session = requests.Session()
+          session.headers.update(HEADERS)
+          try:
+              draws = current_draws(session)
+              print("LIVE_PROBE_OK:", [(d["number"], d["status"], len(d["matches"])) for d in draws])
+          except Exception as exc:
+              print("LIVE_PROBE_FAILED:", repr(exc))
+              try:
+                  body, _ = get_page(session, BASE.rstrip("/") + "/pockets.php", proxies_only=True)
+                  hits = re.findall(r"Активный\s+тираж\s*(?:№|#)?\s*(\d+)", body, re.I)
+                  print("POCKETS_ACTIVE_DRAW_NUMBERS:", hits)
+                  print("POCKETS_PREVIEW:", body[:1200])
+              except Exception as page_exc:
+                  print("POCKETS_PROBE_FAILED:", repr(page_exc))
+          PY

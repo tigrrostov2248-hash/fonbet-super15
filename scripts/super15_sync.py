@@ -196,7 +196,7 @@ def parse_detail(session, draw):
 
 
 
-def parse_live_draw_tables(html):
+def parse_live_draw_tables(html, active_draw_number=None):
     """Parse the current and upcoming 15-match tables from the Super15 homepage."""
     soup = BeautifulSoup(html, "html.parser")
     page_text = clean(soup)
@@ -213,7 +213,32 @@ def parse_live_draw_tables(html):
             seen_labels.add(item)
             numbers.append(item)
     if not numbers:
-        raise RuntimeError("На главной странице Super15 не найдено обозначений тиражей.")
+        # Text relays often strip the "Текущий тираж" button but preserve the
+        # page section heading "Тираж №N". Accept it only when exactly one
+        # distinct draw number is present; never guess among several draws.
+        generic_numbers = []
+        for pattern in (r"Тираж(?:а)?\s*(?:№|#|номер)?\s*(\d+)", r"№\s*тиража\s*(\d+)"):
+            generic_numbers.extend(int(value) for value in re.findall(pattern, page_text, re.I))
+        unique_generic_numbers = sorted(set(generic_numbers))
+        if len(unique_generic_numbers) == 1:
+            numbers = [(unique_generic_numbers[0], "текущий")]
+    used_external_active_number = False
+    if not numbers and active_draw_number is not None:
+        numbers = [(int(active_draw_number), "текущий")]
+        used_external_active_number = True
+    if not numbers:
+        title = clean(soup.title) if soup.title else ""
+        buttons = [clean(node) for node in soup.find_all(["button", "h1", "h2", "h3"]) if clean(node)]
+        preview = re.sub(r"\s+", " ", page_text[:700])
+        marker_context = [re.sub(r"\s+", " ", page_text[max(0, m.start()-100):m.end()+140]) for m in re.finditer(r"тираж|№\s*\d+|draw", page_text, re.I)][:12]
+        tail_preview = re.sub(r"\s+", " ", page_text[-1000:])
+        raise RuntimeError(
+            "На главной странице Super15 не найдено обозначений тиражей. "
+            f"HTML={len(html)} символов; text={len(page_text)} символов; "
+            f"title={title!r}; buttons/headings={buttons[:12]!r}; "
+            f"marker_context={marker_context!r}; tail_preview={tail_preview!r}; "
+            f"text_preview={preview!r}; html_preview={html[:500]!r}"
+        )
     candidates = []
     seen = set()
 
@@ -321,6 +346,11 @@ def parse_live_draw_tables(html):
                     seen.add(signature)
                     candidates.append(parsed)
 
+    if used_external_active_number and len(candidates) != 1:
+        raise RuntimeError(
+            "Номер активного тиража получен с pockets.php, но на главной странице "
+            f"найдено таблиц: {len(candidates)}; для безопасной привязки нужна ровно одна."
+        )
     if len(candidates) < len(numbers):
         raise RuntimeError(
             f"На главной Super15 найдено полных таблиц {len(candidates)}, "
@@ -368,18 +398,52 @@ def summarize_archive_status(draws):
     return {"completed": completed, "partial": partial, "live_draws": live_draws}
 
 
+def parse_active_draw_number(html):
+    """Return one explicitly published active draw number, or fail closed."""
+    page_text = clean(BeautifulSoup(html, "html.parser"))
+    hits = {
+        int(value)
+        for value in re.findall(
+            r"Активный\s+тираж\s*(?:№|#)?\s*(\d+)", page_text, re.I
+        )
+    }
+    if len(hits) != 1:
+        raise RuntimeError(
+            "На pockets.php ожидался ровно один однозначный номер активного тиража; "
+            f"найдено: {sorted(hits)}."
+        )
+    return next(iter(hits))
+
+
 def current_draws(session):
-    # The origin homepage can return a partial HTML shell with table markup
-    # but without the current/upcoming draw labels. If parsing that response
-    # fails, retry through the text/proxy relays before falling back to the
-    # previously validated live snapshot.
+    # Some relays strip the current-draw label from the homepage but retain
+    # its single 15-match table. In that case, use the independently published
+    # active draw number from pockets.php. Never infer it from archive order.
     errors = []
+    homepage_body = None
     for proxies_only in (False, True):
         try:
             body, _ = get_page(session, BASE, proxies_only=proxies_only)
-            return parse_live_draw_tables(body)
+            homepage_body = body
+            try:
+                return parse_live_draw_tables(body)
+            except Exception as parse_exc:
+                errors.append(("proxy" if proxies_only else "direct") + ": " + str(parse_exc))
         except Exception as exc:
             errors.append(("proxy" if proxies_only else "direct") + ": " + str(exc))
+
+    if homepage_body is not None:
+        try:
+            pockets_body, _ = get_page(
+                session, urljoin(BASE, "pockets.php"), proxies_only=True
+            )
+            active_number = parse_active_draw_number(pockets_body)
+            return parse_live_draw_tables(
+                homepage_body, active_draw_number=active_number
+            )
+        except Exception as exc:
+            errors.append("pockets.php fallback: " + str(exc))
+
     raise RuntimeError("Не удалось разобрать текущий и будущий тираж Super15: " + " | ".join(errors))
 
 def main():
