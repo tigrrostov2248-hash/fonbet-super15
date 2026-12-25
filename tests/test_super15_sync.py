@@ -124,7 +124,7 @@ class LiveDrawParserTests(unittest.TestCase):
                 f"Команда хозяева {order} — Команда гости {order} | — | "
                 "40 | 30 | 30 | 42 | 28 | 30 |"
             )
-        markdown = "\\n".join(lines) + "\\n\\n## Тираж №79"
+        markdown = "\n".join(lines) + "\n\n## Тираж №79"
         draws = parse_live_draw_tables(markdown)
         self.assertEqual([draw["number"] for draw in draws], [79])
         self.assertEqual(draws[0]["status"], "upcoming")
