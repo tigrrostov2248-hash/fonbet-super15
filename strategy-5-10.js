@@ -1,6 +1,7 @@
 (function(){
 "use strict";
 const KEY="totolab_strategy510_v1",SIGNS=["1","X","2"],$=(id,root=document)=>root.getElementById(id);
+let activeGenerateFromStorage=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}};
 const write=s=>localStorage.setItem(KEY,JSON.stringify(s));
@@ -59,6 +60,7 @@ state.forecast={id:String(Date.now()),draw:source.draw||$("drawNo")?.value||"б�
 state.optimized=null;state.columns=[];state.result=null;state.resultReport=null;state.resultSummary=null;write(state);renderHistory();columns.value="";colStatus.textContent="Ожидаются варианты из TotoBrief.";optimized.textContent="После вставки вариантов нажми «Сгруппировать для Фонбета».";renderForecast(state.forecast);picks.scrollIntoView?.({behavior:"smooth",block:"nearest"});return false;
 }catch(error){picks.textContent="Ошибка расчёта стратегии: "+String(error?.message||error);return false;}
 }
+activeGenerateFromStorage=generateFromStorage;
 root.addEventListener("click",e=>{const btn=e.target.closest("[data-action]");if(!btn)return;const action=btn.dataset.action;
 if(action==="generate"){generateFromStorage();}
 if(action==="save-columns"){
@@ -81,5 +83,5 @@ localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
 if(typeof document!=="undefined"){const button=document.querySelector("#strategy-510-root [data-action=generate]");if(button)button.click();}
 return true;
 }
-window.TotoStrategy510={mount,parseColumn,pairCompress,validProbVector,analyzeLearning,acceptForecast,buildStrategyFromForecast,generateFromStorage};
+window.TotoStrategy510={mount,parseColumn,pairCompress,validProbVector,analyzeLearning,acceptForecast,buildStrategyFromForecast,generateFromStorage:()=>activeGenerateFromStorage?activeGenerateFromStorage():false};
 })();
