@@ -43,6 +43,37 @@ class LiveDrawParserTests(unittest.TestCase):
         self.assertIsNone(draws[1]["matches"][0]["result"])
 
 
+
+    def test_single_current_draw_is_accepted_even_when_label_repeats(self):
+        today = datetime.now().date()
+        html = (
+            "<html><body>"
+            "<button>Текущий тираж №77</button>"
+            "<h2>Текущий тираж №77</h2>"
+            + make_table(today.strftime("%d.%m"), "Текущий")
+            + "</body></html>"
+        )
+
+        draws = parse_live_draw_tables(html)
+
+        self.assertEqual(len(draws), 1)
+        self.assertEqual(draws[0]["number"], 77)
+        self.assertEqual(draws[0]["title"], "Текущий тираж")
+        self.assertEqual(draws[0]["status"], "upcoming")
+        self.assertEqual(len(draws[0]["matches"]), 15)
+
+    def test_single_current_draw_without_number_marker_is_accepted(self):
+        today = datetime.now().date()
+        html = (
+            "<html><body><button>Текущий тираж 78</button>"
+            + make_table(today.strftime("%d.%m"), "Текущий")
+            + "</body></html>"
+        )
+
+        draws = parse_live_draw_tables(html)
+
+        self.assertEqual([draw["number"] for draw in draws], [78])
+
     def test_markdown_relay_tables_are_parsed(self):
         today = datetime.now().date()
         tomorrow = today + timedelta(days=1)

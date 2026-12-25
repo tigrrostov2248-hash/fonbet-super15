@@ -200,11 +200,20 @@ def parse_live_draw_tables(html):
     """Parse the current and upcoming 15-match tables from the Super15 homepage."""
     soup = BeautifulSoup(html, "html.parser")
     page_text = clean(soup)
-    current_match = re.search(r"Текущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
-    future_match = re.search(r"Будущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
-    if not current_match or not future_match:
-        raise RuntimeError("На главной странице Super15 не найдены номера текущего и будущего тиражей.")
-    numbers = [int(current_match.group(1)), int(future_match.group(1))]
+    # Homepage labels may repeat in buttons and headings. Count each
+    # published draw once; do not require or fabricate a future draw.
+    labels = list(re.finditer(
+        r"(Текущий|Будущий)\s+тираж\s*(?:№|#|номер)?\s*(\d+)", page_text, re.I
+    ))
+    numbers = []
+    seen_labels = set()
+    for match in labels:
+        item = (int(match.group(2)), match.group(1).lower())
+        if item not in seen_labels:
+            seen_labels.add(item)
+            numbers.append(item)
+    if not numbers:
+        raise RuntimeError("На главной странице Super15 не найдено обозначений тиражей.")
     candidates = []
     seen = set()
 
@@ -245,57 +254,82 @@ def parse_live_draw_tables(html):
         candidates.append(parsed)
 
     # Text relays such as r.jina.ai may return Markdown instead of HTML tables.
-    # Parse the same 11-column structure without changing source attribution.
-    if len(candidates) < 2:
+    # Parse pipe-delimited rows using the same 11-column schema.
+    if len(candidates) < len(numbers):
         markdown_rows = []
-        for line in html.splitlines():
-            if "|" not in line:
+        for line in str(html).splitlines():
+            line = line.strip()
+            if not (line.startswith("|") and line.endswith("|")):
+                if markdown_rows:
+                    parsed = []
+                    for raw_values in markdown_rows:
+                        values = [re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value.strip())
+                                  for value in raw_values]
+                        if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
+                            continue
+                        order = int(values[0])
+                        if not 1 <= order <= 15:
+                            continue
+                        parts = re.split(r"\s+[—–-]\s+", values[3], maxsplit=1)
+                        if len(parts) != 2:
+                            continue
+                        score, _ = parse_score(values[4])
+                        parsed.append({
+                            "order": order, "time": values[1], "championship": values[2],
+                            "name": values[3], "home": parts[0].strip(), "away": parts[1].strip(),
+                            "score": score, "liveScore": score, "result": None,
+                            "bookmaker": [number(v) for v in values[5:8]],
+                            "pool": [number(v) for v in values[8:11]],
+                        })
+                    parsed.sort(key=lambda row: row["order"])
+                    if len(parsed) == 15 and [row["order"] for row in parsed] == list(range(1, 16)):
+                        signature = tuple((row["name"], row["time"]) for row in parsed)
+                        if signature not in seen:
+                            seen.add(signature)
+                            candidates.append(parsed)
+                    markdown_rows = []
                 continue
-            cells = [clean_markdown(cell.strip()) for cell in line.strip().strip("|").split("|")]
-            if len(cells) < 11 or not re.fullmatch(r"\d{1,2}", cells[0]):
+            values = [value.strip() for value in line.strip("|").split("|")]
+            if values and all(re.fullmatch(r":?-{3,}:?", value.replace(" ", "")) for value in values):
                 continue
-            order = int(cells[0])
-            if not 1 <= order <= 15:
-                continue
-            parts = re.split(r"\s+[—–-]\s+", cells[3], maxsplit=1)
-            if len(parts) != 2:
-                continue
-            score, result = parse_score(cells[4])
-            markdown_rows.append({
-                "order": order, "time": cells[1], "championship": cells[2],
-                "name": cells[3], "home": parts[0].strip(), "away": parts[1].strip(),
-                "score": score, "liveScore": score, "result": None,
-                "bookmaker": [number(v) for v in cells[5:8]],
-                "pool": [number(v) for v in cells[8:11]],
-            })
-        markdown_candidates = []
-        current = []
-        for row in markdown_rows:
-            if row["order"] == 1 and current:
-                if len(current) == 15 and [x["order"] for x in current] == list(range(1, 16)):
-                    markdown_candidates.append(current)
-                current = []
-            current.append(row)
-        if len(current) == 15 and [x["order"] for x in current] == list(range(1, 16)):
-            markdown_candidates.append(current)
-        for parsed in markdown_candidates:
-            signature = tuple((row["name"], row["time"]) for row in parsed)
-            if signature in seen:
-                continue
-            seen.add(signature)
-            candidates.append(parsed)
-            if len(candidates) >= 2:
-                break
+            markdown_rows.append(values)
+        if markdown_rows:
+            parsed = []
+            for raw_values in markdown_rows:
+                values = [re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value.strip())
+                          for value in raw_values]
+                if len(values) < 11 or not re.fullmatch(r"\d{1,2}", values[0]):
+                    continue
+                order = int(values[0])
+                if not 1 <= order <= 15:
+                    continue
+                parts = re.split(r"\s+[—–-]\s+", values[3], maxsplit=1)
+                if len(parts) != 2:
+                    continue
+                score, _ = parse_score(values[4])
+                parsed.append({
+                    "order": order, "time": values[1], "championship": values[2],
+                    "name": values[3], "home": parts[0].strip(), "away": parts[1].strip(),
+                    "score": score, "liveScore": score, "result": None,
+                    "bookmaker": [number(v) for v in values[5:8]],
+                    "pool": [number(v) for v in values[8:11]],
+                })
+            parsed.sort(key=lambda row: row["order"])
+            if len(parsed) == 15 and [row["order"] for row in parsed] == list(range(1, 16)):
+                signature = tuple((row["name"], row["time"]) for row in parsed)
+                if signature not in seen:
+                    seen.add(signature)
+                    candidates.append(parsed)
 
-    if len(candidates) < 2:
+    if len(candidates) < len(numbers):
         raise RuntimeError(
-            "На главной странице Super15 не удалось найти две полные таблицы "
-            "по 15 матчей (текущий и будущий тираж)."
+            f"На главной Super15 найдено полных таблиц {len(candidates)}, "
+            f"ожидалось {len(numbers)} по опубликованным номерам."
         )
 
     today = datetime.now().date()
     result = []
-    for draw_number, matches in zip(numbers, candidates[:2]):
+    for (draw_number, label), matches in zip(numbers, candidates):
         dates = []
         for match in matches:
             date_match = re.search(r"(\d{2}\.\d{2})", match["time"])
@@ -318,7 +352,7 @@ def parse_live_draw_tables(html):
             "date": draw_date,
             "archiveRow": [],
             "url": BASE,
-            "title": "Текущий тираж" if draw_number == numbers[0] else "Будущий тираж",
+            "title": "Текущий тираж" if label == "текущий" else "Будущий тираж",
             "status": "ongoing" if has_score else "upcoming",
             "matches": matches,
         })
