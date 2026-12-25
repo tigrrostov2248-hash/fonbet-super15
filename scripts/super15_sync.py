@@ -41,15 +41,12 @@ def parse_score(value):
 
 def looks_like_live_page(body):
     """Reject proxy shells while allowing full tables without labels for pockets.php fallback."""
-    text = BeautifulSoup(str(body), "html.parser").get_text(" ", strip=True)
-    html_rows = len(BeautifulSoup(str(body), "html.parser").find_all("tr"))
+    soup = BeautifulSoup(str(body), "html.parser")
+    html_rows = len(soup.find_all("tr"))
     markdown_rows = len(re.findall(r"^\\|\\s*(?:[1-9]|1[0-5])\\s*\\|", str(body), re.M))
-    has_draw_label = bool(re.search(
-        r"(Текущий|Будущий)\\s+тираж\\s*(?:№|#|номер)?\\s*\\d+", text, re.I
-    ))
-    return max(html_rows, markdown_rows) >= 15 and (
-        has_draw_label or max(html_rows, markdown_rows) >= 15
-    )
+    # The draw label may be stripped by a relay; a full 15-row table is
+    # still valid because current_draws() has an independent pockets.php fallback.
+    return max(html_rows, markdown_rows) >= 15
 
 def get_page(session, url, proxies_only=False, require_draw_links=False, require_live_draws=False):
     plain = url.replace("https://", "").replace("http://", "")
