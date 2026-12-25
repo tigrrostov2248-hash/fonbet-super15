@@ -200,11 +200,14 @@ def parse_live_draw_tables(html):
     """Parse the current and upcoming 15-match tables from the Super15 homepage."""
     soup = BeautifulSoup(html, "html.parser")
     page_text = clean(soup)
-    current_match = re.search(r"Текущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
-    future_match = re.search(r"Будущий\s+тираж\s*№\s*(\d+)", page_text, re.I)
-    if not current_match or not future_match:
-        raise RuntimeError("На главной странице Super15 не найдены номера текущего и будущего тиражей.")
-    numbers = [int(current_match.group(1)), int(future_match.group(1))]
+    # A homepage may publish only the current draw. Never require a future
+    # draw or invent its number when the site has not published it.
+    labels = list(re.finditer(
+        r"(Текущий|Будущий)\s+тираж\s*(?:№|#|&numero;)\s*(\d+)", page_text, re.I
+    ))
+    if not labels:
+        raise RuntimeError("На главной странице Super15 не найдено обозначений тиражей.")
+    numbers = [(int(m.group(2)), m.group(1).lower()) for m in labels]
     candidates = []
     seen = set()
 
@@ -246,7 +249,7 @@ def parse_live_draw_tables(html):
 
     # Text relays such as r.jina.ai may return Markdown instead of HTML tables.
     # Parse the same 11-column structure without changing source attribution.
-    if len(candidates) < 2:
+    if len(candidates) < len(numbers):
         markdown_rows = []
         for line in html.splitlines():
             if "|" not in line:
@@ -284,18 +287,18 @@ def parse_live_draw_tables(html):
                 continue
             seen.add(signature)
             candidates.append(parsed)
-            if len(candidates) >= 2:
+            if len(candidates) >= len(numbers):
                 break
 
-    if len(candidates) < 2:
+    if len(candidates) < len(numbers):
         raise RuntimeError(
-            "На главной странице Super15 не удалось найти две полные таблицы "
-            "по 15 матчей (текущий и будущий тираж)."
+            f"На главной Super15 найдено полных таблиц {len(candidates)}, "
+            f"ожидалось {len(numbers)} по опубликованным номерам."
         )
 
     today = datetime.now().date()
     result = []
-    for draw_number, matches in zip(numbers, candidates[:2]):
+    for (draw_number, label), matches in zip(numbers, candidates):
         dates = []
         for match in matches:
             date_match = re.search(r"(\d{2}\.\d{2})", match["time"])
@@ -318,7 +321,7 @@ def parse_live_draw_tables(html):
             "date": draw_date,
             "archiveRow": [],
             "url": BASE,
-            "title": "Текущий тираж" if draw_number == numbers[0] else "Будущий тираж",
+            "title": "Текущий тираж" if label == "текущий" else "Будущий тираж",
             "status": "ongoing" if has_score else "upcoming",
             "matches": matches,
         })
