@@ -55,6 +55,17 @@ class TotoBriefArchiveTests(unittest.TestCase):
         draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
         self.assertEqual(draw["matches"][0]["odds"], [])
 
+    def test_invalid_decimal_odds_do_not_abort_archive_or_drop_other_sources(self):
+        for invalid in (0, 1, "not-an-odds", float("nan"), float("inf"), 1000):
+            with self.subTest(invalid=invalid):
+                event = self.sample_event()
+                event["quotes"]["norm_draw"] = invalid
+                draw = sync.normalize_draw({"id": 1}, {"id": 1, "events": [event] * 15})
+                match = draw["matches"][0]
+                self.assertEqual(match["odds"], [])
+                self.assertEqual(match["bookmaker"], [45.0, 28.0, 27.0])
+                self.assertEqual(match["pool"], [50.0, 25.0, 25.0])
+
     def test_rejects_draw_with_missing_match(self):
         with self.assertRaisesRegex(ValueError, "expected 15 events"):
             sync.normalize_draw({"id": 1}, {"id": 1, "events": [self.sample_event()]})
