@@ -226,10 +226,13 @@ def parse_live_draw_tables(html):
         title = clean(soup.title) if soup.title else ""
         buttons = [clean(node) for node in soup.find_all(["button", "h1", "h2", "h3"]) if clean(node)]
         preview = re.sub(r"\s+", " ", page_text[:700])
+        marker_context = [re.sub(r"\s+", " ", page_text[max(0, m.start()-100):m.end()+140]) for m in re.finditer(r"тираж|№\s*\d+|draw", page_text, re.I)][:12]
+        tail_preview = re.sub(r"\s+", " ", page_text[-1000:])
         raise RuntimeError(
             "На главной странице Super15 не найдено обозначений тиражей. "
             f"HTML={len(html)} символов; text={len(page_text)} символов; "
             f"title={title!r}; buttons/headings={buttons[:12]!r}; "
+            f"marker_context={marker_context!r}; tail_preview={tail_preview!r}; "
             f"text_preview={preview!r}; html_preview={html[:500]!r}"
         )
     candidates = []
