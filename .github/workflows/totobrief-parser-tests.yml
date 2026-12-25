@@ -1,5 +1,12 @@
 name: TotoBrief parser tests
 on:
+  push:
+    branches:
+      - 'fix/archive-invalid-decimal-odds'
+    paths:
+      - 'scripts/totobrief_sync.py'
+      - 'tests/test_totobrief_sync.py'
+      - '.github/workflows/totobrief-parser-tests.yml'
   pull_request:
     paths:
       - 'scripts/totobrief_sync.py'
