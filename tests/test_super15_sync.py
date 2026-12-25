@@ -21,6 +21,32 @@ def make_table(day, prefix, first_score="—"):
 
 
 class LiveDrawParserTests(unittest.TestCase):
+    def test_incomplete_homepage_shell_is_not_accepted_as_live_data(self):
+        from scripts.super15_sync import looks_like_live_page
+
+        shell = (
+            "<html><body><table><tr><td>placeholder</td></tr></table>"
+            "<div>Страница загружается</div></body></html>"
+        )
+        self.assertFalse(looks_like_live_page(shell))
+
+    def test_full_markdown_homepage_is_accepted_as_live_data(self):
+        from scripts.super15_sync import looks_like_live_page
+
+        today = datetime.now().date().strftime("%d.%m")
+        rows = [
+            "Текущий тираж №77",
+            "| № | Время | Турнир | Матч | Счёт | БК П1 | БК X | БК П2 | Pool П1 | Pool X | Pool П2 |",
+            "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for order in range(1, 16):
+            rows.append(
+                f"| {order} | {today} 19:00 | Лига | Команда А — Команда Б | — | "
+                "40 | 30 | 30 | 42 | 28 | 30 |"
+            )
+        self.assertTrue(looks_like_live_page("\n".join(rows)))
+
+
     def test_current_and_upcoming_draws_are_read_from_homepage(self):
         today = datetime.now().date()
         tomorrow = today + timedelta(days=1)

@@ -39,7 +39,17 @@ def parse_score(value):
     home, away = int(m.group(1)), int(m.group(2))
     return f"{home}:{away}", "1" if home > away else ("2" if home < away else "X")
 
-def get_page(session, url, proxies_only=False, require_draw_links=False):
+def looks_like_live_page(body):
+    """Reject proxy shells before accepting them as a live-draw response."""
+    text = BeautifulSoup(str(body), "html.parser").get_text(" ", strip=True)
+    has_label = bool(re.search(
+        r"(Текущий|Будущий)\s+тираж\s*(?:№|#|номер)?\s*\d+", text, re.I
+    ))
+    html_rows = len(re.findall(r"<tr\b", str(body), re.I))
+    markdown_rows = len(re.findall(r"^\|\s*(?:[1-9]|1[0-5])\s*\|", str(body), re.M))
+    return has_label and max(html_rows, markdown_rows) >= 15
+
+def get_page(session, url, proxies_only=False, require_draw_links=False, require_live_draws=False):
     plain = url.replace("https://", "").replace("http://", "")
     candidates = []
     if not proxies_only:
@@ -64,6 +74,9 @@ def get_page(session, url, proxies_only=False, require_draw_links=False):
                 continue
             if require_draw_links and not has_archive_links:
                 errors.append(candidate.split("/")[2] + ": no recognizable draw links")
+                continue
+            if require_live_draws and not looks_like_live_page(body):
+                errors.append(candidate.split("/")[2] + ": incomplete live page (missing draw label or 15 match rows)")
                 continue
             return body, candidate != url
         except Exception as exc:
@@ -376,7 +389,7 @@ def current_draws(session):
     errors = []
     for proxies_only in (False, True):
         try:
-            body, _ = get_page(session, BASE, proxies_only=proxies_only)
+            body, _ = get_page(session, BASE, proxies_only=proxies_only, require_live_draws=True)
             return parse_live_draw_tables(body)
         except Exception as exc:
             errors.append(("proxy" if proxies_only else "direct") + ": " + str(exc))
