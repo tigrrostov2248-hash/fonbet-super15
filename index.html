@@ -352,8 +352,13 @@ if(!Array.isArray(super15Archive)||!super15Archive.length)throw new Error("Ар�
 const now=new Date(),asOfDate=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
 const drawNumber=document.getElementById("drawNo")?.value||null;
 const report=window.TotoStage6Signals.analyzeDraw(matches,super15Archive,{asOfDate,excludeDrawNumber:drawNumber,positionWindow:20,comboWindow:15});
+const backtest=window.TotoStage6Signals.backtestPositionPockets(super15Archive,{minHistory:20,windowSize:20});
 const combo=report.combo.expected?report.combo.expected.map(x=>Number(x).toFixed(1)).join(" / "):"нет данных";
 let html='<div class="result muted">Завершённых исторических тиражей до '+escapeHtml(asOfDate)+': <b>'+report.historyDraws+'</b>. Окно позиций: последние 20 завершённых тиражей. Combo: <b>'+combo+'</b> (П1 / X / П2).<br>'+(refreshWarning?(hadSavedArchive?"Не удалось обновить архив; используется сохранённая копия.":"Архив не удалось обновить."):"Архив Super15 обновлён перед анализом.")+'<br>Pool-разница и паттерны — описательные сигналы; прогнозные вероятности не меняются. Отсутствующий Pinnacle не подменяется.</div>';
+const btRate=backtest.rolling20.rate===null?"нет данных":(backtest.rolling20.rate*100).toFixed(2)+"%";
+const btCi=backtest.rolling20.wilson95?backtest.rolling20.wilson95.map(v=>(v*100).toFixed(2)+"%").join("–"):"—";
+const btExp=backtest.expanding.rate===null?"нет данных":(backtest.expanding.rate*100).toFixed(2)+"%";
+html+='<article class="panel" style="margin-top:10px"><b>Проверка позиционных двойных на истории</b><p>Walk-forward: '+backtest.rolling20.hit+'/'+backtest.rolling20.n+' = <b>'+btRate+'</b>; 95% ДИ '+btCi+'. Расширяющаяся история: '+btExp+'. Случайный ориентир двух исходов из трёх: 66,67%.</p><small class="muted">Проверено тиражей: '+backtest.evaluatedDraws+'. Для каждого использовались только более ранние даты; тиражи того же дня исключены. Интервал включает случайный ориентир: преимущество не доказано. Pool/БК-паттерны не оцениваются как прогнозные без подтверждённых предматчевых timestamps. Результат не меняет прогноз и стратегию 5+10.</small></article>';
 html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px;margin-top:10px">';
 for(const x of report.rows){
 const gap=x.poolBookmakerGapPp?x.poolBookmakerGapPp.map(v=>(v>0?"+":"")+v.toFixed(1)).join(" / ")+" п.п. (П1 / X / П2)":"нет пары Pool/БК";
