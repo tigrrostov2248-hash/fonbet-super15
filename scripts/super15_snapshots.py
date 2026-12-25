@@ -111,7 +111,7 @@ def main():
     captured_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     payload, added = append_snapshots(archive, existing, captured_at)
     temp = OUTPUT.with_suffix(".json.tmp")
-    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(OUTPUT)
     print(f"Snapshot capture: added={len(added)}, total={payload['recordCount']}, capturedAt={captured_at}")
     if added:
