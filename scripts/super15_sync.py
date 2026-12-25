@@ -43,12 +43,11 @@ def looks_like_live_page(body):
     """Reject proxy shells before accepting them as a live-draw response."""
     text = BeautifulSoup(str(body), "html.parser").get_text(" ", strip=True)
     has_label = bool(re.search(
-        r"(Текущий|Будущий)\\s+тираж\\s*(?:№|#|номер)?\\s*\\d+", text, re.I
+        r"(Текущий|Будущий)\s+тираж\s*(?:№|#|номер)?\s*\d+", text, re.I
     ))
-    html_rows = len(re.findall(r"<tr\\b", str(body), re.I))
-    markdown_rows = len(re.findall(r"^\\|\\s*(?:[1-9]|1[0-5])\\s*\\|", str(body), re.M))
+    html_rows = len(re.findall(r"<tr\b", str(body), re.I))
+    markdown_rows = len(re.findall(r"^\|\s*(?:[1-9]|1[0-5])\s*\|", str(body), re.M))
     return has_label and max(html_rows, markdown_rows) >= 15
-
 
 def get_page(session, url, proxies_only=False, require_draw_links=False, require_live_draws=False):
     plain = url.replace("https://", "").replace("http://", "")
