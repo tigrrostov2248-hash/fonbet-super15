@@ -39,7 +39,19 @@ def parse_score(value):
     home, away = int(m.group(1)), int(m.group(2))
     return f"{home}:{away}", "1" if home > away else ("2" if home < away else "X")
 
-def get_page(session, url, proxies_only=False, require_draw_links=False):
+def looks_like_live_page(body):
+    """Reject proxy shells while allowing full tables without labels for pockets.php fallback."""
+    text = BeautifulSoup(str(body), "html.parser").get_text(" ", strip=True)
+    html_rows = len(BeautifulSoup(str(body), "html.parser").find_all("tr"))
+    markdown_rows = len(re.findall(r"^\\|\\s*(?:[1-9]|1[0-5])\\s*\\|", str(body), re.M))
+    has_draw_label = bool(re.search(
+        r"(Текущий|Будущий)\\s+тираж\\s*(?:№|#|номер)?\\s*\\d+", text, re.I
+    ))
+    return max(html_rows, markdown_rows) >= 15 and (
+        has_draw_label or max(html_rows, markdown_rows) >= 15
+    )
+
+def get_page(session, url, proxies_only=False, require_draw_links=False, require_live_draws=False):
     plain = url.replace("https://", "").replace("http://", "")
     candidates = []
     if not proxies_only:
@@ -64,6 +76,9 @@ def get_page(session, url, proxies_only=False, require_draw_links=False):
                 continue
             if require_draw_links and not has_archive_links:
                 errors.append(candidate.split("/")[2] + ": no recognizable draw links")
+                continue
+            if require_live_draws and not looks_like_live_page(body):
+                errors.append(candidate.split("/")[2] + ": incomplete live page (fewer than 15 match rows)")
                 continue
             return body, candidate != url
         except Exception as exc:
@@ -423,7 +438,7 @@ def current_draws(session):
     homepage_body = None
     for proxies_only in (False, True):
         try:
-            body, _ = get_page(session, BASE, proxies_only=proxies_only)
+            body, _ = get_page(session, BASE, proxies_only=proxies_only, require_live_draws=True)
             homepage_body = body
             try:
                 return parse_live_draw_tables(body)
