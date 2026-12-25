@@ -35,7 +35,7 @@ jobs:
               print("LIVE_PROBE_FAILED:", repr(exc))
               try:
                   body, _ = get_page(session, BASE.rstrip("/") + "/pockets.php", proxies_only=True)
-                  hits = re.findall(r"Активный\\s+тираж\\s*(?:№|#)?\\s*(\\d+)", body, re.I)
+                  hits = re.findall(r"Активный\s+тираж\s*(?:№|#)?\s*(\d+)", body, re.I)
                   print("POCKETS_ACTIVE_DRAW_NUMBERS:", hits)
                   print("POCKETS_PREVIEW:", body[:1200])
               except Exception as page_exc:
