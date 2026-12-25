@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "source": "Super15",
+  "updatedAt": "2026-12-25T21:14:23+00:00",
+  "capturePolicy": "Append-only observations. Capture time is TotoLab observation time. Kickoff timezone is unverified; no snapshot is predictive-backtest eligible until timezone and pre-kickoff ordering are verified.",
+  "recordCount": 15,
+  "records": [
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 1,
+      "match": "Престон Норт Энд — Дерби Каунти",
+      "home": "Престон Норт Энд",
+      "away": "Дерби Каунти",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        37.0,
+        28.0,
+        35.0
+      ],
+      "pool": [
+        38.2,
+        28.31,
+        33.49
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 2,
+      "match": "Кортрейк — Серкль Брюгге",
+      "home": "Кортрейк",
+      "away": "Серкль Брюгге",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        37.0,
+        26.0,
+        37.0
+      ],
+      "pool": [
+        31.96,
+        26.75,
+        41.29
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 3,
+      "match": "Ла-Лувьер — СК Беверен",
+      "home": "Ла-Лувьер",
+      "away": "СК Беверен",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 13:45",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        34.0,
+        27.0,
+        39.0
+      ],
+      "pool": [
+        33.81,
+        28.16,
+        38.03
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 4,
+      "match": "Сент-Джонстон — Абердин",
+      "home": "Сент-Джонстон",
+      "away": "Абердин",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        40.0,
+        27.0,
+        33.0
+      ],
+      "pool": [
+        46.57,
+        26.99,
+        26.44
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 5,
+      "match": "Данди — Сент-Миррен",
+      "home": "Данди",
+      "away": "Сент-Миррен",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        37.0,
+        27.0,
+        36.0
+      ],
+      "pool": [
+        41.18,
+        27.31,
+        31.51
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 6,
+      "match": "Унион Туарга — Ренессанс Земамра",
+      "home": "Унион Туарга",
+      "away": "Ренессанс Земамра",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 10:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        37.0,
+        34.0,
+        29.0
+      ],
+      "pool": [
+        43.93,
+        31.58,
+        24.5
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 7,
+      "match": "КОДМ Мекнес — Магреб Фес",
+      "home": "КОДМ Мекнес",
+      "away": "Магреб Фес",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 14:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        29.0,
+        32.0,
+        39.0
+      ],
+      "pool": [
+        32.2,
+        30.45,
+        37.36
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 8,
+      "match": "Солфорд Сити — Гримсби Таун",
+      "home": "Солфорд Сити",
+      "away": "Гримсби Таун",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        40.0,
+        28.0,
+        32.0
+      ],
+      "pool": [
+        45.12,
+        25.54,
+        29.35
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 9,
+      "match": "Бристоль Роверс — Уолсолл",
+      "home": "Бристоль Роверс",
+      "away": "Уолсолл",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        38.0,
+        26.0,
+        36.0
+      ],
+      "pool": [
+        40.96,
+        26.16,
+        32.88
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 10,
+      "match": "Эксетер Сити — Ньюпорт Каунти",
+      "home": "Эксетер Сити",
+      "away": "Ньюпорт Каунти",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        38.0,
+        31.0,
+        31.0
+      ],
+      "pool": [
+        42.19,
+        28.83,
+        28.98
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 11,
+      "match": "Чорли — Моркам",
+      "home": "Чорли",
+      "away": "Моркам",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        39.0,
+        26.0,
+        35.0
+      ],
+      "pool": [
+        38.76,
+        27.79,
+        33.45
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 12,
+      "match": "Воркшоп Таун — Хенсфорд Таун",
+      "home": "Воркшоп Таун",
+      "away": "Хенсфорд Таун",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        36.0,
+        27.0,
+        37.0
+      ],
+      "pool": [
+        29.8,
+        28.17,
+        42.03
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 13,
+      "match": "Кингз Линн Таун — Сполдинг Юнайтед",
+      "home": "Кингз Линн Таун",
+      "away": "Сполдинг Юнайтед",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        43.0,
+        26.0,
+        31.0
+      ],
+      "pool": [
+        47.65,
+        23.71,
+        28.64
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 14,
+      "match": "Илкстон Таун — Олфретон Таун",
+      "home": "Илкстон Таун",
+      "away": "Олфретон Таун",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        32.0,
+        27.0,
+        41.0
+      ],
+      "pool": [
+        30.51,
+        29.03,
+        40.46
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    },
+    {
+      "capturedAt": "2026-12-25T21:14:23+00:00",
+      "captureSource": "TotoLab scheduled observation of super15.ru",
+      "drawId": 77,
+      "drawNumber": 77,
+      "matchOrder": 15,
+      "match": "Адама Сити — Бахр-Дар Кенема",
+      "home": "Адама Сити",
+      "away": "Бахр-Дар Кенема",
+      "kickoffDate": "2026-12-26",
+      "kickoffTimeRaw": "26.12 09:00",
+      "kickoffTimezone": null,
+      "bookmaker": [
+        34.0,
+        35.0,
+        31.0
+      ],
+      "pool": [
+        42.45,
+        33.33,
+        24.22
+      ],
+      "provenance": {
+        "captureTimestamp": "TotoLab observation time; not bookmaker update time",
+        "kickoffTimezoneVerified": false,
+        "eligibleForPredictiveBacktest": false
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "source": "Super15",
   "sourceUrl": "https://super15.ru/tiraj.php",
-  "updatedAt": "2026-12-25T21:07:01+00:00",
+  "updatedAt": "2026-12-25T21:14:23+00:00",
   "archiveCount": 77,
   "parsedCount": 77,
   "discoveredCount": 30,
@@ -12,10 +12,21 @@
     77
   ],
   "liveSyncWarning": null,
-  "refreshedCount": 30,
-  "retainedPreviousCount": 46,
-  "failedCount": 0,
-  "failures": [],
+  "refreshedCount": 28,
+  "retainedPreviousCount": 48,
+  "failedCount": 2,
+  "failures": [
+    {
+      "id": 72,
+      "number": 72,
+      "error": "Не удалось получить страницу Super15: api.allorigins.win: no table rows or archive links | corsproxy.io: 401 Client Error: Unauthorized for url: https://corsproxy.io/?url=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D72 | api.codetabs.com: 521 Server Error: <none> for url: https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D72 | r.jina.ai: 429 Client Error: Too Many Requests for url: https://r.jina.ai/http://super15.ru/tiraj.php?id=72"
+    },
+    {
+      "id": 71,
+      "number": 71,
+      "error": "Не удалось получить страницу Super15: api.allorigins.win: HTTPSConnectionPool(host='api.allorigins.win', port=443): Read timed out. (read timeout=12) | corsproxy.io: 401 Client Error: Unauthorized for url: https://corsproxy.io/?url=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D71 | api.codetabs.com: 521 Server Error: <none> for url: https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fsuper15.ru%2Ftiraj.php%3Fid%3D71 | r.jina.ai: 429 Client Error: Too Many Requests for url: https://r.jina.ai/http://super15.ru/tiraj.php?id=71"
+    }
+  ],
   "draws": [
     {
       "id": 1,
