@@ -156,8 +156,8 @@ class LiveDrawParserTests(unittest.TestCase):
                 f"| {order} | {today.strftime('%d.%m')} 19:00 | Футбол. Тестовая лига | "
                 f"Хозяева {order} — Гости {order} | — | 40 | 30 | 30 | 42 | 28 | 30 |"
             )
-        homepage = "\\n".join(rows)
-        pockets = "## Аналитика карманов\\nАктивный тираж №77"
+        homepage = "\n".join(rows)
+        pockets = "## Аналитика карманов\nАктивный тираж №77"
         with patch(
             "scripts.super15_sync.get_page",
             side_effect=[
