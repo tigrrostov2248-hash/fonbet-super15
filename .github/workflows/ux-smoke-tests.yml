@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "history-analysis.js"
       - "history-analysis.css"
+      - "stage6-signals.js"
+      - "tests/stage6-signals.test.cjs"
       - "super15-diagnostics.js"
       - "super15-diagnostics.css"
       - "tests/history-analysis.test.cjs"
@@ -56,10 +58,14 @@ jobs:
         run: node --check history-analysis.js
       - name: Check Super15 diagnostics module syntax
         run: node --check super15-diagnostics.js
+      - name: Check Stage 6 signal module syntax
+        run: node --check stage6-signals.js
       - name: Check Strategy 5+10 module syntax
         run: node --check strategy-5-10.js
       - name: Run history analysis regression tests
         run: node --test tests/history-analysis.test.cjs tests/super15-diagnostics.test.cjs
+      - name: Run Stage 6 signal tests
+        run: node --test tests/stage6-signals.test.cjs
       - name: Run Strategy 5+10 tests
         run: node tests/strategy-5-10.test.cjs
       - name: Check responsive table and filter styles
