@@ -232,3 +232,21 @@ class ArchiveStatusSummaryTests(unittest.TestCase):
         self.assertEqual(summary["completed"], 1)
         self.assertEqual(summary["partial"], 1)
         self.assertEqual([d["number"] for d in summary["live_draws"]], [75, 76])
+
+
+class LivePageSourceValidationTests(unittest.TestCase):
+    def test_incomplete_homepage_shell_is_rejected(self):
+        from scripts.super15_sync import looks_like_live_page
+        shell = "<html><body><table><tr><td>placeholder</td></tr></table></body></html>"
+        self.assertFalse(looks_like_live_page(shell))
+
+    def test_full_markdown_live_page_is_accepted(self):
+        from scripts.super15_sync import looks_like_live_page
+        rows = ["Текущий тираж №77", "| № | Время | Турнир | Матч |", "|---|---|---|---|"]
+        rows.extend(f"| {n} | 19:00 | Лига | Команда А — Команда Б |" for n in range(1, 16))
+        self.assertTrue(looks_like_live_page("\\n".join(rows)))
+
+    def test_full_table_without_label_is_allowed_for_number_fallback(self):
+        from scripts.super15_sync import looks_like_live_page
+        rows = ["<tr><td>Матч</td></tr>" for _ in range(15)]
+        self.assertTrue(looks_like_live_page("<table>" + "".join(rows) + "</table>"))
