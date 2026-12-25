@@ -3,6 +3,7 @@ on:
   push:
     branches: [feature/stage6-super15-intelligence]
     paths:
+      - "index.html"
       - "stage6-signals.js"
       - "tests/stage6-signals.test.cjs"
       - ".github/workflows/stage6-signals-tests.yml"
