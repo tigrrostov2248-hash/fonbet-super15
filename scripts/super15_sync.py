@@ -43,7 +43,7 @@ def looks_like_live_page(body):
     """Reject proxy shells while allowing full tables without labels for pockets.php fallback."""
     soup = BeautifulSoup(str(body), "html.parser")
     html_rows = len(soup.find_all("tr"))
-    markdown_rows = len(re.findall(r"^\\|\\s*(?:[1-9]|1[0-5])\\s*\\|", str(body), re.M))
+    markdown_rows = len(re.findall(r"^\|\s*(?:[1-9]|1[0-5])\s*\|", str(body), re.M))
     # The draw label may be stripped by a relay; a full 15-row table is
     # still valid because current_draws() has an independent pockets.php fallback.
     return max(html_rows, markdown_rows) >= 15
