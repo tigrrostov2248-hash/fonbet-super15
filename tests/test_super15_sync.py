@@ -44,7 +44,7 @@ class LiveDrawParserTests(unittest.TestCase):
                 f"| {order} | {today} 19:00 | Лига | Команда А — Команда Б | — | "
                 "40 | 30 | 30 | 42 | 28 | 30 |"
             )
-        self.assertTrue(looks_like_live_page("\\n".join(rows)))
+        self.assertTrue(looks_like_live_page("\n".join(rows)))
 
 
     def test_current_and_upcoming_draws_are_read_from_homepage(self):
