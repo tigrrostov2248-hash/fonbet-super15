@@ -18,17 +18,19 @@ const minHistory=Math.max(3,Number(options.minHistory)||20),windowSize=Math.max(
 for(let i=0;i<ordered.length;i++){
 const target=ordered[i],prior=ordered.slice(0,i).filter(d=>String(d.date)<String(target.date));
 if(prior.length<minHistory)continue;
-evaluated.push({number:target.number??target.id??null,date:target.date,priorDraws:prior.length});
+const targetSummary={number:target.number??target.id??null,date:target.date,priorDraws:prior.length,hit:0,n:0};
 for(let p=0;p<15;p++){
 const actual=target.matches[p].result,window=prior.slice(-windowSize),counts=outcomeCounts(window.map(d=>d.matches[p].result)),allCounts=outcomeCounts(prior.map(d=>d.matches[p].result));
 const rank=counts=>SIGNS.map(sign=>({sign,n:counts[sign]})).sort((a,b)=>b.n-a.n||SIGNS.indexOf(a.sign)-SIGNS.indexOf(b.sign)).slice(0,2).map(x=>x.sign);
 const rollingPick=rank(counts),expandingPick=rank(allCounts),hit=rollingPick.includes(actual),expHit=expandingPick.includes(actual);
-rolling.n++;rolling.hit+=hit?1:0;expanding.n++;expanding.hit+=expHit?1:0;
+rolling.n++;rolling.hit+=hit?1:0;expanding.n++;expanding.hit+=expHit?1:0;targetSummary.n++;targetSummary.hit+=hit?1:0;
 perPosition[p].n++;perPosition[p].hit+=hit?1:0;
 }
+evaluated.push(targetSummary);
 }
 const summarize=x=>({hit:x.hit,n:x.n,rate:x.n?x.hit/x.n:null,wilson95:wilson(x.hit,x.n)});
-return {method:"strict_chronological_position_top_two",minimumHistory:minHistory,rollingWindow:windowSize,evaluatedDraws:evaluated.length,firstTarget:evaluated[0]||null,lastTarget:evaluated[evaluated.length-1]||null,rolling20:summarize(rolling),expanding:summarize(expanding),randomTwoOutcomeReference:2/3,perPosition:perPosition.map(x=>({position:x.position,...summarize(x)})),probabilitiesChanged:false,quoteSignalsEvaluated:false,limitations:["Only completed draws with dates strictly earlier than the target are used; same-day draws are excluded.","This evaluates positional historical coverage, not match probabilities or profitability.","Pool/Bookmaker pattern flags are not scored as predictive because archive pre-match quote timestamps are unverified."]};
+const holdoutRows=evaluated.slice(-Math.min(20,evaluated.length)),holdout=holdoutRows.reduce((a,x)=>({hit:a.hit+x.hit,n:a.n+x.n}),{hit:0,n:0});
+return {method:"strict_chronological_position_top_two",minimumHistory:minHistory,rollingWindow:windowSize,evaluatedDraws:evaluated.length,firstTarget:evaluated[0]||null,lastTarget:evaluated[evaluated.length-1]||null,rolling20:summarize(rolling),expanding:summarize(expanding),holdoutLast20:{...summarize(holdout),draws:holdoutRows.length,firstTarget:holdoutRows[0]||null,lastTarget:holdoutRows[holdoutRows.length-1]||null},randomTwoOutcomeReference:2/3,perPosition:perPosition.map(x=>({position:x.position,...summarize(x)})),probabilitiesChanged:false,quoteSignalsEvaluated:false,limitations:["Only completed draws with dates strictly earlier than the target are used; same-day draws are excluded.","This evaluates positional historical coverage, not match probabilities or profitability.","Pool/Bookmaker pattern flags are not scored as predictive because archive pre-match quote timestamps are unverified."]};
 }
 function analyzeDraw(matches,archive,options={}){const prior=chronological(archive,options),rows=(Array.isArray(matches)?matches:[]).map((m,i)=>{const s=matchSignals(m),position=positionStats(prior,i+1,options.positionWindow||20),home=teamStats(prior,m?.home||m?.name?.split(/\s+[—–-]\s+/)[0],"home"),away=teamStats(prior,m?.away||m?.name?.split(/\s+[—–-]\s+/)[1],"away"),league=leagueStats(prior,m?.championship||"");return {position:i+1,name:String(m?.name||("Матч "+(i+1))),...s,positionHistory:position,homeHistory:home,awayHistory:away,leagueHistory:league,quality:{bookmakerAvailable:!!s.bookmaker,poolAvailable:!!s.pool,pinnacleAvailable:s.pinnacleAvailable,historyDraws:prior.length,teamSampleSufficient:home.n>=5&&away.n>=5,leagueSampleSufficient:league.n>=10}};});return {drawSize:rows.length,validDraw:rows.length===15,historyDraws:prior.length,asOfDate:options.asOfDate||null,rows,combo:combo(prior,options.comboWindow||15),policy:"Read-only research diagnostics. No source substitution, no probability adjustment, no automatic strategy changes."};}
 return {norm,isComplete,chronological,wilson,positionStats,teamStats,leagueStats,matchSignals,combo,backtestPositionPockets,analyzeDraw};
