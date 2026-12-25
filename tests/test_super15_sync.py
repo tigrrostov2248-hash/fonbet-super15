@@ -244,7 +244,7 @@ class LivePageSourceValidationTests(unittest.TestCase):
         from scripts.super15_sync import looks_like_live_page
         rows = ["Текущий тираж №77", "| № | Время | Турнир | Матч |", "|---|---|---|---|"]
         rows.extend(f"| {n} | 19:00 | Лига | Команда А — Команда Б |" for n in range(1, 16))
-        self.assertTrue(looks_like_live_page("\\n".join(rows)))
+        self.assertTrue(looks_like_live_page("\n".join(rows)))
 
     def test_full_table_without_label_is_allowed_for_number_fallback(self):
         from scripts.super15_sync import looks_like_live_page
