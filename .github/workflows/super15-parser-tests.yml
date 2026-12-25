@@ -23,8 +23,9 @@ jobs:
         continue-on-error: true
         run: |
           python - <<'PY'
+          import re
           import requests
-          from scripts.super15_sync import HEADERS, current_draws
+          from scripts.super15_sync import BASE, HEADERS, current_draws, get_page
           session = requests.Session()
           session.headers.update(HEADERS)
           try:
@@ -32,4 +33,11 @@ jobs:
               print("LIVE_PROBE_OK:", [(d["number"], d["status"], len(d["matches"])) for d in draws])
           except Exception as exc:
               print("LIVE_PROBE_FAILED:", repr(exc))
+              try:
+                  body, _ = get_page(session, BASE.rstrip("/") + "/pockets.php", proxies_only=True)
+                  hits = re.findall(r"Активный\\s+тираж\\s*(?:№|#)?\\s*(\\d+)", body, re.I)
+                  print("POCKETS_ACTIVE_DRAW_NUMBERS:", hits)
+                  print("POCKETS_PREVIEW:", body[:1200])
+              except Exception as page_exc:
+                  print("POCKETS_PROBE_FAILED:", repr(page_exc))
           PY
