@@ -217,7 +217,7 @@ def parse_live_draw_tables(html):
         # page section heading "Тираж №N". Accept it only when exactly one
         # distinct draw number is present; never guess among several draws.
         generic_numbers = []
-        for pattern in (r"Тираж(?:а)?\\s*(?:№|#|номер)?\\s*(\\d+)", r"№\\s*тиража\\s*(\\d+)"):
+        for pattern in (r"Тираж(?:а)?\s*(?:№|#|номер)?\s*(\d+)", r"№\s*тиража\s*(\d+)"):
             generic_numbers.extend(int(value) for value in re.findall(pattern, page_text, re.I))
         unique_generic_numbers = sorted(set(generic_numbers))
         if len(unique_generic_numbers) == 1:
@@ -225,7 +225,7 @@ def parse_live_draw_tables(html):
     if not numbers:
         title = clean(soup.title) if soup.title else ""
         buttons = [clean(node) for node in soup.find_all(["button", "h1", "h2", "h3"]) if clean(node)]
-        preview = re.sub(r"\\s+", " ", page_text[:700])
+        preview = re.sub(r"\s+", " ", page_text[:700])
         raise RuntimeError(
             "На главной странице Super15 не найдено обозначений тиражей. "
             f"HTML={len(html)} символов; text={len(page_text)} символов; "
