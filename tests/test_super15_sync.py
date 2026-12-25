@@ -112,6 +112,29 @@ class LiveDrawParserTests(unittest.TestCase):
         self.assertEqual(draws[0]["matches"][0]["liveScore"], "1:0")
         self.assertIsNone(draws[0]["matches"][0]["result"])
 
+    def test_markdown_relay_uses_single_unambiguous_draw_heading(self):
+        today = datetime.now().date()
+        lines = [
+            "| № | Время | Турнир | Матч | Счёт | БК П1 | БК X | БК П2 | Pool П1 | Pool X | Pool П2 |",
+            "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for order in range(1, 16):
+            lines.append(
+                f"| {order} | {today.strftime('%d.%m')} 19:00 | Футбол. Тестовая лига | "
+                f"Команда хозяева {order} — Команда гости {order} | — | "
+                "40 | 30 | 30 | 42 | 28 | 30 |"
+            )
+        markdown = "\\n".join(lines) + "\\n\\n## Тираж №79"
+        draws = parse_live_draw_tables(markdown)
+        self.assertEqual([draw["number"] for draw in draws], [79])
+        self.assertEqual(draws[0]["status"], "upcoming")
+        self.assertEqual(len(draws[0]["matches"]), 15)
+
+    def test_multiple_generic_draw_headings_are_not_guessed(self):
+        html = "<html><body><h2>Тираж №79</h2><h2>Тираж №80</h2></body></html>"
+        with self.assertRaisesRegex(RuntimeError, "text_preview"):
+            parse_live_draw_tables(html)
+
     def test_current_draws_retries_proxy_when_direct_html_is_incomplete(self):
         today = datetime.now().date()
         tomorrow = today + timedelta(days=1)
