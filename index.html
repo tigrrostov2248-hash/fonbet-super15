@@ -67,7 +67,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <script src="./history-analysis.js?v=20261225-1" defer></script>
 <script src="./super15-diagnostics.js?v=20261225-1" defer></script>
 <script src="./forecast-15.js?v=20261225-2" defer></script>
-<script src="./strategy-5-10.js?v=20261226-1" defer></script>
+<script src="./strategy-5-10.js?v=20261226-2" defer onerror="window.__strategy510LoadFailed=true"></script>
 <script src="./stage6-signals.js?v=20261225-1" defer></script>
 </head>
 <body>
@@ -303,7 +303,7 @@ else b.removeAttribute("aria-current");
 if(id==="history")showHistory();
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
 if(id==="super15-diagnostics"&&!window.__super15DiagnosticsMounted){TotoSuper15Diagnostics.mount("super15-diagnostics-root");window.__super15DiagnosticsMounted=true;}
-if(id==="strategy-510"&&!window.__strategy510Mounted){TotoStrategy510.mount("strategy-510-root",()=>matches,m=>model(m));window.__strategy510Mounted=true;}
+if(id==="strategy-510"&&!window.__strategy510Mounted){const root=document.getElementById("strategy-510-root");try{if(!window.TotoStrategy510||typeof window.TotoStrategy510.mount!=="function")throw new Error(window.__strategy510LoadFailed?"Не удалось загрузить strategy-5-10.js.":"Модуль стратегии не зарегистрирован.");window.TotoStrategy510.mount("strategy-510-root",()=>matches,m=>model(m));if(!root||!root.firstElementChild)throw new Error("Модуль запустился, но не создал содержимое раздела.");window.__strategy510Mounted=true;}catch(error){if(root)root.textContent="Не удалось открыть «Стратегия 5+10»: "+String(error&&error.message||error)+" Обнови страницу. Если ошибка повторится, пришли этот экран.";console.error("Strategy 5+10 mount failed:",error);}}
 }
 function historyTab(id,btn){
 const root=document.getElementById("history");
