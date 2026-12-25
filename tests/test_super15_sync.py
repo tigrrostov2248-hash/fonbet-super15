@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 from unittest.mock import patch
 
-from scripts.super15_sync import current_draws, parse_live_draw_tables
+from scripts.super15_sync import current_draws, parse_active_draw_number, parse_live_draw_tables
 
 
 def make_table(day, prefix, first_score="—"):
@@ -134,6 +134,45 @@ class LiveDrawParserTests(unittest.TestCase):
         html = "<html><body><h2>Тираж №79</h2><h2>Тираж №80</h2></body></html>"
         with self.assertRaisesRegex(RuntimeError, "text_preview"):
             parse_live_draw_tables(html)
+
+    def test_pockets_active_draw_number_is_parsed_only_when_unambiguous(self):
+        self.assertEqual(
+            parse_active_draw_number("<html><body><h2>Активный тираж №77</h2></body></html>"),
+            77,
+        )
+        with self.assertRaisesRegex(RuntimeError, "ровно один"):
+            parse_active_draw_number(
+                "<html><body>Активный тираж №77 Активный тираж №78</body></html>"
+            )
+
+    def test_current_draws_uses_pockets_number_for_single_homepage_table(self):
+        today = datetime.now().date()
+        rows = [
+            "| № | Время | Турнир | Матч | Счёт | БК П1 | БК X | БК П2 | Pool П1 | Pool X | Pool П2 |",
+            "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for order in range(1, 16):
+            rows.append(
+                f"| {order} | {today.strftime('%d.%m')} 19:00 | Футбол. Тестовая лига | "
+                f"Хозяева {order} — Гости {order} | — | 40 | 30 | 30 | 42 | 28 | 30 |"
+            )
+        homepage = "\\n".join(rows)
+        pockets = "## Аналитика карманов\\nАктивный тираж №77"
+        with patch(
+            "scripts.super15_sync.get_page",
+            side_effect=[
+                ("<html><body>partial shell</body></html>", False),
+                (homepage, True),
+                (pockets, True),
+            ],
+        ) as mocked:
+            draws = current_draws(object())
+
+        self.assertEqual([draw["number"] for draw in draws], [77])
+        self.assertEqual(len(draws[0]["matches"]), 15)
+        self.assertEqual(mocked.call_count, 3)
+        self.assertTrue(mocked.call_args_list[2].kwargs["proxies_only"])
+        self.assertTrue(mocked.call_args_list[2].args[1].endswith("/pockets.php"))
 
     def test_current_draws_retries_proxy_when_direct_html_is_incomplete(self):
         today = datetime.now().date()
