@@ -45,3 +45,13 @@ test("last 100 and 200 are marked unavailable when history is short",()=>{
  assert.equal(bt.evaluateWindow(rows,100).ok,false);
  assert.equal(bt.evaluateWindow(rows,200).reason,"insufficient_draws");
 });
+
+test("full-history walk-forward tests every draw after the minimum prior history",()=>{
+ const rows=bt.normalizeDraws(Array.from({length:40},(_,i)=>draw(new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),String(i+1),"1")));
+ const result=bt.evaluateWindow(rows,"all",{repeats:1,columnsPerSet:2,minHistory:30});
+ assert.equal(result.ok,true);
+ assert.equal(result.targetDraws,10);
+ assert.equal(result.scoredDraws,10);
+ assert.equal(result.firstTargetDate,"2026-01-31");
+ assert.equal(result.strategies[0].minPriorDraws,30);
+});
