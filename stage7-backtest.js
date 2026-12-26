@@ -127,5 +127,51 @@ function run(totoBriefRows,super15Rows,options={}){
   super15:{completeDraws:super15.length,walkForward80:evaluateWindow(super15,"80/20",options),last100:evaluateWindow(super15,100,options),last200:evaluateWindow(super15,200,options)}
  };
 }
-return {dateKey,normalize,market,outcome,normalizeDraws,priorHistory,calibration,rng,buildColumns,evaluateWindow,run};
+
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderWindow(source,label,result){
+ if(!result.ok)return '<section class="panel"><h4>'+escapeHtml(source)+' — '+escapeHtml(label)+'</h4><p>Недостаточно данных: доступно '+result.availableDraws+' полных тиражей, требуется '+result.requestedDraws+'.</p></section>';
+ const rows=result.strategies.map(s=>'<tr><td>'+escapeHtml(s.label)+'</td><td>'+s.avgHitsPerColumn.toFixed(3)+'/15</td><td>'+s.avgMaxHitsPerSet.toFixed(3)+'/20</td><td>'+s.tenPlusPct.toFixed(2)+'%</td></tr>').join("");
+ return '<section class="panel"><h4>'+escapeHtml(source)+' — '+escapeHtml(label)+'</h4><p>Проверено тиражей: <b>'+result.scoredDraws+'</b> из '+result.targetDraws+' · даты '+escapeHtml(result.firstTargetDate||"—")+' — '+escapeHtml(result.lastTargetDate||"—")+'.</p><p>История перед тестом: '+result.strategies[0].minPriorDraws+'–'+result.strategies[0].maxPriorDraws+' более ранних тиражей. Один набор: '+result.columnsPerSet+' × '+result.columnPrice+' ₽ = <b>'+result.costPerSet+' ₽</b>. Повторов на тираж: '+result.repeats+'.</p><div style="overflow-x:auto"><table><thead><tr><th>Стратегия</th><th>Попаданий на колонку</th><th>Средний максимум набора</th><th>Наборы с 10+ попаданиями</th></tr></thead><tbody>'+rows+'</tbody></table></div><small class="muted">Виртуальных наборов: '+result.strategies[0].virtualSets+' на стратегию. Расчётная виртуальная стоимость: '+result.strategies[0].virtualCost.toLocaleString("ru-RU")+' ₽ на стратегию; это не реальные расходы.</small></section>';
+}
+function renderReport(report){
+ return '<div class="result muted">Правила: полные тиражи 15/15; обучение только по более ранним календарным датам; тиражи той же даты исключены. Цена колонки 50 ₽; 20 колонок в наборе. Котировки: Bookmaker + Pinnacle, если доступны; Pool отдельно не подмешивается.</div>'+
+ '<h3>TotoBrief · '+report.totoBrief.completeDraws+' полных тиражей</h3>'+
+ renderWindow("TotoBrief","Тест 80/20",report.totoBrief.walkForward80)+
+ renderWindow("TotoBrief","Последние 100",report.totoBrief.last100)+
+ renderWindow("TotoBrief","Последние 200",report.totoBrief.last200)+
+ '<h3>Super15 · '+report.super15.completeDraws+' полных тиражей</h3>'+
+ renderWindow("Super15","Тест 80/20",report.super15.walkForward80)+
+ renderWindow("Super15","Последние 100",report.super15.last100)+
+ renderWindow("Super15","Последние 200",report.super15.last200)+
+ '<p class="muted">Ограничения: время фиксации архивных котировок до начала матчей не подтверждено, поэтому это ретроспективный исследовательский тест, а не доказанный предматчевый backtest. Выплаты, чистая прибыль и ROI не рассчитываются без таблицы призов. Тест не меняет прогноз и стратегию 5+10.</p>';
+}
+function mount(id,getTotoBrief,getSuper15,refreshSuper15){
+ const root=document.getElementById(id);
+ if(!root)throw new Error("Не найден контейнер "+id);
+ root.innerHTML='<div class="panel"><h3>Историческое тестирование</h3><p class="muted">Сравнение пяти стратегий на независимых архивах TotoBrief и Super15. Тестовый набор — 20 уникальных колонок по 50 ₽.</p><div class="row"><button type="button" data-stage7="refresh">Обновить архив Super15</button><button type="button" class="primary" data-stage7="run">Запустить тестирование</button></div><p id="stage7-backtest-status" class="muted">Архивы готовы к проверке. Нажми «Запустить тестирование».</p><div id="stage7-backtest-report"></div></div>';
+ const status=root.querySelector("#stage7-backtest-status"),reportBox=root.querySelector("#stage7-backtest-report");
+ root.addEventListener("click",async event=>{
+  const action=event.target.closest("[data-stage7]")?.dataset.stage7;
+  if(!action)return;
+  const buttons=root.querySelectorAll("[data-stage7]");
+  buttons.forEach(button=>button.disabled=true);
+  try{
+   if(action==="refresh"){
+    status.textContent="Обновляю архив Super15…";
+    if(typeof refreshSuper15==="function")await refreshSuper15();
+    status.textContent="Архив Super15 обновлён. Можно запускать тест.";
+   }else{
+    status.textContent="Расчёт пяти стратегий по архивам…";
+    await new Promise(resolve=>setTimeout(resolve,30));
+    const result=run(typeof getTotoBrief==="function"?getTotoBrief():[],typeof getSuper15==="function"?getSuper15():[]);
+    reportBox.innerHTML=renderReport(result);
+    status.textContent="Тестирование завершено. Проверь ограничения под таблицами.";
+   }
+  }catch(error){status.textContent="Ошибка тестирования: "+String(error?.message||error);}
+  finally{buttons.forEach(button=>button.disabled=false);}
+ });
+ return {run:()=>run(typeof getTotoBrief==="function"?getTotoBrief():[],typeof getSuper15==="function"?getSuper15():[])};
+}
+return {dateKey,normalize,market,outcome,normalizeDraws,priorHistory,calibration,rng,buildColumns,evaluateWindow,run,mount};
 });
