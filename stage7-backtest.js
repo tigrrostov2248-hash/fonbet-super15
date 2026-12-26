@@ -1,0 +1,131 @@
+// Stage 7: strict chronological historical backtest. Research only; never places bets.
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+  if(root)root.TotoStage7Backtest=api;
+})(typeof window!=="undefined"?window:globalThis,function(){
+"use strict";
+const SIGNS=["1","X","2"];
+const MODES=["random","market","favorite","calibrated","diverse"];
+const LABELS={random:"Равномерный случайный",market:"Рыночные вероятности",favorite:"Усиление фаворитов",calibrated:"Историческая калибровка",diverse:"Калибровка + разнообразие"};
+function dateKey(value){
+ if(typeof value!=="string")return null;
+ const match=value.match(/^(\d{4}-\d{2}-\d{2})(?:$|T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$)/);
+ return match&&Number.isFinite(Date.parse(value))?match[1]:null;
+}
+function normalize(values){
+ if(!Array.isArray(values)||values.length!==3)return null;
+ const v=values.map(Number),sum=v.reduce((a,b)=>a+b,0);
+ if(v.some(x=>!Number.isFinite(x)||x<0||x>100)||sum<90||sum>110)return null;
+ return v.map(x=>x/sum);
+}
+function outcome(value){return SIGNS.indexOf(String(value??"").trim().toUpperCase().replace("Х","X"));}
+function market(match){
+ const bookmaker=normalize(match?.b??match?.bookmaker);
+ const pinnacle=normalize(match?.p??match?.pinnacle);
+ return bookmaker&&pinnacle?bookmaker.map((v,i)=>(v+pinnacle[i])/2):bookmaker||pinnacle;
+}
+function normalizeDraws(input,source){
+ const rows=Array.isArray(input)?input:[];
+ const filtered=source?rows.filter(d=>String(d?.source||"").toLowerCase().includes(String(source).toLowerCase())):rows;
+ const normalized=filtered.map(draw=>{
+  const date=dateKey(draw?.date);
+  const matches=Array.isArray(draw?.matches)?draw.matches:[];
+  return {id:draw?.id??null,number:draw?.number??null,date,rawDate:draw?.date??null,matches:matches.map(m=>({b:m?.b??m?.bookmaker,p:m?.p??m?.pinnacle,result:m?.result}))};
+ }).filter(d=>d.date&&d.matches.length===15&&d.matches.every(m=>market(m)&&outcome(m.result)>=0));
+ normalized.sort((a,b)=>a.date.localeCompare(b.date)||String(a.rawDate).localeCompare(String(b.rawDate))||Number(a.number||0)-Number(b.number||0)||String(a.id||"").localeCompare(String(b.id||"")));
+ return normalized;
+}
+function priorHistory(draws,target){
+ const targetDate=dateKey(target?.rawDate??target?.date);
+ if(!targetDate)return [];
+ return draws.filter(d=>d.date<targetDate);
+}
+function calibration(prior){
+ const observed=[0,0,0],expected=[0,0,0];let n=0;
+ for(const draw of prior)for(const match of draw.matches){
+  const p=market(match),y=outcome(match.result);
+  if(!p||y<0)continue;
+  observed[y]++;p.forEach((v,i)=>expected[i]+=v);n++;
+ }
+ return {n,factors:observed.map((v,i)=>(v+50)/(expected[i]+50))};
+}
+function rng(seed){
+ let a=seed>>>0;
+ return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};
+}
+function buildColumns(matches,count,mode,factors,random){
+ const probabilities=matches.map(m=>market(m));
+ if(probabilities.length!==15||probabilities.some(p=>!p))throw new Error("Для теста нужны валидные вероятности всех 15 матчей.");
+ const seen=new Set(),columns=[],usage=matches.map(()=>[0,0,0]);let attempts=0;
+ while(columns.length<count&&attempts++<10000){
+  const column=probabilities.map((p,i)=>{
+   let weights=p.slice();
+   if(mode==="random")weights=[1,1,1];
+   if(mode==="favorite")weights=weights.map(v=>v**3);
+   if(mode==="calibrated"||mode==="diverse")weights=weights.map((v,j)=>v*factors[j]);
+   if(mode==="diverse")weights=weights.map((v,j)=>v/(1+0.9*usage[i][j]/Math.max(1,columns.length)));
+   const sum=weights.reduce((a,b)=>a+b,0);let r=random()*sum;
+   for(let j=0;j<3;j++){r-=weights[j];if(r<0)return j;}
+   return 2;
+  });
+  const key=column.join("");
+  if(seen.has(key))continue;
+  seen.add(key);columns.push(column);column.forEach((v,i)=>usage[i][v]++);
+ }
+ return columns;
+}
+function evaluateWindow(draws,windowSize,options={}){
+ const repeats=Math.max(1,Math.floor(Number(options.repeats)||20));
+ const columnsPerSet=Math.max(1,Math.floor(Number(options.columnsPerSet)||20));
+ const price=Number(options.columnPrice)||50;
+ const minHistory=Math.max(1,Math.floor(Number(options.minHistory)||30));
+ const split=Math.floor(draws.length*0.8);
+ let targets,label;
+ if(windowSize==="80/20"){targets=draws.slice(split);label="80/20";}
+ else{
+  const size=Number(windowSize);
+  if(!Number.isInteger(size)||size<=0)throw new Error("Некорректный размер тестового окна.");
+  if(draws.length<size)return {ok:false,reason:"insufficient_draws",availableDraws:draws.length,requestedDraws:size,label:"Последние "+size};
+  targets=draws.slice(-size);label="Последние "+size;
+ }
+ const totals=MODES.map(()=>({hits:0,columns:0,maxHits:0,tenPlus:0,sets:0,minPrior:Infinity,maxPrior:0}));
+ let skippedTargets=0;
+ for(const target of targets){
+  const prior=priorHistory(draws,target);
+  if(prior.length<minHistory){skippedTargets++;continue;}
+  const calibrated=calibration(prior);
+  const targetIndex=draws.indexOf(target);
+  for(let modeIndex=0;modeIndex<MODES.length;modeIndex++){
+   const mode=MODES[modeIndex],total=totals[modeIndex];
+   for(let repeat=0;repeat<repeats;repeat++){
+    const columns=buildColumns(target.matches,columnsPerSet,mode,calibrated.factors,rng((targetIndex+1)*1000003+(repeat+1)*9176));
+    let max=0;
+    for(const column of columns){
+     const hits=column.reduce((sum,value,index)=>sum+(value===outcome(target.matches[index].result)?1:0),0);
+     total.hits+=hits;total.columns++;if(hits>max)max=hits;
+    }
+    total.maxHits+=max;total.tenPlus+=max>=10?1:0;total.sets++;
+    total.minPrior=Math.min(total.minPrior,prior.length);total.maxPrior=Math.max(total.maxPrior,prior.length);
+   }
+  }
+ }
+ const scored=targets.length-skippedTargets;
+ return {
+  ok:true,label,availableDraws:draws.length,train80Draws:split,targetDraws:targets.length,scoredDraws:scored,skippedTargets,
+  firstTargetDate:targets[0]?.date??null,lastTargetDate:targets.at(-1)?.date??null,
+  repeats,columnsPerSet,columnPrice:price,costPerSet:columnsPerSet*price,
+  strategies:totals.map((t,i)=>({key:MODES[i],label:LABELS[MODES[i]],avgHitsPerColumn:t.columns?t.hits/t.columns:null,avgMaxHitsPerSet:t.sets?t.maxHits/t.sets:null,tenPlusPct:t.sets?100*t.tenPlus/t.sets:null,virtualSets:t.sets,virtualCost:t.sets*columnsPerSet*price,minPriorDraws:t.minPrior===Infinity?0:t.minPrior,maxPriorDraws:t.maxPrior}))
+ };
+}
+function run(totoBriefRows,super15Rows,options={}){
+ const brief=normalizeDraws(totoBriefRows,options.totoBriefSource||"TotoBrief");
+ const super15=normalizeDraws(super15Rows,options.super15Source||"Super15");
+ return {
+  rules:{sameCalendarDayExcluded:true,minimumHistory:options.minHistory||30,columnsPerSet:options.columnsPerSet||20,columnPrice:options.columnPrice||50,repeats:options.repeats||20,quoteSource:"Bookmaker and Pinnacle only; Pool is not substituted or blended.",payoutsCalculated:false},
+  totoBrief:{completeDraws:brief.length,walkForward80:evaluateWindow(brief,"80/20",options),last100:evaluateWindow(brief,100,options),last200:evaluateWindow(brief,200,options)},
+  super15:{completeDraws:super15.length,walkForward80:evaluateWindow(super15,"80/20",options),last100:evaluateWindow(super15,100,options),last200:evaluateWindow(super15,200,options)}
+ };
+}
+return {dateKey,normalize,market,outcome,normalizeDraws,priorHistory,calibration,rng,buildColumns,evaluateWindow,run};
+});
