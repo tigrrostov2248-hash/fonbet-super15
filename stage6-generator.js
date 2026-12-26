@@ -36,6 +36,19 @@ function build(rows,count,strategy,fac,random){
  return cols;
 }
 const el=id=>document.getElementById(id);
+window.stage6LastColumnsText="";
+window.stage6Copy=async function(){
+ const status=el("stage6CopyStatus"),text=window.stage6LastColumnsText;
+ if(!text){status.textContent="Сначала сгенерируй колонки.";return;}
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);}
+  else{
+   const area=document.createElement("textarea");area.value=text;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();
+   const copied=document.execCommand("copy");area.remove();if(!copied)throw Error("Браузер не разрешил копирование.");
+  }
+  status.textContent="Скопировано колонок: "+text.split("\\n").length+". Можно вставить в сообщение или заметки.";
+ }catch(e){status.textContent="Не удалось скопировать автоматически. Выдели и скопируй колонки вручную из списка. ("+e.message+")";}
+};
 window.stage6Generate=function(){
  const box=el("coupons");
  try{
@@ -46,7 +59,11 @@ window.stage6Generate=function(){
  const past=history().filter(d=>!current||String(d.number)!==current);
  const cal=factors(past);
  const cols=build(matches,count,strategy,cal.f,Math.random);
- box.textContent="Стратегия: "+el("stage6Mode").selectedOptions[0].textContent+"\nУникальных колонок: "+cols.length+" из "+count+"\nСтоимость: "+(cols.length*price)+" ₽ / бюджет "+budget+" ₽\nДубликатов: "+(cols.length-new Set(cols.map(c=>c.join(""))).size)+"\nИсторическая калибровка: "+cal.n+" матчей (без текущего номера).\n\n"+cols.map((c,i)=>(i+1)+". "+c.map(j=>signs[j]).join(" – ")).join("\n")+(cols.length<count?"\nНе удалось набрать запрошенное число уникальных колонок.":"");
+ const columnLines=cols.map((c,i)=>(i+1)+". "+c.map(j=>signs[j]).join(" – "));
+ window.stage6LastColumnsText=columnLines.join("\\n");
+ const copyButton=el("stage6CopyButton");if(copyButton)copyButton.disabled=cols.length===0;
+ const copyStatus=el("stage6CopyStatus");if(copyStatus)copyStatus.textContent=cols.length?"Готово к копированию: "+cols.length+" колонок.":"";
+ box.textContent="Стратегия: "+el("stage6Mode").selectedOptions[0].textContent+"\nУникальных колонок: "+cols.length+" из "+count+"\nСтоимость: "+(cols.length*price)+" ₽ / бюджет "+budget+" ₽\nДубликатов: "+(cols.length-new Set(cols.map(c=>c.join(""))).size)+"\nИсторическая калибровка: "+cal.n+" матчей (без текущего номера).\n\n"+columnLines.join("\n")+(cols.length<count?"\nНе удалось набрать запрошенное число уникальных колонок.":"");
  }catch(e){box.textContent=e.message;}
 };
 window.stage6Compare=async function(){
