@@ -83,6 +83,7 @@ function evaluateWindow(draws,windowSize,options={}){
  const split=Math.floor(draws.length*0.8);
  let targets,label;
  if(windowSize==="80/20"){targets=draws.slice(split);label="80/20";}
+ else if(windowSize==="all"){targets=draws.filter(draw=>priorHistory(draws,draw).length>=minHistory);label="Вся доступная история";}
  else{
   const size=Number(windowSize);
   if(!Number.isInteger(size)||size<=0)throw new Error("Некорректный размер тестового окна.");
@@ -123,8 +124,8 @@ function run(totoBriefRows,super15Rows,options={}){
  const super15=normalizeDraws(super15Rows,options.super15Source||"Super15");
  return {
   rules:{sameCalendarDayExcluded:true,minimumHistory:options.minHistory||30,columnsPerSet:options.columnsPerSet||20,columnPrice:options.columnPrice||50,repeats:options.repeats||20,quoteSource:"Bookmaker and Pinnacle only; Pool is not substituted or blended.",payoutsCalculated:false},
-  totoBrief:{completeDraws:brief.length,walkForward80:evaluateWindow(brief,"80/20",options),last100:evaluateWindow(brief,100,options),last200:evaluateWindow(brief,200,options)},
-  super15:{completeDraws:super15.length,walkForward80:evaluateWindow(super15,"80/20",options),last100:evaluateWindow(super15,100,options),last200:evaluateWindow(super15,200,options)}
+  totoBrief:{completeDraws:brief.length,fullHistory:evaluateWindow(brief,"all",options),walkForward80:evaluateWindow(brief,"80/20",options),last100:evaluateWindow(brief,100,options),last200:evaluateWindow(brief,200,options)},
+  super15:{completeDraws:super15.length,fullHistory:evaluateWindow(super15,"all",options),walkForward80:evaluateWindow(super15,"80/20",options),last100:evaluateWindow(super15,100,options),last200:evaluateWindow(super15,200,options)}
  };
 }
 
@@ -137,10 +138,12 @@ function renderWindow(source,label,result){
 function renderReport(report){
  return '<div class="result muted">Правила: полные тиражи 15/15; обучение только по более ранним календарным датам; тиражи той же даты исключены. Цена колонки 50 ₽; 20 колонок в наборе. Котировки: Bookmaker + Pinnacle, если доступны; Pool отдельно не подмешивается.</div>'+
  '<h3>TotoBrief · '+report.totoBrief.completeDraws+' полных тиражей</h3>'+
+ renderWindow("TotoBrief","Вся доступная история (walk-forward)",report.totoBrief.fullHistory)+
  renderWindow("TotoBrief","Тест 80/20",report.totoBrief.walkForward80)+
  renderWindow("TotoBrief","Последние 100",report.totoBrief.last100)+
  renderWindow("TotoBrief","Последние 200",report.totoBrief.last200)+
  '<h3>Super15 · '+report.super15.completeDraws+' полных тиражей</h3>'+
+ renderWindow("Super15","Вся доступная история (walk-forward)",report.super15.fullHistory)+
  renderWindow("Super15","Тест 80/20",report.super15.walkForward80)+
  renderWindow("Super15","Последние 100",report.super15.last100)+
  renderWindow("Super15","Последние 200",report.super15.last200)+
