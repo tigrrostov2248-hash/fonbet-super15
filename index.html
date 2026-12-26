@@ -69,7 +69,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <script src="./forecast-15.js?v=20261225-2" defer></script>
 <script src="./strategy-5-10.js?v=20261226-4" defer onerror="window.__strategy510LoadFailed=true"></script>
 <script src="./stage6-signals.js?v=20261225-1" defer></script>
-<script src="./stage6-generator.js?v=20261226-1" defer></script>
+<script src="./stage6-generator.js?v=20261226-copy1" defer></script>
 </head>
 <body>
 <header>
@@ -151,6 +151,8 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <select id="stage6Mode" style="width:100%;padding:10px;background:#101827;color:white;border:1px solid #405571;border-radius:7px"><option value="market">Рыночные вероятности</option><option value="favorite">Усиление фаворитов</option><option value="calibrated">Историческая калибровка</option><option value="diverse">Калибровка + разнообразие</option><option value="random">Равномерный случайный</option></select>
 <p class="muted">Повторяющиеся колонки исключаются. Историческая калибровка использует завершённые тиражи.</p>
 <button class="primary" onclick="stage6Generate()">Сгенерировать колонки</button>
+<button type="button" id="stage6CopyButton" onclick="stage6Copy()" disabled style="margin-top:9px;width:100%">Скопировать все колонки</button>
+<div id="stage6CopyStatus" class="muted" role="status" aria-live="polite"></div>
 <div id="coupons" class="result"></div>
 </div>
 </section>
