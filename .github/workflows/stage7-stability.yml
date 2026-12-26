@@ -2,6 +2,14 @@ name: Stage 7 stability tests
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "stage7-backtest.js"
+      - "tests/stage7-backtest.test.cjs"
+      - "totobrief-data.json"
+      - "super15-data.json"
+      - ".github/workflows/stage7-stability.yml"
   push:
     branches: [main, stage7/stability-ci]
     paths:
