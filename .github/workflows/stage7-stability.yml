@@ -1,0 +1,37 @@
+name: Stage 7 stability tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, stage7/stability-ci]
+    paths:
+      - "stage7-backtest.js"
+      - "tests/stage7-backtest.test.cjs"
+      - "totobrief-data.json"
+      - "super15-data.json"
+      - ".github/workflows/stage7-stability.yml"
+  schedule:
+    - cron: "41 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage7-stability-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stage7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify JavaScript syntax
+        run: node --check stage7-backtest.js
+      - name: Run Stage 7 unit and archive integration tests
+        run: node --test tests/stage7-backtest.test.cjs
