@@ -152,7 +152,7 @@ function renderReport(report){
 function mount(id,getTotoBrief,getSuper15,refreshSuper15){
  const root=document.getElementById(id);
  if(!root)throw new Error("Не найден контейнер "+id);
- root.innerHTML='<div class="panel"><h3>Историческое тестирование</h3><p class="muted">Сравнение пяти стратегий на независимых архивах TotoBrief и Super15. Тестовый набор — 20 уникальных колонок по 50 ₽.</p><div class="row"><button type="button" data-stage7="refresh">Обновить архив Super15</button><button type="button" class="primary" data-stage7="run">Запустить тестирование</button></div><p id="stage7-backtest-status" class="muted">Архивы готовы к проверке. Нажми «Запустить тестирование».</p><div id="stage7-backtest-report"></div></div>';
+ root.innerHTML='<div class="panel"><h3>Историческое тестирование</h3><p class="muted">Сравнение пяти стратегий на независимых архивах TotoBrief и Super15. Тестовый набор — 20 уникальных колонок по 50 ₽.</p><div class="row"><button type="button" data-stage7="refresh">Обновить архив Super15</button><button type="button" class="primary" data-stage7="run">Запустить тестирование</button></div><p id="stage7-backtest-status" class="muted">TotoBrief загружается автоматически. Сначала обнови Super15, затем запусти тестирование.</p><div id="stage7-backtest-report"></div></div>';
  const status=root.querySelector("#stage7-backtest-status"),reportBox=root.querySelector("#stage7-backtest-report");
  root.addEventListener("click",async event=>{
   const action=event.target.closest("[data-stage7]")?.dataset.stage7;
@@ -163,7 +163,7 @@ function mount(id,getTotoBrief,getSuper15,refreshSuper15){
    if(action==="refresh"){
     status.textContent="Обновляю архив Super15…";
     if(typeof refreshSuper15==="function")await refreshSuper15();
-    status.textContent="Архив Super15 обновлён. Можно запускать тест.";
+    const available=typeof getSuper15==="function"?getSuper15():[];status.textContent="Запрос обновления завершён. В локальном архиве Super15 записей: "+(Array.isArray(available)?available.length:0)+". Проверь статус загрузки в разделе «Тираж».";
    }else{
     status.textContent="Расчёт пяти стратегий по архивам…";
     await new Promise(resolve=>setTimeout(resolve,30));
