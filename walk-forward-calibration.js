@@ -21,13 +21,20 @@
     const n=rows.length;
     return {n,brier:rows.reduce((s,r)=>s+r.brier,0)/n,logLoss:rows.reduce((s,r)=>s+r.logLoss,0)/n,top1:rows.reduce((s,r)=>s+r.correct,0)/n};
   }
+  function dateKey(value){
+    if(typeof value!=="string")return null;
+    const match=value.match(/^(\d{4}-\d{2}-\d{2})(?:$|T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$)/);
+    if(!match||!Number.isFinite(Date.parse(value)))return null;
+    return match[1];
+  }
   function run(draws){
-    const valid=draws.filter(d=>d&&typeof d.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Array.isArray(d.matches));
-    // Same-date draws are evaluated as one batch: no intraday ordering assumed.
-    const dates=[...new Set(valid.map(d=>d.date))].sort();
+    const valid=draws.map(draw=>({draw,date:dateKey(draw&&draw.date)})).filter(item=>item.date&&Array.isArray(item.draw.matches));
+    // Same-calendar-date draws are evaluated as one batch: no intraday ordering assumed.
+    const dates=[...new Set(valid.map(item=>item.date))].sort();
     const rows=[],byOutcome=outcomes.map(()=>[]);let skipped=draws.length-valid.length;
     for(const date of dates){
-      for(const d of valid.filter(d=>d.date===date)){
+      for(const item of valid.filter(item=>item.date===date)){
+        const d=item.draw;
         for(const m of d.matches){
           const p=probabilities(m&&m.bookmaker),i=outcomes.indexOf(m&&m.result);
           if(!p||i<0){skipped++;continue;}
@@ -43,5 +50,5 @@
     });
     return {summary:summarize(rows),skipped,calibration,rows};
   }
-  return {probabilities,score,summarize,run};
+  return {probabilities,score,summarize,dateKey,run};
 });
