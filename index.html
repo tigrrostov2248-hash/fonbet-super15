@@ -759,19 +759,27 @@ return pick(w.map(v=>v/total));
 function generate(){
 let n=matches.filter(isReady).length;
 if(n!==15){alert("Для генерации нужны данные хотя бы одного источника по каждому из 15 матчей. Сейчас: "+n+"/15.");return;}
-let budget=Number(document.getElementById("budget").value);
-let price=Number(document.getElementById("price").value);
-let requested=Number(document.getElementById("count").value);
-if(price<=0||budget<price||requested<1){alert("Проверь бюджет, цену и количество.");return;}
-let count=Math.min(100,requested,Math.floor(budget/price));
-let result=[],types=["A","B","C"];
-for(let c=0;c<count;c++){
-let type=types[c%3];
-let row=matches.map(m=>signs[choose(m,type)]);
-result.push((c+1)+". ["+type+"] "+row.join(" – "));
+const budget=Number(document.getElementById("budget").value);
+const price=Number(document.getElementById("price").value);
+const requested=Number(document.getElementById("count").value);
+if(!Number.isFinite(budget)||!Number.isFinite(price)||!Number.isInteger(requested)||price<=0||budget<price||requested<1){alert("Проверь бюджет, цену и количество.");return;}
+const count=Math.min(100,requested,Math.floor(budget/price));
+const result=[],seen=new Set(),types=["A","B","C"],totals={A:0,B:0,C:0};
+let attempts=0;
+while(result.length<count && attempts<10000){
+  attempts++;
+  const type=types[result.length%3];
+  const row=matches.map(m=>signs[choose(m,type)]);
+  const key=row.join("");
+  if(seen.has(key))continue;
+  seen.add(key);totals[type]++;
+  result.push((result.length+1)+". ["+type+"] "+row.join(" – "));
 }
+const actual=result.length;
 document.getElementById("coupons").textContent=
-"Колонок: "+count+"\nСтоимость: "+(count*price)+" ₽\n\n"+result.join("\n");
+"Уникальных колонок: "+actual+"\nСтоимость колонки: "+price+" ₽\nОбщая стоимость: "+(actual*price)+" ₽\nОстаток бюджета: "+(budget-actual*price)+" ₽\nПовторов в наборе: 0\n\n"+
+["A","B","C"].map(t=>"Стратегия "+t+": "+totals[t]+" колонок × "+price+" ₽ = "+(totals[t]*price)+" ₽").join("\n")+
+(actual<count?"\nНе удалось набрать запрошенное число уникальных колонок за лимит попыток.":"")+"\n\n"+result.join("\n");
 }
 function exportData(){
 persist();
