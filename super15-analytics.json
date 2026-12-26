@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2026-12-25T21:14:23+00:00",
+  "generatedAt": "2026-12-26T01:20:00+00:00",
   "method": "walk_forward_date_batch",
   "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training. A bookmaker/Pool/Pinnacle quote is eligible for predictive backtests only when its explicit timezone-aware capture timestamp is earlier than kickoff; current archive quotes without that provenance are descriptive only and excluded from predictive backtests and calibration.",
   "scope": {
@@ -120937,14 +120937,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.382,
-        0.2831,
-        0.3349
+        0.3736,
+        0.2907,
+        0.3357
       ],
       "poolMinusBookmakerPp": [
-        1.2,
-        0.31,
-        -1.51
+        0.36,
+        1.07,
+        -1.43
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -121041,20 +121041,20 @@
       "league": "Футбол. Бельгия. Премьер-Лига",
       "actual": null,
       "bookmaker": [
-        0.37,
+        0.38,
         0.26,
-        0.37
+        0.36
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3196,
-        0.2675,
-        0.4129
+        0.3185,
+        0.2685,
+        0.413
       ],
       "poolMinusBookmakerPp": [
-        -5.04,
-        0.75,
-        4.29
+        -6.15,
+        0.85,
+        5.3
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -121148,21 +121148,23 @@
       "actual": null,
       "bookmaker": [
         0.34,
-        0.27,
-        0.39
+        0.28,
+        0.38
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3381,
-        0.2816,
-        0.3803
+        0.336,
+        0.2855,
+        0.3785
       ],
       "poolMinusBookmakerPp": [
-        -0.19,
-        1.16,
-        -0.97
+        -0.4,
+        0.55,
+        -0.15
       ],
-      "flags": [],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 63,
         "priorMatches": 945
@@ -121258,14 +121260,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4657,
-        0.2699,
-        0.2644
+        0.4602,
+        0.2714,
+        0.2684
       ],
       "poolMinusBookmakerPp": [
-        6.57,
-        -0.01,
-        -6.56
+        6.02,
+        0.14,
+        -6.16
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -121358,21 +121360,23 @@
       "actual": null,
       "bookmaker": [
         0.37,
-        0.27,
-        0.36
+        0.28,
+        0.35
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4118,
-        0.2731,
-        0.3151
+        0.4135,
+        0.2744,
+        0.3121
       ],
       "poolMinusBookmakerPp": [
-        4.18,
-        0.31,
-        -4.49
+        4.35,
+        -0.56,
+        -3.79
       ],
-      "flags": [],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 63,
         "priorMatches": 945
@@ -121464,14 +121468,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.439256,
-        0.315768,
-        0.244976
+        0.431843,
+        0.320332,
+        0.247825
       ],
       "poolMinusBookmakerPp": [
-        6.926,
-        -2.423,
-        -4.502
+        6.184,
+        -1.967,
+        -4.218
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -121565,24 +121569,22 @@
       "league": "Футбол. Марокко. Высшая лига",
       "actual": null,
       "bookmaker": [
-        0.29,
-        0.32,
+        0.28,
+        0.33,
         0.39
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.321968,
-        0.30447,
-        0.373563
+        0.3237,
+        0.3062,
+        0.3701
       ],
       "poolMinusBookmakerPp": [
-        3.197,
-        -1.553,
-        -1.644
+        4.37,
+        -2.38,
+        -1.99
       ],
-      "flags": [
-        "bookmaker_draw_28_32pct"
-      ],
+      "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 63,
         "priorMatches": 945
@@ -121680,14 +121682,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.451155,
-        0.255374,
-        0.293471
+        0.4476,
+        0.2547,
+        0.2977
       ],
       "poolMinusBookmakerPp": [
-        5.115,
-        -2.463,
-        -2.653
+        4.76,
+        -2.53,
+        -2.23
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -121785,14 +121787,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4096,
-        0.2616,
-        0.3288
+        0.405159,
+        0.266173,
+        0.328667
       ],
       "poolMinusBookmakerPp": [
-        2.96,
-        0.16,
-        -3.12
+        2.516,
+        0.617,
+        -3.133
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -121886,14 +121888,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4219,
-        0.2883,
-        0.2898
+        0.424658,
+        0.290071,
+        0.285271
       ],
       "poolMinusBookmakerPp": [
-        4.19,
-        -2.17,
-        -2.02
+        4.466,
+        -1.993,
+        -2.473
       ],
       "flags": [
         "bookmaker_draw_28_32pct",
@@ -121990,14 +121992,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3876,
-        0.2779,
-        0.3345
+        0.3906,
+        0.2771,
+        0.3323
       ],
       "poolMinusBookmakerPp": [
-        -0.24,
-        1.79,
-        -1.55
+        0.06,
+        1.71,
+        -1.77
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -122093,14 +122095,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.298,
-        0.2817,
-        0.4203
+        0.29547,
+        0.286571,
+        0.417958
       ],
       "poolMinusBookmakerPp": [
-        -6.2,
-        1.17,
-        5.03
+        -6.453,
+        1.657,
+        4.796
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -122196,14 +122198,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4765,
-        0.2371,
-        0.2864
+        0.4706,
+        0.2428,
+        0.2866
       ],
       "poolMinusBookmakerPp": [
-        4.65,
-        -2.29,
-        -2.36
+        4.06,
+        -1.72,
+        -2.34
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -122293,20 +122295,20 @@
       "league": "Футбол. Англия. Северная Премьер-Лига",
       "actual": null,
       "bookmaker": [
-        0.32,
-        0.27,
+        0.33,
+        0.26,
         0.41
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3051,
-        0.2903,
-        0.4046
+        0.3066,
+        0.2915,
+        0.4019
       ],
       "poolMinusBookmakerPp": [
-        -1.49,
-        2.03,
-        -0.54
+        -2.34,
+        3.15,
+        -0.81
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -122396,20 +122398,20 @@
       "league": "Футбол. Эфиопия. Премьер-лига",
       "actual": null,
       "bookmaker": [
-        0.34,
-        0.35,
+        0.33,
+        0.36,
         0.31
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4245,
-        0.3333,
-        0.2422
+        0.4184,
+        0.3391,
+        0.2425
       ],
       "poolMinusBookmakerPp": [
-        8.45,
-        -1.67,
-        -6.78
+        8.84,
+        -2.09,
+        -6.75
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
