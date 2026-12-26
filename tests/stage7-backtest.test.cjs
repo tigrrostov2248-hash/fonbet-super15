@@ -55,3 +55,33 @@ test("full-history walk-forward tests every draw after the minimum prior history
  assert.equal(result.firstTargetDate,"2026-01-31");
  assert.equal(result.strategies[0].minPriorDraws,30);
 });
+
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.resolve(__dirname,"..");
+test("real TotoBrief and Super15 archives both load into Stage 7",()=>{
+ const brief=JSON.parse(fs.readFileSync(path.join(root,"totobrief-data.json"),"utf8"));
+ const super15=JSON.parse(fs.readFileSync(path.join(root,"super15-data.json"),"utf8"));
+ const report=bt.run(brief.draws,super15.draws,{repeats:1,columnsPerSet:2,minHistory:30});
+ assert.ok(report.totoBrief.completeDraws>=500, "TotoBrief archive should contain hundreds of completed draws");
+ assert.ok(report.super15.completeDraws>=50, "Super15 archive should contain its completed draws");
+ assert.equal(report.totoBrief.completeDraws,595);
+ assert.equal(report.super15.completeDraws,63);
+ assert.equal(report.totoBrief.fullHistory.scoredDraws,565);
+ assert.equal(report.super15.fullHistory.scoredDraws,33);
+});
+test("same archive and options produce identical repeated results",()=>{
+ const brief=JSON.parse(fs.readFileSync(path.join(root,"totobrief-data.json"),"utf8"));
+ const super15=JSON.parse(fs.readFileSync(path.join(root,"super15-data.json"),"utf8"));
+ const options={repeats:1,columnsPerSet:5,minHistory:30};
+ const first=bt.run(brief.draws,super15.draws,options);
+ const second=bt.run(brief.draws,super15.draws,options);
+ assert.deepEqual(first,second);
+});
+test("all windows report insufficient history instead of fabricated scores",()=>{
+ const small=bt.normalizeDraws(Array.from({length:20},(_,i)=>draw(new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),String(i+1),"1")));
+ const result=bt.evaluateWindow(small,"all",{repeats:1,columnsPerSet:2,minHistory:30});
+ assert.equal(result.scoredDraws,0);
+ assert.equal(result.strategies[0].virtualSets,0);
+ assert.equal(bt.evaluateWindow(small,100).reason,"insufficient_draws");
+});
