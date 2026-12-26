@@ -69,6 +69,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <script src="./forecast-15.js?v=20261225-2" defer></script>
 <script src="./strategy-5-10.js?v=20261226-4" defer onerror="window.__strategy510LoadFailed=true"></script>
 <script src="./stage6-signals.js?v=20261225-1" defer></script>
+<script src="./stage6-generator.js?v=20261226-1" defer></script>
 </head>
 <body>
 <header>
@@ -146,8 +147,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <input id="price" type="number" value="50">
 <label for="count">Количество колонок</label>
 <input id="count" type="number" value="20">
-<p class="muted">A — базовый вариант. B — умеренная диверсификация. C — более рискованный вариант с учётом Pool.</p>
-<button class="primary" onclick="generate()">Сгенерировать колонки</button>
+<label for="stage6Mode">Стратегия генерации</label>
+<select id="stage6Mode" style="width:100%;padding:10px;background:#101827;color:white;border:1px solid #405571;border-radius:7px"><option value="market">Рыночные вероятности</option><option value="favorite">Усиление фаворитов</option><option value="calibrated">Историческая калибровка</option><option value="diverse">Калибровка + разнообразие</option><option value="random">Равномерный случайный</option></select>
+<p class="muted">Повторяющиеся колонки исключаются. Историческая калибровка использует завершённые тиражи.</p>
+<button class="primary" onclick="stage6Generate()">Сгенерировать колонки</button>
 <div id="coupons" class="result"></div>
 </div>
 </section>
@@ -194,6 +197,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button class="primary" type="button" onclick="prepareBacktest()">Подготовить выборку и проверить базовую модель</button>
 <button class="primary" type="button" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
 <div id="generatorBacktestReport" class="result"></div>
+<hr><button id="stage6CompareButton" class="primary" type="button" onclick="stage6Compare()">Сравнить с случайным генератором · этап 6</button><div id="stage6CompareReport" class="result"></div>
 <div id="backtestReport" class="result"></div>
 </div>
 <div id="history-backup" class="history-panel hidden" role="region" aria-label="Резервные копии">
