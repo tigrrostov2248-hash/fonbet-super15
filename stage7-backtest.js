@@ -27,7 +27,7 @@ function market(match){
 }
 function normalizeDraws(input,source){
  const rows=Array.isArray(input)?input:[];
- const filtered=source?rows.filter(d=>String(d?.source||"").toLowerCase().includes(String(source).toLowerCase())):rows;
+ const filtered=source?rows.filter(d=>!d?.source||String(d.source).toLowerCase().includes(String(source).toLowerCase())):rows;
  const normalized=filtered.map(draw=>{
   const date=dateKey(draw?.date);
   const matches=Array.isArray(draw?.matches)?draw.matches:[];
