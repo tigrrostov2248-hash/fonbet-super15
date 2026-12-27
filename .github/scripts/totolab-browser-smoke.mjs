@@ -4,6 +4,16 @@ const errors = [];
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ acceptDownloads: true });
+  await page.addInitScript(() => {
+    const matches = Array.from({ length: 15 }, (_, i) => ({
+      name: "Команда " + (i + 1) + "A — Команда " + (i + 1) + "B",
+      b: [45, 30, 25], p: [40, 30, 30], pool: [46, 29, 25]
+    }));
+    localStorage.setItem("totolab", JSON.stringify({
+      matches,
+      draws: [{ number: "594", source: "TotoBrief fonbet-main", date: "2026-12-27T12:00:00Z", matches }]
+    }));
+  });
   page.on("pageerror", error => errors.push("pageerror: " + error.message));
   page.on("console", message => {
     if (message.type() === "error") errors.push("console: " + message.text());
@@ -57,19 +67,22 @@ try {
     }
   }
 
-  // Import 15 deterministic rows and verify probability calculations.
+  // Verify the simplified draw screen and automatic draw numbering.
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
     .filter({ hasText: "Тираж" }).click();
-  const rows = Array.from({ length: 15 }, (_, i) =>
-    (i + 1) + ";Команда " + (i + 1) + "A;Команда " + (i + 1) + "B;45;30;25;40;30;30"
-  );
-  await page.locator("#bulkInput").fill(rows.join("\n"));
-  await page.getByRole("button", { name: "Проверить и заполнить 15 матчей" }).click();
-  if (!(await page.locator("#bulkStatus").innerText()).includes("Готово!")) {
-    throw new Error("Bulk import of 15 matches failed: " + await page.locator("#bulkStatus").innerText());
+  if (await page.locator("#bulkInput").count() !== 0 ||
+      await page.getByRole("button", { name: "Проверить и заполнить 15 матчей" }).count() !== 0) {
+    throw new Error("The removed mass-entry controls are still present.");
   }
-
-  await page.locator("#drawNo").fill("stage9-smoke-777");
+  const drawNumber = page.locator("#drawNo");
+  if (!(await drawNumber.isDisabled()) && !(await drawNumber.getAttribute("readonly"))) {
+    throw new Error("Draw number must be read-only and automatically assigned.");
+  }
+  if (await drawNumber.inputValue() !== "595") {
+    throw new Error("Expected automatic next draw number 595, got: " + await drawNumber.inputValue());
+  }
+  const savePosition = await page.getByRole("button", { name: "Сохранить тираж" }).evaluate(el => el.compareDocumentPosition(document.querySelector("#progressText")) & Node.DOCUMENT_POSITION_FOLLOWING);
+  if (!savePosition) throw new Error("Additional tools must be placed after the Save draw button.");
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
     .filter({ hasText: "Аналитика" }).click();
   await page.getByRole("button", { name: "Проверить один матч" }).click();
@@ -162,11 +175,11 @@ try {
   page.once("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Сохранить тираж" }).click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("totolab") || "{}").draws || []);
-  if (!saved.some(d => d.number === "stage9-smoke-777")) throw new Error("Saved draw was not written to localStorage.");
+  if (!saved.some(d => d.number === "595")) throw new Error("Saved draw was not written with its automatically assigned number.");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
     .filter({ hasText: "История" }).click();
-  if (!(await page.locator("#historyView").innerText()).includes("stage9-smoke-777")) {
+  if (!(await page.locator("#historyView").innerText()).includes("Тираж 595")) {
     throw new Error("Saved draw did not survive reload.");
   }
 
@@ -223,7 +236,7 @@ try {
 
   await page.waitForTimeout(300);
   if (errors.length) throw new Error("Browser errors:\n" + errors.join("\n"));
-  console.log("OK: 9 main sections; 2 History tabs; 15-match import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; no manual JSON import/export; Android-sized touch viewport; no browser errors or failed local assets.");
+  console.log("OK: 9 main sections; 2 History tabs; automatic draw number; no bulk import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; no manual JSON import/export; Android-sized touch viewport; no browser errors or failed local assets.");
 } finally {
   await browser.close();
 }
