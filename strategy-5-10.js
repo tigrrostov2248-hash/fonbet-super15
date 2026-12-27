@@ -83,14 +83,5 @@ localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
 if(typeof document!=="undefined"){const button=document.querySelector("#strategy-510-root [data-action=generate]");if(button)button.click();}
 return true;
 }
-function exportBackupState(){return read();}
-function importBackupState(value){
- if(!value||typeof value!=="object"||Array.isArray(value))return false;
- if(value.history!==undefined&&!Array.isArray(value.history))return false;
- if(value.columns!==undefined&&(!Array.isArray(value.columns)||value.columns.some(c=>!Array.isArray(c)||c.length!==15||c.some(x=>!SIGNS.includes(x)))))return false;
- if(value.result!==undefined&&value.result!==null&&(!Array.isArray(value.result)||value.result.length!==15||value.result.some(x=>!SIGNS.includes(x))))return false;
- if(value.history?.length>100)return false;
- try{write(value);return true;}catch(_){return false;}
-}
-window.TotoStrategy510={mount,parseColumn,pairCompress,validProbVector,analyzeLearning,acceptForecast,buildStrategyFromForecast,exportBackupState,importBackupState};
+window.TotoStrategy510={mount,parseColumn,pairCompress,validProbVector,analyzeLearning,acceptForecast,buildStrategyFromForecast};
 })();
