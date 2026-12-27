@@ -101,28 +101,31 @@ test("group statistics count only known outcomes", () => {
 });
 
 
-test("history screen exposes separate accessible archive, audit, testing and backup panels", () => {
+test("history screen exposes archive and audit while model testing lives in its own section", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  for (const id of ["history-archive", "history-audit", "history-testing", "history-backup"]) {
+  for (const id of ["history-archive", "history-audit"]) {
     assert.match(html, new RegExp('id="' + id + '"'));
     assert.match(html, new RegExp('aria-controls="' + id + '"'));
   }
+  assert.match(html, /id="stage7-backtest"/);
+  assert.match(html, /Сравнение генераторов/);
+  assert.doesNotMatch(html, /history-backup|history-testing/);
   assert.match(html, /function historyTab\(id,btn\)/);
 });
 
-test("JSON import asks before replacing browser data", () => {
+test("manual JSON import and export are removed while local persistence remains", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  const importStart = html.indexOf("function importData()");
-  const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
-  const importCode = html.slice(importStart, importEnd);
-  assert.match(importCode, /confirm\(/);
-  assert.ok(importCode.indexOf("confirm(") < importCode.indexOf("matches=JSON.parse"));
+  assert.doesNotMatch(html, /function importData\(|function exportData\(|importFile|Экспорт JSON|Импорт JSON/);
+  assert.match(html, /function persist\(\)/);
+  assert.match(html, /localStorage\.setItem\("totolab"/);
+  assert.match(html, /function loadTotoBriefArchive\(/);
+  assert.match(html, /function loadSuper15Archive\(/);
 });
 
 
 test("primary form labels are explicitly associated with their inputs", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  for (const id of ["drawNo", "budget", "price", "count", "testMatch", "importFile"]) {
+  for (const id of ["drawNo", "budget", "price", "count", "testMatch"]) {
     assert.match(html, new RegExp('<label[^>]*for="' + id + '"'));
   }
 });
@@ -146,19 +149,17 @@ test("TotoBrief archive is loaded from the scheduled static snapshot and merged 
   assert.match(html, /Повторная загрузка не создаёт дубликаты/);
 });
 
-test("backup includes Super15 and restore validates all draws before replacing local data", () => {
+test("six-section navigation groups forecast and history tools without losing features", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  const exportStart = html.indexOf("function exportData()");
-  const importStart = html.indexOf("function importData()", exportStart);
-  const importEnd = html.indexOf("function loadDrawFromHistory", importStart);
-  const exportCode = html.slice(exportStart, importStart);
-  const importCode = html.slice(importStart, importEnd);
-  assert.match(exportCode, /super15Archive/);
-  assert.match(exportCode, /version:3/);
-  assert.match(exportCode, /strategy510/);
-  assert.match(importCode, /importedDraws\.some\(d=>!d\|\|!Array\.isArray\(d\.matches\)\|\|d\.matches\.length!==15\)/);
-  assert.ok(importCode.indexOf("importedDraws.some") < importCode.indexOf("matches=JSON.parse"));
-  assert.match(importCode, /persistSuper15\(\)/);
+  const nav = html.match(/<nav aria-label="Основная навигация ТотоЛаб">([\\s\\S]*?)<\\/nav>/)?.[1] || "";
+  assert.equal((nav.match(/<button/g) || []).length, 6);
+  assert.match(html, /data-target="strategy-510"/);
+  assert.match(html, /data-target="analysis"/);
+  assert.match(html, /data-target="history-analysis"/);
+  assert.match(html, /section id="settings"[\\s\\S]*?Автозагрузка TotoBrief/);
+  assert.match(html, /section id="coupon"[\\s\\S]*?Обычный прогноз на 15 матчей/);
+  assert.match(html, /function saveDraw\(/);
+  assert.match(html, /function loadTotoBriefArchive\(/);
 });
 
 test("draw history table lists newest draw numbers first", () => {
