@@ -5,6 +5,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ acceptDownloads: true });
   await page.addInitScript(() => {
+    if (sessionStorage.getItem("totolab-smoke-seeded")) return;
     const matches = Array.from({ length: 15 }, (_, i) => ({
       name: "Команда " + (i + 1) + "A — Команда " + (i + 1) + "B",
       b: [45, 30, 25], p: [40, 30, 30], pool: [46, 29, 25]
@@ -13,6 +14,7 @@ try {
       matches,
       draws: [{ number: "594", source: "TotoBrief fonbet-main", date: "2026-12-27T12:00:00Z", matches }]
     }));
+    sessionStorage.setItem("totolab-smoke-seeded", "1");
   });
   page.on("pageerror", error => errors.push("pageerror: " + error.message));
   page.on("console", message => {
