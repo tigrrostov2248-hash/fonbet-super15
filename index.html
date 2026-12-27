@@ -92,51 +92,55 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 
 <section id="draw">
 <div class="panel">
-<h3>Автозагрузка TotoBrief</h3>
-<p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
-<button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
-<button type="button" onclick="copyTotoProbe()" style="margin-left:6px">Скопировать структуру API</button>
-<button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
-<hr>
-<h3>Проверка подключения Super15</h3>
-<p class="muted">Прямой запрос из браузера блокируется. Архив теперь загружает GitHub Actions, а ТотоЛаб читает подготовленный JSON-файл.</p>
-<div id="super15Status" class="result muted">Серверный загрузчик настраивается.</div>
-<button type="button" onclick="loadSuper15Archive()">Загрузить / обновить архив Super15</button>
-<div id="super15ArchiveStatus" class="result muted">Архив Super15 ещё не загружен в этот браузер.</div>
-<h3>Историческая база TotoBrief</h3>
-<p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
-<button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
-<div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
-<div id="totoStatus" class="result muted">Пока не проверено.</div>
-</div>
-<div class="panel">
-<h3>Текущий тираж</h3>
-<label for="drawNo">Номер тиража</label>
-<input id="drawNo" placeholder="Номер тиража">
-<div class="row" style="margin-top:12px">
-<span class="tag">Bookmaker</span>
-<span class="tag">Pinnacle</span>
-<span class="tag">Pool отдельно</span>
-</div>
-<p class="muted">Данные источников загружаются только для чтения. Pool, Bookmaker и Pinnacle хранятся отдельно; отсутствующий источник отмечается как «нет данных». Коэффициенты Fonbet norm_* показываются отдельно и не считаются вероятностями.</p>
-<div id="progressText">Заполнено: 0 из 15</div>
-<div class="progress"><div class="bar" id="progressBar"></div></div>
-<div class="panel" style="margin:12px 0;padding:12px;background:#142033"><h3>Обычный прогноз на 15 матчей</h3><p class="muted">Расчёт по доступным валидным источникам. Каждый источник нормализуется отдельно; отсутствующие данные не заменяются нулями.</p><button class="primary" type="button" onclick="generateForecast15()">Сформировать прогноз на 15 матчей</button><button type="button" onclick="transferForecast15()" style="margin-left:6px">Передать прогноз в Стратегию 5+10</button><div id="forecast15Status" class="result muted">Прогноз ещё не сформирован.</div><div id="forecast15View" class="result"></div></div>
-<hr>
-<h3>Массовый ввод 15 матчей</h3>
-<p class="muted">Можно вводить 9 полей без Pool: №;команда 1;команда 2;B1;BX;B2;Pin1;PinX;Pin2. Или 12 полей с Pool: №;команда 1;команда 2;P1;PX;P2;B1;BX;B2;Pin1;PinX;Pin2. Для каждого матча отдельная строка.</p>
-<textarea id="bulkInput" rows="8" placeholder="1;Милан;Интер;42;28;30;40;27;33;41;29;30"></textarea>
-<button type="button" onclick="importBulk()" style="margin-top:9px">Проверить и заполнить 15 матчей</button>
-<div id="bulkStatus" class="result muted"></div>
-<hr>
-<div id="matches"></div>
-<div class="panel" style="margin-top:14px">
-<h3>Диагностика Super15 для текущего тиража</h3>
-<p class="muted">Позиционные карманы, переходы, форма команд, статистика лиг, расхождения Pool и Bookmaker, паттерны и Combo. Диагностика не изменяет вероятности и не заменяет источники.</p>
-<button type="button" class="primary" id="stage6DiagnosticsButton" onclick="runStage6Diagnostics()">Провести диагностику 15 матчей</button>
-<div id="stage6DiagnosticsView" class="result muted">Нажми кнопку, чтобы сопоставить текущие 15 матчей с архивом Super15.</div>
-</div>
-<button class="primary" onclick="saveDraw()">Сохранить тираж</button>
+  <h3>Текущий тираж</h3>
+  <label for="drawNo">Номер тиража (определяется автоматически)</label>
+  <input id="drawNo" type="text" readonly aria-readonly="true" placeholder="Ожидание номера из архива TotoBrief">
+  <div id="matches"></div>
+  <button class="primary" type="button" onclick="saveDraw()">Сохранить тираж</button>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>Дополнительные инструменты</h3>
+    <div id="progressText">Заполнено: 0 из 15</div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="row" style="margin-top:12px">
+      <span class="tag">Bookmaker</span>
+      <span class="tag">Pinnacle</span>
+      <span class="tag">Pool отдельно</span>
+    </div>
+    <p class="muted">Данные источников загружаются только для чтения. Pool, Bookmaker и Pinnacle хранятся отдельно; отсутствующий источник отмечается как «нет данных». Коэффициенты Fonbet norm_* показываются отдельно и не считаются вероятностями.</p>
+    <div class="panel" style="margin:12px 0;padding:12px;background:#142033">
+      <h3>Обычный прогноз на 15 матчей</h3>
+      <p class="muted">Расчёт по доступным валидным источникам. Каждый источник нормализуется отдельно; отсутствующие данные не заменяются нулями.</p>
+      <button class="primary" type="button" onclick="generateForecast15()">Сформировать прогноз на 15 матчей</button>
+      <button type="button" onclick="transferForecast15()" style="margin-left:6px">Передать прогноз в Стратегию 5+10</button>
+      <div id="forecast15Status" class="result muted">Прогноз ещё не сформирован.</div>
+      <div id="forecast15View" class="result"></div>
+    </div>
+    <h3>Диагностика Super15 для текущего тиража</h3>
+    <p class="muted">Позиционные карманы, переходы, форма команд, статистика лиг, расхождения Pool и Bookmaker, паттерны и Combo. Диагностика не изменяет вероятности и не заменяет источники.</p>
+    <button type="button" class="primary" id="stage6DiagnosticsButton" onclick="runStage6Diagnostics()">Провести диагностику 15 матчей</button>
+    <div id="stage6DiagnosticsView" class="result muted">Нажми кнопку, чтобы сопоставить текущие 15 матчей с архивом Super15.</div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>Загрузка и обновление источников</h3>
+    <h3>Автозагрузка TotoBrief</h3>
+    <p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
+    <button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
+    <button type="button" onclick="copyTotoProbe()" style="margin-left:6px">Скопировать структуру API</button>
+    <button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
+    <hr>
+    <h3>Проверка подключения Super15</h3>
+    <p class="muted">Прямой запрос из браузера блокируется. Архив загружается GitHub Actions, а ТотоЛаб читает подготовленный JSON-файл.</p>
+    <div id="super15Status" class="result muted">Серверный загрузчик настраивается.</div>
+    <button type="button" onclick="loadSuper15Archive()">Загрузить / обновить архив Super15</button>
+    <div id="super15ArchiveStatus" class="result muted">Архив Super15 ещё не загружен в этот браузер.</div>
+    <h3>Историческая база TotoBrief</h3>
+    <p class="muted">Архив автоматически обновляется. Повторная загрузка не создаёт дубликаты; Pinnacle сохраняется отдельно.</p>
+    <button type="button" onclick="loadTotoBriefArchive()">Обновить архив TotoBrief</button>
+    <div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
+    <div id="totoStatus" class="result muted">Пока не проверено.</div>
+  </div>
 </div>
 </section>
 
@@ -274,6 +278,7 @@ if(!matches.some(m=>m.name||normalize(m.b)||normalize(m.p))){
   matches=JSON.parse(JSON.stringify(draw73.matches));
   document.getElementById("drawNo").value="73";
 }
+updateAutoDrawNumber();
 persist();
 
 
@@ -285,6 +290,23 @@ return starts.length?Math.min(...starts):0;
 }
 function sortDrawsByDate(){
 data.draws.sort((a,b)=>drawDateValue(b)-drawDateValue(a));
+}
+function updateAutoDrawNumber(preferred){
+const field=document.getElementById("drawNo");
+if(!field)return "";
+if(preferred!==undefined&&preferred!==null&&String(preferred).trim()!==""){
+field.value=String(preferred).trim();return field.value;
+}
+const numbers=data.draws
+.filter(d=>String(d?.source||"").toLowerCase().includes("totobrief"))
+.map(d=>Number(d?.number))
+.filter(n=>Number.isInteger(n)&&n>0);
+if(numbers.length){
+field.value=String(Math.max(...numbers)+1);
+return field.value;
+}
+field.value="";
+return "";
 }
 function persist(){
 sortDrawsByDate();
@@ -444,6 +466,7 @@ imported++;
 sortDrawsByDate();
 persist();
 localStorage.removeItem(progressKey);
+updateAutoDrawNumber();
 box.style.color="#8de0b8";
 box.textContent="Автоматический архив TotoBrief обновлён.\\nТиражей в источнике: "+archive.draws.length+"; обработано: "+imported+"; матчей: "+(imported*15)+".\\nПоследнее обновление источника: "+(archive.updatedAt||"не указано")+".\\nВсего записей в истории приложения: "+data.draws.length+".\\nПовторная загрузка не создаёт дубликаты.";
 archiveDiagnostics();
@@ -556,7 +579,7 @@ score:event.score??null
 });
 matches=imported;
 localStorage.removeItem("totolab_forecast15");
-document.getElementById("drawNo").value=String(draw.number??latest.number??"");
+updateAutoDrawNumber(draw.number??latest.number??"");
 persist();
 renderMatches();
 box.style.color="#8de0b8";
@@ -645,60 +668,6 @@ box.appendChild(div);
 });
 updateProgress();
 }
-function importBulk(){
-const raw=document.getElementById("bulkInput").value.trim();
-const status=document.getElementById("bulkStatus");
-status.textContent="";
-if(!raw){status.textContent="Поле пустое. Вставь 15 строк с матчами.";return;}
-const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-const parsed=[];
-const errors=[];
-lines.forEach((line,index)=>{
-if(index===0 && /^(№|номер|match)/i.test(line))return;
-const parts=line.includes(";")?line.split(";").map(x=>x.trim()):line.split(/\t+/).map(x=>x.trim());
-if(parts.length!==9&&parts.length!==12){
-errors.push("Строка "+(index+1)+": найдено полей "+parts.length+". Нужно 9 полей (без Pool) или 12 полей (с Pool). Разделитель — точка с запятой.");
-return;
-}
-const [num,home,away]=parts;
-if(!/^\d+$/.test(num)||Number(num)<1||Number(num)>15){errors.push("Строка "+(index+1)+": номер матча должен быть от 1 до 15.");return;}
-if(!home||!away){errors.push("Строка "+(index+1)+": не указаны команды. Формат: номер;команда 1;команда 2;...");return;}
-const toNum=v=>v.trim()===""?0:Number(v.trim().replace("%","").replace(",","."));
-let pool=[0,0,0],b,p;
-if(parts.length===9){
-b=parts.slice(3,6).map(toNum);
-p=parts.slice(6,9).map(toNum);
-}else{
-pool=parts.slice(3,6).map(toNum);
-b=parts.slice(6,9).map(toNum);
-p=parts.slice(9,12).map(toNum);
-}
-if([...pool,...b,...p].some(v=>!Number.isFinite(v)||v<0||v>100)){
-errors.push("Строка "+(index+1)+": вероятности должны быть числами от 0 до 100.");return;
-}
-const validSum=a=>{const sum=a.reduce((x,y)=>x+y,0);return sum>=99&&sum<=101;};
-if(!validSum(b)){errors.push("Строка "+(index+1)+": сумма Bookmaker должна быть 99–101%.");return;}
-if(!validSum(p)){errors.push("Строка "+(index+1)+": сумма Pinnacle должна быть 99–101%.");return;}
-if(pool.some(v=>v>0)&&!validSum(pool)){errors.push("Строка "+(index+1)+": сумма Pool должна быть 99–101% или все три значения должны быть нулевыми.");return;}
-parsed.push({number:Number(num),match:{name:home+" — "+away,b,p,pool}});
-});
-if(parsed.length!==15||new Set(parsed.map(x=>x.number)).size!==15){
-errors.push("Нужно ровно 15 разных матчей с номерами от 1 до 15. Сейчас корректно распознано: "+parsed.length+".");
-}
-if(errors.length){
-status.textContent="Импорт не выполнен:\n"+errors.join("\n");
-status.style.color="#ffb4a9";
-return;
-}
-parsed.sort((a,b)=>a.number-b.number);
-matches=parsed.map(x=>x.match);
-localStorage.removeItem("totolab_forecast15");
-persist();
-renderMatches();
-status.style.color="#8de0b8";
-status.textContent="Готово! Заполнены все 15 матчей и названия команд. История сохранённых тиражей сохранена.";
-status.scrollIntoView({behavior:"smooth",block:"center"});
-}
 function isReady(m){
 return !!(normalize(m.b)||normalize(m.p));
 }
@@ -738,8 +707,8 @@ document.getElementById("analysisView").textContent=out.length?out.join("\n\n"):
 function saveDraw(){
 let n=matches.filter(isReady).length;
 if(n!==15){alert("Заполнено только "+n+" из 15 матчей. Сохрани данные после заполнения всех матчей.");return;}
-const number=String(document.getElementById("drawNo").value||"").trim();
-if(!number){alert("Укажи номер тиража перед сохранением. Записи без номера создают дубликаты в архиве.");return;}
+const number=String(document.getElementById("drawNo").value||updateAutoDrawNumber()||"").trim();
+if(!number){alert("Номер тиража пока не определён. Дождись обновления архива TotoBrief.");return;}
 const now=new Date().toISOString(),year=new Date(now).getFullYear();
 const existing=data.draws.findIndex(d=>{
 if(String(d?.source||"").toLowerCase().includes("totobrief"))return false;
