@@ -47,8 +47,8 @@ try {
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
     .filter({ hasText: "История" }).click();
   const historyTabs = page.locator("#history .history-tabs button");
-  if (await historyTabs.count() !== 3) throw new Error("Expected three History sub-tabs (without manual backup controls).");
-  for (let i = 0; i < 3; i++) {
+  if (await historyTabs.count() !== 2) throw new Error("Expected two History sub-tabs (archive and results audit).");
+  for (let i = 0; i < 2; i++) {
     const button = historyTabs.nth(i);
     const target = await button.getAttribute("aria-controls");
     await button.click();
@@ -223,7 +223,7 @@ try {
 
   await page.waitForTimeout(300);
   if (errors.length) throw new Error("Browser errors:\n" + errors.join("\n"));
-  console.log("OK: 9 main sections; 3 History tabs; 15-match import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; no manual JSON import/export; Android-sized touch viewport; no browser errors or failed local assets.");
+  console.log("OK: 9 main sections; 2 History tabs; 15-match import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; no manual JSON import/export; Android-sized touch viewport; no browser errors or failed local assets.");
 } finally {
   await browser.close();
 }
