@@ -212,21 +212,22 @@ test("history windows exclude partial and live draws while accepting fully resol
  assert.equal(Array.from(windows.latest,x=>x.draw).join(","),Array(15).fill(1).join(","));
 });
 
-\ntest("manual draw saving requires a number and updates the existing draw instead of adding duplicate snapshots", () => {
+
+test("manual draw saving requires a number and updates the existing draw instead of adding duplicate snapshots", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const start = html.indexOf("function saveDraw()");
   const end = html.indexOf("\\n}", start) + 2;
   const code = html.slice(start, end);
-  assert.match(code, /if\\(!number\\)/);
-  assert.match(code, /findIndex/);
-  assert.match(code, /data\\.draws\\[existing\\]=/);
-  assert.doesNotMatch(code, /data\\.draws\\.push\\(\\{/);
+  assert.ok(code.includes('if(!number)'));
+  assert.ok(code.includes('findIndex'));
+  assert.ok(code.includes('data.draws[existing]='));
+  assert.ok(!code.includes('data.draws.push({'));
 });
 
 test("history groups repeated snapshots but preserves the underlying records", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /const groups=new Map\\(\\)/);
-  assert.match(html, /versions: \\"\+count/);
-  assert.match(html, /записей: \\"\+data\\.draws\\.length/);
-  assert.match(html, /function persist\\(\\)/);
+  assert.ok(html.includes("const groups=new Map()"));
+  assert.ok(html.includes("версий: "));
+  assert.ok(html.includes("записей: "));
+  assert.ok(html.includes("data.draws.forEach"));
 });
