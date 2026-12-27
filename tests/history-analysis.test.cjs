@@ -216,7 +216,7 @@ test("history windows exclude partial and live draws while accepting fully resol
 test("manual draw saving requires a number and updates the existing draw instead of adding duplicate snapshots", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const start = html.indexOf("function saveDraw()");
-  const end = html.indexOf("\\n}", start) + 2;
+  const end = html.indexOf("\n}", start) + 2;
   const code = html.slice(start, end);
   assert.ok(code.includes('if(!number)'));
   assert.ok(code.includes('findIndex'));
