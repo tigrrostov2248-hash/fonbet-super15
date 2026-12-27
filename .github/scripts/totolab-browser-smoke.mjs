@@ -124,6 +124,18 @@ try {
   }
 
   // Save and check two strategy columns, then retain them in its separate store.
+  const strategyVisibility = await page.locator("#s510-columns").evaluate(el => {
+    const chain = [];
+    for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      chain.push({ tag: node.tagName, id: node.id, className: node.className,
+        display: style.display, visibility: style.visibility, opacity: style.opacity });
+    }
+    return chain;
+  });
+  if (!(await page.locator("#s510-columns").isVisible())) {
+    throw new Error("Strategy input is hidden: " + JSON.stringify(strategyVisibility));
+  }
   await page.locator("#s510-columns").fill("111111111111111\n211111111111111");
   await page.locator('#strategy-510-root button[data-action="save-columns"]').click();
   if (!(await page.locator("#s510-columns-status").innerText()).includes("Сохранено вариантов: 2")) {
