@@ -80,8 +80,8 @@ try {
     throw new Error("Single-match probability calculation did not pass.");
   }
   await page.getByRole("button", { name: "Рассчитать заполненные матчи" }).click();
-  if ((await page.locator("#analysisView").innerText()).split("Матч ").length < 15) {
-    throw new Error("Full-draw analysis did not render all 15 matches.");
+  if (!(await page.locator("#analysisView").innerText()).includes("15. Команда 15A")) {
+    throw new Error("Full-draw analysis did not render the 15th match.");
   }
 
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
