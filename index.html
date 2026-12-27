@@ -304,7 +304,7 @@ const storedDraws=data.draws.filter(d=>!String(d?.source||"").toLowerCase().incl
 localStorage.setItem("totolab",JSON.stringify({draws:storedDraws,matches}));
 }
 function tab(id,btn){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
 document.querySelectorAll("nav button[aria-controls]").forEach(b=>{
 const selected=b.getAttribute("aria-controls")===id;
@@ -788,13 +788,13 @@ document.getElementById("coupons").textContent=
 }
 function exportData(){
 persist();
-const backup={format:"totolab-backup",version:2,exportedAt:new Date().toISOString(),draws:data.draws,matches,super15Archive};
+const backup={format:"totolab-backup",version:3,exportedAt:new Date().toISOString(),draws:data.draws,matches,super15Archive,strategy510:window.TotoStrategy510?.exportBackupState?.()??null};
 let blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
 let a=document.createElement("a");
 a.href=URL.createObjectURL(blob);
 a.download="totolab-backup.json";
 a.click();
-URL.revokeObjectURL(a.href);
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function importData(){
 let file=document.getElementById("importFile").files[0];
@@ -808,10 +808,12 @@ const importedDraws=obj.draws===undefined?[]:obj.draws;
 if(!Array.isArray(importedDraws))throw Error("История должна быть массивом.");
 if(importedDraws.some(d=>!d||!Array.isArray(d.matches)||d.matches.length!==15))throw Error("В истории найден тираж не из 15 матчей.");
 if(obj.super15Archive!==undefined&&!Array.isArray(obj.super15Archive))throw Error("Архив Super15 должен быть массивом.");
+if(obj.strategy510!==undefined&&obj.strategy510!==null&&(!obj.strategy510||typeof obj.strategy510!=="object"||Array.isArray(obj.strategy510)))throw Error("Данные стратегии 5+10 имеют неверный формат.");
 if(!confirm("Импорт заменит текущие 15 матчей, историю тиражей и сохранённый архив Super15 в этом браузере. Продолжить?"))return;
 matches=JSON.parse(JSON.stringify(obj.matches));
 data.draws=JSON.parse(JSON.stringify(importedDraws));
 if(Array.isArray(obj.super15Archive))super15Archive=JSON.parse(JSON.stringify(obj.super15Archive));
+if(obj.strategy510!==undefined&&obj.strategy510!==null){if(!window.TotoStrategy510?.importBackupState||!window.TotoStrategy510.importBackupState(obj.strategy510))throw Error("Не удалось восстановить историю стратегии 5+10.");window.__strategy510Mounted=false;}
 persist();persistSuper15();renderMatches();showHistory();
 alert("Резервная копия восстановлена. Матчи: 15; тиражей: "+data.draws.length+"; Super15: "+super15Archive.length+".");
 }catch(e){alert("Резервная копия не загружена: "+(e?.message||"неверный формат файла"));}
