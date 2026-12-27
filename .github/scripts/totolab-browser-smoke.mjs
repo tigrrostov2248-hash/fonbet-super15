@@ -192,11 +192,13 @@ try {
     .filter({ hasText: "История" }).click();
   await page.locator("#history .history-tabs button").filter({ hasText: "Резервные копии" }).click();
   await page.locator("#importFile").setInputFiles(backupPath);
-  page.on("dialog", dialog => dialog.accept());
+  const importDialogs = [];
+  page.on("dialog", dialog => { importDialogs.push(dialog.message()); dialog.accept(); });
   await page.getByRole("button", { name: "Загрузить данные" }).click();
+  await page.waitForTimeout(250);
   const restored = await page.evaluate(() => JSON.parse(localStorage.getItem("totolab_strategy510_v1") || "null"));
   if (!restored || restored.columns?.length !== 2 || !restored.result?.length) {
-    throw new Error("Import did not restore Strategy 5+10 state.");
+    throw new Error("Import did not restore Strategy 5+10 state. Stored=" + JSON.stringify(restored) + "; dialogs=" + JSON.stringify(importDialogs));
   }
   const restoredDraws = await page.evaluate(() => JSON.parse(localStorage.getItem("totolab") || "{}").draws || []);
   if (!restoredDraws.some(d => d.number === "stage9-smoke-777")) {
