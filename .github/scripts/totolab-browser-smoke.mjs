@@ -205,9 +205,52 @@ try {
     throw new Error("Import did not restore saved draw history.");
   }
 
+  // Responsive mobile browser emulation (Android-sized viewport and touch input).
+  const mobile = await browser.newPage({
+    viewport: { width: 393, height: 852 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true
+  });
+  mobile.on("pageerror", error => errors.push("mobile pageerror: " + error.message));
+  mobile.on("console", message => {
+    if (message.type() === "error") errors.push("mobile console: " + message.text());
+  });
+  mobile.on("requestfailed", request => {
+    if (new URL(request.url()).hostname === "127.0.0.1") {
+      errors.push("Mobile local asset request failed: " + request.url());
+    }
+  });
+  await mobile.route("https://**", route => route.abort());
+  await mobile.route("http://super15.ru/**", route => route.abort());
+  const mobileResponse = await mobile.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  if (!mobileResponse?.ok()) throw new Error("Mobile viewport did not load the app.");
+  for (const [label, selector] of navigation) {
+    await mobile.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
+      .filter({ hasText: label }).first().click();
+    if (!(await mobile.locator(selector).isVisible())) {
+      throw new Error("Mobile navigation did not open " + selector);
+    }
+  }
+  await mobile.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
+    .filter({ hasText: "Купон" }).click();
+  await mobile.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
+    .filter({ hasText: "Стратегия 5+10" }).click();
+  if (!(await mobile.locator("#s510-columns").isVisible())) {
+    throw new Error("Strategy 5+10 inner panel is hidden on mobile after navigation.");
+  }
+  const mobileLayout = await mobile.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  if (mobileLayout.document > mobileLayout.viewport) {
+    throw new Error("Mobile layout has horizontal page overflow: " + JSON.stringify(mobileLayout));
+  }
+  await mobile.close();
+
   await page.waitForTimeout(300);
   if (errors.length) throw new Error("Browser errors:\n" + errors.join("\n"));
-  console.log("OK: 9 main sections; 4 History tabs; 15-match import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; JSON export/import including strategy; no browser errors or failed local assets.");
+  console.log("OK: 9 main sections; 4 History tabs; 15-match import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; JSON export/import including strategy; Android-sized touch viewport; no browser errors or failed local assets.");
 } finally {
   await browser.close();
 }
