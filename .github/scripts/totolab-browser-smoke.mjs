@@ -12,7 +12,7 @@ try {
     }));
     localStorage.setItem("totolab", JSON.stringify({
       matches,
-      draws: [{ number: "594", source: "TotoBrief fonbet-main", date: "2026-12-27T12:00:00Z", matches }]
+      draws: [{ number: "77", source: "Пользовательская история", date: "2026-12-27T12:00:00Z", matches }]
     }));
     sessionStorage.setItem("totolab-smoke-seeded", "1");
   });
@@ -81,12 +81,8 @@ try {
     throw new Error("Draw number must be read-only and automatically assigned.");
   }
   const autoNumber = await drawNumber.inputValue();
-  const expectedNumber = await page.evaluate(async () => {
-    const response = await fetch("./totobrief-data.json");
-    const archive = await response.json();
-    const numbers = archive.draws.map(draw => Number(draw.number)).filter(n => Number.isInteger(n) && n > 0);
-    return numbers.length ? String(Math.max(...numbers) + 1) : "";
-  });
+  const expectedNumber = "78";
+  const expectedAfterSave = "79";
   if (!expectedNumber || autoNumber !== expectedNumber) {
     throw new Error("Expected automatic next draw number " + expectedNumber + ", got: " + autoNumber);
   }
@@ -186,6 +182,10 @@ try {
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("totolab") || "{}").draws || []);
   if (!saved.some(d => d.number === autoNumber)) throw new Error("Saved draw was not written with its automatically assigned number.");
   await page.reload({ waitUntil: "domcontentloaded" });
+  const nextNumberAfterReload = await page.locator("#drawNo").inputValue();
+  if (nextNumberAfterReload !== expectedAfterSave) {
+    throw new Error("Expected next draw number " + expectedAfterSave + " after saving draw 78, got: " + nextNumberAfterReload);
+  }
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
     .filter({ hasText: "История" }).click();
   if (!(await page.locator("#historyView").innerText()).includes("Тираж " + autoNumber)) {

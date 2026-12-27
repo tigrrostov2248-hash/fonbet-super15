@@ -297,8 +297,11 @@ if(!field)return "";
 if(preferred!==undefined&&preferred!==null&&String(preferred).trim()!==""){
 field.value=String(preferred).trim();return field.value;
 }
+// The public TotoBrief archive has its own global numbering (hundreds of
+// records). The app's TotoLab draw sequence is based only on user/imported
+// draw history, not on the raw source archive.
 const numbers=data.draws
-.filter(d=>String(d?.source||"").toLowerCase().includes("totobrief"))
+.filter(d=>!String(d?.source||"").toLowerCase().includes("totobrief"))
 .map(d=>Number(d?.number))
 .filter(n=>Number.isInteger(n)&&n>0);
 if(numbers.length){
