@@ -1348,7 +1348,7 @@ const t=drawDateValue(d),year=t?new Date(t).getFullYear():"без-даты";
 const number=String(d?.number??"").trim();
 const names=(d?.matches||[]).map(m=>String(m?.name||"").toLowerCase().replace(/[–—-]/g,"-").replace(/\\s+/g," ").trim());
 const signature=names.some(Boolean)?names.join("|"):"record:"+i;
-const key=number?"number:"+number+":"+year:"unnumbered:"+signature;
+const key=number ? "number:"+number+":"+year : "unnumbered:"+signature;
 if(!groups.has(key))groups.set(key,[]);
 groups.get(key).push({d,i,t});
 });
