@@ -242,7 +242,6 @@ button.primary:hover{background:#15947b}
 <div class="panel">
 <h3>Источники и обновление данных</h3>
 <p class="muted">Здесь находятся ручные проверки и обновление архивов. Основная история также пополняется автоматически.</p>
-<div class="panel">
 <h3>Автозагрузка TotoBrief</h3>
 <p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
 <button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
@@ -258,7 +257,6 @@ button.primary:hover{background:#15947b}
 <button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
 <div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
 <div id="totoStatus" class="result muted">Пока не проверено.</div>
-</div>
 </div>
 <div class="panel">
 <h3>Настройки</h3>
@@ -603,48 +601,6 @@ box.textContent="Загружен тираж №"+(draw.number??latest.number??"
 }catch(error){
 box.style.color="#ffb4a9";
 box.textContent="Автозагрузка не выполнена. Текущая форма не изменена.\n"+String(error&&error.message||error);
-}
-}
-function copyTotoProbe(){
-const raw=localStorage.getItem("totolab_api_probe");
-if(!raw){alert("Сначала нажми «Проверить TotoBrief».");return;}
-const report=JSON.parse(raw);
-const text=JSON.stringify({source:report.source,latestDraw:report.latestDraw,drawKeys:report.drawKeys,eventCount:report.eventCount,firstEvent:report.firstEvent,firstEventKeys:report.firstEventKeys,quoteKeys:report.quoteKeys,quoteSamples:report.quoteSamples,sample:report.sample},null,2);
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(()=>alert("Структура API скопирована. Вставь её сюда в чат." )).catch(()=>prompt("Скопируй структуру API:",text));
-}else prompt("Скопируй структуру API:",text);
-}
-async function probeTotoBrief(){
-const box=document.getElementById("totoStatus");
-box.textContent="Подключаюсь к TotoBrief API…";
-box.style.color="#9aabc2";
-const base="https://totobrief.com/api/v1";
-try{
-const sr=await fetch(base+"/community/supported-drawings",{headers:{Accept:"application/json"}});
-if(!sr.ok)throw new Error("Список источников: HTTP "+sr.status);
-const supported=await sr.json();
-const source=Array.isArray(supported)&&supported.includes("fonbet-main")?"fonbet-main":(Array.isArray(supported)&&supported.includes("toto15-main")?"toto15-main":null);
-if(!source)throw new Error("Источник fonbet-main/toto15-main не найден: "+JSON.stringify(supported));
-const lr=await fetch(base+"/community/"+source+"/drawings?page=1",{headers:{Accept:"application/json"}});
-if(!lr.ok)throw new Error("Список тиражей: HTTP "+lr.status);
-const listing=await lr.json();
-const rows=Array.isArray(listing)?listing:(listing.data||[]);
-if(!rows.length)throw new Error("API вернул пустой список тиражей.");
-const latest=rows[0];
-if(!latest.id)throw new Error("Нет ID последнего тиража. Поля: "+Object.keys(latest).join(", "));
-const dr=await fetch(base+"/community/drawing-info/"+encodeURIComponent(latest.id),{headers:{Accept:"application/json"}});
-if(!dr.ok)throw new Error("Подробности тиража: HTTP "+dr.status);
-const detail=await dr.json(),draw=detail.data||detail,events=Array.isArray(draw.events)?draw.events:[];
-const quoteKeys=[...new Set(events.flatMap(event=>Object.keys(event.quotes||{})))].sort();
-const quoteSamples=events.map((event,i)=>({order:event.order??i+1,name:event.name||event.name_en||("Матч "+(i+1)),quotes:event.quotes||{}}));
-const report={checkedAt:new Date().toISOString(),source,latestDraw:{id:draw.id??latest.id,number:draw.number??latest.number,name:draw.name??latest.name},drawKeys:Object.keys(draw),eventCount:events.length,firstEvent:events[0]||null,firstEventKeys:events[0]?Object.keys(events[0]):[],quoteKeys,quoteSamples,sample:events.slice(0,2)};
-localStorage.setItem("totolab_api_probe",JSON.stringify(report));
-box.style.color="#8de0b8";
-box.textContent="API доступен. Источник: "+source+"\nПоследний тираж: №"+(report.latestDraw.number??"не указан")+"\nID: "+report.latestDraw.id+"\nСобытий: "+events.length+"\nПоля события: "+(report.firstEventKeys.join(", ")||"не обнаружены")+"\nПоля котировок во всех матчах: "+(report.quoteKeys.join(", ")||"не обнаружены")+"\n\nДиагностика всех 15 матчей сохранена. Рабочая форма и история не изменялись.";
-}catch(error){
-box.style.color="#ffb4a9";
-const msg=String(error&&error.message||error);
-box.textContent="Не удалось получить данные API.\n"+msg+(msg.includes("Failed to fetch")||msg.includes("CORS")?"\nВозможна блокировка CORS или сетевое ограничение; для GitHub Pages тогда понадобится промежуточный сервер.":"");
 }
 }
 function renderMatches(){
