@@ -154,7 +154,8 @@ test("backup includes Super15 and restore validates all draws before replacing l
   const exportCode = html.slice(exportStart, importStart);
   const importCode = html.slice(importStart, importEnd);
   assert.match(exportCode, /super15Archive/);
-  assert.match(exportCode, /version:3/);\n  assert.match(exportCode, /strategy510/);
+  assert.match(exportCode, /version:3/);
+  assert.match(exportCode, /strategy510/);
   assert.match(importCode, /importedDraws\.some\(d=>!d\|\|!Array\.isArray\(d\.matches\)\|\|d\.matches\.length!==15\)/);
   assert.ok(importCode.indexOf("importedDraws.some") < importCode.indexOf("matches=JSON.parse"));
   assert.match(importCode, /persistSuper15\(\)/);
