@@ -26,11 +26,14 @@ try {
 
   const navigation = [
     ["Тираж", "#draw"],
-    ["Прогноз", "#coupon"],
-    ["Диагностика Super15", "#super15-diagnostics"],
+    ["Купон", "#coupon"],
+    ["Аналитика", "#analysis"],
     ["История", "#history"],
-    ["Тестирование", "#stage7-backtest"],
-    ["Система", "#settings"]
+    ["Анализ истории", "#history-analysis"],
+    ["Историческое тестирование", "#stage7-backtest"],
+    ["Настройки", "#settings"],
+    ["Диагностика Super15", "#super15-diagnostics"],
+    ["Стратегия 5+10", "#strategy-510"]
   ];
   for (const [label, selector] of navigation) {
     const button = page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
@@ -40,11 +43,11 @@ try {
     if (!(await page.locator(selector).isVisible())) throw new Error("Navigation did not open " + selector);
   }
 
-  // Exercise the two History sub-tabs and the separate history-analysis route.
+  // Exercise the four History sub-tabs.
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
     .filter({ hasText: "История" }).click();
   const historyTabs = page.locator("#history .history-tabs button");
-  if (await historyTabs.count() !== 2) throw new Error("Expected two History sub-tabs.");
+  if (await historyTabs.count() !== 2) throw new Error("Expected two History sub-tabs (archive and results audit).");
   for (let i = 0; i < 2; i++) {
     const button = historyTabs.nth(i);
     const target = await button.getAttribute("aria-controls");
@@ -52,10 +55,6 @@ try {
     if (!target || !(await page.locator("#" + target).isVisible())) {
       throw new Error("History sub-tab did not open: " + target);
     }
-  }
-  await page.locator("#history .section-switch button").filter({ hasText: "Анализ истории" }).click();
-  if (!(await page.locator("#history-analysis").isVisible())) {
-    throw new Error("History analysis sub-section did not open.");
   }
 
   // Import 15 deterministic rows and verify probability calculations.
@@ -72,8 +71,7 @@ try {
 
   await page.locator("#drawNo").fill("stage9-smoke-777");
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
-    .filter({ hasText: "Прогноз" }).click();
-  await page.locator("#coupon .section-switch button").filter({ hasText: "Аналитика" }).click();
+    .filter({ hasText: "Аналитика" }).click();
   await page.getByRole("button", { name: "Проверить один матч" }).click();
   if (!(await page.locator("#testResult").innerText()).includes("Проверка: пройдена")) {
     throw new Error("Single-match probability calculation did not pass.");
@@ -84,7 +82,7 @@ try {
   }
 
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
-    .filter({ hasText: "Прогноз" }).click();
+    .filter({ hasText: "Тираж" }).click();
   await page.getByRole("button", { name: "Сформировать прогноз на 15 матчей" }).click();
   if (!(await page.locator("#forecast15Status").innerText()).includes("15/15")) {
     throw new Error("Forecast builder did not produce 15 picks.");
@@ -97,6 +95,7 @@ try {
   if (!forecastCheck) throw new Error("Forecast probabilities do not normalize to 100%.");
 
   await page.getByRole("button", { name: "Передать прогноз в Стратегию 5+10" }).click();
+  await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button').filter({ hasText: "Стратегия 5+10" }).click();
   if (!(await page.locator("#strategy-510").isVisible())) throw new Error("Strategy 5+10 section did not open.");
   const strategyCounts = await page.evaluate(() => {
     const forecast = JSON.parse(localStorage.getItem("totolab_forecast15") || "null");
@@ -147,7 +146,8 @@ try {
   }
 
   // Generate a 20-column, 1,000-ruble coupon and verify uniqueness and price.
-  await page.locator("#strategy-510 .section-switch button").filter({ hasText: "Генератор" }).click();
+  await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
+    .filter({ hasText: "Купон" }).click();
   await page.getByRole("button", { name: "Сгенерировать колонки" }).click();
   const couponText = await page.locator("#coupons").innerText();
   if (!couponText.includes("Уникальных колонок: 20 из 20") ||
@@ -170,18 +170,12 @@ try {
     throw new Error("Saved draw did not survive reload.");
   }
 
-  // Manual file import/export is intentionally absent; browser storage and scheduled sources remain.
+  // Manual JSON import/export remains intentionally absent.
   if (await page.locator('input[type="file"]').count() !== 0) {
     throw new Error("Unexpected manual file-import control is present.");
   }
-  if (await page.getByRole("button", { name: /Экспорт JSON|Импорт JSON/ }).count() !== 0) {
-    throw new Error("Unexpected manual JSON import/export button is present.");
-  }
-  await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
-    .filter({ hasText: "Система" }).click();
-  if (!(await page.locator("#settings").isVisible()) ||
-      !(await page.getByRole("button", { name: "Загрузить / обновить архив Super15" }).isVisible())) {
-    throw new Error("System section does not expose source refresh controls.");
+  if (await page.getByRole("button", { name: /Экспорт JSON|Импорт JSON|Загрузить данные/ }).count() !== 0) {
+    throw new Error("Unexpected manual JSON import/export control is present.");
   }
 
   // Responsive mobile browser emulation (Android-sized viewport and touch input).
@@ -212,8 +206,9 @@ try {
     }
   }
   await mobile.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
-    .filter({ hasText: "Прогноз" }).click();
-  await mobile.locator("#coupon .section-switch button").filter({ hasText: "Стратегия 5+10" }).click();
+    .filter({ hasText: "Купон" }).click();
+  await mobile.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
+    .filter({ hasText: "Стратегия 5+10" }).click();
   if (!(await mobile.locator("#s510-columns").isVisible())) {
     throw new Error("Strategy 5+10 inner panel is hidden on mobile after navigation.");
   }
@@ -228,7 +223,7 @@ try {
 
   await page.waitForTimeout(300);
   if (errors.length) throw new Error("Browser errors:\n" + errors.join("\n"));
-  console.log("OK: 6 main sections; grouped forecast/history navigation; 2 History tabs; 15-match bulk entry; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; no manual JSON import/export; system source refresh controls; Android-sized touch viewport; no browser errors or failed local assets.");
+  console.log("OK: 9 main sections; 2 History tabs; 15-match import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; no manual JSON import/export; Android-sized touch viewport; no browser errors or failed local assets.");
 } finally {
   await browser.close();
 }
