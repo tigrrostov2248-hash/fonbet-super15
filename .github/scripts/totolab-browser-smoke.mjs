@@ -98,6 +98,8 @@ try {
   if (!forecastCheck) throw new Error("Forecast probabilities do not normalize to 100%.");
 
   await page.getByRole("button", { name: "Передать прогноз в Стратегию 5+10" }).click();
+  await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button').filter({ hasText: "Стратегия 5+10" }).click();
+  if (!(await page.locator("#strategy-510").isVisible())) throw new Error("Strategy 5+10 section did not open.");
   const strategyCounts = await page.evaluate(() => {
     const forecast = JSON.parse(localStorage.getItem("totolab_forecast15") || "null");
     const result = window.TotoStrategy510?.buildStrategyFromForecast(forecast);
