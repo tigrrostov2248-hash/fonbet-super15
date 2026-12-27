@@ -211,3 +211,22 @@ test("history windows exclude partial and live draws while accepting fully resol
  assert.equal(windows.availableDraws,1);
  assert.equal(Array.from(windows.latest,x=>x.draw).join(","),Array(15).fill(1).join(","));
 });
+
+\ntest("manual draw saving requires a number and updates the existing draw instead of adding duplicate snapshots", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const start = html.indexOf("function saveDraw()");
+  const end = html.indexOf("\\n}", start) + 2;
+  const code = html.slice(start, end);
+  assert.match(code, /if\\(!number\\)/);
+  assert.match(code, /findIndex/);
+  assert.match(code, /data\\.draws\\[existing\\]=/);
+  assert.doesNotMatch(code, /data\\.draws\\.push\\(\\{/);
+});
+
+test("history groups repeated snapshots but preserves the underlying records", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /const groups=new Map\\(\\)/);
+  assert.match(html, /versions: \\"\+count/);
+  assert.match(html, /записей: \\"\+data\\.draws\\.length/);
+  assert.match(html, /function persist\\(\\)/);
+});
