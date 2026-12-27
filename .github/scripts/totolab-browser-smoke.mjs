@@ -66,7 +66,7 @@ try {
   const rows = Array.from({ length: 15 }, (_, i) =>
     (i + 1) + ";Команда " + (i + 1) + "A;Команда " + (i + 1) + "B;45;30;25;40;30;30"
   );
-  await page.locator("#bulkInput").fill(rows.join("\\n"));
+  await page.locator("#bulkInput").fill(rows.join("\n"));
   await page.getByRole("button", { name: "Проверить и заполнить 15 матчей" }).click();
   if (!(await page.locator("#bulkStatus").innerText()).includes("Готово!")) {
     throw new Error("Bulk import of 15 matches failed: " + await page.locator("#bulkStatus").innerText());
@@ -122,7 +122,7 @@ try {
   }
 
   // Save and check two strategy columns, then retain them in its separate store.
-  await page.locator("#s510-columns").fill("111111111111111\\n211111111111111");
+  await page.locator("#s510-columns").fill("111111111111111\n211111111111111");
   await page.locator('#strategy-510-root button[data-action="save-columns"]').click();
   if (!(await page.locator("#s510-columns-status").innerText()).includes("Сохранено вариантов: 2")) {
     throw new Error("Strategy columns were not saved.");
@@ -190,7 +190,7 @@ try {
   }
 
   await page.waitForTimeout(300);
-  if (errors.length) throw new Error("Browser errors:\\n" + errors.join("\\n"));
+  if (errors.length) throw new Error("Browser errors:\n" + errors.join("\n"));
   console.log("OK: 9 main sections; 4 History tabs; 15-match import; 1X2 calculations; forecast; 5+10 strategy; unique 20-column/1,000-ruble generator; save/reload; JSON export/import including strategy; no browser errors or failed local assets.");
 } finally {
   await browser.close();
