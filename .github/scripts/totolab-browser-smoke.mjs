@@ -75,7 +75,7 @@ try {
     throw new Error("The removed mass-entry controls are still present.");
   }
   const drawNumber = page.locator("#drawNo");
-  if (!(await drawNumber.isDisabled()) && !(await drawNumber.getAttribute("readonly"))) {
+  if (!(await drawNumber.isDisabled()) && (await drawNumber.getAttribute("readonly")) === null) {
     throw new Error("Draw number must be read-only and automatically assigned.");
   }
   if (await drawNumber.inputValue() !== "595") {
