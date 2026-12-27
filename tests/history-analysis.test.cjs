@@ -149,25 +149,33 @@ test("TotoBrief archive is loaded from the scheduled static snapshot and merged 
   assert.match(html, /Повторная загрузка не создаёт дубликаты/);
 });
 
-test("six-section navigation groups forecast and history tools without losing features", () => {
+test("nine-section navigation restores the original layout without losing current features", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const navStart = html.indexOf('<nav aria-label="Основная навигация ТотоЛаб">');
   const navEnd = html.indexOf("</nav>", navStart);
   const nav = html.slice(navStart, navEnd);
-  assert.equal((nav.match(/<button/g) || []).length, 6);
-  assert.ok(html.includes('data-target="strategy-510"'));
-  assert.ok(html.includes('data-target="analysis"'));
-  assert.ok(html.includes('data-target="history-analysis"'));
-  const settingsStart = html.indexOf('<section id="settings"');
-  const settingsEnd = html.indexOf("</section>", settingsStart);
-  assert.ok(html.slice(settingsStart, settingsEnd).includes("Автозагрузка TotoBrief"));
-  const forecastStart = html.indexOf('<section id="coupon"');
-  const forecastEnd = html.indexOf('<section id="analysis"', forecastStart);
-  assert.ok(html.slice(forecastStart, forecastEnd).includes("Обычный прогноз на 15 матчей"));
+  assert.equal((nav.match(/<button/g) || []).length, 9);
+  for (const id of ["draw", "coupon", "analysis", "history", "history-analysis", "stage7-backtest", "settings", "super15-diagnostics", "strategy-510"]) {
+    assert.ok(nav.includes('aria-controls="' + id + '"'), "missing navigation target " + id);
+    assert.ok(html.includes('id="' + id + '"'), "missing section " + id);
+  }
+  assert.doesNotMatch(html, /section-switch/);
+  const historyStart = html.indexOf('<section id="history"');
+  const historyEnd = html.indexOf('<section id="history-analysis"', historyStart);
+  const history = html.slice(historyStart, historyEnd);
+  assert.match(history, /history-archive/);
+  assert.match(history, /history-audit/);
+  assert.doesNotMatch(history, /history-testing/);
+  const testingStart = html.indexOf('<section id="stage7-backtest"');
+  const testingEnd = html.indexOf("</section>", testingStart);
+  assert.match(html.slice(testingStart, testingEnd), /Сравнение генераторов/);
+  const drawStart = html.indexOf('<section id="draw"');
+  const drawEnd = html.indexOf('<section id="coupon"', drawStart);
+  assert.match(html.slice(drawStart, drawEnd), /Обычный прогноз на 15 матчей/);
   assert.match(html, /function saveDraw\(/);
   assert.match(html, /function loadTotoBriefArchive\(/);
 });
-
+ 
 test("draw history table lists newest draw numbers first", () => {
   assert.match(source, /groups\(rs,r=>r\.draw\)\.sort\(\(a,b\)=>b\.name-a\.name\)/);
 });
