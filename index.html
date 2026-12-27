@@ -181,7 +181,6 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <div class="history-tabs" role="group" aria-label="Подразделы истории">
 <button class="active" type="button" aria-pressed="true" aria-controls="history-archive" onclick="historyTab('history-archive',this)">Архив</button>
 <button type="button" aria-pressed="false" aria-controls="history-audit" onclick="historyTab('history-audit',this)">Проверка результатов</button>
-<button type="button" aria-pressed="false" aria-controls="history-testing" onclick="historyTab('history-testing',this)">Тестирование</button>
 </div>
 <div id="history-archive" class="history-panel" role="region" aria-label="Архив тиражей">
 <h3>Архив тиражей и диагностика</h3>
@@ -194,15 +193,6 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button class="primary" type="button" onclick="auditResults()">Проверить результаты для обучения</button>
 <div id="resultAudit" class="result"></div>
 </div>
-<div id="history-testing" class="history-panel hidden" role="region" aria-label="Тестирование">
-<h3>Тестирование моделей</h3>
-<p class="muted">Проверка базовой модели и сравнение вариантов генератора на исторических данных.</p>
-<button class="primary" type="button" onclick="prepareBacktest()">Подготовить выборку и проверить базовую модель</button>
-<button class="primary" type="button" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
-<div id="generatorBacktestReport" class="result"></div>
-<hr><button id="stage6CompareButton" class="primary" type="button" onclick="stage6Compare()">Сравнить с случайным генератором · этап 6</button><div id="stage6CompareReport" class="result"></div>
-<div id="backtestReport" class="result"></div>
-</div>
 </div>
 </section>
 
@@ -213,6 +203,15 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 
 <section id="stage7-backtest" class="hidden">
 <div class="panel"><div id="stage7-backtest-root"></div></div>
+<div class="panel">
+<h3>Сравнение генераторов</h3>
+<p class="muted">Историческая проверка генератора и сравнение с базовым случайным подходом.</p>
+<button class="primary" type="button" onclick="prepareBacktest()">Подготовить выборку и проверить базовую модель</button>
+<button class="primary" type="button" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
+<div id="generatorBacktestReport" class="result"></div>
+<hr><button id="stage6CompareButton" class="primary" type="button" onclick="stage6Compare()">Сравнить со случайным генератором · этап 6</button><div id="stage6CompareReport" class="result"></div>
+<div id="backtestReport" class="result"></div>
+</div>
 </section>
 
 <section id="super15-diagnostics" class="hidden">
@@ -739,13 +738,21 @@ document.getElementById("analysisView").textContent=out.length?out.join("\n\n"):
 function saveDraw(){
 let n=matches.filter(isReady).length;
 if(n!==15){alert("Заполнено только "+n+" из 15 матчей. Сохрани данные после заполнения всех матчей.");return;}
-data.draws.push({
-number:document.getElementById("drawNo").value,
-date:new Date().toISOString(),
-matches:JSON.parse(JSON.stringify(matches))
+const number=String(document.getElementById("drawNo").value||"").trim();
+if(!number){alert("Укажи номер тиража перед сохранением. Записи без номера создают дубликаты в архиве.");return;}
+const now=new Date().toISOString(),year=new Date(now).getFullYear();
+const existing=data.draws.findIndex(d=>{
+if(String(d?.source||"").toLowerCase().includes("totobrief"))return false;
+if(String(d?.number??"").trim()!==number)return false;
+const t=drawDateValue(d);
+return !t||new Date(t).getFullYear()===year;
 });
+const snapshot={number,date:now,matches:JSON.parse(JSON.stringify(matches))};
+if(existing>=0)data.draws[existing]={...data.draws[existing],...snapshot};
+else data.draws.push(snapshot);
 persist();
-alert("Тираж сохранён.");
+showHistory();
+alert(existing>=0?"Тираж обновлён. Повторная запись не создана.":"Тираж сохранён.");
 }
 function pick(weights){
 let r=Math.random(),sum=0;
@@ -1374,15 +1381,29 @@ function showHistory(){
 archiveDiagnostics();
 const box=document.getElementById("historyView");
 box.innerHTML="";
+const groups=new Map();
+data.draws.forEach((d,i)=>{
+const t=drawDateValue(d),year=t?new Date(t).getFullYear():"без-даты";
+const number=String(d?.number??"").trim();
+const names=(d?.matches||[]).map(m=>String(m?.name||"").toLowerCase().replace(/[–—-]/g,"-").replace(/\s+/g," ").trim());
+const signature=names.some(Boolean)?names.join("|"):"record:"+i;
+const key=number ? "number:"+number+":"+year : "unnumbered:"+signature;
+if(!groups.has(key))groups.set(key,[]);
+groups.get(key).push({d,i,t});
+});
+const entries=[...groups.values()].map(versions=>{
+versions.sort((a,b)=>b.t-a.t||b.i-a.i);
+return { ...versions[0], count:versions.length };
+}).sort((a,b)=>b.t-a.t||b.i-a.i);
 const heading=document.createElement("div");
-heading.textContent="Сохранено тиражей: "+data.draws.length;
+heading.textContent="Сохранено тиражей: "+entries.length+" (записей: "+data.draws.length+")";
 box.appendChild(heading);
-data.draws.map((d,i)=>({d,i})).sort((a,b)=>drawDateValue(b.d)-drawDateValue(a.d)).forEach(({d,i})=>{
+entries.forEach(({d,i,count})=>{
 const row=document.createElement("div");
 row.className="row";
 row.style.marginTop="10px";
 const label=document.createElement("span");
-label.textContent="Тираж "+(d.number||"без номера")+" — "+(d.date?new Date(d.date).toLocaleString():"дата не указана");
+label.textContent="Тираж "+(d.number||"без номера")+" — "+(d.date?new Date(d.date).toLocaleString():"дата не указана")+(count>1?" · версий: "+count:"");
 row.appendChild(label);
 const btn=document.createElement("button");
 btn.type="button";btn.textContent="Открыть";
