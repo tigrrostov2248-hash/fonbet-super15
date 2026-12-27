@@ -117,13 +117,14 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
       <div id="forecast15View" class="result"></div>
     </div>
     <h3>Диагностика Super15 для текущего тиража</h3>
-    <p class="muted">Позиционные карманы, переходы, форма команд, статистика лиг, расхождения Pool и Bookmaker, паттерны и Combo. Диагностика не изменяет вероятности и не заменяет источники.</p>
     <button type="button" class="primary" id="stage6DiagnosticsButton" onclick="runStage6Diagnostics()">Провести диагностику 15 матчей</button>
-    <div id="stage6DiagnosticsView" class="result muted">Нажми кнопку, чтобы сопоставить текущие 15 матчей с архивом Super15.</div>
+    <div id="stage6DiagnosticsView" class="result hidden" aria-live="polite"></div>
   </div>
 
   <div class="panel" style="margin-top:18px">
     <h3>Загрузка и обновление источников</h3>
+    <button type="button" id="sourceStatusToggle" aria-expanded="false" aria-controls="sourceStatusDetails" onclick="toggleDiagnosticPanel('sourceStatusDetails','sourceStatusToggle','Показать технические статусы','Скрыть технические статусы')">Показать технические статусы</button>
+    <div id="sourceStatusDetails" class="hidden">
     <h3>Автозагрузка TotoBrief</h3>
     <p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
     <button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
@@ -140,6 +141,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
     <button type="button" onclick="loadTotoBriefArchive()">Обновить архив TotoBrief</button>
     <div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
     <div id="totoStatus" class="result muted">Пока не проверено.</div>
+    </div>
   </div>
 </div>
 </section>
@@ -223,7 +225,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </section>
 
 <section id="super15-diagnostics" class="hidden">
-<div class="panel"><div id="super15-diagnostics-root"></div></div>
+<div class="panel">
+<button type="button" id="super15DiagnosticsToggle" aria-expanded="false" aria-controls="super15DiagnosticsDetails" onclick="toggleDiagnosticPanel('super15DiagnosticsDetails','super15DiagnosticsToggle','Показать диагностику Super15','Скрыть диагностику Super15')">Показать диагностику Super15</button>
+<div id="super15DiagnosticsDetails" class="hidden" style="margin-top:12px"><div id="super15-diagnostics-root"></div></div>
+</div>
 </section>
 
 <section id="strategy-510" class="hidden">
@@ -1318,6 +1323,14 @@ box.textContent=[
 "",
 ...keys.map(summary)
 ].join("\n\n");
+}
+function toggleDiagnosticPanel(panelId,buttonId,showLabel,hideLabel){
+const panel=document.getElementById(panelId),button=document.getElementById(buttonId);
+if(!panel||!button)return;
+const show=panel.classList.contains("hidden");
+panel.classList.toggle("hidden",!show);
+button.setAttribute("aria-expanded",String(show));
+button.textContent=show?hideLabel:showLabel;
 }
 function toggleArchiveDiagnostics(){
 const box=document.getElementById("archiveStats"),button=document.getElementById("archiveDiagnosticsToggle");
