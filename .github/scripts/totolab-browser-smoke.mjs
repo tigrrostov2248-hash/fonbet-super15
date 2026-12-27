@@ -195,7 +195,7 @@ try {
   const importDialogs = [];
   page.on("dialog", dialog => { importDialogs.push(dialog.message()); dialog.accept(); });
   await page.getByRole("button", { name: "Загрузить данные" }).click();
-  await page.waitForTimeout(250);
+  await page.waitForFunction(() => localStorage.getItem("totolab_strategy510_v1") !== null, { timeout: 10000 }).catch(() => {});
   const restored = await page.evaluate(() => JSON.parse(localStorage.getItem("totolab_strategy510_v1") || "null"));
   if (!restored || restored.columns?.length !== 2 || !restored.result?.length) {
     throw new Error("Import did not restore Strategy 5+10 state. Stored=" + JSON.stringify(restored) + "; dialogs=" + JSON.stringify(importDialogs));
