@@ -378,6 +378,7 @@ view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>�
 async function runStage6Diagnostics(){
 const view=document.getElementById("stage6DiagnosticsView"),button=document.getElementById("stage6DiagnosticsButton");
 if(!view)return;
+view.classList.remove("hidden");
 if(!window.TotoStage6Signals){view.textContent="Модуль диагностики ещё не загружен. Обнови страницу и попробуй снова.";return;}
 if(!Array.isArray(matches)||matches.length!==15){view.textContent="Для анализа нужны все 15 матчей.";return;}
 button.disabled=true;button.textContent="Анализирую…";view.textContent="Загружаю архив и рассчитываю диагностические показатели…";
