@@ -92,7 +92,7 @@ button.primary:hover{background:#15947b}
 <body>
 <header>
 <h1>⚽ ТотоЛаб · Фонбет Супер15</h1>
-<small>Версия 2.1 · Аналитика и генератор</small>
+<small>Прогнозирование · Диагностика · История</small>
 </header>
 <main>
 <nav aria-label="Основная навигация ТотоЛаб">
@@ -105,24 +105,7 @@ button.primary:hover{background:#15947b}
 </nav>
 
 <section id="draw">
-<div class="panel">
-<h3>Автозагрузка TotoBrief</h3>
-<p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
-<button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
-<button type="button" onclick="copyTotoProbe()" style="margin-left:6px">Скопировать структуру API</button>
-<button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
-<hr>
-<h3>Проверка подключения Super15</h3>
-<p class="muted">Прямой запрос из браузера блокируется. Архив теперь загружает GitHub Actions, а ТотоЛаб читает подготовленный JSON-файл.</p>
-<div id="super15Status" class="result muted">Серверный загрузчик настраивается.</div>
-<button type="button" onclick="loadSuper15Archive()">Загрузить / обновить архив Super15</button>
-<div id="super15ArchiveStatus" class="result muted">Архив Super15 ещё не загружен в этот браузер.</div>
-<h3>Историческая база TotoBrief</h3>
-<p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
-<button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
-<div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
-<div id="totoStatus" class="result muted">Пока не проверено.</div>
-</div>
+
 <div class="panel">
 <h3>Текущий тираж</h3>
 <label for="drawNo">Номер тиража</label>
@@ -135,7 +118,7 @@ button.primary:hover{background:#15947b}
 <p class="muted">Данные источников загружаются только для чтения. Pool, Bookmaker и Pinnacle хранятся отдельно; отсутствующий источник отмечается как «нет данных». Коэффициенты Fonbet norm_* показываются отдельно и не считаются вероятностями.</p>
 <div id="progressText">Заполнено: 0 из 15</div>
 <div class="progress"><div class="bar" id="progressBar"></div></div>
-<div class="panel" style="margin:12px 0;padding:12px;background:#142033"><h3>Обычный прогноз на 15 матчей</h3><p class="muted">Расчёт по доступным валидным источникам. Каждый источник нормализуется отдельно; отсутствующие данные не заменяются нулями.</p><button class="primary" type="button" onclick="generateForecast15()">Сформировать прогноз на 15 матчей</button><button type="button" onclick="transferForecast15()" style="margin-left:6px">Передать прогноз в Стратегию 5+10</button><div id="forecast15Status" class="result muted">Прогноз ещё не сформирован.</div><div id="forecast15View" class="result"></div></div>
+
 <hr>
 <h3>Массовый ввод 15 матчей</h3>
 <p class="muted">Можно вводить 9 полей без Pool: №;команда 1;команда 2;B1;BX;B2;Pin1;PinX;Pin2. Или 12 полей с Pool: №;команда 1;команда 2;P1;PX;P2;B1;BX;B2;Pin1;PinX;Pin2. Для каждого матча отдельная строка.</p>
@@ -158,6 +141,7 @@ button.primary:hover{background:#15947b}
 <div class="section-switch" aria-label="Разделы прогноза"><button class="active" type="button" data-target="coupon" onclick="tab('coupon',this)">Генератор</button>
 <button type="button" data-target="analysis" onclick="tab('analysis',this)">Аналитика</button>
 <button type="button" data-target="strategy-510" onclick="tab('strategy-510',this)">Стратегия 5+10</button></div>
+<div class="panel" style="margin:12px 0;padding:12px;background:#142033"><h3>Обычный прогноз на 15 матчей</h3><p class="muted">Расчёт по доступным валидным источникам. Каждый источник нормализуется отдельно; отсутствующие данные не заменяются нулями.</p><button class="primary" type="button" onclick="generateForecast15()">Сформировать прогноз на 15 матчей</button><button type="button" onclick="transferForecast15()" style="margin-left:6px">Передать прогноз в Стратегию 5+10</button><div id="forecast15Status" class="result muted">Прогноз ещё не сформирован.</div><div id="forecast15View" class="result"></div></div>
 <div class="panel">
 <h3>Генератор BOTH</h3>
 <label for="budget">Бюджет, ₽</label>
@@ -255,6 +239,27 @@ button.primary:hover{background:#15947b}
 </section>
 
 <section id="settings" class="hidden">
+<div class="panel">
+<h3>Источники и обновление данных</h3>
+<p class="muted">Здесь находятся ручные проверки и обновление архивов. Основная история также пополняется автоматически.</p>
+<div class="panel">
+<h3>Автозагрузка TotoBrief</h3>
+<p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
+<button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
+<button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
+<hr>
+<h3>Проверка подключения Super15</h3>
+<p class="muted">Прямой запрос из браузера блокируется. Архив теперь загружает GitHub Actions, а ТотоЛаб читает подготовленный JSON-файл.</p>
+<div id="super15Status" class="result muted">Серверный загрузчик настраивается.</div>
+<button type="button" onclick="loadSuper15Archive()">Загрузить / обновить архив Super15</button>
+<div id="super15ArchiveStatus" class="result muted">Архив Super15 ещё не загружен в этот браузер.</div>
+<h3>Историческая база TotoBrief</h3>
+<p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
+<button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
+<div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
+<div id="totoStatus" class="result muted">Пока не проверено.</div>
+</div>
+</div>
 <div class="panel">
 <h3>Настройки</h3>
 <p>Основная модель: Bookmaker + Pinnacle 50/50, если оба доступны. Обычный прогноз на 15 матчей усредняет все доступные валидные источники отдельно после нормализации.</p>
