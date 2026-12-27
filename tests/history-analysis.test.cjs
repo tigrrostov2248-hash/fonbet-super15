@@ -151,13 +151,19 @@ test("TotoBrief archive is loaded from the scheduled static snapshot and merged 
 
 test("six-section navigation groups forecast and history tools without losing features", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  const nav = html.match(/<nav aria-label="Основная навигация ТотоЛаб">([\\s\\S]*?)<\\/nav>/)?.[1] || "";
+  const navStart = html.indexOf('<nav aria-label="Основная навигация ТотоЛаб">');
+  const navEnd = html.indexOf("</nav>", navStart);
+  const nav = html.slice(navStart, navEnd);
   assert.equal((nav.match(/<button/g) || []).length, 6);
-  assert.match(html, /data-target="strategy-510"/);
-  assert.match(html, /data-target="analysis"/);
-  assert.match(html, /data-target="history-analysis"/);
-  assert.match(html, /section id="settings"[\\s\\S]*?Автозагрузка TotoBrief/);
-  assert.match(html, /section id="coupon"[\\s\\S]*?Обычный прогноз на 15 матчей/);
+  assert.ok(html.includes('data-target="strategy-510"'));
+  assert.ok(html.includes('data-target="analysis"'));
+  assert.ok(html.includes('data-target="history-analysis"'));
+  const settingsStart = html.indexOf('<section id="settings"');
+  const settingsEnd = html.indexOf("</section>", settingsStart);
+  assert.ok(html.slice(settingsStart, settingsEnd).includes("Автозагрузка TotoBrief"));
+  const forecastStart = html.indexOf('<section id="coupon"');
+  const forecastEnd = html.indexOf('<section id="analysis"', forecastStart);
+  assert.ok(html.slice(forecastStart, forecastEnd).includes("Обычный прогноз на 15 матчей"));
   assert.match(html, /function saveDraw\(/);
   assert.match(html, /function loadTotoBriefArchive\(/);
 });
