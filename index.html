@@ -733,13 +733,21 @@ document.getElementById("analysisView").textContent=out.length?out.join("\n\n"):
 function saveDraw(){
 let n=matches.filter(isReady).length;
 if(n!==15){alert("Заполнено только "+n+" из 15 матчей. Сохрани данные после заполнения всех матчей.");return;}
-data.draws.push({
-number:document.getElementById("drawNo").value,
-date:new Date().toISOString(),
-matches:JSON.parse(JSON.stringify(matches))
+const number=String(document.getElementById("drawNo").value||"").trim();
+if(!number){alert("Укажи номер тиража перед сохранением. Записи без номера создают дубликаты в архиве.");return;}
+const now=new Date().toISOString(),year=new Date(now).getFullYear();
+const existing=data.draws.findIndex(d=>{
+if(String(d?.source||"").toLowerCase().includes("totobrief"))return false;
+if(String(d?.number??"").trim()!==number)return false;
+const t=drawDateValue(d);
+return !t||new Date(t).getFullYear()===year;
 });
+const snapshot={number,date:now,matches:JSON.parse(JSON.stringify(matches))};
+if(existing>=0)data.draws[existing]={...data.draws[existing],...snapshot};
+else data.draws.push(snapshot);
 persist();
-alert("Тираж сохранён.");
+showHistory();
+alert(existing>=0?"Тираж обновлён. Повторная запись не создана.":"Тираж сохранён.");
 }
 function pick(weights){
 let r=Math.random(),sum=0;
@@ -1334,15 +1342,29 @@ function showHistory(){
 archiveDiagnostics();
 const box=document.getElementById("historyView");
 box.innerHTML="";
+const groups=new Map();
+data.draws.forEach((d,i)=>{
+const t=drawDateValue(d),year=t?new Date(t).getFullYear():"без-даты";
+const number=String(d?.number??"").trim();
+const names=(d?.matches||[]).map(m=>String(m?.name||"").toLowerCase().replace(/[–—-]/g,"-").replace(/\s+/g," ").trim());
+const signature=names.some(Boolean)?names.join("|"):"record:"+i;
+const key=number ? "number:"+number+":"+year : "unnumbered:"+signature;
+if(!groups.has(key))groups.set(key,[]);
+groups.get(key).push({d,i,t});
+});
+const entries=[...groups.values()].map(versions=>{
+versions.sort((a,b)=>b.t-a.t||b.i-a.i);
+return { ...versions[0], count:versions.length };
+}).sort((a,b)=>b.t-a.t||b.i-a.i);
 const heading=document.createElement("div");
-heading.textContent="Сохранено тиражей: "+data.draws.length;
+heading.textContent="Сохранено тиражей: "+entries.length+" (записей: "+data.draws.length+")";
 box.appendChild(heading);
-data.draws.map((d,i)=>({d,i})).sort((a,b)=>drawDateValue(b.d)-drawDateValue(a.d)).forEach(({d,i})=>{
+entries.forEach(({d,i,count})=>{
 const row=document.createElement("div");
 row.className="row";
 row.style.marginTop="10px";
 const label=document.createElement("span");
-label.textContent="Тираж "+(d.number||"без номера")+" — "+(d.date?new Date(d.date).toLocaleString():"дата не указана");
+label.textContent="Тираж "+(d.number||"без номера")+" — "+(d.date?new Date(d.date).toLocaleString():"дата не указана")+(count>1?" · версий: "+count:"");
 row.appendChild(label);
 const btn=document.createElement("button");
 btn.type="button";btn.textContent="Открыть";
