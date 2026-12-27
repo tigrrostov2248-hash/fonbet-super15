@@ -1,0 +1,83 @@
+name: TotoLab quality and Pages health
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "13 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: totolab-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-health:
+    name: Static checks and Pages availability
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check application markup and local assets
+        run: python3 .github/scripts/totolab-smoke-check.py --root .
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          count=0
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+            count=$((count + 1))
+          done < <(git ls-files -z -- '*.js')
+          if [ "$count" -eq 0 ]; then
+            echo "No tracked JavaScript files found."
+            exit 1
+          fi
+          echo "Checked $count JavaScript files."
+
+      - name: Check published GitHub Pages and deployed assets
+        if: ${{ always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
+        run: python3 .github/scripts/totolab-smoke-check.py --root . --url https://tigrrostov2248-hash.github.io/fonbet-super15/
+
+      - name: Save run report
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p reports
+          {
+            echo "# TotoLab automation report"
+            echo
+            echo "- Workflow: ${{ github.workflow }}"
+            echo "- Event: ${{ github.event_name }}"
+            echo "- Ref: ${{ github.ref }}"
+            echo "- Commit: ${{ github.sha }}"
+            echo "- Result: ${{ job.status }}"
+            echo "- Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "No workflow step merges branches or writes to main."
+          } > reports/totolab-automation-report.md
+          cat reports/totolab-automation-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: totolab-automation-report-${{ github.run_id }}
+          path: reports/totolab-automation-report.md
+          if-no-files-found: warn
+          retention-days: 90
