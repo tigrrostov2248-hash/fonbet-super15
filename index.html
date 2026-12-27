@@ -59,7 +59,24 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 .history-panel>h3{margin:12px 0}
 @media(max-width:760px){.history-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.history-tabs{gap:7px;margin:10px 0}.history-tabs button{padding:9px 7px;font-size:14px}}
-.source-value{background:#101827;border:1px solid #30415a;border-radius:7px;padding:10px 3px;min-height:42px;text-align:center;font-weight:600;color:#dce8f8;overflow-wrap:anywhere}
+ .source-value{background:#101827;border:1px solid #30415a;border-radius:7px;padding:10px 3px;min-height:42px;text-align:center;font-weight:600;color:#dce8f8;overflow-wrap:anywhere}
+/* Visual cleanup */
+:root{--accent:#18a98b;--accent-soft:#16483f;--line:#293d52;--surface:#172638}
+body{background:#0d1725;color:#edf5f8}
+header{background:linear-gradient(120deg,#14263a,#173b45);border-bottom:1px solid #285064}
+nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0 16px}
+nav button{background:#1a2d41;border-color:#304a60;font-weight:600}
+nav button:hover{background:#23435a}
+nav button.active{background:var(--accent-soft);border-color:var(--accent);color:#d9fff5}
+.panel{background:var(--surface);border-color:var(--line);box-shadow:0 5px 18px rgba(0,0,0,.10)}
+button.primary{background:#117b68;border-color:#20a98c}
+button.primary:hover{background:#15947b}
+.section-switch{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}
+.section-switch button{min-height:38px;padding:8px 12px;font-size:14px;background:#15283b;border-color:#2c4359}
+.section-switch button.active{background:#16483f;border-color:var(--accent);color:#d9fff5}
+.history-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.section-switch{gap:6px}.section-switch button{flex:1 1 auto;padding:8px 9px}}
 </style>
 <link rel="stylesheet" href="./history-analysis.css?v=20261225-1">
 <link rel="stylesheet" href="./super15-diagnostics.css?v=20261225-1">
@@ -75,40 +92,20 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <body>
 <header>
 <h1>⚽ ТотоЛаб · Фонбет Супер15</h1>
-<small>Версия 2.1 · Аналитика и генератор</small>
+<small>Прогнозирование · Диагностика · История</small>
 </header>
 <main>
 <nav aria-label="Основная навигация ТотоЛаб">
 <button class="active" type="button" aria-current="page" aria-controls="draw" onclick="tab('draw',this)">Тираж</button>
-<button type="button" aria-controls="coupon" onclick="tab('coupon',this)">Купон</button>
-<button type="button" aria-controls="analysis" onclick="tab('analysis',this)">Аналитика</button>
-<button type="button" aria-controls="history" onclick="tab('history',this)">История</button>
-<button type="button" aria-controls="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
-<button type="button" aria-controls="stage7-backtest" onclick="tab('stage7-backtest',this)">Историческое тестирование</button>
-<button type="button" aria-controls="settings" onclick="tab('settings',this)">Настройки</button>
+<button type="button" aria-controls="coupon" onclick="tab('coupon',this)">Прогноз</button>
 <button type="button" aria-controls="super15-diagnostics" onclick="tab('super15-diagnostics',this)">Диагностика Super15</button>
-<button type="button" aria-controls="strategy-510" onclick="tab('strategy-510',this)">Стратегия 5+10</button>
+<button type="button" aria-controls="history" onclick="tab('history',this)">История</button>
+<button type="button" aria-controls="stage7-backtest" onclick="tab('stage7-backtest',this)">Тестирование</button>
+<button type="button" aria-controls="settings" onclick="tab('settings',this)">Система</button>
 </nav>
 
 <section id="draw">
-<div class="panel">
-<h3>Автозагрузка TotoBrief</h3>
-<p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
-<button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
-<button type="button" onclick="copyTotoProbe()" style="margin-left:6px">Скопировать структуру API</button>
-<button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
-<hr>
-<h3>Проверка подключения Super15</h3>
-<p class="muted">Прямой запрос из браузера блокируется. Архив теперь загружает GitHub Actions, а ТотоЛаб читает подготовленный JSON-файл.</p>
-<div id="super15Status" class="result muted">Серверный загрузчик настраивается.</div>
-<button type="button" onclick="loadSuper15Archive()">Загрузить / обновить архив Super15</button>
-<div id="super15ArchiveStatus" class="result muted">Архив Super15 ещё не загружен в этот браузер.</div>
-<h3>Историческая база TotoBrief</h3>
-<p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
-<button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
-<div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
-<div id="totoStatus" class="result muted">Пока не проверено.</div>
-</div>
+
 <div class="panel">
 <h3>Текущий тираж</h3>
 <label for="drawNo">Номер тиража</label>
@@ -121,7 +118,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <p class="muted">Данные источников загружаются только для чтения. Pool, Bookmaker и Pinnacle хранятся отдельно; отсутствующий источник отмечается как «нет данных». Коэффициенты Fonbet norm_* показываются отдельно и не считаются вероятностями.</p>
 <div id="progressText">Заполнено: 0 из 15</div>
 <div class="progress"><div class="bar" id="progressBar"></div></div>
-<div class="panel" style="margin:12px 0;padding:12px;background:#142033"><h3>Обычный прогноз на 15 матчей</h3><p class="muted">Расчёт по доступным валидным источникам. Каждый источник нормализуется отдельно; отсутствующие данные не заменяются нулями.</p><button class="primary" type="button" onclick="generateForecast15()">Сформировать прогноз на 15 матчей</button><button type="button" onclick="transferForecast15()" style="margin-left:6px">Передать прогноз в Стратегию 5+10</button><div id="forecast15Status" class="result muted">Прогноз ещё не сформирован.</div><div id="forecast15View" class="result"></div></div>
+
 <hr>
 <h3>Массовый ввод 15 матчей</h3>
 <p class="muted">Можно вводить 9 полей без Pool: №;команда 1;команда 2;B1;BX;B2;Pin1;PinX;Pin2. Или 12 полей с Pool: №;команда 1;команда 2;P1;PX;P2;B1;BX;B2;Pin1;PinX;Pin2. Для каждого матча отдельная строка.</p>
@@ -141,6 +138,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </section>
 
 <section id="coupon" class="hidden">
+<div class="section-switch" aria-label="Разделы прогноза"><button class="active" type="button" data-target="coupon" onclick="tab('coupon',this)">Генератор</button>
+<button type="button" data-target="analysis" onclick="tab('analysis',this)">Аналитика</button>
+<button type="button" data-target="strategy-510" onclick="tab('strategy-510',this)">Стратегия 5+10</button></div>
+<div class="panel" style="margin:12px 0;padding:12px;background:#142033"><h3>Обычный прогноз на 15 матчей</h3><p class="muted">Расчёт по доступным валидным источникам. Каждый источник нормализуется отдельно; отсутствующие данные не заменяются нулями.</p><button class="primary" type="button" onclick="generateForecast15()">Сформировать прогноз на 15 матчей</button><button type="button" onclick="transferForecast15()" style="margin-left:6px">Передать прогноз в Стратегию 5+10</button><div id="forecast15Status" class="result muted">Прогноз ещё не сформирован.</div><div id="forecast15View" class="result"></div></div>
 <div class="panel">
 <h3>Генератор BOTH</h3>
 <label for="budget">Бюджет, ₽</label>
@@ -160,6 +161,9 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </section>
 
 <section id="analysis" class="hidden">
+<div class="section-switch" aria-label="Разделы прогноза"><button type="button" data-target="coupon" onclick="tab('coupon',this)">Генератор</button>
+<button class="active" type="button" data-target="analysis" onclick="tab('analysis',this)">Аналитика</button>
+<button type="button" data-target="strategy-510" onclick="tab('strategy-510',this)">Стратегия 5+10</button></div>
 <div class="panel">
 <h3>Проверка модели</h3>
 <p class="muted">Для проверки достаточно заполнить один матч.</p>
@@ -175,14 +179,16 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </section>
 
 <section id="history" class="hidden">
+<div class="section-switch" aria-label="Разделы истории">
+<button class="active" type="button" data-target="history" onclick="tab('history',this)">Архив</button>
+<button type="button" data-target="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
+</div>
 <div class="panel">
-<h3>История</h3>
-<p class="muted">Разделённые инструменты архива: просмотр тиражей, проверка результатов, тестирование и резервные копии.</p>
+<h3>История тиражей</h3>
+<p class="muted">Архив автоматически обновляемых тиражей и проверка полученных результатов.</p>
 <div class="history-tabs" role="group" aria-label="Подразделы истории">
 <button class="active" type="button" aria-pressed="true" aria-controls="history-archive" onclick="historyTab('history-archive',this)">Архив</button>
 <button type="button" aria-pressed="false" aria-controls="history-audit" onclick="historyTab('history-audit',this)">Проверка результатов</button>
-<button type="button" aria-pressed="false" aria-controls="history-testing" onclick="historyTab('history-testing',this)">Тестирование</button>
-<button type="button" aria-pressed="false" aria-controls="history-backup" onclick="historyTab('history-backup',this)">Резервные копии</button>
 </div>
 <div id="history-archive" class="history-panel" role="region" aria-label="Архив тиражей">
 <h3>Архив тиражей и диагностика</h3>
@@ -195,33 +201,30 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button class="primary" type="button" onclick="auditResults()">Проверить результаты для обучения</button>
 <div id="resultAudit" class="result"></div>
 </div>
-<div id="history-testing" class="history-panel hidden" role="region" aria-label="Тестирование">
-<h3>Тестирование моделей</h3>
-<p class="muted">Проверка базовой модели и сравнение вариантов генератора на исторических данных.</p>
-<button class="primary" type="button" onclick="prepareBacktest()">Подготовить выборку и проверить базовую модель</button>
-<button class="primary" type="button" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
-<div id="generatorBacktestReport" class="result"></div>
-<hr><button id="stage6CompareButton" class="primary" type="button" onclick="stage6Compare()">Сравнить с случайным генератором · этап 6</button><div id="stage6CompareReport" class="result"></div>
-<div id="backtestReport" class="result"></div>
-</div>
-<div id="history-backup" class="history-panel hidden" role="region" aria-label="Резервные копии">
-<h3>Резервные копии</h3>
-<p class="muted">Экспортируй копию перед импортом данных из другого файла.</p>
-<button type="button" onclick="exportData()">Экспорт JSON</button>
-<label for="importFile">Импорт JSON</label>
-<input type="file" id="importFile" accept=".json">
-<button type="button" onclick="importData()">Загрузить данные</button>
-</div>
+
 </div>
 </section>
 
 <section id="history-analysis" class="hidden">
+<div class="section-switch" aria-label="Разделы истории">
+<button type="button" data-target="history" onclick="tab('history',this)">Архив</button>
+<button class="active" type="button" data-target="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
+</div>
 <div class="panel"><h3>Состояние источников данных</h3><pre id="source-health" style="white-space:pre-wrap;overflow-wrap:anywhere">Проверка…</pre><button type="button" onclick="TotoSourceHealth.load()">Проверить снова</button></div>
 <div class="panel"><div id="history-analysis-root"></div></div>
 </section>
 
 <section id="stage7-backtest" class="hidden">
 <div class="panel"><div id="stage7-backtest-root"></div></div>
+<div class="panel">
+<h3>Сравнение генераторов</h3>
+<p class="muted">Историческая проверка генератора и сравнение с базовым случайным подходом.</p>
+<button class="primary" type="button" onclick="prepareBacktest()">Подготовить выборку и проверить базовую модель</button>
+<button class="primary" type="button" onclick="historicalGeneratorBacktest()" style="margin-top:10px">Сравнить 10 вариантов генератора: 20 колонок × 1000 ₽</button>
+<div id="generatorBacktestReport" class="result"></div>
+<hr><button id="stage6CompareButton" class="primary" type="button" onclick="stage6Compare()">Сравнить со случайным генератором · этап 6</button><div id="stage6CompareReport" class="result"></div>
+<div id="backtestReport" class="result"></div>
+</div>
 </section>
 
 <section id="super15-diagnostics" class="hidden">
@@ -229,10 +232,32 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </section>
 
 <section id="strategy-510" class="hidden">
+<div class="section-switch" aria-label="Разделы прогноза"><button type="button" data-target="coupon" onclick="tab('coupon',this)">Генератор</button>
+<button type="button" data-target="analysis" onclick="tab('analysis',this)">Аналитика</button>
+<button class="active" type="button" data-target="strategy-510" onclick="tab('strategy-510',this)">Стратегия 5+10</button></div>
 <div class="panel"><div id="strategy-510-root"></div></div>
 </section>
 
 <section id="settings" class="hidden">
+<div class="panel">
+<h3>Источники и обновление данных</h3>
+<p class="muted">Здесь находятся ручные проверки и обновление архивов. Основная история также пополняется автоматически.</p>
+<h3>Автозагрузка TotoBrief</h3>
+<p class="muted">Проверка публичного API: доступность, список тиражей и структура событий. Сохранённые данные не изменяются.</p>
+<button class="primary" type="button" onclick="probeTotoBrief()">Проверить TotoBrief</button>
+<button class="primary" type="button" onclick="loadLatestTotoBrief()" style="margin-top:8px">Загрузить последний тираж из TotoBrief</button>
+<hr>
+<h3>Проверка подключения Super15</h3>
+<p class="muted">Прямой запрос из браузера блокируется. Архив теперь загружает GitHub Actions, а ТотоЛаб читает подготовленный JSON-файл.</p>
+<div id="super15Status" class="result muted">Серверный загрузчик настраивается.</div>
+<button type="button" onclick="loadSuper15Archive()">Загрузить / обновить архив Super15</button>
+<div id="super15ArchiveStatus" class="result muted">Архив Super15 ещё не загружен в этот браузер.</div>
+<h3>Историческая база TotoBrief</h3>
+<p class="muted">Загрузка архива тиражей по страницам. Уже загруженные записи не дублируются; Pinnacle сохраняется отдельно.</p>
+<button type="button" onclick="loadTotoBriefArchive()">Загрузить всю историю TotoBrief</button>
+<div id="archiveStatus" class="result muted">Архив ещё не загружался.</div>
+<div id="totoStatus" class="result muted">Пока не проверено.</div>
+</div>
 <div class="panel">
 <h3>Настройки</h3>
 <p>Основная модель: Bookmaker + Pinnacle 50/50, если оба доступны. Обычный прогноз на 15 матчей усредняет все доступные валидные источники отдельно после нормализации.</p>
@@ -306,12 +331,14 @@ localStorage.setItem("totolab",JSON.stringify({draws:storedDraws,matches}));
 function tab(id,btn){
 document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
+const navTarget=({analysis:"coupon","strategy-510":"coupon","history-analysis":"history"})[id]||id;
 document.querySelectorAll("nav button[aria-controls]").forEach(b=>{
-const selected=b.getAttribute("aria-controls")===id;
+const selected=b.getAttribute("aria-controls")===navTarget;
 b.classList.toggle("active",selected);
 if(selected)b.setAttribute("aria-current","page");
 else b.removeAttribute("aria-current");
 });
+document.querySelectorAll(".section-switch button[data-target]").forEach(b=>b.classList.toggle("active",b.getAttribute("data-target")===id));
 if(id==="history")showHistory();
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
 if(id==="super15-diagnostics"&&!window.__super15DiagnosticsMounted){TotoSuper15Diagnostics.mount("super15-diagnostics-root");window.__super15DiagnosticsMounted=true;}
@@ -576,48 +603,6 @@ box.style.color="#ffb4a9";
 box.textContent="Автозагрузка не выполнена. Текущая форма не изменена.\n"+String(error&&error.message||error);
 }
 }
-function copyTotoProbe(){
-const raw=localStorage.getItem("totolab_api_probe");
-if(!raw){alert("Сначала нажми «Проверить TotoBrief».");return;}
-const report=JSON.parse(raw);
-const text=JSON.stringify({source:report.source,latestDraw:report.latestDraw,drawKeys:report.drawKeys,eventCount:report.eventCount,firstEvent:report.firstEvent,firstEventKeys:report.firstEventKeys,quoteKeys:report.quoteKeys,quoteSamples:report.quoteSamples,sample:report.sample},null,2);
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(()=>alert("Структура API скопирована. Вставь её сюда в чат." )).catch(()=>prompt("Скопируй структуру API:",text));
-}else prompt("Скопируй структуру API:",text);
-}
-async function probeTotoBrief(){
-const box=document.getElementById("totoStatus");
-box.textContent="Подключаюсь к TotoBrief API…";
-box.style.color="#9aabc2";
-const base="https://totobrief.com/api/v1";
-try{
-const sr=await fetch(base+"/community/supported-drawings",{headers:{Accept:"application/json"}});
-if(!sr.ok)throw new Error("Список источников: HTTP "+sr.status);
-const supported=await sr.json();
-const source=Array.isArray(supported)&&supported.includes("fonbet-main")?"fonbet-main":(Array.isArray(supported)&&supported.includes("toto15-main")?"toto15-main":null);
-if(!source)throw new Error("Источник fonbet-main/toto15-main не найден: "+JSON.stringify(supported));
-const lr=await fetch(base+"/community/"+source+"/drawings?page=1",{headers:{Accept:"application/json"}});
-if(!lr.ok)throw new Error("Список тиражей: HTTP "+lr.status);
-const listing=await lr.json();
-const rows=Array.isArray(listing)?listing:(listing.data||[]);
-if(!rows.length)throw new Error("API вернул пустой список тиражей.");
-const latest=rows[0];
-if(!latest.id)throw new Error("Нет ID последнего тиража. Поля: "+Object.keys(latest).join(", "));
-const dr=await fetch(base+"/community/drawing-info/"+encodeURIComponent(latest.id),{headers:{Accept:"application/json"}});
-if(!dr.ok)throw new Error("Подробности тиража: HTTP "+dr.status);
-const detail=await dr.json(),draw=detail.data||detail,events=Array.isArray(draw.events)?draw.events:[];
-const quoteKeys=[...new Set(events.flatMap(event=>Object.keys(event.quotes||{})))].sort();
-const quoteSamples=events.map((event,i)=>({order:event.order??i+1,name:event.name||event.name_en||("Матч "+(i+1)),quotes:event.quotes||{}}));
-const report={checkedAt:new Date().toISOString(),source,latestDraw:{id:draw.id??latest.id,number:draw.number??latest.number,name:draw.name??latest.name},drawKeys:Object.keys(draw),eventCount:events.length,firstEvent:events[0]||null,firstEventKeys:events[0]?Object.keys(events[0]):[],quoteKeys,quoteSamples,sample:events.slice(0,2)};
-localStorage.setItem("totolab_api_probe",JSON.stringify(report));
-box.style.color="#8de0b8";
-box.textContent="API доступен. Источник: "+source+"\nПоследний тираж: №"+(report.latestDraw.number??"не указан")+"\nID: "+report.latestDraw.id+"\nСобытий: "+events.length+"\nПоля события: "+(report.firstEventKeys.join(", ")||"не обнаружены")+"\nПоля котировок во всех матчах: "+(report.quoteKeys.join(", ")||"не обнаружены")+"\n\nДиагностика всех 15 матчей сохранена. Рабочая форма и история не изменялись.";
-}catch(error){
-box.style.color="#ffb4a9";
-const msg=String(error&&error.message||error);
-box.textContent="Не удалось получить данные API.\n"+msg+(msg.includes("Failed to fetch")||msg.includes("CORS")?"\nВозможна блокировка CORS или сетевое ограничение; для GitHub Pages тогда понадобится промежуточный сервер.":"");
-}
-}
 function renderMatches(){
 let box=document.getElementById("matches");
 box.innerHTML="";
@@ -785,40 +770,6 @@ result.push((c+1)+". ["+type+"] "+row.join(" – "));
 }
 document.getElementById("coupons").textContent=
 "Колонок: "+count+"\nСтоимость: "+(count*price)+" ₽\n\n"+result.join("\n");
-}
-function exportData(){
-persist();
-const backup={format:"totolab-backup",version:3,exportedAt:new Date().toISOString(),draws:data.draws,matches,super15Archive,strategy510:window.TotoStrategy510?.exportBackupState?.()??null};
-let blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="totolab-backup.json";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-function importData(){
-let file=document.getElementById("importFile").files[0];
-if(!file)return alert("Выбери JSON-файл.");
-let reader=new FileReader();
-reader.onload=()=>{
-try{
-let obj=JSON.parse(reader.result);
-if(!Array.isArray(obj.matches)||obj.matches.length!==15)throw Error("Неверный набор текущих матчей.");
-const importedDraws=obj.draws===undefined?[]:obj.draws;
-if(!Array.isArray(importedDraws))throw Error("История должна быть массивом.");
-if(importedDraws.some(d=>!d||!Array.isArray(d.matches)||d.matches.length!==15))throw Error("В истории найден тираж не из 15 матчей.");
-if(obj.super15Archive!==undefined&&!Array.isArray(obj.super15Archive))throw Error("Архив Super15 должен быть массивом.");
-if(obj.strategy510!==undefined&&obj.strategy510!==null&&(!obj.strategy510||typeof obj.strategy510!=="object"||Array.isArray(obj.strategy510)))throw Error("Данные стратегии 5+10 имеют неверный формат.");
-if(!confirm("Импорт заменит текущие 15 матчей, историю тиражей и сохранённый архив Super15 в этом браузере. Продолжить?"))return;
-matches=JSON.parse(JSON.stringify(obj.matches));
-data.draws=JSON.parse(JSON.stringify(importedDraws));
-if(Array.isArray(obj.super15Archive))super15Archive=JSON.parse(JSON.stringify(obj.super15Archive));
-if(obj.strategy510!==undefined&&obj.strategy510!==null){if(!window.TotoStrategy510?.importBackupState||!window.TotoStrategy510.importBackupState(obj.strategy510))throw Error("Не удалось восстановить историю стратегии 5+10.");window.__strategy510Mounted=false;}
-persist();persistSuper15();renderMatches();showHistory();
-alert("Резервная копия восстановлена. Матчи: 15; тиражей: "+data.draws.length+"; Super15: "+super15Archive.length+".");
-}catch(e){alert("Резервная копия не загружена: "+(e?.message||"неверный формат файла"));}
-};
-reader.readAsText(file);
 }
 function loadDrawFromHistory(index){
 const d=data.draws[index];
