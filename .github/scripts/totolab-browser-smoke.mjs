@@ -78,8 +78,15 @@ try {
   if (!(await drawNumber.isDisabled()) && (await drawNumber.getAttribute("readonly")) === null) {
     throw new Error("Draw number must be read-only and automatically assigned.");
   }
-  if (await drawNumber.inputValue() !== "595") {
-    throw new Error("Expected automatic next draw number 595, got: " + await drawNumber.inputValue());
+  const autoNumber = await drawNumber.inputValue();
+  const expectedNumber = await page.evaluate(async () => {
+    const response = await fetch("./totobrief-data.json");
+    const archive = await response.json();
+    const numbers = archive.draws.map(draw => Number(draw.number)).filter(n => Number.isInteger(n) && n > 0);
+    return numbers.length ? String(Math.max(...numbers) + 1) : "";
+  });
+  if (!expectedNumber || autoNumber !== expectedNumber) {
+    throw new Error("Expected automatic next draw number " + expectedNumber + ", got: " + autoNumber);
   }
   const savePosition = await page.getByRole("button", { name: "Сохранить тираж" }).evaluate(el => el.compareDocumentPosition(document.querySelector("#progressText")) & Node.DOCUMENT_POSITION_FOLLOWING);
   if (!savePosition) throw new Error("Additional tools must be placed after the Save draw button.");
@@ -175,11 +182,11 @@ try {
   page.once("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Сохранить тираж" }).click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("totolab") || "{}").draws || []);
-  if (!saved.some(d => d.number === "595")) throw new Error("Saved draw was not written with its automatically assigned number.");
+  if (!saved.some(d => d.number === autoNumber)) throw new Error("Saved draw was not written with its automatically assigned number.");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator('nav[aria-label="Основная навигация ТотоЛаб"] button')
     .filter({ hasText: "История" }).click();
-  if (!(await page.locator("#historyView").innerText()).includes("Тираж 595")) {
+  if (!(await page.locator("#historyView").innerText()).includes("Тираж " + autoNumber)) {
     throw new Error("Saved draw did not survive reload.");
   }
 
