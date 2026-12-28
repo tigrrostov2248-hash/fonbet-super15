@@ -579,10 +579,12 @@ const keys=["pool_win_1","pool_draw","pool_win_2","bk_win_1","bk_draw","bk_win_2
 if(keys.some(k=>!Number.isFinite(Number(q[k]))))throw new Error("В матче №"+(i+1)+" отсутствуют корректные Pool/Bookmaker котировки. Форма не изменена.");
 return {
 name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-]\s*/g," — "),
+home:String(event.home||""),
+away:String(event.away||""),
 pool:[q.pool_win_1,q.pool_draw,q.pool_win_2].map(v=>Number(Number(v).toFixed(2))),
 b:[q.bk_win_1,q.bk_draw,q.bk_win_2].map(v=>Number(Number(v).toFixed(2))),
-p:[],
-odds:["norm_win_1","norm_draw","norm_win_2"].every(k=>Number.isFinite(Number(q[k]))&&Number(q[k])>0)?["norm_win_1","norm_draw","norm_win_2"].map(k=>Number(q[k])):[],
+odds:["norm_win_1","norm_draw","norm_win_2"].every(k=>Number.isFinite(Number(q[k]))&&Number(q[k])>1)?["norm_win_1","norm_draw","norm_win_2"].map(k=>Number(q[k])):[],
+p:window.TotoForecast15.oddsToProbabilities(["norm_win_1","norm_draw","norm_win_2"].every(k=>Number.isFinite(Number(q[k]))&&Number(q[k])>1)?["norm_win_1","norm_draw","norm_win_2"].map(k=>Number(q[k])):[]),
 eventId:event.id??null,
 championship:event.championship||"",
 startAt:event.start_at||"",
@@ -591,6 +593,7 @@ score:event.score??null
 };
 });
 matches=imported;
+if(window.TotoPinnAPI)await window.TotoPinnAPI.enrich(matches);
 localStorage.removeItem("totolab_forecast15");
 updateAutoDrawNumber(draw.number??latest.number??"");
 persist();
@@ -676,6 +679,12 @@ if(Array.isArray(m.odds)&&m.odds.length===3&&m.odds.some(v=>Number(v)>0)){
 let h=document.createElement("div");h.className="head";h.textContent="Коэффициенты Pinnacle из TotoBrief (norm_*)";div.appendChild(h);
 let grid=document.createElement("div");grid.className="grid";
 m.odds.forEach((v,j)=>{let cell=document.createElement("div");cell.className="cell";let value=document.createElement("div");value.className="source-value";value.textContent=Number.isFinite(Number(v))&&Number(v)>0?Number(v).toFixed(2):"нет данных";value.setAttribute("aria-label","Коэффициент Pinnacle "+signs[j]);cell.appendChild(value);grid.appendChild(cell);});div.appendChild(grid);
+}
+if(Array.isArray(m.pinnapiOdds)&&m.pinnapiOdds.length===3){
+let h=document.createElement("div");h.className="head";h.textContent="Коэффициенты Pinnacle · внешний источник PinnAPI";div.appendChild(h);
+let grid=document.createElement("div");grid.className="grid";
+m.pinnapiOdds.forEach((v,j)=>{let cell=document.createElement("div");cell.className="cell";let value=document.createElement("div");value.className="source-value";value.textContent=Number(v).toFixed(2);value.setAttribute("aria-label","PinnAPI коэффициент "+signs[j]);cell.appendChild(value);grid.appendChild(cell);});div.appendChild(grid);
+let note=document.createElement("small");note.className="muted";note.textContent="Снимок: "+(m.pCapturedAt||"время неизвестно")+" · "+(m.pLeague||"турнир не указан");div.appendChild(note);
 }
 box.appendChild(div);
 });
@@ -1450,7 +1459,17 @@ box.textContent="Прямое чтение Super15 из браузера не у
 }
 // Подтягиваем актуальную серверную копию TotoBrief при открытии приложения.
 loadTotoBriefArchive();
+window.refreshPinnAPIForCurrentMatches=async function(){
+if(!window.TotoPinnAPI)return;
+const result=await window.TotoPinnAPI.enrich(matches);
+if(result.applied>0){persist();renderMatches();}
+const status=document.getElementById("totoStatus");
+if(status&&result.ok&&result.applied>0){
+status.textContent+="\\nPinnAPI: добавлены вероятности для "+result.applied+" матчей; без точного совпадения оставлено: "+result.unmatched+".";
+}
+};
 </script>
+<script src="./pinnapi-client.js?v=1" defer></script>
 <script src="./source-health.js?v=stage4-1" defer></script>
 </body>
 </html>
