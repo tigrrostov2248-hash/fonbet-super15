@@ -93,6 +93,7 @@ class Client:
         self.session = session or requests.Session()
         self.own_session = session is None
         self.calls = 0
+        self.last_request_at = 0.0
 
     def close(self):
         if self.own_session:
@@ -101,9 +102,24 @@ class Client:
     def get(self, path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
         if self.calls >= MAX_CALLS:
             raise RuntimeError("Footy Ferret pilot request ceiling reached")
-        response = self.session.get(BASE + path, params=params, timeout=TIMEOUT,
-                                    headers={"Accept": "application/json", "User-Agent": "TotoLab-Free-Data-Audit/1.0"})
-        self.calls += 1
+        # The provider limits a public IP to 15 requests per 10 seconds.
+        wait = 0.8 - (time.monotonic() - self.last_request_at)
+        if wait > 0:
+            time.sleep(wait)
+        response = None
+        for attempt in range(3):
+            response = self.session.get(BASE + path, params=params, timeout=TIMEOUT,
+                                        headers={"Accept": "application/json", "User-Agent": "TotoLab-Free-Data-Audit/1.0"})
+            self.calls += 1
+            self.last_request_at = time.monotonic()
+            if response.status_code != 429 or attempt == 2:
+                break
+            retry_after = response.headers.get("Retry-After", "10")
+            try:
+                delay = min(15.0, max(1.0, float(retry_after)))
+            except (TypeError, ValueError):
+                delay = 10.0
+            time.sleep(delay)
         response.raise_for_status()
         payload = response.json()
         if not isinstance(payload, dict) or payload.get("error"):
@@ -128,8 +144,8 @@ def collect(archive: dict[str, Any], session: requests.Session | None = None) ->
             row: dict[str, Any] = {
                 "order": match.get("order"), "sourceName": match.get("name"),
                 "championship": match.get("championship"), "kickoff": match.get("startAt"),
-                "query": f"{home} {away}".strip(), "status": "unmatched",
-                "teamPages": {}, "meetings": [], "upcomingFixture": None,
+                "query": f"{home} {away}".strip(), "expectedHome": home, "expectedAway": away,
+                "status": "unmatched", "teamPages": {}, "meetings": [], "upcomingFixture": None,
                 "availability": {"table": "unknown", "recentForm": "unknown", "h2h": "unknown",
                                  "lineups": "not-checked", "absences": "not-provided-as-a-verified-list"},
             }
@@ -143,20 +159,37 @@ def collect(archive: dict[str, Any], session: requests.Session | None = None) ->
                 results = [r for r in data.get("results") or [] if r.get("kind") == "team"]
                 row["searchMatch"] = data.get("match")
                 row["searchNote"] = data.get("note")
-                if data.get("match") != "two_teams" or len(results) != 2 or any(r.get("found_by") for r in results):
-                    row["reason"] = "Pair search did not return exactly two unambiguous team records"
-                    row["searchResults"] = results[:4]
-                    items.append(row)
-                    continue
-                # Preserve the source's home/away order only if the API search returns a clear pair.
-                a, b = results[0], results[1]
+                pair_search_ok = data.get("match") == "two_teams" and len(results) == 2 and not any(r.get("found_by") for r in results)
+                if pair_search_ok:
+                    a, b = results[0], results[1]
+                    pair_matches = data.get("matches") or []
+                else:
+                    # Fallback: resolve each side independently. Accept only one exact,
+                    # non-fuzzy team record per query; never choose among same-name clubs.
+                    resolved = []
+                    for team_name in (home, away):
+                        single = client.get("/search.json", {"q": team_name, "kind": "team"})
+                        sd = single.get("data") or {}
+                        candidates = [r for r in sd.get("results") or [] if r.get("kind") == "team"]
+                        if sd.get("match") != "all_words" or len(candidates) != 1 or candidates[0].get("found_by"):
+                            resolved = []
+                            break
+                        resolved.append(candidates[0])
+                    if len(resolved) != 2:
+                        row["reason"] = "Pair and individual searches did not resolve both teams uniquely"
+                        row["searchResults"] = results[:4]
+                        items.append(row)
+                        continue
+                    a, b = resolved
+                    compare = client.get("/compare.json", {"a": a["slug"], "b": b["slug"]})
+                    pair_matches = (compare.get("data") or {}).get("meetings") or []
+                    row["searchMatch"] = "individual-team-search"
                 row["teams"] = [{"name": a.get("name"), "slug": a.get("slug")},
                                 {"name": b.get("name"), "slug": b.get("slug")}]
                 if not a.get("slug") or not b.get("slug"):
                     row["reason"] = "One team has no API slug"
                     items.append(row)
                     continue
-                pair_matches = data.get("matches") or []
                 finished = []
                 upcoming = None
                 for candidate in pair_matches:
@@ -190,6 +223,7 @@ def collect(archive: dict[str, Any], session: requests.Session | None = None) ->
                             "standing": td.get("standing"), "table": td.get("table"),
                             "tableSeason": td.get("table_season"), "tableSinceUtc": td.get("since_utc"),
                             "form": form[:5], "results": results_before[:5],
+                            "upcoming": td.get("upcoming") or [],
                             "teamNewsReads": td.get("reads") or [],
                             "sourceUpdatedUtc": team_payload.get("updated_utc"),
                             "sourceUrl": team_payload.get("url"),
@@ -200,8 +234,32 @@ def collect(archive: dict[str, Any], session: requests.Session | None = None) ->
                 has_form = any(v.get("results") or v.get("form") for v in row["teamPages"].values() if isinstance(v, dict))
                 row["availability"]["table"] = "available" if has_table else "not-returned"
                 row["availability"]["recentForm"] = "available" if has_form else "not-returned"
+                # Independently cross-check the fixture on both team pages.
+                home_page = row["teamPages"].get("a") or {}
+                away_page = row["teamPages"].get("b") or {}
+                home_team_slug = (home_page.get("team") or {}).get("slug")
+                away_team_slug = (away_page.get("team") or {}).get("slug")
+                home_upcoming = home_page.get("upcoming") or []
+                away_upcoming = away_page.get("upcoming") or []
+                verified = None
+                if kickoff and home_team_slug and away_team_slug:
+                    for candidate in home_upcoming:
+                        dt = parse_time(candidate.get("kickoff_utc"))
+                        if not dt or abs((dt-kickoff).total_seconds()) > 4*3600:
+                            continue
+                        if (candidate.get("home") or {}).get("slug") != home_team_slug:
+                            continue
+                        if (candidate.get("away") or {}).get("slug") != away_team_slug:
+                            continue
+                        slug = candidate.get("slug")
+                        if any(x.get("slug") == slug for x in away_upcoming):
+                            verified = candidate
+                            break
+                if verified:
+                    upcoming = verified
+                    row["upcomingFixture"] = verified
                 row["availability"]["lineups"] = "available-for-fixture" if upcoming and upcoming.get("lineups", 0) > 0 else "not-confirmed"
-                if not upcoming:
+                if not row.get("upcomingFixture"):
                     row["fixtureStatus"] = "pair-found-but-exact-upcoming-fixture-not-verified"
             except Exception as exc:
                 row["reason"] = str(exc)[:250]
