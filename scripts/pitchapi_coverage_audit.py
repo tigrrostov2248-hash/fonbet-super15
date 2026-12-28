@@ -87,7 +87,7 @@ def main():
   season=current
   if isinstance(seasons,list) and seasons:
    # Prefer the newest season marked current, otherwise first listed.
-   season=next((x.get("name") or x.get("season") for x in seasons if isinstance(x,dict) and x.get("is_current")),None) or (seasons[0].get("name") or seasons[0].get("season") if isinstance(seasons[0],dict) else seasons[0])
+   season=next((x.get("name") or x.get("season") for x in seasons if isinstance(x,dict) and x.get("is_current")),None) or (seasons[-1].get("name") or seasons[-1].get("season") if isinstance(seasons[-1],dict) else seasons[-1])
   rec={"id":lid,"name":name,"country":country,"currentSeason":season,"seasonOptions":seasons,"countryVerified":bool(country),"matchFetch":"not-requested"}
   if lid:
    try:
