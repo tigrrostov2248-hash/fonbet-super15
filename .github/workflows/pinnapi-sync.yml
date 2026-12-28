@@ -30,7 +30,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_pinnapi_sync.py'
       - name: Fetch prematch 1X2 markets
         env:
-          PINNAPI_API_KEY: \${{ secrets.PINNAPI_API_KEY }}
+          PINNAPI_API_KEY: ${{ secrets.PINNAPI_API_KEY }}
         run: python scripts/pinnapi_sync.py
       - name: Commit snapshot
         run: |
