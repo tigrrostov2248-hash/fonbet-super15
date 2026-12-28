@@ -231,7 +231,7 @@ def collect(api_key: str, archive: dict[str, Any], session: requests.Session | N
             home_team = (row.get("teams") or {}).get("home") or {}
             away_team = (row.get("teams") or {}).get("away") or {}
             league = row.get("league") or {}
-            item.update({"matchStatus": "matched", "fixture": compact, "teamMatchScore": status})
+            item.update({"matchStatus": "matched", "fixture": compact, "teamMatchStatus": "both-teams-matched"})
 
             # Recent form: only completed fixtures whose final whistle predates this snapshot.
             form = {}
