@@ -4,6 +4,8 @@ on:
     paths:
       - "forecast-15.js"
       - "tests/forecast-15.test.cjs"
+      - "pinnapi-client.js"
+      - "tests/pinnapi-client.test.cjs"
       - "scripts/totobrief_sync.py"
       - "tests/test_totobrief_sync.py"
       - ".github/workflows/forecast-15-tests.yml"
@@ -18,6 +20,8 @@ jobs:
           node-version: "22"
       - name: Run forecast tests
         run: node tests/forecast-15.test.cjs
+      - name: Run PinnAPI client tests
+        run: node tests/pinnapi-client.test.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -25,3 +29,5 @@ jobs:
         run: python -m pip install requests
       - name: Run TotoBrief archive parser tests
         run: python -m unittest discover -s tests -p 'test_totobrief_sync.py'
+      - name: Run PinnAPI parser tests
+        run: python -m unittest discover -s tests -p 'test_pinnapi_sync.py'

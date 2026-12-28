@@ -1,0 +1,71 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+async function run() {
+  const future = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
+  const capturedAt = new Date().toISOString();
+  const event = {
+    eventId: "p-100",
+    home: "Home FC",
+    away: "Away FC",
+    starts: future,
+    odds: [2.1, 3.2, 3.6],
+    probabilities: [45.714286, 30, 24.285714],
+    capturedAt,
+    league: "Test League"
+  };
+  let payload = { source: "PinnAPI", capturedAt, stale: false, events: [event] };
+  const window = {};
+  const context = {
+    window,
+    Date,
+    fetch: async () => ({ ok: true, json: async () => payload }),
+    console
+  };
+  vm.runInNewContext(fs.readFileSync("pinnapi-client.js", "utf8"), context);
+
+  const match = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
+  const result = await window.TotoPinnAPI.enrich([match, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(result.applied, 1);
+  assert.deepEqual(Array.from(match.p), [45.714286, 30, 24.285714]);
+  assert.equal(match.pSource, "PinnAPI");
+  assert.equal(match.pCapturedAt, capturedAt);
+
+  const mismatch = { home: "Different Home", away: "Away FC", startAt: future, p: [] };
+  const mismatchResult = await window.TotoPinnAPI.enrich([mismatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(mismatchResult.applied, 0);
+  assert.deepEqual(Array.from(mismatch.p), []);
+
+  payload = { source: "PinnAPI", capturedAt, stale: true, events: [event] };
+  const staleMatch = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
+  const staleResult = await window.TotoPinnAPI.enrich([staleMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(staleResult.applied, 0);
+  assert.match(staleResult.reason, /устарел|stale/i);
+
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [{
+    ...event,
+    eventId: "p-cyrillic",
+    home: "El Gounah",
+    away: "Ghazl El Mahallah"
+  }] };
+  const cyrillicMatch = { home: "Эль-Гуна", away: "Газль Эль-Махалла", startAt: future, p: [] };
+  const cyrillicResult = await window.TotoPinnAPI.enrich([cyrillicMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(cyrillicResult.applied, 1, "Russian Fonbet team names should match Latin PinnAPI names");
+  assert.equal(cyrillicMatch.pSource, "PinnAPI");
+
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [
+    { ...event, eventId: "p-duplicate-1" },
+    { ...event, eventId: "p-duplicate-2" }
+  ] };
+  const ambiguousMatch = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
+  const ambiguousResult = await window.TotoPinnAPI.enrich([ambiguousMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(ambiguousResult.applied, 0, "Ambiguous duplicate fixtures must not be used");
+
+  console.log("PinnAPI client tests passed.");
+}
+
+run().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

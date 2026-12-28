@@ -1,0 +1,52 @@
+name: Sync PinnAPI prematch odds
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 13 sports per run × 4 runs/day = 52 requests/day (free tier: 150/day).
+    - cron: "41 */6 * * *"
+  push:
+    branches: [feature/pinnapi-prematch-integration]
+    paths:
+      - "scripts/pinnapi_sync.py"
+      - ".github/workflows/pinnapi-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pinnapi-prematch-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Run parser tests
+        run: python -m unittest discover -s tests -p 'test_pinnapi_sync.py'
+      - name: Fetch prematch 1X2 markets
+        env:
+          PINNAPI_API_KEY: ${{ secrets.PINNAPI_API_KEY }}
+        run: python scripts/pinnapi_sync.py
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pinnapi-data.json
+          if git diff --cached --quiet; then
+            echo "PinnAPI snapshot unchanged."
+          else
+            git commit -m "Update PinnAPI prematch odds snapshot"
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
