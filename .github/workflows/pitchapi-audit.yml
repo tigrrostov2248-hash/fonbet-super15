@@ -1,0 +1,43 @@
+name: PitchAPI live audit
+on:
+  push:
+    branches: [feature/pitchapi-live-audit]
+    paths:
+      - "scripts/pitchapi_audit.py"
+      - ".github/workflows/pitchapi-audit.yml"
+      - "totobrief-data.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pitchapi-live-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify secret is configured without exposing it
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.API_PITCHAPI }}
+        run: |
+          if [ -z "$PITCHAPI_API_KEY" ]; then
+            echo "::error::Repository secret API_PITCHAPI is missing or empty."
+            exit 1
+          fi
+          echo "API_PITCHAPI is present. Key value will not be printed."
+      - name: Run read-only live audit
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.API_PITCHAPI }}
+        run: python scripts/pitchapi_audit.py
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitchapi-live-audit
+          path: pitchapi-audit.json
+          if-no-files-found: error
+          retention-days: 14
