@@ -37,7 +37,7 @@
   function sameKickoff(a, b) {
     const left = Date.parse(a || "");
     const right = Date.parse(b || "");
-    return Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) <= 6 * 60 * 60 * 1000;
+    return Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) <= 2 * 60 * 60 * 1000;
   }
 
   async function enrich(matches) {
