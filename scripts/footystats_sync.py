@@ -35,6 +35,10 @@ _TRANSLIT = str.maketrans({
 })
 
 ALIASES = {
+    "altrincham": {"oltrinhem", "oltrinkhem"},
+    "barrow": {"barrou"},
+    "kidderminster harriers": {"kidderminster"},
+    "hebbb urn": {"hebbern"},
     "el qanah": {"olympic el qanah", "el qana", "el kana"},
     "petrojet": {"petrojet"},
     "king s lynn town": {"kings lynn town", "king s lynn town"},
