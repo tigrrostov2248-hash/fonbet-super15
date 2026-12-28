@@ -241,7 +241,7 @@ def main() -> int:
         return 2
     archive = json.loads(INPUT.read_text(encoding="utf-8"))
     snapshot = collect(archive)
-    OUTPUT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Footy Ferret audit saved: {snapshot['teamsMatchedCount']}/{snapshot['matchCount']} team pairs; "
           f"{snapshot['exactUpcomingFixtureCount']} exact upcoming fixtures; {snapshot['requestCount']} API calls.")
     return 0
