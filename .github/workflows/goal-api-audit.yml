@@ -1,6 +1,9 @@
 name: GOAL API provider audit
 
 on:
+  push:
+    branches:
+      - audit/goal-api-provider-check
   workflow_dispatch:
     inputs:
       match_date:
