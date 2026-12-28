@@ -31,7 +31,8 @@ jobs:
           if not key:
               print("RESULT=SECRET_MISSING")
               sys.exit(2)
-          match_date = os.environ.get("MATCH_DATE") or "2026-12-28"\nurl = "https://api.goal-api.com/v1/fixtures/date/" + match_date + "?limit=100"
+          match_date = os.environ.get("MATCH_DATE") or "2026-12-28"
+          url = "https://api.goal-api.com/v1/fixtures/date/" + match_date + "?limit=100"
           req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
           try:
               with urllib.request.urlopen(req, timeout=30) as resp:
@@ -66,7 +67,7 @@ jobs:
               fixtures = []
           print("HTTP_STATUS=" + str(status))
           print("API_SUCCESS=" + str(payload.get("success")))
-          print("FIXTURE_DATE=" + os.environ["MATCH_DATE"])
+          print("FIXTURE_DATE=" + match_date)
           print("FIXTURES_RETURNED=" + str(len(fixtures)))
           for item in fixtures[:100]:
               home = item.get("homeTeam", item.get("home_team", {})) or {}
