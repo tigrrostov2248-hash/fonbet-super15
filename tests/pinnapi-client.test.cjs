@@ -31,17 +31,20 @@ async function run() {
   assert.deepEqual(Array.from(match.p), [45.714286, 30, 24.285714]);
   assert.equal(match.pSource, "PinnAPI");
   assert.equal(match.pCapturedAt, capturedAt);
+  assert.equal(match.pinnapiStatus.code, "present");
 
   const mismatch = { home: "Different Home", away: "Away FC", startAt: future, p: [] };
   const mismatchResult = await window.TotoPinnAPI.enrich([mismatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
   assert.equal(mismatchResult.applied, 0);
   assert.deepEqual(Array.from(mismatch.p), []);
+  assert.equal(mismatch.pinnapiStatus.code, "not-found");
 
   payload = { source: "PinnAPI", capturedAt, stale: true, events: [event] };
   const staleMatch = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
   const staleResult = await window.TotoPinnAPI.enrich([staleMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
   assert.equal(staleResult.applied, 0);
   assert.match(staleResult.reason, /устарел|stale/i);
+  assert.equal(staleMatch.pinnapiStatus.code, "stale");
 
   payload = { source: "PinnAPI", capturedAt, stale: false, events: [{
     ...event,
@@ -61,6 +64,19 @@ async function run() {
   const ambiguousMatch = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
   const ambiguousResult = await window.TotoPinnAPI.enrich([ambiguousMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
   assert.equal(ambiguousResult.applied, 0, "Ambiguous duplicate fixtures must not be used");
+
+
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [{ ...event, eventId: "p-no-market", probabilities: [], odds: [] }] };
+  const noMarketMatch = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
+  const noMarketResult = await window.TotoPinnAPI.enrich([noMarketMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(noMarketResult.applied, 0);
+  assert.equal(noMarketMatch.pinnapiStatus.code, "no-market");
+
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [] };
+  const absentMatch = { home: "Hearts Gambia", away: "Gambian Dutch Lions", startAt: future, b: [40, 30, 30], p: [] };
+  const absentResult = await window.TotoPinnAPI.enrich([absentMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(absentResult.applied, 0);
+  assert.equal(absentMatch.pinnapiStatus.code, "not-found");
 
   console.log("PinnAPI client tests passed.");
 }
