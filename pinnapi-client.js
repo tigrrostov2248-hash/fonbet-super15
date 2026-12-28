@@ -35,8 +35,9 @@
     const bTokens = b.split(" ");
     const aSet = new Set(aTokens);
     const bSet = new Set(bTokens);
-    const subset = [...aSet].every((token) => bSet.has(token)) ||
-      [...bSet].every((token) => aSet.has(token));
+    const shorter = a.length <= b.length ? a : b;
+    const subset = ([...aSet].every((token) => bSet.has(token)) ||
+      [...bSet].every((token) => aSet.has(token))) && shorter.length >= 8;
     if (subset) return 0.92;
     let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
     for (let i = 1; i <= a.length; i++) {
