@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import Mock
 
-from scripts.pinnapi_sync import normalize_event, odds_to_probabilities, parse_odds, build_snapshot
+from scripts.pinnapi_sync import normalize_event, odds_to_probabilities, parse_odds, build_snapshot, fetch_sport, PinnAPIAuthError
 
 
 class PinnApiSyncTests(unittest.TestCase):
@@ -38,6 +38,16 @@ class PinnApiSyncTests(unittest.TestCase):
         self.assertEqual(normalized["probabilities"], odds_to_probabilities([2.1, 3.2, 3.6]))
         self.assertIsNone(normalize_event(self.event(starts="2026-12-27T18:00:00Z"), 1, "2026-12-28T08:00:00Z"))
         self.assertIsNone(normalize_event(self.event(event_type="live"), 1, "2026-12-28T08:00:00Z"))
+
+    def test_invalid_api_key_fails_fast(self):
+        session = Mock()
+        response = Mock()
+        response.status_code = 401
+        response.headers = {}
+        session.get.return_value = response
+        with self.assertRaises(PinnAPIAuthError):
+            fetch_sport(session, "bad-key", 1)
+        self.assertEqual(session.get.call_count, 1)
 
     def test_snapshot_uses_all_supported_sport_ids_and_deduplicates(self):
         session = Mock()
