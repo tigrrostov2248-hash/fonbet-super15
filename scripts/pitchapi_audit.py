@@ -16,6 +16,10 @@ ALIASES = {
     "kingz linn taun": "kings lynn town", "king's lynn town": "kings lynn town",
     "hearts": "hearts gambia", "harts": "hearts gambia",
     "dutch lions": "gambian dutch lions",
+    "el guna": "el gouna fc", "el gouna": "el gouna fc",
+    "ghazl el mahalla": "ghazl al mahalla", "gazl el mahalla": "ghazl al mahalla",
+    "el kana": "olympic el qanah fc", "el qanah": "olympic el qanah fc",
+    "petrojet": "suez petrojet",
 }
 CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
                ["a","b","v","g","d","e","yo","zh","z","i","y","k","l","m","n","o","p","r","s","t","u","f","kh","ts","ch","sh","shch","","y","","e","yu","ya"]))
@@ -45,7 +49,7 @@ def get(path):
 def rows(value):
     if isinstance(value, list): return value
     if isinstance(value, dict):
-        for k in ("matches","data","fixtures"):
+        for k in ("matches","data","fixtures","shots"):
             if isinstance(value.get(k), list): return value[k]
     return []
 
@@ -103,6 +107,8 @@ def main():
                 try:
                     shot_data, shot_headers = get(f"/matches/{mid}/shots")
                     shot_list = rows(shot_data)
+                    if isinstance(shot_data, dict) and not shot_list and isinstance(shot_data.get("periods"), list):
+                        shot_list = [shot for period in shot_data["periods"] for shot in (period.get("shots") or [])]
                     # Preserve only summary metadata; raw API payload may be large.
                     xg_values=[]
                     for sh in shot_list:
