@@ -22,6 +22,13 @@ class ApiFootballSyncTests(unittest.TestCase):
         self.assertEqual(normalize_name("Manchester United FC"), "manchester united")
         self.assertGreaterEqual(similarity("Man Utd", "Man Utd"), 1.0)
 
+    def test_matches_cyrillic_toto_names_to_latin_provider_names(self):
+        target = {"name": "Эль-Гуна — Газль Эль-Махалла"}
+        row = fixture(7, "El Gouna FC", "Ghazl El Mahallah")
+        found, status = match_fixture(target, [row])
+        self.assertEqual(status, "matched")
+        self.assertEqual(found["fixture"]["id"], 7)
+
     def test_fixture_match_requires_both_teams_and_rejects_ambiguity(self):
         target = {"name": "Manchester United — Liverpool"}
         one = fixture(1, "Manchester United", "Liverpool")
