@@ -97,6 +97,7 @@ def main():
     rec["matchFetch"]="success";rec["completedMatchesReturned"]=len(matches)
     rec["matchesWithShotStats"]=sum(1 for m in matches if field(m,"stats","statistics","shots") is not None)
     rec["teamMatches"]={}
+    rec["xgAudit"]={"attempted":0,"matchesWithXg":0,"shotsWithXg":0,"errors":[]}
     for source in sources:
      nm=str(source.get("name",""))
      bits=re.split(r"\s+[—–-]\s+",nm,maxsplit=1)
@@ -113,6 +114,20 @@ def main():
        for sc,m,h,a in ranked[:5]:
         chosen.append({"matchId":field(m,"id"),"home":h,"away":a,"date":field(m,"date","match_date","time_utc"),"status":field(m,"status"),"scoreHome":field(m,"score_home"),"scoreAway":field(m,"score_away"),"similarity":round(sc,3),"statsFields":sorted((field(m,"stats","statistics") or {}).keys()) if isinstance(field(m,"stats","statistics"),dict) else []})
        rec["teamMatches"][team]=chosen
+    checked=set()
+    for team_rows in rec["teamMatches"].values():
+     for row in team_rows:
+      mid=row.get("matchId")
+      if not mid or mid in checked: continue
+      checked.add(mid); rec["xgAudit"]["attempted"]+=1
+      try:
+       shotdata=get("/matches/"+str(mid)+"/shots")
+       shots=arr(shotdata)
+       xgshots=[sh for sh in shots if field(sh,"expected_goals","xg") is not None]
+       if xgshots: rec["xgAudit"]["matchesWithXg"]+=1
+       rec["xgAudit"]["shotsWithXg"]+=len(xgshots)
+      except Exception as e:
+       if len(rec["xgAudit"]["errors"])<5: rec["xgAudit"]["errors"].append(str(e)[:180])
    except Exception as e:
     rec["matchFetch"]="error";rec["error"]=str(e)[:300]
   result["selectedLeagues"].append(rec)
