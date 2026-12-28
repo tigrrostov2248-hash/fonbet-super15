@@ -28,7 +28,7 @@ class ApiFootballSyncTests(unittest.TestCase):
         found, status = match_fixture(target, [one])
         self.assertEqual(status, "matched")
         self.assertEqual(found["fixture"]["id"], 1)
-        _, status = match_fixture(target, [one, fixture(2, "Manchester United", "Liverpool", fid=2)])
+        _, status = match_fixture(target, [one, fixture(2, "Manchester United", "Liverpool")])
         self.assertEqual(status, "ambiguous")
 
     def test_fixture_match_does_not_match_one_team_only(self):
