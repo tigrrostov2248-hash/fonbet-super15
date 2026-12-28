@@ -44,10 +44,10 @@ async function run() {
   assert.equal(noMarketResult.applied, 0);
   assert.equal(noMarket.pStatus, "Нет полной 1X2-котировки PinnAPI");
 
-  payload = { source: "PinnAPI", capturedAt, stale: false, events: [{ ...event, eventId: "p-gambia", home: "Hearts Gambia", away: "Gambian Dutch Lions" }] };
-  const gambiaMatch = { home: "Hearts Gambia", away: "Gambian Dutch Lions", startAt: future, p: [] };
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [{ ...event, eventId: "p-gambia", home: "Hart Academy FC", away: "Gambian Dutch Lions" }] };
+  const gambiaMatch = { home: "Harts", away: "Gambian Dutch Lions", startAt: future, p: [] };
   const gambiaResult = await window.TotoPinnAPI.enrich([gambiaMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
-  assert.equal(gambiaResult.applied, 1, "The exact Gambia fixture labels should match");
+  assert.equal(gambiaResult.applied, 1, "Harts should match Hart Academy FC only against Gambian Dutch Lions");
   assert.equal(gambiaMatch.pStatus, "Есть Pinnacle (PinnAPI)");
 
   payload = { source: "PinnAPI", capturedAt, stale: true, events: [event] };
