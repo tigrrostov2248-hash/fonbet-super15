@@ -61,7 +61,7 @@ def norm(value: Any) -> str:
 
 def split_teams(match: dict[str, Any]) -> tuple[str, str]:
     name = str(match.get("name") or "")
-    parts = re.split(r"\\s+[—–-]\\s+", name, maxsplit=1)
+    parts = re.split(r"\s+[—–-]\s+", name, maxsplit=1)
     if len(parts) != 2:
         return "", ""
     return parts[0].strip(), parts[1].strip()
