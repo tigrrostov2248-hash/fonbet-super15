@@ -5,12 +5,6 @@ on:
   schedule:
     # 13 sports per run × 4 runs/day = 52 requests/day (free tier: 150/day).
     - cron: "41 */6 * * *"
-  push:
-    branches: [feature/pinnapi-prematch-integration]
-    paths:
-      - "scripts/pinnapi_sync.py"
-      - "tests/test_pinnapi_sync.py"
-      - ".github/workflows/pinnapi-sync.yml"
 
 permissions:
   contents: write
