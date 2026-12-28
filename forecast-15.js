@@ -6,6 +6,14 @@ function validVector(a){
  return values.every(v=>Number.isFinite(v)&&v>=0&&v<=100)&&sum>=90&&sum<=110;
 }
 function normalize(a){const values=a.map(Number),sum=values.reduce((x,y)=>x+y,0);return values.map(v=>v/sum);}
+function oddsToProbabilities(odds){
+ if(!Array.isArray(odds)||odds.length!==3)return [];
+ const prices=odds.map(Number);
+ if(prices.some(value=>!Number.isFinite(value)||value<=1||value>=1000))return [];
+ const implied=prices.map(value=>1/value),sum=implied.reduce((a,b)=>a+b,0);
+ if(!Number.isFinite(sum)||sum<=0)return [];
+ return implied.map(value=>Number((100*value/sum).toFixed(6)));
+}
 function parseTime(value){if(!value)return null;const t=Date.parse(value);return Number.isFinite(t)?t:null;}
 function sourceIsPreMatch(match,key){
  const captured=parseTime(match?.[key+"CapturedAt"]||match?.quoteCapturedAt);
@@ -45,6 +53,6 @@ function build(rows){
   createdAt:new Date().toISOString()
  };
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={validVector,build,sourceIsPreMatch};
-if(typeof window!=="undefined")window.TotoForecast15={validVector,build,sourceIsPreMatch};
+if(typeof module!=="undefined"&&module.exports)module.exports={validVector,build,sourceIsPreMatch,oddsToProbabilities};
+if(typeof window!=="undefined")window.TotoForecast15={validVector,build,sourceIsPreMatch,oddsToProbabilities};
 })();
