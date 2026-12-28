@@ -68,7 +68,11 @@ def main():
  targets=["egypt","national league","national league north","national league south","isthmian","liga alef","gfa league","gambia"]
  selected=[]
  for original in catalogue:
-  league=league_meta(original)
+  nm=str(field(original,"name","league_name") or "")
+  country=str(field(original,"country","country_name") or "")
+  candidate=any(t in norm(nm+" "+country) for t in targets) or norm(nm)=="premier league"
+  if not candidate: continue
+  league=league_meta(original) if not country else original
   nm=str(field(league,"name","league_name") or "")
   country=str(field(league,"country","country_name") or "")
   if any(t in norm(nm+" "+country) for t in targets) or (norm(nm)=="premier league" and not country):
