@@ -32,6 +32,10 @@ class PinnApiSyncTests(unittest.TestCase):
         self.assertAlmostEqual(sum(probs), 100.0, places=5)
         self.assertEqual(odds_to_probabilities([2.0, 3.0]), [])
 
+    def test_normalize_excludes_ancillary_booking_markets(self):
+        self.assertIsNone(normalize_event(self.event(league_name="Australia - A League Bookings", home="Sydney FC (Bookings)"), 1, "2026-12-28T07:00:00Z"))
+        self.assertIsNone(normalize_event(self.event(league_name="England - Premier League Corners"), 1, "2026-12-28T07:00:00Z"))
+
     def test_normalize_keeps_only_future_prematch_events(self):
         normalized = normalize_event(self.event(), 1, "2026-12-28T08:00:00Z")
         self.assertIsNotNone(normalized)
