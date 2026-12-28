@@ -18,63 +18,108 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Check GOAL API key and fixtures
+      - name: Audit target fixtures and data endpoints
         env:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
           MATCH_DATE: ${{ inputs.match_date }}
         run: |
           python - <<'PY'
-          import json, os, sys, urllib.request, urllib.error
-          key = os.environ.get("GOAL_API_KEY", "").strip()
-          if not key:
-              print("RESULT=SECRET_MISSING")
-              sys.exit(2)
-          match_date = os.environ.get("MATCH_DATE") or "2026-12-28"
-          url = "https://api.goal-api.com/v1/fixtures/date/" + match_date + "?limit=100"
-          req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
-          try:
-              with urllib.request.urlopen(req, timeout=30) as resp:
-                  status = resp.status
-                  payload = json.loads(resp.read().decode("utf-8"))
-          except urllib.error.HTTPError as e:
-              print("HTTP_STATUS=" + str(e.code))
+          import json, os, re, sys, urllib.request, urllib.error
+          from urllib.parse import urlencode
+          KEY = os.environ.get("GOAL_API_KEY", "").strip()
+          if not KEY:
+              print("RESULT=SECRET_MISSING"); sys.exit(2)
+          DATE = os.environ.get("MATCH_DATE") or "2026-12-28"
+          BASE = "https://api.goal-api.com/v1"
+          TARGETS = [
+            ("El Gouna","Ghazl El Mehalla",["El Gouna"],["Ghazl El Mehalla"]),
+            ("El Qanah FC","Petrojet",["El Qanah FC","El Qanah"],["Petrojet"]),
+            ("Tamworth","Kidderminster Harriers",["Tamworth"],["Kidderminster Harriers","Kidderminster"]),
+            ("Altrincham","Barrow",["Altrincham"],["Barrow"]),
+            ("Bedford Town","King's Lynn Town",["Bedford Town"],["King's Lynn Town","Kings Lynn Town"]),
+            ("Scarborough Athletic","Worksop Town",["Scarborough Athletic"],["Worksop Town"]),
+            ("Oxford City","Hereford",["Oxford City"],["Hereford"]),
+            ("Spennymoor Town","Hebburn Town",["Spennymoor Town"],["Hebburn Town"]),
+            ("Billericay Town","Chelmsford City",["Billericay Town"],["Chelmsford City"]),
+            ("Dagenham & Redbridge","Maidstone United",["Dagenham & Redbridge","Dagenham and Redbridge"],["Maidstone United"]),
+            ("Braintree Town","Folkestone Invicta",["Braintree Town"],["Folkestone Invicta"]),
+            ("Hampton & Richmond","Hemel Hempstead Town",["Hampton & Richmond","Hampton and Richmond"],["Hemel Hempstead Town"]),
+            ("Brentwood Town","Aveley",["Brentwood Town"],["Aveley"]),
+            ("Maccabi Ashdod","Hapoel Azor",["Maccabi Ashdod","Maccabi Ironi Ashdod"],["Hapoel Azor"]),
+            ("Hart Academy","Dutch Lions",["Hart Academy","Hart Acedemy","Hearts"],["Dutch Lions","Gambian Dutch Lions"])
+          ]
+          def norm(s):
+              return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
+          def getname(v):
+              if isinstance(v, dict): return v.get("name") or v.get("teamName") or ""
+              return str(v or "")
+          def request(path):
+              req=urllib.request.Request(BASE+path,headers={"Authorization":"Bearer "+KEY,"Accept":"application/json"})
               try:
-                  body = json.loads(e.read().decode("utf-8"))
-                  print("API_ERROR=" + json.dumps(body.get("error", body), ensure_ascii=False)[:1200])
-              except Exception:
-                  print("API_ERROR=Unable to parse response")
-              if e.code == 401:
-                  print("RESULT=AUTH_FAILED")
-              elif e.code == 403:
-                  print("RESULT=ACCESS_FORBIDDEN")
-              elif e.code == 429:
-                  print("RESULT=RATE_LIMITED")
-              else:
-                  print("RESULT=HTTP_ERROR")
-              sys.exit(1)
-          except Exception as e:
-              print("RESULT=REQUEST_ERROR")
-              print(type(e).__name__ + ": " + str(e)[:500])
-              sys.exit(1)
-          data = payload.get("data", [])
-          if isinstance(data, dict):
-              fixtures = data.get("fixtures", data.get("items", []))
-          else:
-              fixtures = data
-          if not isinstance(fixtures, list):
-              fixtures = []
-          print("HTTP_STATUS=" + str(status))
-          print("API_SUCCESS=" + str(payload.get("success")))
-          print("FIXTURE_DATE=" + match_date)
-          print("FIXTURES_RETURNED=" + str(len(fixtures)))
-          for item in fixtures[:100]:
-              home = item.get("homeTeam", item.get("home_team", {})) or {}
-              away = item.get("awayTeam", item.get("away_team", {})) or {}
-              league = item.get("league", {}) or {}
-              def name(v):
-                  return v.get("name", "") if isinstance(v, dict) else str(v or "")
-              print("MATCH=" + name(home) + " — " + name(away) + " | " + name(league))
-          print("RESULT=AUTH_OK")
+                  with urllib.request.urlopen(req,timeout=25) as res:
+                      return res.status,json.loads(res.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  try: body=json.loads(e.read().decode("utf-8"))
+                  except Exception: body={}
+                  return e.code,body
+              except Exception as e:
+                  return 0,{"error":type(e).__name__+": "+str(e)[:160]}
+          status,payload=request("/fixtures/date/"+DATE+"?limit=100")
+          if status!=200:
+              print("FIXTURES_HTTP="+str(status)); print("RESULT=FIXTURE_REQUEST_FAILED"); sys.exit(1)
+          data=payload.get("data",[])
+          if isinstance(data,dict): fixtures=data.get("fixtures",data.get("items",[]))
+          else: fixtures=data
+          if not isinstance(fixtures,list): fixtures=[]
+          print("FIXTURE_DATE="+DATE)
+          print("FIXTURE_COUNT="+str(len(fixtures)))
+          matched=[]
+          used=set()
+          for hn,an,ha,aa in TARGETS:
+              found=None
+              for f in fixtures:
+                  h=f.get("homeTeam",f.get("home_team",{})) or {}
+                  a=f.get("awayTeam",f.get("away_team",{})) or {}
+                  hname=getname(h); aname=getname(a)
+                  if any(norm(x) in norm(hname) or norm(hname) in norm(x) for x in ha) and any(norm(x) in norm(aname) or norm(aname) in norm(x) for x in aa):
+                      found=f; break
+              if not found:
+                  for f in fixtures:
+                      h=f.get("homeTeam",f.get("home_team",{})) or {}
+                      a=f.get("awayTeam",f.get("away_team",{})) or {}
+                      hname=getname(h); aname=getname(a)
+                      if any(norm(x) in norm(aname) or norm(aname) in norm(x) for x in ha) and any(norm(x) in norm(hname) or norm(hname) in norm(x) for x in aa):
+                          found=f; break
+              if not found:
+                  print("TARGET_MISSING="+hn+" — "+an); continue
+              fid=found.get("id") or found.get("fixtureId") or found.get("fixture_id")
+              home=found.get("homeTeam",found.get("home_team",{})) or {}
+              away=found.get("awayTeam",found.get("away_team",{})) or {}
+              hid=home.get("id") if isinstance(home,dict) else None
+              aid=away.get("id") if isinstance(away,dict) else None
+              if fid is None: fid=found.get("apiId") or found.get("api_id")
+              print("TARGET_FOUND="+hn+" — "+an+" | actual="+getname(home)+" — "+getname(away)+" | fixture_id="+str(fid)+" | keys="+",".join(found.keys()))
+              if isinstance(home,dict): print("TEAM_ID_KEYS="+str({k:home.get(k) for k in home if k.lower().endswith("id")}))
+              if isinstance(away,dict): print("TEAM_ID_KEYS="+str({k:away.get(k) for k in away if k.lower().endswith("id")}))
+              if not fid: continue
+              matched.append((hn,an,str(fid),str(hid or ""),str(aid or "")))
+          print("TARGET_MATCHED="+str(len(matched))+"/15")
+          for hn,an,fid,hid,aid in matched:
+              print("DETAIL="+hn+" — "+an)
+              for label,suffix in [("DETAIL",""),("STATS","/statistics"),("LINEUPS","/lineups"),("EVENTS","/events"),("ODDS","/odds"),("PREDICTIONS","/predictions")]:
+                  code,obj=request("/fixtures/"+fid+suffix)
+                  dat=obj.get("data",{})
+                  if isinstance(dat,list): count=len(dat); keys="list"
+                  elif isinstance(dat,dict): count=len(dat); keys=",".join(list(dat.keys())[:18])
+                  else: count=0; keys=type(dat).__name__
+                  err=obj.get("error") or obj.get("message") or ""
+                  print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+keys+" DATA_COUNT="+str(count)+" ERROR="+str(err)[:160])
+              if hid and aid:
+                  code,obj=request("/h2h/"+hid+"/"+aid)
+                  dat=obj.get("data",{})
+                  keys=",".join(dat.keys())[:180] if isinstance(dat,dict) else type(dat).__name__
+                  print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+keys)
+          print("RESULT=DETAIL_AUDIT_COMPLETE")
           PY
