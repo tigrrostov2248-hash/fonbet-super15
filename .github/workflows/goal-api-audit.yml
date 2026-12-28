@@ -115,12 +115,12 @@ jobs:
                   elif isinstance(dat,dict): count=len(dat); keys=",".join(list(dat.keys())[:18])
                   else: count=0; keys=type(dat).__name__
                   err=obj.get("error") or obj.get("message") or ""
-                  print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+keys+" DATA_COUNT="+str(count)+" ERROR="+str(err)[:160])
+                  extra=""\n              if label=="STATS" and isinstance(dat,dict): extra=" HAS_STATISTICS="+str(dat.get("hasStatistics"))+" MATCH_KEYS="+str(list((dat.get("match") or {}).keys())[:25])\n              if label=="LINEUPS" and isinstance(dat,dict): extra=" HAS_LINEUPS="+str(dat.get("hasLineups"))+" HOME_KEYS="+str(list((dat.get("home") or {}).keys())[:12])\n              print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+keys+" DATA_COUNT="+str(count)+extra+" ERROR="+str(err)[:160])
               if hid and aid:
                   code,obj=request("/h2h/"+hid+"/"+aid)
                   dat=obj.get("data",{})
                   keys=",".join(dat.keys())[:180] if isinstance(dat,dict) else type(dat).__name__
-                  print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+keys)
+                  print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+keys+" DIRECT_COUNT="+str(len(dat.get("directMatches",[])))+" HOME_RECENT="+str(len(dat.get("team1Recent",[])))+" AWAY_RECENT="+str(len(dat.get("team2Recent",[]))))
           print("RESULT=DETAIL_AUDIT_COMPLETE")
           PY
 
