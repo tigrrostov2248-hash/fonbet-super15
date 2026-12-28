@@ -45,6 +45,10 @@ def odds_to_probabilities(odds: list[float]) -> list[float]:
     return [round(value * 100.0 / total, 6) for value in implied]
 
 
+class PinnAPIAuthError(RuntimeError):
+    """Raised when the provider rejects the configured API key."""
+
+
 def fetch_sport(session: requests.Session, api_key: str, sport_id: int) -> dict[str, Any]:
     url = BASE
     params = {"sport_id": sport_id, "when_stale": "hide"}
@@ -56,6 +60,11 @@ def fetch_sport(session: requests.Session, api_key: str, sport_id: int) -> dict[
                 headers={**HEADERS_BASE, "x-portal-apikey": api_key},
                 timeout=TIMEOUT,
             )
+            if response.status_code in (401, 403):
+                raise PinnAPIAuthError(
+                    "PinnAPI authentication failed (HTTP %s). Check the repository secret PINNAPI_API_KEY."
+                    % response.status_code
+                )
             if response.status_code == 429:
                 wait = min(int(response.headers.get("Retry-After", "30")), 60)
                 time.sleep(wait)
@@ -134,6 +143,8 @@ def build_snapshot(api_key: str, session: requests.Session | None = None) -> dic
                     "threeWayPrematch": added,
                     "lastChange": payload.get("last_change"),
                 })
+            except PinnAPIAuthError:
+                raise
             except Exception as exc:
                 sport_status.append({"sportId": sport_id, "ok": False, "error": str(exc)[:300]})
         # A failed sport must not erase a previously valid published snapshot.
