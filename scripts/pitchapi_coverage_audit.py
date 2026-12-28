@@ -31,7 +31,13 @@ def get(path):
 def arr(v):
  if isinstance(v,list): return v
  if isinstance(v,dict):
-  for k in ("leagues","matches","data","fixtures","results"):
+  # PitchAPI shots are nested under data.periods[].shots; get() unwraps
+  # the outer response envelope, so flatten the half-grouped payload here.
+  periods=v.get("periods")
+  if isinstance(periods,list):
+   return [shot for period in periods if isinstance(period,dict)
+           for shot in (period.get("shots") or []) if isinstance(shot,dict)]
+  for k in ("leagues","matches","data","fixtures","results","shots"):
    if isinstance(v.get(k),list): return v[k]
  return []
 def field(x,*keys):
@@ -131,7 +137,7 @@ def main():
    except Exception as e:
     rec["matchFetch"]="error";rec["error"]=str(e)[:300]
   result["selectedLeagues"].append(rec)
- out=Path("pitchapi-coverage-audit.json");out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ out=Path("pitchapi-coverage-audit.json");out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(f"PitchAPI authenticated. Catalogue: {len(catalogue)} competitions; relevant leagues: {len(selected)}.")
  for x in result["selectedLeagues"]:print(f"{x.get('country')} | {x.get('name')} | season={x.get('currentSeason')} | matches={x.get('completedMatchesReturned','?')} | {x['matchFetch']}")
  print(f"Report: {out}")
