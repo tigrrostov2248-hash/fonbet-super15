@@ -1,3 +1,4 @@
+# Live pilot trigger: run after API_FOOTBALL_KEY is configured in repository Actions secrets.
 #!/usr/bin/env python3
 """Build a timestamped, read-only API-Football context snapshot for the active Toto15 draw.
 
