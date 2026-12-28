@@ -58,7 +58,7 @@ def main():
   country=str(field(league,"country","country_name") or "")
   if any(t in norm(nm+" "+country) for t in targets):
    selected.append(league)
- result={"provider":"PitchAPI","capturedAt":datetime.now(timezone.utc).isoformat(),"drawNumber":active.get("number"),"catalogueCount":len(catalogue),"selectedLeagues":[],"teams":[],"notes":[]}
+ result={"provider":"PitchAPI","capturedAt":datetime.now(timezone.utc).isoformat(),"drawNumber":active.get("number"),"catalogueCount":len(catalogue),"catalogueRaw":catalogue,"selectedLeagues":[],"teams":[],"notes":[]}
  for lg in selected:
   lid=field(lg,"id","league_id")
   name=field(lg,"name","league_name")
