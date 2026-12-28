@@ -106,26 +106,31 @@ jobs:
               if not fid: continue
               matched.append((hn,an,str(fid),str(hid or ""),str(aid or "")))
           print("TARGET_MATCHED="+str(len(matched))+"/15")
+          def summarize(value):
+              if isinstance(value,list):
+                  return len(value), "list", (list(value[0].keys())[:12] if value and isinstance(value[0],dict) else [])
+              if isinstance(value,dict):
+                  arrays={k:len(v) for k,v in value.items() if isinstance(v,list)}
+                  return sum(arrays.values()), ",".join(value.keys())[:220], arrays
+              return 0,type(value).__name__,{}
           for hn,an,fid,hid,aid in matched:
-              print("DETAIL="+hn+" — "+an)
+              print("MATCH_AUDIT="+hn+" — "+an+" | fixture_id="+fid)
               for label,suffix in [("DETAIL",""),("STATS","/statistics"),("LINEUPS","/lineups"),("EVENTS","/events"),("ODDS","/odds"),("PREDICTIONS","/predictions")]:
                   code,obj=request("/fixtures/"+fid+suffix)
-                  dat=obj.get("data",{})
-                  if isinstance(dat,list): count=len(dat); keys="list"
-                  elif isinstance(dat,dict): count=len(dat); keys=",".join(list(dat.keys())[:18])
-                  else: count=0; keys=type(dat).__name__
-                  err=obj.get("error") or obj.get("message") or ""
-                  extra=""
-              if label=="STATS" and isinstance(dat,dict):
-                  extra=" HAS_STATISTICS="+str(dat.get("hasStatistics"))+" MATCH_KEYS="+str(list((dat.get("match") or {}).keys())[:25])
-              if label=="LINEUPS" and isinstance(dat,dict):
-                  extra=" HAS_LINEUPS="+str(dat.get("hasLineups"))+" HOME_KEYS="+str(list((dat.get("home") or {}).keys())[:12])
-              print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+keys+" DATA_COUNT="+str(count)+extra+" ERROR="+str(err)[:160])
+                  dat=obj.get("data",{}) if isinstance(obj,dict) else {}
+                  count,keys,arrays=summarize(dat)
+                  err=(obj.get("error") or obj.get("message") or "") if isinstance(obj,dict) else ""
+                  print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+str(keys)+" ARRAY_COUNTS="+json.dumps(arrays,ensure_ascii=False,sort_keys=True)+" DATA_COUNT="+str(count)+" ERROR="+str(err)[:180])
               if hid and aid:
                   code,obj=request("/h2h/"+hid+"/"+aid)
-                  dat=obj.get("data",{})
-                  keys=",".join(dat.keys())[:180] if isinstance(dat,dict) else type(dat).__name__
-                  print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+keys+" DIRECT_COUNT="+str(len(dat.get("directMatches",[])))+" HOME_RECENT="+str(len(dat.get("team1Recent",[])))+" AWAY_RECENT="+str(len(dat.get("team2Recent",[]))))
+                  dat=obj.get("data",{}) if isinstance(obj,dict) else {}
+                  if isinstance(dat,dict):
+                      direct=dat.get("directMatches",[]) or []
+                      home_recent=dat.get("team1Recent",[]) or []
+                      away_recent=dat.get("team2Recent",[]) or []
+                      print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+",".join(dat.keys())[:180]+" DIRECT_COUNT="+str(len(direct))+" HOME_RECENT="+str(len(home_recent))+" AWAY_RECENT="+str(len(away_recent)))
+                  else:
+                      print("ENDPOINT=H2H HTTP="+str(code)+" DATA_TYPE="+type(dat).__name__)
           print("RESULT=DETAIL_AUDIT_COMPLETE")
           PY
 
