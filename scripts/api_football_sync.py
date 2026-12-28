@@ -46,11 +46,38 @@ def parse_datetime(value: Any) -> datetime | None:
         return None
 
 
+_CYRILLIC = str.maketrans({
+    "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"zh",
+    "з":"z","и":"i","й":"i","к":"k","л":"l","м":"m","н":"n","о":"o",
+    "п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts",
+    "ч":"ch","ш":"sh","щ":"shch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya",
+})
+# Common Russian spellings that differ materially from literal transliteration.
+_TEAM_ALIASES = {
+    "oltrinkhem": "altrincham",
+    "kingz linn": "kings lynn",
+    "spennimur": "spennymoor",
+    "billerikei": "billericay",
+    "breintri": "braintree",
+    "brentvud": "brentwood",
+    "eveli": "aveley",
+    "kharts": "hearts",
+    "vorkshop": "worksop",
+    "khebbern": "hebburn",
+    "petrodzhet": "petrojet",
+    "khemel khempsted": "hemel hempstead",
+    "khempton": "hampton",
+}
+
+
 def normalize_name(value: Any) -> str:
-    value = str(value or "").casefold().replace("&", " and ")
-    value = re.sub(r"[^a-z0-9а-яё]+", " ", value)
+    value = str(value or "").casefold().translate(_CYRILLIC).replace("&", " and ")
+    value = re.sub(r"[^a-z0-9]+", " ", value)
     tokens = [t for t in value.split() if t not in {"fc", "cf", "sc", "afc", "club"}]
-    return " ".join(tokens)
+    normalized = " ".join(tokens)
+    for source, target in _TEAM_ALIASES.items():
+        normalized = re.sub(r"(?<![a-z0-9])" + re.escape(source) + r"(?![a-z0-9])", target, normalized)
+    return normalized
 
 
 def similarity(a: Any, b: Any) -> float:
@@ -77,7 +104,7 @@ def match_fixture(target: dict[str, Any], fixtures: list[dict[str, Any]]) -> tup
         direct = min(similarity(home[0], api_home), similarity(home[1], api_away))
         reverse = min(similarity(home[0], api_away), similarity(home[1], api_home))
         score = max(direct, reverse)
-        if score >= 0.76:
+        if score >= 0.68:
             scored.append((score, row))
     scored.sort(key=lambda item: item[0], reverse=True)
     if not scored:
