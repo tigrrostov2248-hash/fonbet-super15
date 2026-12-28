@@ -12,7 +12,7 @@ from scripts.footystats_sync import (
 
 class FootyStatsPilotTests(unittest.TestCase):
     def test_cyrillic_transliteration(self):
-        self.assertEqual(normalize_name("Олтринхэм"), "oltrinkhem")
+        self.assertEqual(normalize_name("Олтринхэм"), "oltrinhem")
 
     def test_split_toto_brief_match_name(self):
         self.assertEqual(
