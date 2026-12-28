@@ -1,0 +1,31 @@
+name: PinnAPI client tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "pinnapi-client.js"
+      - "tests/pinnapi-client.test.cjs"
+      - ".github/workflows/pinnapi-client-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "pinnapi-client.js"
+      - "tests/pinnapi-client.test.cjs"
+      - ".github/workflows/pinnapi-client-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pinnapi-client:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run PinnAPI client tests
+        run: node tests/pinnapi-client.test.cjs
