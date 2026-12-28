@@ -1,0 +1,12 @@
+{
+  "source": "PinnAPI",
+  "provider": "pinnapi.com (independent third-party service; not Pinnacle official API)",
+  "capturedAt": null,
+  "stale": true,
+  "successfulSports": 0,
+  "requestedSports": 13,
+  "eventCount": 0,
+  "sportStatus": [],
+  "events": [],
+  "note": "Ожидает первый серверный снимок. Файл-заглушка не содержит коэффициентов."
+}
