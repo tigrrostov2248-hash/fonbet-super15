@@ -373,7 +373,7 @@ const draw=document.getElementById("drawNo").value||"без номера";
 const forecast={...result,draw};
 localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
 status.textContent="Прогноз готов: 15/15 матчей. Pinnacle: "+(result.entries.filter(x=>x.pinnacle).length)+"/15. Предматчевые отметки подтверждены: "+result.verifiedPreMatchCount+"/15. "+(result.warning||"Все 15 котировок имеют подтверждённое время до начала матчей.");
-view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>1</th><th>X</th><th>2</th><th>Источники</th></tr></thead><tbody>'+result.entries.map(x=>'<tr><td>'+x.index+'</td><td>'+escapeHtml(x.name)+'</td><td><b>'+x.sign+'</b></td>'+x.probs.map(v=>'<td>'+ (v*100).toFixed(1)+'%</td>').join("")+'<td>'+x.sources.join(" + ")+'</td></tr>').join("")+'</tbody></table></div><p class="muted">Коэффициенты Pinnacle из TotoBrief norm_* преобразуются в вероятности без маржи и включаются в расчёт. Время получения исходных котировок не подтверждено, поэтому прогноз не считается проверенным предматчевым.</p>';
+view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>1</th><th>X</th><th>2</th><th>Источники</th><th>Статус Pinnacle</th></tr></thead><tbody>'+result.entries.map(x=>'<tr><td>'+x.index+'</td><td>'+escapeHtml(x.name)+'</td><td><b>'+x.sign+'</b></td>'+x.probs.map(v=>'<td>'+ (v*100).toFixed(1)+'%</td>').join("")+'<td>'+x.sources.join(" + ")+'</td><td>'+escapeHtml(x.pinnacleStatus)+'</td></tr>').join("")+'</tbody></table></div><p class="muted">Коэффициенты Pinnacle из TotoBrief norm_* преобразуются в вероятности без маржи и включаются в расчёт. Время получения исходных котировок не подтверждено, поэтому прогноз не считается проверенным предматчевым.</p>';
 }
 async function runStage6Diagnostics(){
 const view=document.getElementById("stage6DiagnosticsView"),button=document.getElementById("stage6DiagnosticsButton");
@@ -660,6 +660,11 @@ title.className="matchname";
 title.id="match-title-"+i;
 title.textContent="Матч "+(i+1);
 div.appendChild(title);
+const pinnacleStatus=document.createElement("div");
+pinnacleStatus.className="muted";
+pinnacleStatus.style.cssText="font-size:12px;margin:0 0 10px";
+pinnacleStatus.textContent="Pinnacle: "+String(m.pStatus || (Array.isArray(m.p)&&m.p.length===3&&m.p.some(v=>Number(v)>0) ? (m.pSource==="PinnAPI" ? "Есть Pinnacle (PinnAPI)" : "Есть Pinnacle (TotoBrief)") : "Статус не проверен"));
+div.appendChild(pinnacleStatus);
 let name=document.createElement("input");
 name.className="match-team";
 name.type="text";
