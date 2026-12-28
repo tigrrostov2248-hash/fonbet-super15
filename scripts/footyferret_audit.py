@@ -57,7 +57,7 @@ ALIASES = {
 }
 
 def norm(value: Any) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+    return re.sub(r"[^a-z0-9а-яё]+", " ", str(value or "").casefold()).strip()
 
 def split_teams(match: dict[str, Any]) -> tuple[str, str]:
     name = str(match.get("name") or "")
