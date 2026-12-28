@@ -107,7 +107,7 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
       <span class="tag">Pinnacle</span>
       <span class="tag">Pool отдельно</span>
     </div>
-    <p class="muted">Данные источников загружаются только для чтения. Pool, Bookmaker и Pinnacle хранятся отдельно; отсутствующий источник отмечается как «нет данных». Коэффициенты Fonbet norm_* показываются отдельно и не считаются вероятностями.</p>
+    <p class="muted">Данные источников загружаются только для чтения. Pool, Bookmaker и Pinnacle хранятся отдельно; отсутствующий источник отмечается как «нет данных». Коэффициенты Pinnacle из TotoBrief norm_* сохраняются отдельно; исходные цены переводятся в вероятности без маржи и участвуют в прогнозе.</p>
     <div class="panel" style="margin:12px 0;padding:12px;background:#142033">
       <h3>Обычный прогноз на 15 матчей</h3>
       <p class="muted">В расчёте используются только Bookmaker и Pinnacle. Pool показывается отдельно и не влияет на прогноз. Если время получения котировок до начала матча не подтверждено, прогноз помечается предварительным и не допускается к предматчевому бэктесту.</p>
@@ -373,7 +373,7 @@ const draw=document.getElementById("drawNo").value||"без номера";
 const forecast={...result,draw};
 localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
 status.textContent="Прогноз готов: 15/15 матчей. Pinnacle: "+(result.entries.filter(x=>x.pinnacle).length)+"/15. Предматчевые отметки подтверждены: "+result.verifiedPreMatchCount+"/15. "+(result.warning||"Все 15 котировок имеют подтверждённое время до начала матчей.");
-view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>1</th><th>X</th><th>2</th><th>Источники</th></tr></thead><tbody>'+result.entries.map(x=>'<tr><td>'+x.index+'</td><td>'+escapeHtml(x.name)+'</td><td><b>'+x.sign+'</b></td>'+x.probs.map(v=>'<td>'+ (v*100).toFixed(1)+'%</td>').join("")+'<td>'+x.sources.join(" + ")+'</td></tr>').join("")+'</tbody></table></div><p class="muted">Коэффициенты Fonbet norm_* не включены в расчёт вероятностей. Состав источников указан отдельно для каждого матча.</p>';
+view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>1</th><th>X</th><th>2</th><th>Источники</th></tr></thead><tbody>'+result.entries.map(x=>'<tr><td>'+x.index+'</td><td>'+escapeHtml(x.name)+'</td><td><b>'+x.sign+'</b></td>'+x.probs.map(v=>'<td>'+ (v*100).toFixed(1)+'%</td>').join("")+'<td>'+x.sources.join(" + ")+'</td></tr>').join("")+'</tbody></table></div><p class="muted">Коэффициенты Pinnacle из TotoBrief norm_* преобразуются в вероятности без маржи и включаются в расчёт. Время получения исходных котировок не подтверждено, поэтому прогноз не считается проверенным предматчевым.</p>';
 }
 async function runStage6Diagnostics(){
 const view=document.getElementById("stage6DiagnosticsView"),button=document.getElementById("stage6DiagnosticsButton");
@@ -452,7 +452,7 @@ const byNumber=byId<0&&number?data.draws.findIndex(d=>String(d.number)===number&
 const index=byId>=0?byId:byNumber;
 if(index>=0){
 const previous=data.draws[index];
-apiDraw.matches=apiDraw.matches.map((m,i)=>({...m,p:Array.isArray(previous.matches?.[i]?.p)?previous.matches[i].p:[]}));
+apiDraw.matches=apiDraw.matches.map((m,i)=>({...m,p:(Array.isArray(m.p)&&m.p.length===3&&m.p.some(v=>Number(v)>0))?m.p:(Array.isArray(previous.matches?.[i]?.p)?previous.matches[i].p:[])}));
 data.draws[index]={...previous,...apiDraw};
 }else data.draws.push(apiDraw);
 };
@@ -468,7 +468,7 @@ const normalized={...draw,source:"TotoBrief fonbet-main",matches:draw.matches.ma
 ...m,
 name:String(m.name||"").replace(/\\s*[–—-]\\s*/g," — "),
 b:Array.isArray(m.bookmaker)?m.bookmaker:[],
-p:[],
+p:window.TotoForecast15.oddsToProbabilities(m.odds),
 pool:Array.isArray(m.pool)?m.pool:[],
 result:m.result??null
 }))};
@@ -518,8 +518,8 @@ const quoteSet=(keys,label)=>{const raw=keys.map(k=>q[k]);if(raw.every(v=>v===nu
 return {
 name:String(event.name||event.name_en||("Матч "+(i+1))).replace(/\s*[–—-]\s*/g," — "),
 b:quoteSet(["bk_win_1","bk_draw","bk_win_2"],"Bookmaker"),
-p:[],
 odds:(()=>{const keys=["norm_win_1","norm_draw","norm_win_2"];const raw=keys.map(k=>q[k]);return raw.every(v=>v===null||v===undefined)?[]:raw.every(v=>Number.isFinite(Number(v))&&Number(v)>1)?raw.map(Number):[];})(),
+p:window.TotoForecast15.oddsToProbabilities((()=>{const keys=["norm_win_1","norm_draw","norm_win_2"];const raw=keys.map(k=>q[k]);return raw.every(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>1)?raw.map(Number):[];})()),
 pool:quoteSet(["pool_win_1","pool_draw","pool_win_2"],"Pool"),
 eventId:event.id??null,
 championship:event.championship||"",
@@ -596,7 +596,7 @@ updateAutoDrawNumber(draw.number??latest.number??"");
 persist();
 renderMatches();
 box.style.color="#8de0b8";
-box.textContent="Загружен тираж №"+(draw.number??latest.number??"?")+" из "+source+".\nМатчей: 15/15.\nPool и Bookmaker: загружены.\nPinnacle: нет данных в ответе TotoBrief; не подменялся.\nКоэффициенты norm_* сохранены отдельно и не считаются вероятностями.\nИстория сохранённых тиражей не изменялась.\n\nДля прогноза нажми «Сформировать прогноз на 15 матчей».";
+box.textContent="Загружен тираж №"+(draw.number??latest.number??"?")+" из "+source+".\nМатчей: 15/15.\nPool и Bookmaker: загружены.\nPinnacle из norm_*: "+imported.filter(m=>m.p?.length===3).length+"/15 матчей. Коэффициенты преобразованы в вероятности без маржи.\nИстория сохранённых тиражей не изменялась.\n\nДля прогноза нажми «Сформировать прогноз на 15 матчей».";
 }catch(error){
 box.style.color="#ffb4a9";
 box.textContent="Автозагрузка не выполнена. Текущая форма не изменена.\n"+String(error&&error.message||error);
@@ -673,9 +673,9 @@ signs.forEach((sign,j)=>{let cell=document.createElement("div");cell.className="
 div.appendChild(grid);
 });
 if(Array.isArray(m.odds)&&m.odds.length===3&&m.odds.some(v=>Number(v)>0)){
-let h=document.createElement("div");h.className="head";h.textContent="Коэффициенты Fonbet (norm_*) — не вероятности";div.appendChild(h);
+let h=document.createElement("div");h.className="head";h.textContent="Коэффициенты Pinnacle из TotoBrief (norm_*)";div.appendChild(h);
 let grid=document.createElement("div");grid.className="grid";
-m.odds.forEach((v,j)=>{let cell=document.createElement("div");cell.className="cell";let value=document.createElement("div");value.className="source-value";value.textContent=Number.isFinite(Number(v))&&Number(v)>0?Number(v).toFixed(2):"нет данных";value.setAttribute("aria-label","Коэффициент Fonbet "+signs[j]);cell.appendChild(value);grid.appendChild(cell);});div.appendChild(grid);
+m.odds.forEach((v,j)=>{let cell=document.createElement("div");cell.className="cell";let value=document.createElement("div");value.className="source-value";value.textContent=Number.isFinite(Number(v))&&Number(v)>0?Number(v).toFixed(2):"нет данных";value.setAttribute("aria-label","Коэффициент Pinnacle "+signs[j]);cell.appendChild(value);grid.appendChild(cell);});div.appendChild(grid);
 }
 box.appendChild(div);
 });

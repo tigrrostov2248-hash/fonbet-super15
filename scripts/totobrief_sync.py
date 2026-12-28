@@ -78,7 +78,7 @@ def as_percentages(quotes: dict, keys: tuple[str, str, str], context: str) -> li
 
 
 def as_decimal_odds(quotes: dict, keys: tuple[str, str, str], context: str) -> list[float]:
-    """Preserve decimal Fonbet odds separately; these are not probabilities."""
+    """Preserve Pinnacle decimal odds from TotoBrief norm_* separately; these are not probabilities."""
     raw = [quotes.get(key) for key in keys]
     if all(value is None for value in raw):
         return []
