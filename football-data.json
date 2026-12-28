@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "source": "API-Football",
+  "provider": "API-Sports API-Football v3",
+  "draw": {
+    "id": "12500",
+    "number": "79",
+    "date": "2026-12-28T15:00:00.000000Z"
+  },
+  "capturedAt": "2026-12-28T09:24:58Z",
+  "requestCount": 59,
+  "requestBudget": 90,
+  "providerRemainingRequests": 90,
+  "matchCount": 15,
+  "matchedCount": 13,
+  "matches": [
+    {
+      "position": 1,
+      "name": "Эль-Гуна — Газль Эль-Махалла",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1612319,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "El Gouna FC",
+        "away": "Ghazl El Mehalla",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 233,
+        "league": "Premier League",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 2,
+      "name": "Эль-Кана — Петроджет",
+      "kickoff": "2026-12-28 18:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "not-found",
+      "provider": "API-Football",
+      "missingReason": "not-found"
+    },
+    {
+      "position": 3,
+      "name": "Тамуорт — Киддерминстер",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1585433,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Tamworth",
+        "away": "Kidderminster Harriers",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 43,
+        "league": "National League",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 4,
+      "name": "Олтринхэм — Барроу",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1585426,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Altrincham",
+        "away": "Barrow",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 43,
+        "league": "National League",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 5,
+      "name": "Бедфорд Таун — Кингз Линн Таун",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1587982,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Bedford Town",
+        "away": "King's Lynn Town",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 50,
+        "league": "National League - North",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 6,
+      "name": "Скарборо Атлетик — Воркшоп Таун",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1587988,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Scarborough Athletic",
+        "away": "Worksop Town",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 50,
+        "league": "National League - North",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 7,
+      "name": "Оксфорд Сити — Херефорд",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1587987,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Oxford City",
+        "away": "Hereford",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 50,
+        "league": "National League - North",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 8,
+      "name": "Спеннимур Таун — Хебберн Таун",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1587992,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Spennymoor Town",
+        "away": "Hebburn Town",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 50,
+        "league": "National League - North",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 9,
+      "name": "Биллерикей Таун — Челмсфорд Сити",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1588534,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Billericay Town",
+        "away": "Chelmsford City",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 51,
+        "league": "National League - South",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 10,
+      "name": "Дагенем энд Редбридж — Мейдстон Юнайтед",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1588537,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Dagenham & Redbridge",
+        "away": "Maidstone Utd",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 51,
+        "league": "National League - South",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 11,
+      "name": "Брейнтри Таун — Фолкстоун Инвикта",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1588535,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Braintree",
+        "away": "Folkestone Invicta",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 51,
+        "league": "National League - South",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 12,
+      "name": "Хэмптон энд Ричмонд Боро — Хемел Хемпстед Таун",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1588540,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Hampton & Richmond",
+        "away": "Hemel Hempstead Town",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 51,
+        "league": "National League - South",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to the Last parameter.\"}"
+      },
+      "absences": {
+        "status": "ok",
+        "items": [],
+        "retrievedAt": "2026-12-28T09:24:58Z"
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football API error: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    },
+    {
+      "position": 13,
+      "name": "Брентвуд Таун — Эвели",
+      "kickoff": "2026-12-28 15:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1596133,
+        "date": "2026-12-28T15:00:00+00:00",
+        "status": "NS",
+        "home": "Brentwood Town",
+        "away": "Aveley",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 58,
+        "league": "Non League Premier - Isthmian",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football daily/minute quota reached (HTTP 429)."
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football daily/minute quota reached (HTTP 429)."
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football daily/minute quota reached (HTTP 429)."
+      },
+      "absences": {
+        "status": "unavailable",
+        "error": "API-Football daily/minute quota reached (HTTP 429)."
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football daily/minute quota reached (HTTP 429)."
+      }
+    },
+    {
+      "position": 14,
+      "name": "Маккаби Ирони Ашдод — Хапоэль Азор",
+      "kickoff": "2026-12-28 18:45:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "matched",
+      "provider": "API-Football",
+      "fixture": {
+        "fixtureId": 1621721,
+        "date": "2026-12-28T18:45:00+00:00",
+        "status": "NS",
+        "home": "Maccabi Ashdod",
+        "away": "Hapoel Azor",
+        "homeGoals": null,
+        "awayGoals": null,
+        "leagueId": 496,
+        "league": "Liga Alef",
+        "season": 2026
+      },
+      "teamMatchStatus": "both-teams-matched",
+      "recentForm": {
+        "home": {
+          "status": "unavailable",
+          "error": "API-Football daily/minute quota reached (HTTP 429)."
+        },
+        "away": {
+          "status": "unavailable",
+          "error": "API-Football daily/minute quota reached (HTTP 429)."
+        }
+      },
+      "headToHead": {
+        "status": "unavailable",
+        "error": "API-Football daily/minute quota reached (HTTP 429)."
+      },
+      "absences": {
+        "status": "unavailable",
+        "error": "API-Football daily/minute quota reached (HTTP 429)."
+      },
+      "standings": {
+        "status": "unavailable",
+        "error": "API-Football daily/minute quota reached (HTTP 429)."
+      }
+    },
+    {
+      "position": 15,
+      "name": "Хартс — Гамбиан Датч Лайонс",
+      "kickoff": "2026-12-28 16:00:00",
+      "capturedAt": "2026-12-28T09:24:58Z",
+      "matchStatus": "not-found",
+      "provider": "API-Football",
+      "missingReason": "not-found"
+    }
+  ],
+  "policy": {
+    "predictiveUse": "disabled-until-coverage-and-timestamp-audit",
+    "completedFormOnly": true,
+    "postKickoffDataExcludedFromForm": true,
+    "xg": "not collected by this initial integration",
+    "pool": "not used",
+    "odds": "Pinnacle/TotoBrief remain separate sources"
+  }
+}
