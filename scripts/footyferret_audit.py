@@ -204,7 +204,6 @@ def collect(archive: dict[str, Any], session: requests.Session | None = None) ->
                             upcoming = candidate
                 row["meetings"] = finished[:10]
                 row["availability"]["h2h"] = "available" if finished else "no-meetings-returned"
-                row["upcomingFixture"] = upcoming
                 row["status"] = "teams-matched"
                 for side, team in (("a", a), ("b", b)):
                     try:
@@ -258,9 +257,11 @@ def collect(archive: dict[str, Any], session: requests.Session | None = None) ->
                 if verified:
                     upcoming = verified
                     row["upcomingFixture"] = verified
-                row["availability"]["lineups"] = "available-for-fixture" if upcoming and upcoming.get("lineups", 0) > 0 else "not-confirmed"
-                if not row.get("upcomingFixture"):
+                else:
+                    upcoming = None
+                    row["upcomingFixture"] = None
                     row["fixtureStatus"] = "pair-found-but-exact-upcoming-fixture-not-verified"
+                row["availability"]["lineups"] = "available-for-fixture" if upcoming and upcoming.get("lineups", 0) > 0 else "not-confirmed"
             except Exception as exc:
                 row["reason"] = str(exc)[:250]
             items.append(row)
