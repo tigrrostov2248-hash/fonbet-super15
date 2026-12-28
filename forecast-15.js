@@ -39,6 +39,7 @@ function build(rows){
    confidence:order[0].prob,margin:order[0].prob-order[1].prob,
    sources:sources.map(source=>source.label),
    pinnacle:sources.some(source=>source.label==="Pinnacle"),
+   pinnacleStatus:String(match?.pStatus || (validVector(match?.p) ? "Есть Pinnacle" : "Статус не проверен")),
    preMatchVerified
   });
  });
