@@ -1,0 +1,42 @@
+name: SportAPI provider coverage audit
+
+on:
+  push:
+    branches: [audit/sportapi-provider-check]
+    paths:
+      - "scripts/sportapi_audit.py"
+      - ".github/workflows/sportapi-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sportapi-provider-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Run read-only coverage audit
+        env:
+          SPORTAPI_API_KEY: \${{ secrets.SPORTAPI_API_KEY }}
+        run: python scripts/sportapi_audit.py
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sportapi-provider-audit
+          path: sportapi-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
