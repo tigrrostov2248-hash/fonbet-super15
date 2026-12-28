@@ -19,7 +19,7 @@ Sportmonks was not selected for this no-cost pilot: its advanced xG and odds cap
 - Up to ten completed head-to-head matches.
 - Current league standings.
 - Injury/suspension records by fixture where supplied.
-- Confirmed lineups only when kickoff is within two hours and the endpoint returns them.
+- Confirmed lineups are requested only within 45 minutes before kickoff, consistent with the provider's stated 20–40 minute availability window.
 
 Not included in this pilot:
 - xG: not guaranteed by this provider/plan and not fetched.
