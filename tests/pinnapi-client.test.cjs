@@ -36,12 +36,26 @@ async function run() {
   const mismatchResult = await window.TotoPinnAPI.enrich([mismatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
   assert.equal(mismatchResult.applied, 0);
   assert.deepEqual(Array.from(mismatch.p), []);
+  assert.equal(mismatch.pStatus, "Нет события в PinnAPI");
+
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [{ ...event, eventId: "p-no-market", probabilities: [], odds: [] }] };
+  const noMarket = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
+  const noMarketResult = await window.TotoPinnAPI.enrich([noMarket, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(noMarketResult.applied, 0);
+  assert.equal(noMarket.pStatus, "Нет полной 1X2-котировки PinnAPI");
+
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [{ ...event, eventId: "p-gambia", home: "Hearts Gambia", away: "Gambian Dutch Lions" }] };
+  const gambiaMatch = { home: "Hearts Gambia", away: "Gambian Dutch Lions", startAt: future, p: [] };
+  const gambiaResult = await window.TotoPinnAPI.enrich([gambiaMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(gambiaResult.applied, 1, "The exact Gambia fixture labels should match");
+  assert.equal(gambiaMatch.pStatus, "Есть Pinnacle (PinnAPI)");
 
   payload = { source: "PinnAPI", capturedAt, stale: true, events: [event] };
   const staleMatch = { home: "Home FC", away: "Away FC", startAt: future, p: [] };
   const staleResult = await window.TotoPinnAPI.enrich([staleMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
   assert.equal(staleResult.applied, 0);
   assert.match(staleResult.reason, /устарел|stale/i);
+  assert.equal(staleMatch.pStatus, "Снимок PinnAPI устарел");
 
   payload = { source: "PinnAPI", capturedAt, stale: false, events: [{
     ...event,
