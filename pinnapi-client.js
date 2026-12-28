@@ -79,7 +79,7 @@
   }
 
   async function enrich(matches) {
-    const result = { ok: false, applied: 0, unmatched: 0, skippedExisting: 0, reason: "" };
+    const result = { ok: false, applied: 0, unmatched: 0, skippedExisting: 0, statuses: [], reason: "" };
     if (!Array.isArray(matches) || matches.length !== 15) {
       result.reason = "Для сопоставления PinnAPI нужны ровно 15 матчей.";
       return result;
@@ -99,22 +99,33 @@
           captured > Date.now() + 60 * 1000 || snapshot.stale) {
         throw new Error("Снимок PinnAPI устарел или помечен как stale.");
       }
-      const candidates = snapshot.events.filter((event) =>
-        event && event.starts && Date.parse(event.starts) > captured &&
-        validVector(event.probabilities) && Array.isArray(event.odds) && event.odds.length === 3
+      const fixtures = snapshot.events.filter((event) =>
+        event && event.starts && Date.parse(event.starts) > captured
       );
+      const candidates = fixtures.filter((event) =>
+        validVector(event.probabilities) && Array.isArray(event.odds) &&
+        event.odds.length === 3 && event.odds.every((odd) => Number.isFinite(Number(odd)) && Number(odd) > 1)
+      );
+      result.statuses = [];
       const usedEvents = new Set();
-      for (const match of matches) {
+      for (let index = 0; index < matches.length; index++) {
+        const match = matches[index];
         if (validVector(match.p)) {
           result.skippedExisting++;
+          const source = match.pSource === "PinnAPI" ? "Pinnacle (PinnAPI)" :
+            (Array.isArray(match.odds) && match.odds.length === 3 ? "Pinnacle (TotoBrief)" : "Pinnacle (сохранённые данные)");
+          match.pinnapiStatus = { code: "present", label: "Есть " + source };
+          result.statuses.push({ index: index + 1, code: "present", label: match.pinnapiStatus.label });
           continue;
         }
         const [home, away] = splitTeams(match);
         if (!normalizeName(home) || !normalizeName(away) || !match.startAt) {
+          match.pinnapiStatus = { code: "insufficient", label: "Не хватает названия матча или времени начала для поиска PinnAPI" };
           result.unmatched++;
+          result.statuses.push({ index: index + 1, ...match.pinnapiStatus });
           continue;
         }
-        const matchesFound = candidates
+        const fixturesFound = fixtures
           .filter((event) => !usedEvents.has(String(event.eventId)) && sameKickoff(event.starts, match.startAt))
           .map((event) => ({
             event,
@@ -123,33 +134,54 @@
           }))
           .filter((item) => item.homeScore >= 0.68 && item.awayScore >= 0.68)
           .sort((a, b) => (b.homeScore + b.awayScore) - (a.homeScore + a.awayScore));
-        if (!matchesFound.length) {
+        if (!fixturesFound.length) {
+          match.pinnapiStatus = { code: "not-found", label: "Нет события в PinnAPI" };
           result.unmatched++;
+          result.statuses.push({ index: index + 1, ...match.pinnapiStatus });
           continue;
         }
-        const best = matchesFound[0];
-        const runnerUp = matchesFound[1];
+        const best = fixturesFound[0];
+        const runnerUp = fixturesFound[1];
         const bestScore = (best.homeScore + best.awayScore) / 2;
         const runnerScore = runnerUp ? (runnerUp.homeScore + runnerUp.awayScore) / 2 : 0;
         if (runnerUp && bestScore - runnerScore < 0.08) {
+          match.pinnapiStatus = { code: "ambiguous", label: "Неоднозначное совпадение в PinnAPI — котировка не применена" };
           result.unmatched++;
+          result.statuses.push({ index: index + 1, ...match.pinnapiStatus });
           continue;
         }
         const event = best.event;
         usedEvents.add(String(event.eventId));
+        if (!validVector(event.probabilities) || !Array.isArray(event.odds) ||
+            event.odds.length !== 3 || !event.odds.every((odd) => Number.isFinite(Number(odd)) && Number(odd) > 1)) {
+          match.pinnapiStatus = { code: "no-market", label: "Событие найдено, но нет полной котировки 1X2 Pinnacle" };
+          result.unmatched++;
+          result.statuses.push({ index: index + 1, ...match.pinnapiStatus });
+          continue;
+        }
         match.p = event.probabilities.map(Number);
         match.pinnapiOdds = event.odds.map(Number);
         match.pCapturedAt = snapshot.capturedAt;
         match.pSource = "PinnAPI";
         match.pEventId = event.eventId;
         match.pLeague = event.league || "";
+        match.pinnapiStatus = { code: "present", label: "Есть Pinnacle (PinnAPI)" };
         result.applied++;
+        result.statuses.push({ index: index + 1, ...match.pinnapiStatus });
       }
       result.ok = true;
-      result.reason = "Снимок получен: " + candidates.length + " трёхисходных prematch событий.";
+      result.reason = "Снимок получен: " + candidates.length + " событий с полной prematch-котировкой 1X2 из " + fixtures.length + " найденных событий.";
       return result;
     } catch (error) {
-      result.reason = "PinnAPI пока недоступен: " + String(error && error.message || error);
+      const reason = String(error && error.message || error);
+      const stale = /устарел|stale/i.test(reason);
+      for (let index = 0; index < matches.length; index++) {
+        const match = matches[index];
+        if (validVector(match.p)) continue;
+        match.pinnapiStatus = { code: stale ? "stale" : "unavailable", label: stale ? "Снимок PinnAPI устарел — обновите данные" : "PinnAPI недоступен: " + reason };
+        result.statuses.push({ index: index + 1, ...match.pinnapiStatus });
+      }
+      result.reason = "PinnAPI пока недоступен: " + reason;
       return result;
     }
   }
