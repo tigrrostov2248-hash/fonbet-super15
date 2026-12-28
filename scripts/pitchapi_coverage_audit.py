@@ -44,6 +44,20 @@ def teams(m):
  if isinstance(h,dict):h=field(h,"name","team_name") or ""
  if isinstance(a,dict):a=field(a,"name","team_name") or ""
  return str(h),str(a)
+def league_meta(league):
+ # The live catalogue can omit country fields; resolve metadata before matching.
+ lid=field(league,"id","league_id")
+ if not lid:return league
+ try:
+  detail=get("/leagues/"+str(lid))
+  if isinstance(detail,dict):
+   if isinstance(detail.get("league"),dict): detail=detail["league"]
+   merged=dict(league); merged.update({k:v for k,v in detail.items() if v is not None})
+   return merged
+ except Exception:
+  pass
+ return league
+
 def main():
  if not KEY: raise RuntimeError("API_PITCHAPI secret is not mapped")
  payload=json.loads(Path("totobrief-data.json").read_text(encoding="utf-8"))
@@ -53,10 +67,11 @@ def main():
  catalogue=arr(get("/leagues"))
  targets=["egypt","national league","national league north","national league south","isthmian","liga alef","gfa league","gambia"]
  selected=[]
- for league in catalogue:
+ for original in catalogue:
+  league=league_meta(original)
   nm=str(field(league,"name","league_name") or "")
   country=str(field(league,"country","country_name") or "")
-  if any(t in norm(nm+" "+country) for t in targets):
+  if any(t in norm(nm+" "+country) for t in targets) or (norm(nm)=="premier league" and not country):
    selected.append(league)
  result={"provider":"PitchAPI","capturedAt":datetime.now(timezone.utc).isoformat(),"drawNumber":active.get("number"),"catalogueCount":len(catalogue),"catalogueRaw":catalogue,"selectedLeagues":[],"teams":[],"notes":[]}
  for lg in selected:
@@ -69,7 +84,7 @@ def main():
   if isinstance(seasons,list) and seasons:
    # Prefer the newest season marked current, otherwise first listed.
    season=next((x.get("name") or x.get("season") for x in seasons if isinstance(x,dict) and x.get("is_current")),None) or (seasons[0].get("name") or seasons[0].get("season") if isinstance(seasons[0],dict) else seasons[0])
-  rec={"id":lid,"name":name,"country":country,"currentSeason":season,"seasonOptions":seasons,"matchFetch":"not-requested"}
+  rec={"id":lid,"name":name,"country":country,"currentSeason":season,"seasonOptions":seasons,"countryVerified":bool(country),"matchFetch":"not-requested"}
   if lid:
    try:
     q={"status":"played"}
@@ -80,7 +95,7 @@ def main():
     rec["teamMatches"]={}
     for source in sources:
      nm=str(source.get("name",""))
-     bits=re.split(r"\\s+[—–-]\\s+",nm,maxsplit=1)
+     bits=re.split(r"\s+[—–-]\s+",nm,maxsplit=1)
      for team in bits[:2]:
       if not team:continue
       ranked=[]
