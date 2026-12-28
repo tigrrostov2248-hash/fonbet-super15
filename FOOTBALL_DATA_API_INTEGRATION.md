@@ -32,7 +32,7 @@ Not included in this pilot:
 - API key is read only from GitHub Secret `API_FOOTBALL_KEY`.
 - Never expose the key in logs, JSON or client-side code.
 - The collector has a hard ceiling of 90 requests per run, below the advertised 100/day free quota.
-- It matches both home and away teams. Weak and ambiguous matches are marked, never guessed.
+- It matches both home and away teams, including Cyrillic-to-Latin transliteration and common Russian spellings. Weak and ambiguous matches are marked, never guessed.
 - All rows carry a UTC `capturedAt` timestamp.
 - Recent form and H2H include completed fixtures only and exclude fixtures after the snapshot time.
 - The output is read-only research data; no forecasts are altered.
