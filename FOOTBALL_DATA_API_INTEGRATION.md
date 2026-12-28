@@ -53,7 +53,7 @@ Create a free API-Football account, copy its API key, then add a repository Acti
 - Value: paste the API key
 Do not put the key into chat, source files, commits, or workflow logs.
 
-Then run the workflow `Sync API-Football match context` manually. The workflow also has a daily schedule; until the secret exists, it exits without modifying the data archive.
+After adding the secret, a push to this branch triggers `Sync API-Football match context` automatically. The daily schedule becomes active only after the workflow is merged into the default branch. For this pilot, keep it on this branch and do not merge until the live coverage audit is complete.
 
 ## Acceptance criteria before model use
 - At least 12/15 matches matched unambiguously on a representative draw, with league coverage reported for every unmatched fixture.
