@@ -279,7 +279,7 @@ def collect(api_key: str, archive: dict[str, Any], session: requests.Session | N
                     item["absences"] = {"status": "unavailable", "error": str(exc)[:200]}
 
                 kickoff = parse_datetime(compact.get("date"))
-                if kickoff and timedelta(0) < kickoff - now <= timedelta(hours=2):
+                if kickoff and timedelta(0) < kickoff - now <= timedelta(minutes=45):
                     try:
                         lineups = client.get("/fixtures/lineups", {"fixture": fixture_id})
                         item["lineups"] = {"status": "ok", "items": lineups, "retrievedAt": captured}
