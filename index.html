@@ -59,6 +59,10 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 .history-panel>h3{margin:12px 0}
 @media(max-width:760px){.history-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.history-tabs{gap:7px;margin:10px 0}.history-tabs button{padding:9px 7px;font-size:14px}}
+.source-status{margin-top:10px;padding:8px 10px;border-radius:7px;background:#263750;color:#c9d7e9;font-size:13px;line-height:1.4}
+.source-status.present{border-left:3px solid #20b982}
+.source-status.not-found,.source-status.no-market,.source-status.stale,.source-status.unavailable,.source-status.ambiguous{border-left:3px solid #d6a34a}
+.source-status.insufficient,.source-status.unknown{border-left:3px solid #71839b}
 .source-value{background:#101827;border:1px solid #30415a;border-radius:7px;padding:10px 3px;min-height:42px;text-align:center;font-weight:600;color:#dce8f8;overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="./history-analysis.css?v=20261225-1">
@@ -686,6 +690,14 @@ let grid=document.createElement("div");grid.className="grid";
 m.pinnapiOdds.forEach((v,j)=>{let cell=document.createElement("div");cell.className="cell";let value=document.createElement("div");value.className="source-value";value.textContent=Number(v).toFixed(2);value.setAttribute("aria-label","PinnAPI коэффициент "+signs[j]);cell.appendChild(value);grid.appendChild(cell);});div.appendChild(grid);
 let note=document.createElement("small");note.className="muted";note.textContent="Снимок: "+(m.pCapturedAt||"время неизвестно")+" · "+(m.pLeague||"турнир не указан");div.appendChild(note);
 }
+const sourceStatus=document.createElement("div");
+sourceStatus.className="source-status "+(m.pinnapiStatus?.code||"unknown");
+const pinnacleLabel=m.pinnapiStatus?.label || (Array.isArray(m.p)&&m.p.length===3&&m.p.some(v=>Number(v)>0)
+  ? (Array.isArray(m.odds)&&m.odds.length===3 ? "Есть Pinnacle (TotoBrief)" : "Есть Pinnacle (источник сохранённых данных)")
+  : "Статус Pinnacle ещё не проверен");
+const bookmakerLabel=Array.isArray(m.b)&&m.b.length===3&&m.b.some(v=>Number(v)>0) ? "Bookmaker: есть" : "Bookmaker: нет данных";
+sourceStatus.textContent=pinnacleLabel+" · "+bookmakerLabel;
+div.appendChild(sourceStatus);
 box.appendChild(div);
 });
 updateProgress();
@@ -1462,14 +1474,14 @@ loadTotoBriefArchive();
 window.refreshPinnAPIForCurrentMatches=async function(){
 if(!window.TotoPinnAPI)return;
 const result=await window.TotoPinnAPI.enrich(matches);
-if(result.applied>0){persist();renderMatches();}
+if(Array.isArray(matches)&&matches.length===15){persist();renderMatches();}
 const status=document.getElementById("totoStatus");
-if(status&&result.ok&&result.applied>0){
-status.textContent+="\\nPinnAPI: добавлены вероятности для "+result.applied+" матчей; без точного совпадения оставлено: "+result.unmatched+".";
+if(status&&result.ok){
+status.textContent+="\\nPinnAPI: добавлено "+result.applied+"; без котировки/совпадения "+result.unmatched+". Статус Pinnacle показан отдельно в каждой позиции.";
 }
 };
 </script>
-<script src="./pinnapi-client.js?v=1" defer></script>
+<script src="./pinnapi-client.js?v=2" defer></script>
 <script src="./source-health.js?v=stage4-1" defer></script>
 </body>
 </html>
