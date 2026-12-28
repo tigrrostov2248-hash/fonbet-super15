@@ -32,7 +32,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_footystats_sync.py'
       - name: Collect match context
         env:
-          FOOTYSTATS_API_KEY: \${{ secrets.FOOTYSTATS_API_KEY }}
+          FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
         run: python scripts/footystats_sync.py
       - name: Commit snapshot when key is configured
         run: |
