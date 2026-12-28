@@ -81,8 +81,21 @@ def fetch_sport(session: requests.Session, api_key: str, sport_id: int) -> dict[
     raise RuntimeError(f"sport {sport_id}: request failed: {last_error}")
 
 
+def is_standard_match_market(event: dict[str, Any]) -> bool:
+    # PinnAPI exposes side markets (e.g. bookings) in the same money_line shape.
+    # Keep only ordinary match-result fixtures, not cards/corners/player props.
+    ancillary = ("booking", "corner", "card", "player", "shots", "fouls", "offsides",
+                 "throw-in", "throw in", "total goals", "team total", "to qualify",
+                 "outright", "special market", "first half", "second half", "1st half", "2nd half")
+    fields = " ".join(str(event.get(key) or "") for key in
+                      ("league_name", "home", "away", "name", "name_en")).casefold()
+    return not any(term in fields for term in ancillary)
+
+
 def normalize_event(event: dict[str, Any], sport_id: int, captured_at: str) -> dict[str, Any] | None:
     if event.get("event_type") not in (None, "prematch"):
+        return None
+    if not is_standard_match_market(event):
         return None
     if event.get("is_have_odds") is False:
         return None
