@@ -123,3 +123,5 @@ jobs:
                   print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+keys)
           print("RESULT=DETAIL_AUDIT_COMPLETE")
           PY
+
+# trigger detailed provider audit
