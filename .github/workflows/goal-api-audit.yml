@@ -125,3 +125,5 @@ jobs:
           PY
 
 # trigger detailed provider audit
+
+# trigger detailed data availability check
