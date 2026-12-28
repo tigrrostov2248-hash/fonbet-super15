@@ -6,6 +6,12 @@ on:
       - "scripts/pitchapi_coverage_audit.py"
       - ".github/workflows/pitchapi-audit.yml"
       - "totobrief-data.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/pitchapi_coverage_audit.py"
+      - ".github/workflows/pitchapi-audit.yml"
+      - "totobrief-data.json"
   workflow_dispatch:
 permissions:
   contents: read
