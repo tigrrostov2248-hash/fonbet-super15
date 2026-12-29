@@ -259,9 +259,9 @@ test("history groups repeated snapshots but preserves the underlying records", (
 
 \ntest("history analysis uses both automatic archives with TotoBrief as the default source and busts browser cache", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /history-analysis\\.js\\?v=20261229-1/);
-  assert.match(source, /totobrief-data\\.json/);
-  assert.match(source, /super15-data\\.json/);
-  assert.match(source, /value=\\"TotoBrief\\"/);
+  assert.match(html, /history-analysis\.js\\?v=20261229-1/);
+  assert.match(source, /totobrief-data\.json/);
+  assert.match(source, /super15-data\.json/);
+  assert.match(source, /value="TotoBrief"/);
   assert.match(source, /windowSize=100/);
 });
