@@ -11,7 +11,7 @@ from urllib.parse import urljoin, quote
 import requests
 from bs4 import BeautifulSoup
 
-BASE = "https://super15.ru/"
+BASE = "https://1x2.su/super15/"
 ARCHIVE = urljoin(BASE, "tiraj.php")
 OUT = Path("super15-data.json")
 HEADERS = {
@@ -94,49 +94,65 @@ def clean_markdown(value):
 def archive_draws(session):
     body, via_proxy = get_page(session, ARCHIVE, require_draw_links=True)
     found = {}
-    soup = BeautifulSoup(body, "html.parser")
+    archive_pages = [body]
+    first_soup = BeautifulSoup(body, "html.parser")
+    # Follow explicit pagination links to retrieve the complete history.
+    page_urls = []
+    for link in first_soup.select("a[href]"):
+        href = link.get("href", "").replace("&amp;", "&")
+        if "tiraj.php" in href and re.search(r"(?:[?&])p=\d+", href):
+            page_url = urljoin(BASE, href)
+            if page_url != ARCHIVE and page_url not in page_urls:
+                page_urls.append(page_url)
+    for page_url in page_urls:
+        page_body, _ = get_page(session, page_url, require_draw_links=True)
+        archive_pages.append(page_body)
+    soup = first_soup
 
     # HTML anchors can be outside table rows; use nearby text when no row exists.
-    for link in soup.select("a[href]"):
-        href = link.get("href", "")
-        if "tiraj.php" not in href:
-            continue
-        decoded_href = href.replace("&amp;", "&")
-        m = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", decoded_href, re.I)
-        draw_number = re.search(r"\d+", clean(link))
-        if not m or not draw_number:
-            continue
-        row = link.find_parent("tr")
-        cells = [clean(cell) for cell in row.find_all(["td", "th"])] if row else []
-        context = " ".join(cells) if cells else clean(link.parent)
-        draw_id = int(m.group(1))
-        found[draw_id] = {
-            "id": draw_id,
-            "number": int(draw_number.group(0)),
-            "date": parse_date(context),
-            "archiveRow": cells,
-            "url": urljoin(BASE, decoded_href),
-        }
+    for page_body in archive_pages:
+        page_soup = BeautifulSoup(page_body, "html.parser")
+        for link in page_soup.select("a[href]"):
+            href = link.get("href", "")
+            if "tiraj.php" not in href:
+                continue
+            decoded_href = href.replace("&amp;", "&")
+            m = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", decoded_href, re.I)
+            draw_number = re.search(r"\d+", clean(link))
+            if not m or not draw_number:
+                continue
+            row = link.find_parent("tr")
+            cells = [clean(cell) for cell in row.find_all(["td", "th"])] if row else []
+            context = " ".join(cells) if cells else clean(link.parent)
+            draw_id = int(m.group(1))
+            found[draw_id] = {
+                "id": draw_id,
+                "number": int(draw_number.group(0)),
+                "date": parse_date(context),
+                "archiveRow": cells,
+                "url": urljoin(BASE, decoded_href),
+            }
 
     # Some relays (notably text renderers) return Markdown instead of HTML.
     if not found:
-        for line in body.splitlines():
-            for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", line):
-                label, href = m.group(1), m.group(2).replace("&amp;", "&")
-                if "tiraj.php" not in href:
-                    continue
-                id_match = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", href, re.I)
-                draw_number = re.search(r"\d+", clean_markdown(label))
-                if not id_match or not draw_number:
-                    continue
-                draw_id = int(id_match.group(1))
-                found[draw_id] = {
-                    "id": draw_id,
-                    "number": int(draw_number.group(0)),
-                    "date": parse_date(line),
-                    "archiveRow": [],
-                    "url": urljoin(BASE, href),
-                }
+        for page_body in archive_pages:
+            for line in page_body.splitlines():
+                for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", line):
+                    label, href = m.group(1), m.group(2).replace("&amp;", "&")
+                    if "tiraj.php" not in href:
+                        continue
+                    id_match = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", href, re.I)
+                    draw_number = re.search(r"\d+", clean_markdown(label))
+                    if not id_match or not draw_number:
+                        continue
+                    draw_id = int(id_match.group(1))
+                    found[draw_id] = {
+                        "id": draw_id,
+                        "number": int(draw_number.group(0)),
+                        "date": parse_date(line),
+                        "archiveRow": [],
+                        "url": urljoin(BASE, href),
+                    }
 
     if not found:
         sample = re.sub(r"\s+", " ", body[:900])
@@ -149,7 +165,7 @@ def archive_draws(session):
 
 
 def parse_detail(session, draw):
-    body, via_proxy = get_page(session, draw["url"], proxies_only=True)
+    body, via_proxy = get_page(session, draw["url"])
     def parse_html(html):
         soup = BeautifulSoup(html, "html.parser")
         title = clean(soup.find("h1")) if soup.find("h1") else ""
@@ -529,7 +545,9 @@ def main():
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
     try:
         live = current_draws(session)
-        freshness = validate_live_freshness(draws, live)
+        live_numbers = {int(item["number"]) for item in live}
+        completed_archive = [item for item in draws if int(item["number"]) not in live_numbers]
+        freshness = validate_live_freshness(completed_archive, live)
         print(
             "FRESHNESS_OK: archive_latest=#{latest_archive}; expected_live=#{expected_live}; live=#{live_numbers}".format(**freshness),
             flush=True,
