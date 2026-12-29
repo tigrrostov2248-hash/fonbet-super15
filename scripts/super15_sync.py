@@ -49,20 +49,24 @@ def looks_like_live_page(body):
     return max(html_rows, markdown_rows) >= 15
 
 def get_page(session, url, proxies_only=False, require_draw_links=False, require_live_draws=False):
-    plain = url.replace("https://", "").replace("http://", "")
+    # Avoid stale intermediary/proxy caches. The nonce is applied to the
+    # origin URL before wrapping it in public relays, and cache-control headers
+    # ask both the origin and relays not to reuse a previous response.
+    fresh_url = url + ("&" if "?" in url else "?") + "_totolab_cache=" + str(time.time_ns())
+    plain = fresh_url.replace("https://", "").replace("http://", "")
     candidates = []
     if not proxies_only:
-        candidates.append(url)
+        candidates.append(fresh_url)
     candidates += [
-        "https://api.allorigins.win/raw?url=" + quote(url, safe=""),
-        "https://corsproxy.io/?url=" + quote(url, safe=""),
-        "https://api.codetabs.com/v1/proxy?quest=" + quote(url, safe=""),
+        "https://api.allorigins.win/raw?url=" + quote(fresh_url, safe=""),
+        "https://corsproxy.io/?url=" + quote(fresh_url, safe=""),
+        "https://api.codetabs.com/v1/proxy?quest=" + quote(fresh_url, safe=""),
         "https://r.jina.ai/http://" + plain,
     ]
     errors = []
     for candidate in candidates:
         try:
-            response = session.get(candidate, timeout=(5, 12))
+            response = session.get(candidate, headers={"Cache-Control": "no-cache, no-store, max-age=0", "Pragma": "no-cache"}, timeout=(5, 12))
             response.raise_for_status()
             response.encoding = response.apparent_encoding or response.encoding
             body = response.text
@@ -409,6 +413,34 @@ def summarize_archive_status(draws):
     live_draws = [draw for draw in draws if draw.get("status") in ("ongoing", "upcoming")]
     return {"completed": completed, "partial": partial, "live_draws": live_draws}
 
+def validate_live_freshness(archive_entries, live_entries):
+    """Fail closed unless the live page contains the draw immediately after the completed archive."""
+    archive_numbers = [
+        int(item.get("number", item.get("id")))
+        for item in archive_entries
+        if isinstance(item, dict) and item.get("number", item.get("id")) is not None
+    ]
+    live_numbers = [
+        int(item.get("number", item.get("id")))
+        for item in live_entries
+        if isinstance(item, dict) and item.get("number", item.get("id")) is not None
+    ]
+    if not archive_numbers:
+        raise RuntimeError("Нельзя проверить свежесть: архив не содержит номеров тиражей.")
+    if not live_numbers:
+        raise RuntimeError("Нельзя проверить свежесть: главная страница не содержит текущего/будущего тиража.")
+    latest_completed = max(archive_numbers)
+    expected_next = latest_completed + 1
+    if expected_next not in live_numbers:
+        raise RuntimeError(
+            "Устаревший или неполный источник Super15: "
+            f"последний номер архива №{latest_completed}, "
+            f"ожидается текущий/будущий №{expected_next}, "
+            f"на главной найдены {sorted(set(live_numbers))}. "
+            "Архив не будет перезаписан."
+        )
+    return {"latest_archive": latest_completed, "expected_live": expected_next, "live_numbers": sorted(set(live_numbers))}
+
 
 def parse_active_draw_number(html):
     """Return one explicitly published active draw number, or fail closed."""
@@ -490,12 +522,12 @@ def main():
             if completed % 5 == 0 or completed == len(draws):
                 print(f"Обработано {completed}/{len(draws)}; успешно {len(parsed)}; ошибок {len(failures)}", flush=True)
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
-    try:
-        live = current_draws(session)
-    except Exception as exc:
-        live = []
-        live_sync_warning = str(exc)
-        print(f"Предупреждение: главная Super15 недоступна; используем сохранённые live-данные: {exc}", flush=True)
+    live = current_draws(session)
+    freshness = validate_live_freshness(draws, live)
+    print(
+        "FRESHNESS_OK: archive_latest=#{latest_archive}; expected_live=#{expected_live}; live=#{live_numbers}".format(**freshness),
+        flush=True,
+    )
     print("Текущие/будущие тиражи с главной страницы: " + ", ".join(str(d["number"]) for d in live), flush=True)
     # Merge with the last validated local archive. The website may expose only
     # a rolling page (for example, the latest 30 draws); that is NOT a complete
