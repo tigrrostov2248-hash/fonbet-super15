@@ -1,0 +1,40 @@
+name: Footy Ferret free provider audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/footyferret-free-provider-audit]
+    paths:
+      - "scripts/footyferret_audit.py"
+      - "tests/test_footyferret_audit.py"
+      - ".github/workflows/footyferret-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: footyferret-free-provider-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_footyferret_audit.py'
+      - name: Run live free API audit
+        run: python scripts/footyferret_audit.py
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: footyferret-free-audit
+          path: footyferret-audit.json
+          if-no-files-found: error
+          retention-days: 14
