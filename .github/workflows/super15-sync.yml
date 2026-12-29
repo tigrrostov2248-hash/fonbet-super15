@@ -1,10 +1,16 @@
 name: Sync Super15 archive
 
 on:
+  pull_request:
+    paths:
+      - 'scripts/super15_sync.py'
+      - 'tests/test_super15_sync.py'
+      - '.github/workflows/super15-sync.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/super15_sync.py'
+      - 'tests/test_super15_sync.py'
       - 'scripts/super15_analytics.py'
       - 'scripts/super15_snapshots.py'
       - '.github/workflows/super15-sync.yml'
@@ -20,7 +26,101 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  parser-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Run Super15 parser and freshness tests
+        run: python -m unittest discover -s tests -p 'test_super15_sync.py'
+      - name: Probe 1x2.su Super15 mirror from GitHub runner
+        run: |
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+
+          base = "https://1x2.su/super15/"
+          urls = {
+              "homepage": base,
+              "archive": urljoin(base, "tiraj.php"),
+              "draw80": urljoin(base, "tiraj.php?id=80"),
+              "draw79": urljoin(base, "tiraj.php?id=79"),
+          }
+          session = requests.Session()
+          session.headers.update({"User-Agent": "Mozilla/5.0 TotoLab archive diagnostic"})
+          failures = []
+          for name, url in urls.items():
+              try:
+                  response = session.get(url, timeout=20)
+                  response.raise_for_status()
+                  soup = BeautifulSoup(response.text, "html.parser")
+                  rows = [row for row in soup.select("tr") if len(row.find_all(["td", "th"], recursive=False)) >= 11]
+                  draw_links = [a.get("href", "") for a in soup.select("a[href]") if "tiraj.php?id=" in a.get("href", "")]
+                  print(f"{name}: HTTP {response.status_code}; bytes={len(response.content)}; table_rows_11plus={len(rows)}; archive_links={len(draw_links)}; url={response.url}")
+                  if name in ("draw80", "draw79") and len(rows) < 15:
+                      failures.append(f"{name}: expected at least 15 match rows, got {len(rows)}")
+                  if name == "archive" and not draw_links:
+                      failures.append("archive: no draw detail links found")
+                  if name == "homepage" and len(rows) < 15:
+                      print("homepage note: fewer than 15 11-column rows; detail/archive endpoints remain authoritative for this probe")
+              except Exception as exc:
+                  failures.append(f"{name}: {type(exc).__name__}: {exc}")
+          if failures:
+              raise SystemExit("\n".join(failures))
+          print("1X2_MIRROR_PROBE_OK")
+          PY
+      - name: Validate full 1x2.su archive with TotoLab parser
+        run: |
+          python - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          import requests
+          from scripts.super15_sync import HEADERS, archive_draws, parse_detail, current_draws, validate_live_freshness
+
+          session = requests.Session()
+          session.headers.update(HEADERS)
+          draws = archive_draws(session)
+          numbers = sorted({int(d["number"]) for d in draws})
+          print(f"ARCHIVE_PARSED count={len(draws)} min={min(numbers) if numbers else None} max={max(numbers) if numbers else None}")
+          if len(draws) != 80 or numbers != list(range(1, 81)):
+              raise SystemExit(f"Archive is incomplete or duplicated: {numbers}")
+
+          live = current_draws(session)
+          live_numbers = {int(d["number"]) for d in live}
+          completed = [d for d in draws if int(d["number"]) not in live_numbers]
+          freshness = validate_live_freshness(completed, live)
+          print(f"FRESHNESS_OK {freshness}")
+
+          failures = []
+          parsed = []
+          def load(draw):
+              local = requests.Session()
+              local.headers.update(HEADERS)
+              return parse_detail(local, draw)
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              futures = {pool.submit(load, draw): draw for draw in draws}
+              for future in as_completed(futures):
+                  draw = futures[future]
+                  try:
+                      parsed.append(future.result())
+                  except Exception as exc:
+                      failures.append((draw["number"], str(exc)))
+          parsed_numbers = sorted(int(d["number"]) for d in parsed)
+          print(f"DETAILS_PARSED count={len(parsed)} draws={parsed_numbers}")
+          if failures:
+              print("DETAIL_FAILURES", failures)
+              raise SystemExit(f"{len(failures)} detail pages failed")
+          if len(parsed) != 80 or any(len(d["matches"]) != 15 for d in parsed):
+              raise SystemExit("Not all 80 draws contain exactly 15 parsed matches")
+          print("1X2_FULL_ARCHIVE_PARSER_OK")
+          PY
   sync:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

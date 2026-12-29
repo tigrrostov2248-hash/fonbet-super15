@@ -11,7 +11,7 @@ from urllib.parse import urljoin, quote
 import requests
 from bs4 import BeautifulSoup
 
-BASE = "https://super15.ru/"
+BASE = "https://1x2.su/super15/"
 ARCHIVE = urljoin(BASE, "tiraj.php")
 OUT = Path("super15-data.json")
 HEADERS = {
@@ -49,20 +49,23 @@ def looks_like_live_page(body):
     return max(html_rows, markdown_rows) >= 15
 
 def get_page(session, url, proxies_only=False, require_draw_links=False, require_live_draws=False):
-    plain = url.replace("https://", "").replace("http://", "")
+    # Add a unique nonce to the origin URL before wrapping it in public relays.
+    # This prevents an intermediary from returning an old cached archive page.
+    fresh_url = url + ("&" if "?" in url else "?") + "_totolab_cache=" + str(time.time_ns())
+    plain = fresh_url.replace("https://", "").replace("http://", "")
     candidates = []
     if not proxies_only:
-        candidates.append(url)
+        candidates.append(fresh_url)
     candidates += [
-        "https://api.allorigins.win/raw?url=" + quote(url, safe=""),
-        "https://corsproxy.io/?url=" + quote(url, safe=""),
-        "https://api.codetabs.com/v1/proxy?quest=" + quote(url, safe=""),
+        "https://api.allorigins.win/raw?url=" + quote(fresh_url, safe=""),
+        "https://corsproxy.io/?url=" + quote(fresh_url, safe=""),
+        "https://api.codetabs.com/v1/proxy?quest=" + quote(fresh_url, safe=""),
         "https://r.jina.ai/http://" + plain,
     ]
     errors = []
     for candidate in candidates:
         try:
-            response = session.get(candidate, timeout=(5, 12))
+            response = session.get(candidate, headers={"Cache-Control": "no-cache, no-store, max-age=0", "Pragma": "no-cache"}, timeout=(5, 12))
             response.raise_for_status()
             response.encoding = response.apparent_encoding or response.encoding
             body = response.text
@@ -91,49 +94,71 @@ def clean_markdown(value):
 def archive_draws(session):
     body, via_proxy = get_page(session, ARCHIVE, require_draw_links=True)
     found = {}
-    soup = BeautifulSoup(body, "html.parser")
+    archive_pages = [body]
+    first_soup = BeautifulSoup(body, "html.parser")
+    # Follow explicit pagination links to retrieve the complete history.
+    page_urls = []
+    for link in first_soup.select("a[href]"):
+        href = link.get("href", "").replace("&amp;", "&")
+        if "tiraj.php" in href and re.search(r"(?:[?&])p=\d+", href):
+            page_url = urljoin(BASE, href)
+            if page_url != ARCHIVE and page_url not in page_urls:
+                page_urls.append(page_url)
+    # The mirror currently exposes pagination pages through query parameters
+    # but may omit pagination anchors from HTML returned to automation.
+    # Probe the known archive pages explicitly as a fallback; duplicate draw IDs
+    # are safely de-duplicated by the found map below.
+    if not page_urls:
+        page_urls = [urljoin(BASE, "tiraj.php?p=1"), urljoin(BASE, "tiraj.php?p=2")]
+    for page_url in page_urls:
+        page_body, _ = get_page(session, page_url, require_draw_links=True)
+        archive_pages.append(page_body)
+    soup = first_soup
 
     # HTML anchors can be outside table rows; use nearby text when no row exists.
-    for link in soup.select("a[href]"):
-        href = link.get("href", "")
-        if "tiraj.php" not in href:
-            continue
-        decoded_href = href.replace("&amp;", "&")
-        m = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", decoded_href, re.I)
-        draw_number = re.search(r"\d+", clean(link))
-        if not m or not draw_number:
-            continue
-        row = link.find_parent("tr")
-        cells = [clean(cell) for cell in row.find_all(["td", "th"])] if row else []
-        context = " ".join(cells) if cells else clean(link.parent)
-        draw_id = int(m.group(1))
-        found[draw_id] = {
-            "id": draw_id,
-            "number": int(draw_number.group(0)),
-            "date": parse_date(context),
-            "archiveRow": cells,
-            "url": urljoin(BASE, decoded_href),
-        }
+    for page_body in archive_pages:
+        page_soup = BeautifulSoup(page_body, "html.parser")
+        for link in page_soup.select("a[href]"):
+            href = link.get("href", "")
+            if "tiraj.php" not in href:
+                continue
+            decoded_href = href.replace("&amp;", "&")
+            m = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", decoded_href, re.I)
+            draw_number = re.search(r"\d+", clean(link))
+            if not m or not draw_number:
+                continue
+            row = link.find_parent("tr")
+            cells = [clean(cell) for cell in row.find_all(["td", "th"])] if row else []
+            context = " ".join(cells) if cells else clean(link.parent)
+            draw_id = int(m.group(1))
+            found[draw_id] = {
+                "id": draw_id,
+                "number": int(draw_number.group(0)),
+                "date": parse_date(context),
+                "archiveRow": cells,
+                "url": urljoin(BASE, decoded_href),
+            }
 
     # Some relays (notably text renderers) return Markdown instead of HTML.
     if not found:
-        for line in body.splitlines():
-            for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", line):
-                label, href = m.group(1), m.group(2).replace("&amp;", "&")
-                if "tiraj.php" not in href:
-                    continue
-                id_match = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", href, re.I)
-                draw_number = re.search(r"\d+", clean_markdown(label))
-                if not id_match or not draw_number:
-                    continue
-                draw_id = int(id_match.group(1))
-                found[draw_id] = {
-                    "id": draw_id,
-                    "number": int(draw_number.group(0)),
-                    "date": parse_date(line),
-                    "archiveRow": [],
-                    "url": urljoin(BASE, href),
-                }
+        for page_body in archive_pages:
+            for line in page_body.splitlines():
+                for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", line):
+                    label, href = m.group(1), m.group(2).replace("&amp;", "&")
+                    if "tiraj.php" not in href:
+                        continue
+                    id_match = re.search(r"(?:[?&]id=|%3[fF]id%3[dD])(\d+)", href, re.I)
+                    draw_number = re.search(r"\d+", clean_markdown(label))
+                    if not id_match or not draw_number:
+                        continue
+                    draw_id = int(id_match.group(1))
+                    found[draw_id] = {
+                        "id": draw_id,
+                        "number": int(draw_number.group(0)),
+                        "date": parse_date(line),
+                        "archiveRow": [],
+                        "url": urljoin(BASE, href),
+                    }
 
     if not found:
         sample = re.sub(r"\s+", " ", body[:900])
@@ -146,7 +171,7 @@ def archive_draws(session):
 
 
 def parse_detail(session, draw):
-    body, via_proxy = get_page(session, draw["url"], proxies_only=True)
+    body, via_proxy = get_page(session, draw["url"])
     def parse_html(html):
         soup = BeautifulSoup(html, "html.parser")
         title = clean(soup.find("h1")) if soup.find("h1") else ""
@@ -410,6 +435,40 @@ def summarize_archive_status(draws):
     return {"completed": completed, "partial": partial, "live_draws": live_draws}
 
 
+class StaleSourceError(RuntimeError):
+    """The source returned parseable data that is behind the completed archive."""
+
+
+def validate_live_freshness(archive_entries, live_entries):
+    """Require the live page to contain the draw immediately after the completed archive."""
+    def draw_number(item):
+        if not isinstance(item, dict):
+            return None
+        value = item.get("number", item.get("id"))
+        try:
+            return int(value) if value is not None else None
+        except (TypeError, ValueError):
+            return None
+
+    archive_numbers = [number for item in archive_entries if (number := draw_number(item)) is not None]
+    live_numbers = [number for item in live_entries if (number := draw_number(item)) is not None]
+    if not archive_numbers:
+        raise StaleSourceError("Нельзя проверить свежесть: архив не содержит номеров тиражей.")
+    if not live_numbers:
+        raise StaleSourceError("Нельзя проверить свежесть: главная страница не содержит текущего/будущего тиража.")
+    latest_completed = max(archive_numbers)
+    expected_next = latest_completed + 1
+    if expected_next not in live_numbers:
+        raise StaleSourceError(
+            "Устаревший или неполный источник Super15: "
+            f"последний номер архива №{latest_completed}, "
+            f"ожидается текущий/будущий №{expected_next}, "
+            f"на главной найдены {sorted(set(live_numbers))}. Архив не будет перезаписан."
+        )
+    return {"latest_archive": latest_completed, "expected_live": expected_next,
+            "live_numbers": sorted(set(live_numbers))}
+
+
 def parse_active_draw_number(html):
     """Return one explicitly published active draw number, or fail closed."""
     page_text = clean(BeautifulSoup(html, "html.parser"))
@@ -492,10 +551,20 @@ def main():
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
     try:
         live = current_draws(session)
+        live_numbers = {int(item["number"]) for item in live}
+        completed_archive = [item for item in draws if int(item["number"]) not in live_numbers]
+        freshness = validate_live_freshness(completed_archive, live)
+        print(
+            "FRESHNESS_OK: archive_latest=#{latest_archive}; expected_live=#{expected_live}; live=#{live_numbers}".format(**freshness),
+            flush=True,
+        )
+    except StaleSourceError:
+        # Parseable but stale source data must never overwrite the validated archive.
+        raise
     except Exception as exc:
         live = []
         live_sync_warning = str(exc)
-        print(f"Предупреждение: главная Super15 недоступна; используем сохранённые live-данные: {exc}", flush=True)
+        print(f"Предупреждение: главная Super15 временно недоступна; сохраняем предыдущие live-данные: {exc}", flush=True)
     print("Текущие/будущие тиражи с главной страницы: " + ", ".join(str(d["number"]) for d in live), flush=True)
     # Merge with the last validated local archive. The website may expose only
     # a rolling page (for example, the latest 30 draws); that is NOT a complete
