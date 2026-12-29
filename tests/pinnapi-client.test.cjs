@@ -57,6 +57,17 @@ async function run() {
   assert.equal(cyrillicResult.applied, 1, "Russian Fonbet team names should match Latin PinnAPI names");
   assert.equal(cyrillicMatch.pSource, "PinnAPI");
 
+  payload = { source: "PinnAPI", capturedAt, stale: false, events: [{
+    ...event,
+    eventId: "p-gambia",
+    home: "Hart Academy FC",
+    away: "Gambian Dutch Lions"
+  }] };
+  const gambiaMatch = { home: "Harts", away: "Gambian Dutch Lions", startAt: future, p: [] };
+  const gambiaResult = await window.TotoPinnAPI.enrich([gambiaMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+  assert.equal(gambiaResult.applied, 1, "Harts should match Hart Academy FC only against Gambian Dutch Lions");
+  assert.equal(gambiaMatch.pinnapiStatus.code, "present");
+
   payload = { source: "PinnAPI", capturedAt, stale: false, events: [
     { ...event, eventId: "p-duplicate-1" },
     { ...event, eventId: "p-duplicate-2" }
