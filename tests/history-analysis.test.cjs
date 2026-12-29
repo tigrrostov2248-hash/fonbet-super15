@@ -177,8 +177,9 @@ test("nine-section navigation restores the original layout without losing curren
 });
  
 test("draw history table groups by stable draw identity", () => {
-  assert.match(source, /groups\\(rs,r=>r\\.drawKey\\)/);
+  assert.ok(source.includes("groups(rs,r=>r.drawKey)"));
 });
+
 test("draw windows compare the latest 20 draws with the preceding 20 chronologically", () => {
   const rows = [];
   for (let draw = 1; draw <= 45; draw++) {
