@@ -38,6 +38,34 @@ jobs:
         run: python -m pip install --disable-pip-version-check requests beautifulsoup4
       - name: Run Super15 parser and freshness tests
         run: python -m unittest discover -s tests -p 'test_super15_sync.py'
+      - name: Diagnose Super15 access from GitHub runner
+        run: |
+          python - <<'PY'
+          import requests
+          targets = [
+              "https://super15.ru/",
+              "https://super15.ru/tiraj.php",
+              "https://super15.ru/pockets.php",
+              "http://super15.ru/",
+              "https://www.super15.ru/",
+          ]
+          agents = {
+              "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+              "bot": "Mozilla/5.0 (compatible; TotoLabArchiveBot/1.0; +https://github.com/tigrrostov2248-hash/fonbet-super15)",
+          }
+          for url in targets:
+              for label, agent in agents.items():
+                  try:
+                      r = requests.get(url, headers={
+                          "User-Agent": agent,
+                          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                          "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+                          "Cache-Control": "no-cache",
+                      }, timeout=12, allow_redirects=True)
+                      print(f"ACCESS_PROBE {label} {url} -> {r.status_code}; final={r.url}; bytes={len(r.content)}; server={r.headers.get('server')}; cf-ray={r.headers.get('cf-ray')}; preview={r.text[:120].replace(chr(10), ' ')}", flush=True)
+                  except Exception as e:
+                      print(f"ACCESS_PROBE {label} {url} -> ERROR {type(e).__name__}: {e}", flush=True)
+          PY
 
   sync:
     if: github.event_name != 'pull_request'
