@@ -38,6 +38,39 @@ jobs:
         run: python -m pip install --disable-pip-version-check requests beautifulsoup4
       - name: Run Super15 parser and freshness tests
         run: python -m unittest discover -s tests -p 'test_super15_sync.py'
+      - name: Probe alternate public Super15 mirror
+        run: |
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          base = "https://1x2.su/super15/"
+          urls = {
+              "home": base,
+              "archive": base + "tiraj.php",
+              "draw80": base + "tiraj.php?id=80",
+              "draw79": base + "tiraj.php?id=79",
+          }
+          s = requests.Session()
+          s.headers.update({
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+              "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8",
+          })
+          for label, url in urls.items():
+              try:
+                  r = s.get(url, timeout=20)
+                  soup = BeautifulSoup(r.text, "html.parser")
+                  rows = [tr for tr in soup.find_all("tr") if len(tr.find_all(["td", "th"])) >= 11]
+                  draw_links = [a.get("href", "") for a in soup.select("a[href]") if "tiraj.php" in a.get("href", "")]
+                  print(f"MIRROR_PROBE {label}: status={r.status_code}; final={r.url}; bytes={len(r.content)}; rows11={len(rows)}; draw_links={len(draw_links)}; title={soup.title.get_text(' ', strip=True) if soup.title else ''}", flush=True)
+                  r.raise_for_status()
+                  if label == "draw79" and len(rows) != 15:
+                      raise RuntimeError(f"Expected 15 parsed match rows, got {len(rows)}")
+                  if label == "archive" and not draw_links:
+                      raise RuntimeError("Archive contains no draw links")
+              except Exception as e:
+                  print(f"MIRROR_PROBE_FAILED {label}: {type(e).__name__}: {e}", flush=True)
+                  raise
+          PY
   sync:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
