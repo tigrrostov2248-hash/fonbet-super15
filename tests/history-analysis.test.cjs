@@ -240,7 +240,7 @@ test("history groups repeated snapshots but preserves the underlying records", (
   assert.ok(html.includes("data.draws.forEach"));
 });
 
-\ntest("TotoBrief archive supports stable draw IDs, 100-draw windows and team names parsed from match labels", () => {
+test("TotoBrief archive supports stable draw IDs, 100-draw windows and team names parsed from match labels", () => {
   const archive = {
     source: "TotoBrief",
     draws: [
