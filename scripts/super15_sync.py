@@ -413,6 +413,10 @@ def summarize_archive_status(draws):
     live_draws = [draw for draw in draws if draw.get("status") in ("ongoing", "upcoming")]
     return {"completed": completed, "partial": partial, "live_draws": live_draws}
 
+class StaleSourceError(RuntimeError):
+    """The source returned parseable data that is behind the completed archive."""
+
+
 def validate_live_freshness(archive_entries, live_entries):
     """Fail closed unless the live page contains the draw immediately after the completed archive."""
     archive_numbers = [
@@ -426,13 +430,13 @@ def validate_live_freshness(archive_entries, live_entries):
         if isinstance(item, dict) and item.get("number", item.get("id")) is not None
     ]
     if not archive_numbers:
-        raise RuntimeError("Нельзя проверить свежесть: архив не содержит номеров тиражей.")
+        raise StaleSourceError("Нельзя проверить свежесть: архив не содержит номеров тиражей.")
     if not live_numbers:
-        raise RuntimeError("Нельзя проверить свежесть: главная страница не содержит текущего/будущего тиража.")
+        raise StaleSourceError("Нельзя проверить свежесть: главная страница не содержит текущего/будущего тиража.")
     latest_completed = max(archive_numbers)
     expected_next = latest_completed + 1
     if expected_next not in live_numbers:
-        raise RuntimeError(
+        raise StaleSourceError(
             "Устаревший или неполный источник Super15: "
             f"последний номер архива №{latest_completed}, "
             f"ожидается текущий/будущий №{expected_next}, "
@@ -522,12 +526,25 @@ def main():
             if completed % 5 == 0 or completed == len(draws):
                 print(f"Обработано {completed}/{len(draws)}; успешно {len(parsed)}; ошибок {len(failures)}", flush=True)
     parsed.sort(key=lambda d: (d.get("date") or "", d["number"]))
-    live = current_draws(session)
-    freshness = validate_live_freshness(draws, live)
-    print(
-        "FRESHNESS_OK: archive_latest=#{latest_archive}; expected_live=#{expected_live}; live=#{live_numbers}".format(**freshness),
-        flush=True,
-    )
+    try:
+        live = current_draws(session)
+        freshness = validate_live_freshness(draws, live)
+    except StaleSourceError:
+        # Parseable but stale source data is not a successful sync. Abort
+        # before writing the archive so the last validated copy stays intact.
+        raise
+    except Exception as exc:
+        # A temporary transport/parser failure may retain prior live rows,
+        # but the warning is persisted and never represented as fresh data.
+        live = []
+        live_sync_warning = str(exc)
+        print(f"Предупреждение: главная Super15 временно недоступна; сохраняем предыдущие live-данные: {exc}", flush=True)
+        freshness = None
+    if freshness:
+        print(
+            "FRESHNESS_OK: archive_latest=#{latest_archive}; expected_live=#{expected_live}; live=#{live_numbers}".format(**freshness),
+            flush=True,
+        )
     print("Текущие/будущие тиражи с главной страницы: " + ", ".join(str(d["number"]) for d in live), flush=True)
     # Merge with the last validated local archive. The website may expose only
     # a rolling page (for example, the latest 30 draws); that is NOT a complete
