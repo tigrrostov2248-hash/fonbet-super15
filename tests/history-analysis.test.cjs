@@ -266,3 +266,13 @@ test("history analysis uses both automatic archives with TotoBrief as the defaul
   assert.match(source, /value="TotoBrief"/);
   assert.match(source, /windowSize=100/);
 });
+
+test("real TotoBrief snapshot provides a stable 100-completed-draw history window", () => {
+  const archive = JSON.parse(fs.readFileSync("totobrief-data.json", "utf8"));
+  const rows = api.readRows(archive);
+  assert.ok(archive.draws.length >= 600);
+  assert.equal(rows.length, archive.draws.length * 15);
+  assert.equal(new Set(rows.map(row => row.drawKey)).size, archive.draws.length);
+  assert.ok(rows.filter(row => row.result).length >= 9000);
+  assert.ok(api.drawWindows(rows, 100).availableDraws >= 100);
+});
