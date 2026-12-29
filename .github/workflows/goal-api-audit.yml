@@ -106,6 +106,7 @@ jobs:
               if not fid: continue
               matched.append((hn,an,str(fid),str(hid or ""),str(aid or "")))
           print("TARGET_MATCHED="+str(len(matched))+"/15")
+          coverage = {"stats": 0, "lineups": 0, "events": 0, "odds_ok": 0, "predictions_ok": 0, "h2h_ok": 0}
           def summarize(value):
               if isinstance(value,list):
                   return len(value), "list", (list(value[0].keys())[:12] if value and isinstance(value[0],dict) else [])
