@@ -119,6 +119,11 @@ jobs:
                   code,obj=request("/fixtures/"+fid+suffix)
                   dat=obj.get("data",{}) if isinstance(obj,dict) else {}
                   count,keys,arrays=summarize(dat)
+                  if label == "STATS" and isinstance(dat,dict) and dat.get("hasStatistics"): coverage["stats"] += 1
+                  if label == "LINEUPS" and isinstance(dat,dict) and dat.get("hasLineups"): coverage["lineups"] += 1
+                  if label == "EVENTS" and code == 200 and count > 0: coverage["events"] += 1
+                  if label == "ODDS" and code == 200: coverage["odds_ok"] += 1
+                  if label == "PREDICTIONS" and code == 200: coverage["predictions_ok"] += 1
                   err=(obj.get("error") or obj.get("message") or "") if isinstance(obj,dict) else ""
                   print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+str(keys)+" ARRAY_COUNTS="+json.dumps(arrays,ensure_ascii=False,sort_keys=True)+" DATA_COUNT="+str(count)+" ERROR="+str(err)[:180])
               if hid and aid:
@@ -128,9 +133,16 @@ jobs:
                       direct=dat.get("directMatches",[]) or []
                       home_recent=dat.get("team1Recent",[]) or []
                       away_recent=dat.get("team2Recent",[]) or []
+                      if code == 200 and len(home_recent) > 0 and len(away_recent) > 0: coverage["h2h_ok"] += 1
                       print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+",".join(dat.keys())[:180]+" DIRECT_COUNT="+str(len(direct))+" HOME_RECENT="+str(len(home_recent))+" AWAY_RECENT="+str(len(away_recent)))
                   else:
                       print("ENDPOINT=H2H HTTP="+str(code)+" DATA_TYPE="+type(dat).__name__)
+          print("COVERAGE_STATS="+str(coverage["stats"])+"/"+str(len(matched)))
+          print("COVERAGE_LINEUPS="+str(coverage["lineups"])+"/"+str(len(matched)))
+          print("COVERAGE_EVENTS="+str(coverage["events"])+"/"+str(len(matched)))
+          print("COVERAGE_ODDS="+str(coverage["odds_ok"])+"/"+str(len(matched)))
+          print("COVERAGE_PREDICTIONS="+str(coverage["predictions_ok"])+"/"+str(len(matched)))
+          print("COVERAGE_H2H="+str(coverage["h2h_ok"])+"/"+str(len(matched)))
           print("RESULT=DETAIL_AUDIT_COMPLETE")
           PY
 
