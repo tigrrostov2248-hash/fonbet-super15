@@ -1,0 +1,52 @@
+name: Sync API-Football match context
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 7 * * *"
+  push:
+    branches: [feature/football-data-api-integration]
+    paths:
+      - "scripts/api_football_sync.py"
+      - "tests/test_api_football_sync.py"
+      - ".github/workflows/api-football-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: api-football-context-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Run API-Football parser tests
+        run: python -m unittest discover -s tests -p 'test_api_football_sync.py'
+      - name: Collect match context
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python scripts/api_football_sync.py
+      - name: Commit snapshot when key is configured
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f football-data.json ]; then
+            git add football-data.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update API-Football match context snapshot"
+              git fetch origin "$GITHUB_REF_NAME"
+              git rebase "origin/$GITHUB_REF_NAME"
+              git push origin "HEAD:$GITHUB_REF_NAME"
+            fi
+          else
+            echo "No API key configured yet; no data file was changed."
+          fi
