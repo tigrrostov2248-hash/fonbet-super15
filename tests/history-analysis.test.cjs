@@ -239,3 +239,20 @@ test("history groups repeated snapshots but preserves the underlying records", (
   assert.ok(html.includes("записей: "));
   assert.ok(html.includes("data.draws.forEach"));
 });
+
+\ntest("TotoBrief archive supports stable draw IDs, 100-draw windows and team names parsed from match labels", () => {
+  const archive = {
+    source: "TotoBrief",
+    draws: [
+      { id: "tb-1", number: "12", date: "2026-01-01", status: "finished", matches: Array.from({length:15}, (_,i)=>({order:i+1,name:"Альфа — Бета",result:"1",bookmaker:[40,30,30],pool:[42,28,30]})) },
+      { id: "tb-2", number: "12", date: "2026-01-02", status: "finished", matches: Array.from({length:15}, (_,i)=>({order:i+1,name:"Гамма — Дельта",result:"X",bookmaker:[30,40,30],pool:[31,39,30]})) },
+      { id: "tb-3", number: "13", date: "2026-01-03", status: "active", matches: Array.from({length:15}, (_,i)=>({order:i+1,name:"Эпсилон — Дзета",result:null,bookmaker:[35,30,35],pool:[35,30,35]})) }
+    ]
+  };
+  const rows = api.readRows(archive);
+  assert.equal(new Set(rows.map(row=>row.drawKey)).size, 3);
+  assert.equal(rows[0].home, "Альфа");
+  assert.equal(rows[0].away, "Бета");
+  assert.equal(api.drawWindows(rows, 100).availableDraws, 2);
+  assert.equal(api.teamStats(rows, "альфа", 1)[0].homeN, 15);
+});
