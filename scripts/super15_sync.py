@@ -104,6 +104,12 @@ def archive_draws(session):
             page_url = urljoin(BASE, href)
             if page_url != ARCHIVE and page_url not in page_urls:
                 page_urls.append(page_url)
+    # The mirror currently exposes pagination pages through query parameters
+    # but may omit pagination anchors from HTML returned to automation.
+    # Probe the known archive pages explicitly as a fallback; duplicate draw IDs
+    # are safely de-duplicated by the found map below.
+    if not page_urls:
+        page_urls = [urljoin(BASE, "tiraj.php?p=1"), urljoin(BASE, "tiraj.php?p=2")]
     for page_url in page_urls:
         page_body, _ = get_page(session, page_url, require_draw_links=True)
         archive_pages.append(page_body)
