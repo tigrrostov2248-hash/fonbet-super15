@@ -1,0 +1,46 @@
+name: PitchAPI coverage audit
+on:
+  push:
+    branches: [feature/pitchapi-live-audit]
+    paths:
+      - "scripts/pitchapi_coverage_audit.py"
+      - ".github/workflows/pitchapi-audit.yml"
+      - "totobrief-data.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/pitchapi_coverage_audit.py"
+      - ".github/workflows/pitchapi-audit.yml"
+      - "totobrief-data.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pitchapi-coverage-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify secret is configured
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.API_PITCHAPI }}
+        run: |
+          test -n "$PITCHAPI_API_KEY" || { echo "::error::API_PITCHAPI missing"; exit 1; }
+          echo "API_PITCHAPI is present; value hidden."
+      - name: Audit league catalogue and recent team matches
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.API_PITCHAPI }}
+        run: python scripts/pitchapi_coverage_audit.py
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitchapi-coverage-audit
+          path: pitchapi-coverage-audit.json
+          if-no-files-found: error
+          retention-days: 14
