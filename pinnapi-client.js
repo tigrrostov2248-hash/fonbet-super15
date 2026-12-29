@@ -127,11 +127,22 @@
         }
         const fixturesFound = fixtures
           .filter((event) => !usedEvents.has(String(event.eventId)) && sameKickoff(event.starts, match.startAt))
-          .map((event) => ({
-            event,
-            homeScore: nameSimilarity(home, event.home),
-            awayScore: nameSimilarity(away, event.away)
-          }))
+          .map((event) => {
+            const sameGambiaOpponent =
+              nameSimilarity(away, "Gambian Dutch Lions") >= 0.9 &&
+              nameSimilarity(event.away, "Gambian Dutch Lions") >= 0.9;
+            const gambiaHomeAliases = new Set([
+              "harts", "hearts", "hearts gambia", "hart academy", "hart academy fc"
+            ]);
+            const gambiaAliasMatch = sameGambiaOpponent &&
+              gambiaHomeAliases.has(normalizeName(home)) &&
+              gambiaHomeAliases.has(normalizeName(event.home));
+            return {
+              event,
+              homeScore: gambiaAliasMatch ? 0.9 : nameSimilarity(home, event.home),
+              awayScore: nameSimilarity(away, event.away)
+            };
+          })
           .filter((item) => item.homeScore >= 0.68 && item.awayScore >= 0.68)
           .sort((a, b) => (b.homeScore + b.awayScore) - (a.homeScore + a.awayScore));
         if (!fixturesFound.length) {
