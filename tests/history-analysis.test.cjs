@@ -176,10 +176,9 @@ test("nine-section navigation restores the original layout without losing curren
   assert.match(html, /function loadTotoBriefArchive\(/);
 });
  
-test("draw history table lists newest draw numbers first", () => {
-  assert.match(source, /groups\(rs,r=>r\.draw\)\.sort\(\(a,b\)=>b\.name-a\.name\)/);
+test("draw history table groups by stable draw identity", () => {
+  assert.match(source, /groups\\(rs,r=>r\\.drawKey\\)/);
 });
-
 test("draw windows compare the latest 20 draws with the preceding 20 chronologically", () => {
   const rows = [];
   for (let draw = 1; draw <= 45; draw++) {
