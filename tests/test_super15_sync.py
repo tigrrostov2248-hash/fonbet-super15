@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 from unittest.mock import patch
 
-from scripts.super15_sync import current_draws, parse_active_draw_number, parse_live_draw_tables
+from scripts.super15_sync import current_draws, parse_active_draw_number, parse_live_draw_tables, validate_live_freshness
 
 
 def make_table(day, prefix, first_score="—"):
@@ -250,3 +250,34 @@ class LivePageSourceValidationTests(unittest.TestCase):
         from scripts.super15_sync import looks_like_live_page
         rows = ["<tr><td>Матч</td></tr>" for _ in range(15)]
         self.assertTrue(looks_like_live_page("<table>" + "".join(rows) + "</table>"))
+
+
+class LiveFreshnessGuardTests(unittest.TestCase):
+    def test_current_draw_immediately_after_latest_completed_archive_is_accepted(self):
+        archive = [{"number": 78}, {"number": 79}]
+        live = [
+            {"number": 80, "status": "ongoing"},
+            {"number": 81, "status": "upcoming"},
+        ]
+        result = validate_live_freshness(archive, live)
+        self.assertEqual(result["latest_archive"], 79)
+        self.assertEqual(result["expected_live"], 80)
+        self.assertEqual(result["live_numbers"], [80, 81])
+
+    def test_stale_archive_and_live_page_are_rejected(self):
+        archive = [{"number": 76}, {"number": 77}]
+        live = [{"number": 77, "status": "upcoming"}]
+        with self.assertRaisesRegex(RuntimeError, "Устаревший или неполный источник"):
+            validate_live_freshness(archive, live)
+
+    def test_missing_next_draw_is_rejected_even_when_live_page_parses(self):
+        archive = [{"number": 78}, {"number": 79}]
+        live = [{"number": 81, "status": "upcoming"}]
+        with self.assertRaisesRegex(RuntimeError, "ожидается текущий/будущий №80"):
+            validate_live_freshness(archive, live)
+
+    def test_missing_archive_or_live_numbers_fail_closed(self):
+        with self.assertRaisesRegex(RuntimeError, "архив не содержит"):
+            validate_live_freshness([], [{"number": 80}])
+        with self.assertRaisesRegex(RuntimeError, "главная страница не содержит"):
+            validate_live_freshness([{"number": 79}], [])
