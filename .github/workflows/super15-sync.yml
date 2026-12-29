@@ -27,7 +27,6 @@ concurrency:
 
 jobs:
   parser-tests:
-  parser-tests:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
