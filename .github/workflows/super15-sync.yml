@@ -75,6 +75,50 @@ jobs:
               raise SystemExit("\n".join(failures))
           print("1X2_MIRROR_PROBE_OK")
           PY
+      - name: Validate full 1x2.su archive with TotoLab parser
+        run: |
+          python - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          import requests
+          from scripts.super15_sync import HEADERS, archive_draws, parse_detail, current_draws, validate_live_freshness
+
+          session = requests.Session()
+          session.headers.update(HEADERS)
+          draws = archive_draws(session)
+          numbers = sorted({int(d["number"]) for d in draws})
+          print(f"ARCHIVE_PARSED count={len(draws)} min={min(numbers) if numbers else None} max={max(numbers) if numbers else None}")
+          if len(draws) != 80 or numbers != list(range(1, 81)):
+              raise SystemExit(f"Archive is incomplete or duplicated: {numbers}")
+
+          live = current_draws(session)
+          live_numbers = {int(d["number"]) for d in live}
+          completed = [d for d in draws if int(d["number"]) not in live_numbers]
+          freshness = validate_live_freshness(completed, live)
+          print(f"FRESHNESS_OK {freshness}")
+
+          failures = []
+          parsed = []
+          def load(draw):
+              local = requests.Session()
+              local.headers.update(HEADERS)
+              return parse_detail(local, draw)
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              futures = {pool.submit(load, draw): draw for draw in draws}
+              for future in as_completed(futures):
+                  draw = futures[future]
+                  try:
+                      parsed.append(future.result())
+                  except Exception as exc:
+                      failures.append((draw["number"], str(exc)))
+          parsed_numbers = sorted(int(d["number"]) for d in parsed)
+          print(f"DETAILS_PARSED count={len(parsed)} draws={parsed_numbers}")
+          if failures:
+              print("DETAIL_FAILURES", failures)
+              raise SystemExit(f"{len(failures)} detail pages failed")
+          if len(parsed) != 80 or any(len(d["matches"]) != 15 for d in parsed):
+              raise SystemExit("Not all 80 draws contain exactly 15 parsed matches")
+          print("1X2_FULL_ARCHIVE_PARSER_OK")
+          PY
   sync:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
