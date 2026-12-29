@@ -120,11 +120,11 @@ jobs:
                   code,obj=request("/fixtures/"+fid+suffix)
                   dat=obj.get("data",{}) if isinstance(obj,dict) else {}
                   count,keys,arrays=summarize(dat)
-                  if label == "STATS" and isinstance(dat,dict) and dat.get("hasStatistics"): coverage["stats"] += 1
-                  if label == "LINEUPS" and isinstance(dat,dict) and dat.get("hasLineups"): coverage["lineups"] += 1
+                  if label == "STATS" and code == 200 and count > 0: coverage["stats"] += 1
+                  if label == "LINEUPS" and code == 200 and count > 0: coverage["lineups"] += 1
                   if label == "EVENTS" and code == 200 and count > 0: coverage["events"] += 1
-                  if label == "ODDS" and code == 200: coverage["odds_ok"] += 1
-                  if label == "PREDICTIONS" and code == 200: coverage["predictions_ok"] += 1
+                  if label == "ODDS" and code == 200 and count > 0: coverage["odds_ok"] += 1
+                  if label == "PREDICTIONS" and code == 200 and count > 0: coverage["predictions_ok"] += 1
                   err=(obj.get("error") or obj.get("message") or "") if isinstance(obj,dict) else ""
                   print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+str(keys)+" ARRAY_COUNTS="+json.dumps(arrays,ensure_ascii=False,sort_keys=True)+" DATA_COUNT="+str(count)+" ERROR="+str(err)[:180])
               if hid and aid:
