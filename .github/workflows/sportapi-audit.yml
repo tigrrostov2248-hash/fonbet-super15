@@ -2,7 +2,7 @@ name: SportAPI provider coverage audit
 
 on:
   push:
-    branches: [fix/sportapi-secret-expression-20261229]
+    branches: [main, fix/sportapi-secret-expression-20261229]
     paths:
       - "scripts/sportapi_audit.py"
       - ".github/workflows/sportapi-audit.yml"
