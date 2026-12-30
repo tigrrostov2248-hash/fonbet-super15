@@ -26,9 +26,22 @@
       .replace(/\s+/g, " ");
   }
 
+  const TEAM_ALIASES = new Map([
+    ["karrik reyndzhers", "carrick rangers"],
+    ["benfica 2", "benfica ii"],
+    ["sporting 2 lisbon", "sporting lisbon ii"],
+    ["leiria", "ud leiria"],
+    ["wydad casablanca", "wydad ac"]
+  ]);
+
+  function canonicalTeamName(value) {
+    const normalized = normalizeName(value);
+    return TEAM_ALIASES.get(normalized) || normalized;
+  }
+
   function nameSimilarity(left, right) {
-    const a = normalizeName(left);
-    const b = normalizeName(right);
+    const a = canonicalTeamName(left);
+    const b = canonicalTeamName(right);
     if (!a || !b) return 0;
     if (a === b) return 1;
     const aTokens = a.split(" ");
