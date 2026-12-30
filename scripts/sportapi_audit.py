@@ -217,6 +217,19 @@ def main():
                 "rateLimitRemaining": headers.get("X-RateLimit-Remaining"),
             })
 
+        # Keep the returned provider fixture catalogue in the report so an
+        # unmatched TotoBrief fixture can be distinguished from a bad alias.
+        report["availableFixtures"] = []
+        for fixture in fixtures:
+            fixture_home, fixture_away = fixture_teams(fixture)
+            report["availableFixtures"].append({
+                "id": fixture.get("id"),
+                "home": fixture_home,
+                "away": fixture_away,
+                "league": fixture.get("league_name"),
+                "kickoffUtc": fixture.get("kickoff_utc"),
+            })
+
         used_fixture_ids = set()
         for row in matches:
             candidates = [fixture for fixture in fixtures if pair_matches(row, fixture)]
