@@ -68,6 +68,23 @@ async function run() {
   assert.equal(gambiaResult.applied, 1, "Harts should match Hart Academy FC only against Gambian Dutch Lions");
   assert.equal(gambiaMatch.pinnapiStatus.code, "present");
 
+  const aliasCases = [
+    ["Каррик Рейнджерс", "Гленторан", "Carrick Rangers", "Glentoran"],
+    ["Бенфика 2", "Спортинг 2 Лиссабон", "Benfica II", "Sporting Lisbon II"],
+    ["Лузитания Лороза", "Лейрия", "Lusitania Lourosa", "UD Leiria"],
+    ["Видад Касабланка", "ФАР Рабат", "Wydad AC", "FAR Rabat"]
+  ];
+  for (let index = 0; index < aliasCases.length; index++) {
+    const [home, away, providerHome, providerAway] = aliasCases[index];
+    payload = { source: "PinnAPI", capturedAt, stale: false, events: [{
+      ...event, eventId: "p-alias-" + index, home: providerHome, away: providerAway
+    }] };
+    const aliasMatch = { home, away, startAt: future, p: [] };
+    const aliasResult = await window.TotoPinnAPI.enrich([aliasMatch, ...Array.from({ length: 14 }, () => ({ p: [40, 30, 30] }))]);
+    assert.equal(aliasResult.applied, 1, "Controlled team alias should match " + home + " — " + away);
+    assert.equal(aliasMatch.pSource, "PinnAPI");
+  }
+
   payload = { source: "PinnAPI", capturedAt, stale: false, events: [
     { ...event, eventId: "p-duplicate-1" },
     { ...event, eventId: "p-duplicate-2" }
