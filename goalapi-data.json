@@ -1,6 +1,6 @@
 {
   "provider": "GOAL API",
-  "capturedAt": "2026-12-30T10:59:02Z",
+  "capturedAt": "2026-12-30T10:59:49Z",
   "draw": {
     "id": "12506",
     "number": "81",
@@ -14,7 +14,7 @@
     "2026-12-30": {
       "httpStatus": 200,
       "ok": true,
-      "capturedAt": "2026-12-30T10:59:03Z",
+      "capturedAt": "2026-12-30T10:59:50Z",
       "body": {
         "success": true,
         "date": "2026-12-30",
@@ -6332,7 +6332,7 @@
     "2026-12-31": {
       "httpStatus": 200,
       "ok": true,
-      "capturedAt": "2026-12-30T10:59:03Z",
+      "capturedAt": "2026-12-30T10:59:50Z",
       "body": {
         "success": true,
         "date": "2026-12-31",
@@ -9257,7 +9257,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:03Z",
+          "capturedAt": "2026-12-30T10:59:50Z",
           "body": {
             "success": true,
             "data": {
@@ -9368,7 +9368,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:04Z",
+          "capturedAt": "2026-12-30T10:59:51Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsg74cc4km083gbc49gu",
@@ -9384,13 +9384,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:04Z",
+          "capturedAt": "2026-12-30T10:59:51Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsg74cc4km083gbc49gu",
@@ -9449,13 +9449,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:04Z",
+          "capturedAt": "2026-12-30T10:59:51Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsg74cc4km083gbc49gu",
@@ -9467,13 +9467,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:04Z",
+          "capturedAt": "2026-12-30T10:59:51Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -9485,7 +9485,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:04Z",
+          "capturedAt": "2026-12-30T10:59:51Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -9497,7 +9497,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:04Z",
+          "capturedAt": "2026-12-30T10:59:51Z",
           "body": {
             "success": true,
             "data": {
@@ -10242,7 +10242,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:05Z",
+          "capturedAt": "2026-12-30T10:59:52Z",
           "body": {
             "success": true,
             "data": {
@@ -10347,13 +10347,13 @@
               "statistics": [],
               "videos": []
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:05Z",
+          "capturedAt": "2026-12-30T10:59:52Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jqoz4bsikm08hu062o2f",
@@ -10369,13 +10369,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:05Z",
+          "capturedAt": "2026-12-30T10:59:52Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jqoz4bsikm08hu062o2f",
@@ -10434,13 +10434,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:05Z",
+          "capturedAt": "2026-12-30T10:59:52Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jqoz4bsikm08hu062o2f",
@@ -10452,13 +10452,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:05Z",
+          "capturedAt": "2026-12-30T10:59:52Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -10470,7 +10470,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:06Z",
+          "capturedAt": "2026-12-30T10:59:52Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -10482,7 +10482,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:06Z",
+          "capturedAt": "2026-12-30T10:59:53Z",
           "body": {
             "success": true,
             "data": {
@@ -11343,7 +11343,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:06Z",
+          "capturedAt": "2026-12-30T10:59:53Z",
           "body": {
             "success": true,
             "data": {
@@ -11448,13 +11448,13 @@
               "statistics": [],
               "videos": []
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:06Z",
+          "capturedAt": "2026-12-30T10:59:53Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jseq4cbwkm083ou9p2a2",
@@ -11470,13 +11470,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:06Z",
+          "capturedAt": "2026-12-30T10:59:53Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jseq4cbwkm083ou9p2a2",
@@ -11535,13 +11535,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:06Z",
+          "capturedAt": "2026-12-30T10:59:53Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jseq4cbwkm083ou9p2a2",
@@ -11553,13 +11553,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:07Z",
+          "capturedAt": "2026-12-30T10:59:54Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -11571,7 +11571,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:07Z",
+          "capturedAt": "2026-12-30T10:59:54Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -11583,7 +11583,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:07Z",
+          "capturedAt": "2026-12-30T10:59:54Z",
           "body": {
             "success": true,
             "data": {
@@ -12236,7 +12236,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:07Z",
+          "capturedAt": "2026-12-30T10:59:54Z",
           "body": {
             "success": true,
             "data": {
@@ -12341,13 +12341,13 @@
               "statistics": [],
               "videos": []
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:07Z",
+          "capturedAt": "2026-12-30T10:59:54Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsew4cc2km084ae6k10t",
@@ -12363,13 +12363,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:08Z",
+          "capturedAt": "2026-12-30T10:59:54Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsew4cc2km084ae6k10t",
@@ -12428,13 +12428,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:08Z",
+          "capturedAt": "2026-12-30T10:59:55Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsew4cc2km084ae6k10t",
@@ -12446,13 +12446,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:08Z",
+          "capturedAt": "2026-12-30T10:59:55Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -12464,7 +12464,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:08Z",
+          "capturedAt": "2026-12-30T10:59:55Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -12476,7 +12476,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:08Z",
+          "capturedAt": "2026-12-30T10:59:55Z",
           "body": {
             "success": true,
             "data": {
@@ -13683,7 +13683,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:08Z",
+          "capturedAt": "2026-12-30T10:59:55Z",
           "body": {
             "success": true,
             "data": {
@@ -14631,13 +14631,13 @@
               ],
               "videos": []
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:09Z",
+          "capturedAt": "2026-12-30T10:59:55Z",
           "body": {
             "success": true,
             "fixtureId": "cmy6xgwh97n3zlj0638bkvnk1",
@@ -17300,13 +17300,13 @@
               },
               "hasStatistics": true
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:09Z",
+          "capturedAt": "2026-12-30T10:59:56Z",
           "body": {
             "success": true,
             "fixtureId": "cmy6xgwh97n3zlj0638bkvnk1",
@@ -18161,13 +18161,13 @@
               "awayFormation": null,
               "hasLineups": true
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:09Z",
+          "capturedAt": "2026-12-30T10:59:56Z",
           "body": {
             "success": true,
             "fixtureId": "cmy6xgwh97n3zlj0638bkvnk1",
@@ -18179,13 +18179,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:09Z",
+          "capturedAt": "2026-12-30T10:59:56Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -18197,7 +18197,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:09Z",
+          "capturedAt": "2026-12-30T10:59:56Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -18209,7 +18209,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:10Z",
+          "capturedAt": "2026-12-30T10:59:56Z",
           "body": {
             "success": true,
             "data": {
@@ -19000,7 +19000,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:10Z",
+          "capturedAt": "2026-12-30T10:59:57Z",
           "body": {
             "success": true,
             "data": {
@@ -19098,7 +19098,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:10Z",
+          "capturedAt": "2026-12-30T10:59:57Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jr8k4byukm08tohfqykc",
@@ -19114,13 +19114,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:10Z",
+          "capturedAt": "2026-12-30T10:59:57Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jr8k4byukm08tohfqykc",
@@ -19160,13 +19160,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:10Z",
+          "capturedAt": "2026-12-30T10:59:57Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jr8k4byukm08tohfqykc",
@@ -19178,13 +19178,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:10Z",
+          "capturedAt": "2026-12-30T10:59:57Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -19196,7 +19196,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:11Z",
+          "capturedAt": "2026-12-30T10:59:57Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -19208,7 +19208,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:11Z",
+          "capturedAt": "2026-12-30T10:59:58Z",
           "body": {
             "success": true,
             "data": {
@@ -19976,7 +19976,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:11Z",
+          "capturedAt": "2026-12-30T10:59:58Z",
           "body": {
             "success": true,
             "data": {
@@ -20081,13 +20081,13 @@
               "statistics": [],
               "videos": []
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:11Z",
+          "capturedAt": "2026-12-30T10:59:58Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc6ujrwgs107877qcwuy",
@@ -20103,13 +20103,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:11Z",
+          "capturedAt": "2026-12-30T10:59:58Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc6ujrwgs107877qcwuy",
@@ -20168,13 +20168,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:12Z",
+          "capturedAt": "2026-12-30T10:59:58Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc6ujrwgs107877qcwuy",
@@ -20186,13 +20186,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:12Z",
+          "capturedAt": "2026-12-30T10:59:58Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -20204,7 +20204,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:12Z",
+          "capturedAt": "2026-12-30T10:59:59Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -20216,7 +20216,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:12Z",
+          "capturedAt": "2026-12-30T10:59:59Z",
           "body": {
             "success": true,
             "data": {
@@ -20961,7 +20961,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:12Z",
+          "capturedAt": "2026-12-30T10:59:59Z",
           "body": {
             "success": true,
             "data": {
@@ -21072,7 +21072,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:12Z",
+          "capturedAt": "2026-12-30T10:59:59Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc9ljrwks107c6hjjr00",
@@ -21088,13 +21088,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:13Z",
+          "capturedAt": "2026-12-30T10:59:59Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc9ljrwks107c6hjjr00",
@@ -21153,13 +21153,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:13Z",
+          "capturedAt": "2026-12-30T10:59:59Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc9ljrwks107c6hjjr00",
@@ -21171,13 +21171,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:13Z",
+          "capturedAt": "2026-12-30T11:00:00Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -21189,7 +21189,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:13Z",
+          "capturedAt": "2026-12-30T11:00:00Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -21201,7 +21201,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:13Z",
+          "capturedAt": "2026-12-30T11:00:00Z",
           "body": {
             "success": true,
             "data": {
@@ -22316,7 +22316,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:14Z",
+          "capturedAt": "2026-12-30T11:00:00Z",
           "body": {
             "success": true,
             "data": {
@@ -22400,7 +22400,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:14Z",
+          "capturedAt": "2026-12-30T11:00:00Z",
           "body": {
             "success": true,
             "fixtureId": "cmv6cd0iai4mfo207w8cxywcx",
@@ -22416,13 +22416,13 @@
               },
               "hasStatistics": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:14Z",
+          "capturedAt": "2026-12-30T11:00:01Z",
           "body": {
             "success": true,
             "fixtureId": "cmv6cd0iai4mfo207w8cxywcx",
@@ -22443,13 +22443,13 @@
               "awayFormation": null,
               "hasLineups": false
             },
-            "source": "database"
+            "source": "cache"
           }
         },
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:14Z",
+          "capturedAt": "2026-12-30T11:00:01Z",
           "body": {
             "success": true,
             "fixtureId": "cmv6cd0iai4mfo207w8cxywcx",
@@ -22461,13 +22461,13 @@
               "other": []
             },
             "count": 0,
-            "source": "database"
+            "source": "cache"
           }
         },
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:14Z",
+          "capturedAt": "2026-12-30T11:00:01Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -22479,7 +22479,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T10:59:14Z",
+          "capturedAt": "2026-12-30T11:00:01Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -22491,7 +22491,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T10:59:15Z",
+          "capturedAt": "2026-12-30T11:00:01Z",
           "body": {
             "success": true,
             "data": {
@@ -23094,9 +23094,9 @@
   "summary": {
     "matchesTotal": 15,
     "matchesMatched": 9,
-    "statisticsAvailable": 9,
-    "lineupsAvailable": 9,
-    "eventsAvailable": 9,
+    "statisticsAvailable": 1,
+    "lineupsAvailable": 1,
+    "eventsAvailable": 0,
     "oddsAvailable": 0,
     "predictionsAvailable": 0,
     "h2hAvailable": 9
