@@ -149,13 +149,13 @@ test("TotoBrief archive is loaded from the scheduled static snapshot and merged 
   assert.match(html, /Повторная загрузка не создаёт дубликаты/);
 });
 
-test("ten-section navigation restores the original layout and includes the forecast archive", () => {
+test("eleven-section navigation restores the original layout and includes the forecast archive and statistics", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const navStart = html.indexOf('<nav aria-label="Основная навигация ТотоЛаб">');
   const navEnd = html.indexOf("</nav>", navStart);
   const nav = html.slice(navStart, navEnd);
-  assert.equal((nav.match(/<button/g) || []).length, 10);
-  for (const id of ["draw", "coupon", "analysis", "history", "forecasts", "history-analysis", "stage7-backtest", "settings", "super15-diagnostics", "strategy-510"]) {
+  assert.equal((nav.match(/<button/g) || []).length, 11);
+  for (const id of ["draw", "coupon", "analysis", "history", "forecasts", "forecast-statistics", "history-analysis", "stage7-backtest", "settings", "super15-diagnostics", "strategy-510"]) {
     assert.ok(nav.includes('aria-controls="' + id + '"'), "missing navigation target " + id);
     assert.ok(html.includes('id="' + id + '"'), "missing section " + id);
   }
