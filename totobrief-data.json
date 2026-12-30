@@ -1,18 +1,743 @@
 {
   "source": "TotoBrief",
   "sourceId": "fonbet-main",
-  "updatedAt": "2026-12-30T13:28:46.414876+00:00",
-  "drawCount": 675,
-  "matchCount": 10125,
+  "updatedAt": "2026-12-30T19:23:15.008967+00:00",
+  "drawCount": 676,
+  "matchCount": 10140,
   "draws": [
+    {
+      "id": "12511",
+      "number": "82",
+      "date": "2027-01-01T15:00:00.000000Z",
+      "source": "TotoBrief fonbet-main",
+      "status": "active",
+      "jackpot": 2000000,
+      "poolSum": 449360,
+      "matches": [
+        {
+          "order": 1,
+          "name": "Дерби Каунти — Блэкберн Роверс",
+          "championship": "Футбол. Англия. Чемпионшип",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            41.0,
+            27.0,
+            32.0
+          ],
+          "pool": [
+            51.05,
+            26.65,
+            22.3
+          ],
+          "odds": [
+            2.32,
+            3.51,
+            3.02
+          ],
+          "eventId": 186468,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186468,
+            "name": "Дерби Каунти – Блэкберн Роверс",
+            "name_en": "Derby County – Blackburn Rovers",
+            "championship": "Футбол. Англия. Чемпионшип",
+            "order": 1,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 51.05,
+              "pool_draw": 26.650000000000002,
+              "pool_win_2": 22.3,
+              "bk_win_1": 41,
+              "bk_draw": 27,
+              "bk_win_2": 32,
+              "norm_win_1": 2.32,
+              "norm_draw": 3.51,
+              "norm_win_2": 3.02
+            }
+          }
+        },
+        {
+          "order": 2,
+          "name": "Вест Бромвич — Сток Сити",
+          "championship": "Футбол. Англия. Чемпионшип",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            42.0,
+            29.0,
+            29.0
+          ],
+          "pool": [
+            51.01,
+            28.06,
+            20.93
+          ],
+          "odds": [
+            2.25,
+            3.4,
+            3.24
+          ],
+          "eventId": 186469,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186469,
+            "name": "Вест Бромвич – Сток Сити",
+            "name_en": "West Bromwich – Stoke City",
+            "championship": "Футбол. Англия. Чемпионшип",
+            "order": 2,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 51.01,
+              "pool_draw": 28.060000000000002,
+              "pool_win_2": 20.93,
+              "bk_win_1": 42,
+              "bk_draw": 28.999999999999996,
+              "bk_win_2": 28.999999999999996,
+              "norm_win_1": 2.25,
+              "norm_draw": 3.4,
+              "norm_win_2": 3.24
+            }
+          }
+        },
+        {
+          "order": 3,
+          "name": "Уотфорд — КПР",
+          "championship": "Футбол. Англия. Чемпионшип",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            33.0,
+            26.0,
+            41.0
+          ],
+          "pool": [
+            25.43,
+            29.0,
+            45.57
+          ],
+          "odds": [],
+          "eventId": 186470,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186470,
+            "name": "Уотфорд – КПР",
+            "name_en": "Watford – QPR",
+            "championship": "Футбол. Англия. Чемпионшип",
+            "order": 3,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 25.430000000000003,
+              "pool_draw": 28.999999999999996,
+              "pool_win_2": 45.57,
+              "bk_win_1": 33,
+              "bk_draw": 26,
+              "bk_win_2": 41
+            }
+          }
+        },
+        {
+          "order": 4,
+          "name": "Бернли — Шеффилд Юнайтед",
+          "championship": "Футбол. Англия. Чемпионшип",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            30.0,
+            28.0,
+            42.0
+          ],
+          "pool": [
+            33.15,
+            23.0,
+            43.85
+          ],
+          "odds": [
+            3.18,
+            3.43,
+            2.27
+          ],
+          "eventId": 186471,
+          "startAt": "2027-01-01 17:30:00",
+          "rawEvent": {
+            "id": 186471,
+            "name": "Бернли – Шеффилд Юнайтед",
+            "name_en": "Burnley – Sheffield United",
+            "championship": "Футбол. Англия. Чемпионшип",
+            "order": 4,
+            "start_at": "2027-01-01 17:30:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 33.15,
+              "pool_draw": 23,
+              "pool_win_2": 43.85,
+              "bk_win_1": 30,
+              "bk_draw": 28.000000000000004,
+              "bk_win_2": 42,
+              "norm_win_1": 3.18,
+              "norm_draw": 3.43,
+              "norm_win_2": 2.27
+            }
+          }
+        },
+        {
+          "order": 5,
+          "name": "Колвин Бэй — Кернарфон",
+          "championship": "Футбол. Уэльс. Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            40.0,
+            27.0,
+            33.0
+          ],
+          "pool": [
+            41.35,
+            28.02,
+            30.63
+          ],
+          "odds": [
+            2.36,
+            3.27,
+            2.93
+          ],
+          "eventId": 186472,
+          "startAt": "2027-01-01 17:15:00",
+          "rawEvent": {
+            "id": 186472,
+            "name": "Колвин Бэй – Кернарфон",
+            "name_en": "Colwyn Bay – Caernarfon",
+            "championship": "Футбол. Уэльс. Премьер-Лига",
+            "order": 5,
+            "start_at": "2027-01-01 17:15:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 41.349999999999994,
+              "pool_draw": 28.02,
+              "pool_win_2": 30.630000000000003,
+              "bk_win_1": 40,
+              "bk_draw": 27,
+              "bk_win_2": 33,
+              "norm_win_1": 2.36,
+              "norm_draw": 3.27,
+              "norm_win_2": 2.93
+            }
+          }
+        },
+        {
+          "order": 6,
+          "name": "Барнсли — Ноттс Каунти",
+          "championship": "Футбол. Англия. 1-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            36.0,
+            27.0,
+            37.0
+          ],
+          "pool": [
+            39.53,
+            28.42,
+            32.05
+          ],
+          "odds": [
+            2.64,
+            3.49,
+            2.58
+          ],
+          "eventId": 186473,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186473,
+            "name": "Барнсли – Ноттс Каунти",
+            "name_en": "Barnsley – Notts County",
+            "championship": "Футбол. Англия. 1-я лига",
+            "order": 6,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 39.53,
+              "pool_draw": 28.42,
+              "pool_win_2": 32.05,
+              "bk_win_1": 36,
+              "bk_draw": 27,
+              "bk_win_2": 37,
+              "norm_win_1": 2.64,
+              "norm_draw": 3.49,
+              "norm_win_2": 2.58
+            }
+          }
+        },
+        {
+          "order": 7,
+          "name": "Бромли — Стивенедж",
+          "championship": "Футбол. Англия. 1-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            31.0,
+            28.0,
+            41.0
+          ],
+          "pool": [
+            28.34,
+            29.15,
+            42.51
+          ],
+          "odds": [
+            2.97,
+            3.38,
+            2.38
+          ],
+          "eventId": 186474,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186474,
+            "name": "Бромли – Стивенедж",
+            "name_en": "Bromley – Stevenage",
+            "championship": "Футбол. Англия. 1-я лига",
+            "order": 7,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 28.34,
+              "pool_draw": 29.15,
+              "pool_win_2": 42.51,
+              "bk_win_1": 31,
+              "bk_draw": 28.000000000000004,
+              "bk_win_2": 41,
+              "norm_win_1": 2.97,
+              "norm_draw": 3.38,
+              "norm_win_2": 2.38
+            }
+          }
+        },
+        {
+          "order": 8,
+          "name": "Лейтон Ориент — Оксфорд Юнайтед",
+          "championship": "Футбол. Англия. 1-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            32.0,
+            27.0,
+            41.0
+          ],
+          "pool": [
+            26.9,
+            26.99,
+            46.11
+          ],
+          "odds": [
+            2.91,
+            3.46,
+            2.39
+          ],
+          "eventId": 186475,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186475,
+            "name": "Лейтон Ориент – Оксфорд Юнайтед",
+            "name_en": "Leyton Orient – Oxford United",
+            "championship": "Футбол. Англия. 1-я лига",
+            "order": 8,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 26.900000000000002,
+              "pool_draw": 26.99,
+              "pool_win_2": 46.11,
+              "bk_win_1": 32,
+              "bk_draw": 27,
+              "bk_win_2": 41,
+              "norm_win_1": 2.91,
+              "norm_draw": 3.46,
+              "norm_win_2": 2.39
+            }
+          }
+        },
+        {
+          "order": 9,
+          "name": "Уиган Атлетик — Брэдфорд Сити",
+          "championship": "Футбол. Англия. 1-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            29.0,
+            29.0,
+            42.0
+          ],
+          "pool": [
+            28.45,
+            23.49,
+            48.06
+          ],
+          "odds": [
+            3.33,
+            3.18,
+            2.29
+          ],
+          "eventId": 186476,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186476,
+            "name": "Уиган Атлетик – Брэдфорд Сити",
+            "name_en": "Wigan Athletic – Bradford City",
+            "championship": "Футбол. Англия. 1-я лига",
+            "order": 9,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 28.449999999999996,
+              "pool_draw": 23.49,
+              "pool_win_2": 48.06,
+              "bk_win_1": 28.999999999999996,
+              "bk_draw": 28.999999999999996,
+              "bk_win_2": 42,
+              "norm_win_1": 3.33,
+              "norm_draw": 3.18,
+              "norm_win_2": 2.29
+            }
+          }
+        },
+        {
+          "order": 10,
+          "name": "Уиком Уондерерс — Лестер",
+          "championship": "Футбол. Англия. 1-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            32.0,
+            26.0,
+            42.0
+          ],
+          "pool": [
+            22.55,
+            17.76,
+            59.69
+          ],
+          "odds": [
+            2.97,
+            3.63,
+            2.27
+          ],
+          "eventId": 186477,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186477,
+            "name": "Уиком Уондерерс – Лестер",
+            "name_en": "Wycombe Wanderers – Leicester",
+            "championship": "Футбол. Англия. 1-я лига",
+            "order": 10,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 22.55,
+              "pool_draw": 17.76,
+              "pool_win_2": 59.69,
+              "bk_win_1": 32,
+              "bk_draw": 26,
+              "bk_win_2": 42,
+              "norm_win_1": 2.97,
+              "norm_draw": 3.63,
+              "norm_win_2": 2.27
+            }
+          }
+        },
+        {
+          "order": 11,
+          "name": "Колчестер Юнайтед — Ротерхем",
+          "championship": "Футбол. Англия. 2-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            39.0,
+            30.0,
+            31.0
+          ],
+          "pool": [
+            52.13,
+            22.55,
+            25.32
+          ],
+          "odds": [
+            2.44,
+            3.09,
+            3.08
+          ],
+          "eventId": 186478,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186478,
+            "name": "Колчестер Юнайтед – Ротерхем",
+            "name_en": "Colchester United – Rotherham",
+            "championship": "Футбол. Англия. 2-я лига",
+            "order": 11,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 52.129999999999995,
+              "pool_draw": 22.55,
+              "pool_win_2": 25.319999999999997,
+              "bk_win_1": 39,
+              "bk_draw": 30,
+              "bk_win_2": 31,
+              "norm_win_1": 2.44,
+              "norm_draw": 3.09,
+              "norm_win_2": 3.08
+            }
+          }
+        },
+        {
+          "order": 12,
+          "name": "Кру Александра — Олдхэм",
+          "championship": "Футбол. Англия. 2-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            35.0,
+            27.0,
+            38.0
+          ],
+          "pool": [
+            42.95,
+            28.6,
+            28.45
+          ],
+          "odds": [
+            2.71,
+            3.5,
+            2.48
+          ],
+          "eventId": 186479,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186479,
+            "name": "Кру Александра – Олдхэм",
+            "name_en": "Crewe Alexandra – Oldham",
+            "championship": "Футбол. Англия. 2-я лига",
+            "order": 12,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 42.95,
+              "pool_draw": 28.599999999999998,
+              "pool_win_2": 28.449999999999996,
+              "bk_win_1": 35,
+              "bk_draw": 27,
+              "bk_win_2": 38,
+              "norm_win_1": 2.71,
+              "norm_draw": 3.5,
+              "norm_win_2": 2.48
+            }
+          }
+        },
+        {
+          "order": 13,
+          "name": "Ньюпорт Каунти — Барнет",
+          "championship": "Футбол. Англия. 2-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            33.0,
+            26.0,
+            41.0
+          ],
+          "pool": [
+            31.21,
+            31.49,
+            37.3
+          ],
+          "odds": [
+            2.88,
+            3.61,
+            2.31
+          ],
+          "eventId": 186480,
+          "startAt": "2027-01-01 15:00:00",
+          "rawEvent": {
+            "id": 186480,
+            "name": "Ньюпорт Каунти – Барнет",
+            "name_en": "Newport County – Barnet",
+            "championship": "Футбол. Англия. 2-я лига",
+            "order": 13,
+            "start_at": "2027-01-01 15:00:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 31.209999999999997,
+              "pool_draw": 31.490000000000002,
+              "pool_win_2": 37.3,
+              "bk_win_1": 33,
+              "bk_draw": 26,
+              "bk_win_2": 41,
+              "norm_win_1": 2.88,
+              "norm_draw": 3.61,
+              "norm_win_2": 2.31
+            }
+          }
+        },
+        {
+          "order": 14,
+          "name": "Нуакшот Кингз — Тевраг Зейна",
+          "championship": "Футбол. Мавритания. 1-я лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            37.0,
+            30.0,
+            33.0
+          ],
+          "pool": [
+            46.75,
+            33.73,
+            19.52
+          ],
+          "odds": [],
+          "eventId": 186481,
+          "startAt": "2027-01-01 17:30:00",
+          "rawEvent": {
+            "id": 186481,
+            "name": "Нуакшот Кингз – Тевраг Зейна",
+            "name_en": "Nouakchott Kings – Tevragh-Zeina",
+            "championship": "Футбол. Мавритания. 1-я лига",
+            "order": 14,
+            "start_at": "2027-01-01 17:30:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 46.75,
+              "pool_draw": 33.73,
+              "pool_win_2": 19.52,
+              "bk_win_1": 37,
+              "bk_draw": 30,
+              "bk_win_2": 33
+            }
+          }
+        },
+        {
+          "order": 15,
+          "name": "Майти Блэкпул — Даймонд Старз",
+          "championship": "Футбол. Сьерра-Леоне. Премьер-Лига",
+          "home": "",
+          "away": "",
+          "score": null,
+          "rawResult": null,
+          "eventStatus": "",
+          "result": null,
+          "bookmaker": [
+            30.0,
+            32.0,
+            38.0
+          ],
+          "pool": [
+            26.2,
+            33.84,
+            39.96
+          ],
+          "odds": [],
+          "eventId": 186482,
+          "startAt": "2027-01-01 16:15:00",
+          "rawEvent": {
+            "id": 186482,
+            "name": "Майти Блэкпул – Даймонд Старз",
+            "name_en": "Mighty Blackpool – Diamond Stars",
+            "championship": "Футбол. Сьерра-Леоне. Премьер-Лига",
+            "order": 15,
+            "start_at": "2027-01-01 16:15:00",
+            "result": null,
+            "score": null,
+            "quotes": {
+              "pool_win_1": 26.200000000000003,
+              "pool_draw": 33.839999999999996,
+              "pool_win_2": 39.96,
+              "bk_win_1": 30,
+              "bk_draw": 32,
+              "bk_win_2": 38
+            }
+          }
+        }
+      ]
+    },
     {
       "id": "12506",
       "number": "81",
       "date": "2026-12-30T16:00:00.000000Z",
       "source": "TotoBrief fonbet-main",
-      "status": "active",
+      "status": "expected",
       "jackpot": 138862656,
-      "poolSum": 16792161,
+      "poolSum": 28645115,
       "matches": [
         {
           "order": 1,
@@ -25,19 +750,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            38.0,
+            37.0,
             25.0,
-            37.0
+            38.0
           ],
           "pool": [
-            38.73,
-            31.48,
-            29.79
+            37.99,
+            30.98,
+            31.03
           ],
           "odds": [
-            2.54,
-            3.8,
-            2.72
+            2.57,
+            3.82,
+            2.67
           ],
           "eventId": 186393,
           "startAt": "2026-12-30 20:15:00",
@@ -51,15 +776,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 38.73,
-              "pool_draw": 31.480000000000004,
-              "pool_win_2": 29.79,
-              "bk_win_1": 38,
+              "pool_win_1": 37.99,
+              "pool_draw": 30.98,
+              "pool_win_2": 31.03,
+              "bk_win_1": 37,
               "bk_draw": 25,
-              "bk_win_2": 37,
-              "norm_win_1": 2.54,
-              "norm_draw": 3.8,
-              "norm_win_2": 2.72
+              "bk_win_2": 38,
+              "norm_win_1": 2.57,
+              "norm_draw": 3.82,
+              "norm_win_2": 2.67
             }
           }
         },
@@ -74,19 +799,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            36.0,
+            35.0,
             28.0,
-            36.0
+            37.0
           ],
           "pool": [
-            36.15,
-            28.41,
-            35.44
+            35.17,
+            28.47,
+            36.36
           ],
           "odds": [
-            2.76,
-            3.42,
-            2.66
+            2.74,
+            3.37,
+            2.71
           ],
           "eventId": 186394,
           "startAt": "2026-12-30 20:15:00",
@@ -100,15 +825,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 36.15,
-              "pool_draw": 28.410000000000004,
-              "pool_win_2": 35.44,
-              "bk_win_1": 36,
+              "pool_win_1": 35.17,
+              "pool_draw": 28.470000000000002,
+              "pool_win_2": 36.36,
+              "bk_win_1": 35,
               "bk_draw": 28.000000000000004,
-              "bk_win_2": 36,
-              "norm_win_1": 2.76,
-              "norm_draw": 3.42,
-              "norm_win_2": 2.66
+              "bk_win_2": 37,
+              "norm_win_1": 2.74,
+              "norm_draw": 3.37,
+              "norm_win_2": 2.71
             }
           }
         },
@@ -123,19 +848,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            43.0,
-            26.0,
+            41.0,
+            28.0,
             31.0
           ],
           "pool": [
-            57.15,
-            23.3,
-            19.55
+            56.15,
+            22.92,
+            20.93
           ],
           "odds": [
-            2.27,
-            3.61,
-            3.2
+            2.28,
+            3.59,
+            3.19
           ],
           "eventId": 186395,
           "startAt": "2026-12-30 19:45:00",
@@ -149,15 +874,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 57.15,
-              "pool_draw": 23.3,
-              "pool_win_2": 19.55,
-              "bk_win_1": 43,
-              "bk_draw": 26,
+              "pool_win_1": 56.15,
+              "pool_draw": 22.919999999999998,
+              "pool_win_2": 20.93,
+              "bk_win_1": 41,
+              "bk_draw": 28.000000000000004,
               "bk_win_2": 31,
-              "norm_win_1": 2.27,
-              "norm_draw": 3.61,
-              "norm_win_2": 3.2
+              "norm_win_1": 2.28,
+              "norm_draw": 3.59,
+              "norm_win_2": 3.19
             }
           }
         },
@@ -177,14 +902,14 @@
             30.0
           ],
           "pool": [
-            43.2,
-            21.25,
-            35.55
+            43.89,
+            21.0,
+            35.11
           ],
           "odds": [
-            2.18,
-            3.82,
-            3.23
+            2.17,
+            3.79,
+            3.26
           ],
           "eventId": 186396,
           "startAt": "2026-12-30 19:45:00",
@@ -198,15 +923,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 43.2,
-              "pool_draw": 21.25,
-              "pool_win_2": 35.55,
+              "pool_win_1": 43.89,
+              "pool_draw": 21,
+              "pool_win_2": 35.11,
               "bk_win_1": 45,
               "bk_draw": 25,
               "bk_win_2": 30,
-              "norm_win_1": 2.18,
-              "norm_draw": 3.82,
-              "norm_win_2": 3.23
+              "norm_win_1": 2.17,
+              "norm_draw": 3.79,
+              "norm_win_2": 3.26
             }
           }
         },
@@ -221,19 +946,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            34.0,
-            26.0,
-            40.0
+            36.0,
+            27.0,
+            37.0
           ],
           "pool": [
-            22.21,
-            25.61,
+            22.78,
+            25.04,
             52.18
           ],
           "odds": [
-            2.84,
-            3.64,
-            2.4
+            2.74,
+            3.57,
+            2.51
           ],
           "eventId": 186397,
           "startAt": "2026-12-30 19:45:00",
@@ -247,15 +972,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 22.21,
-              "pool_draw": 25.61,
+              "pool_win_1": 22.78,
+              "pool_draw": 25.040000000000003,
               "pool_win_2": 52.18000000000001,
-              "bk_win_1": 34,
-              "bk_draw": 26,
-              "bk_win_2": 40,
-              "norm_win_1": 2.84,
-              "norm_draw": 3.64,
-              "norm_win_2": 2.4
+              "bk_win_1": 36,
+              "bk_draw": 27,
+              "bk_win_2": 37,
+              "norm_win_1": 2.74,
+              "norm_draw": 3.57,
+              "norm_win_2": 2.51
             }
           }
         },
@@ -270,19 +995,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            42.0,
-            26.0,
-            32.0
+            5.0,
+            11.0,
+            84.0
           ],
           "pool": [
-            60.11,
-            22.5,
-            17.39
+            59.18,
+            22.3,
+            18.52
           ],
           "odds": [
-            2.3,
+            2.32,
             3.66,
-            3.0
+            2.97
           ],
           "eventId": 186398,
           "startAt": "2026-12-30 18:00:00",
@@ -296,15 +1021,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 60.11,
-              "pool_draw": 22.5,
-              "pool_win_2": 17.39,
-              "bk_win_1": 42,
-              "bk_draw": 26,
-              "bk_win_2": 32,
-              "norm_win_1": 2.3,
+              "pool_win_1": 59.18,
+              "pool_draw": 22.3,
+              "pool_win_2": 18.52,
+              "bk_win_1": 5,
+              "bk_draw": 11,
+              "bk_win_2": 84,
+              "norm_win_1": 2.32,
               "norm_draw": 3.66,
-              "norm_win_2": 3
+              "norm_win_2": 2.97
             }
           }
         },
@@ -324,14 +1049,14 @@
             30.0
           ],
           "pool": [
-            55.91,
-            23.06,
-            21.03
+            55.64,
+            23.19,
+            21.17
           ],
           "odds": [
-            2.35,
-            3.27,
-            3.22
+            2.36,
+            3.24,
+            3.23
           ],
           "eventId": 186399,
           "startAt": "2026-12-30 20:15:00",
@@ -345,15 +1070,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 55.910000000000004,
-              "pool_draw": 23.06,
-              "pool_win_2": 21.029999999999998,
+              "pool_win_1": 55.64,
+              "pool_draw": 23.189999999999998,
+              "pool_win_2": 21.17,
               "bk_win_1": 41,
               "bk_draw": 28.999999999999996,
               "bk_win_2": 30,
-              "norm_win_1": 2.35,
-              "norm_draw": 3.27,
-              "norm_win_2": 3.22
+              "norm_win_1": 2.36,
+              "norm_draw": 3.24,
+              "norm_win_2": 3.23
             }
           }
         },
@@ -368,19 +1093,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            28.0,
+            29.0,
             31.0,
-            41.0
+            40.0
           ],
           "pool": [
-            39.33,
-            29.33,
-            31.34
+            38.1,
+            30.81,
+            31.09
           ],
           "odds": [
-            3.51,
-            2.99,
-            2.32
+            3.39,
+            2.98,
+            2.42
           ],
           "eventId": 186400,
           "startAt": "2026-12-31 02:00:00",
@@ -394,15 +1119,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 39.33,
-              "pool_draw": 29.330000000000002,
-              "pool_win_2": 31.34,
-              "bk_win_1": 28.000000000000004,
+              "pool_win_1": 38.1,
+              "pool_draw": 30.81,
+              "pool_win_2": 31.09,
+              "bk_win_1": 28.999999999999996,
               "bk_draw": 31,
-              "bk_win_2": 41,
-              "norm_win_1": 3.51,
-              "norm_draw": 2.99,
-              "norm_win_2": 2.32
+              "bk_win_2": 40,
+              "norm_win_1": 3.39,
+              "norm_draw": 2.98,
+              "norm_win_2": 2.42
             }
           }
         },
@@ -412,25 +1137,21 @@
           "championship": "Футбол. Ирак. Старз Лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "1:0",
+          "rawResult": "1",
           "eventStatus": "",
-          "result": null,
+          "result": "1",
           "bookmaker": [
-            49.0,
-            27.0,
+            50.0,
+            26.0,
             24.0
           ],
           "pool": [
-            49.9,
-            28.74,
-            21.36
+            53.29,
+            26.69,
+            20.02
           ],
-          "odds": [
-            1.847,
-            3.44,
-            3.66
-          ],
+          "odds": [],
           "eventId": 186401,
           "startAt": "2026-12-30 16:00:00",
           "rawEvent": {
@@ -440,18 +1161,18 @@
             "championship": "Футбол. Ирак. Старз Лига",
             "order": 9,
             "start_at": "2026-12-30 16:00:00",
-            "result": null,
-            "score": null,
+            "result": "1",
+            "score": "1:0",
             "quotes": {
-              "pool_win_1": 49.9,
-              "pool_draw": 28.74,
-              "pool_win_2": 21.36,
-              "bk_win_1": 49,
-              "bk_draw": 27,
+              "pool_win_1": 53.290000000000006,
+              "pool_draw": 26.69,
+              "pool_win_2": 20.02,
+              "bk_win_1": 50,
+              "bk_draw": 26,
               "bk_win_2": 24,
-              "norm_win_1": 1.847,
-              "norm_draw": 3.44,
-              "norm_win_2": 3.66
+              "norm_win_1": null,
+              "norm_draw": null,
+              "norm_win_2": null
             }
           }
         },
@@ -461,24 +1182,24 @@
           "championship": "Футбол. Ирак. Старз Лига",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "2:1",
+          "rawResult": "1",
           "eventStatus": "",
-          "result": null,
+          "result": "1",
           "bookmaker": [
-            37.0,
-            30.0,
-            33.0
+            34.0,
+            31.0,
+            35.0
           ],
           "pool": [
-            42.19,
-            34.76,
-            23.05
+            41.42,
+            34.84,
+            23.74
           ],
           "odds": [
-            2.42,
-            2.99,
-            2.81
+            2.7,
+            2.88,
+            2.59
           ],
           "eventId": 186402,
           "startAt": "2026-12-30 16:00:00",
@@ -489,18 +1210,18 @@
             "championship": "Футбол. Ирак. Старз Лига",
             "order": 10,
             "start_at": "2026-12-30 16:00:00",
-            "result": null,
-            "score": null,
+            "result": "1",
+            "score": "2:1",
             "quotes": {
-              "pool_win_1": 42.19,
-              "pool_draw": 34.760000000000005,
-              "pool_win_2": 23.05,
-              "bk_win_1": 37,
-              "bk_draw": 30,
-              "bk_win_2": 33,
-              "norm_win_1": 2.42,
-              "norm_draw": 2.99,
-              "norm_win_2": 2.81
+              "pool_win_1": 41.42,
+              "pool_draw": 34.839999999999996,
+              "pool_win_2": 23.74,
+              "bk_win_1": 34,
+              "bk_draw": 31,
+              "bk_win_2": 35,
+              "norm_win_1": 2.7,
+              "norm_draw": 2.88,
+              "norm_win_2": 2.59
             }
           }
         },
@@ -515,14 +1236,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            32.0,
-            33.0,
-            35.0
+            62.0,
+            28.0,
+            10.0
           ],
           "pool": [
-            24.37,
-            38.5,
-            37.13
+            25.58,
+            37.76,
+            36.66
           ],
           "odds": [],
           "eventId": 186403,
@@ -537,12 +1258,12 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 24.37,
-              "pool_draw": 38.5,
-              "pool_win_2": 37.13,
-              "bk_win_1": 32,
-              "bk_draw": 33,
-              "bk_win_2": 35
+              "pool_win_1": 25.580000000000002,
+              "pool_draw": 37.76,
+              "pool_win_2": 36.66,
+              "bk_win_1": 62,
+              "bk_draw": 28.000000000000004,
+              "bk_win_2": 10
             }
           }
         },
@@ -557,14 +1278,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            26.0,
+            25.0,
             33.0,
-            41.0
+            42.0
           ],
           "pool": [
-            20.46,
-            36.34,
-            43.2
+            19.9,
+            35.69,
+            44.41
           ],
           "odds": [
             3.56,
@@ -583,12 +1304,12 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 20.46,
-              "pool_draw": 36.34,
-              "pool_win_2": 43.2,
-              "bk_win_1": 26,
+              "pool_win_1": 19.900000000000002,
+              "pool_draw": 35.69,
+              "pool_win_2": 44.41,
+              "bk_win_1": 25,
               "bk_draw": 33,
-              "bk_win_2": 41,
+              "bk_win_2": 42,
               "norm_win_1": 3.56,
               "norm_draw": 2.71,
               "norm_win_2": 2.3
@@ -601,19 +1322,19 @@
           "championship": "Футбол. Гамбия. 2-й дивизион",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "1:3",
+          "rawResult": "2",
           "eventStatus": "",
-          "result": null,
+          "result": "2",
           "bookmaker": [
-            34.0,
-            32.0,
+            30.0,
+            36.0,
             34.0
           ],
           "pool": [
-            29.65,
-            42.5,
-            27.85
+            30.29,
+            41.48,
+            28.23
           ],
           "odds": [],
           "eventId": 186405,
@@ -625,14 +1346,14 @@
             "championship": "Футбол. Гамбия. 2-й дивизион",
             "order": 13,
             "start_at": "2026-12-30 16:30:00",
-            "result": null,
-            "score": null,
+            "result": "2",
+            "score": "1:3",
             "quotes": {
-              "pool_win_1": 29.65,
-              "pool_draw": 42.5,
-              "pool_win_2": 27.85,
-              "bk_win_1": 34,
-              "bk_draw": 32,
+              "pool_win_1": 30.29,
+              "pool_draw": 41.48,
+              "pool_win_2": 28.23,
+              "bk_win_1": 30,
+              "bk_draw": 36,
               "bk_win_2": 34
             }
           }
@@ -643,19 +1364,19 @@
           "championship": "Футбол. Гамбия. 2-й дивизион",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "0:0",
+          "rawResult": "X",
           "eventStatus": "",
-          "result": null,
+          "result": "X",
           "bookmaker": [
-            37.0,
-            31.0,
-            32.0
+            40.0,
+            36.0,
+            24.0
           ],
           "pool": [
-            42.14,
-            34.53,
-            23.33
+            42.16,
+            34.04,
+            23.8
           ],
           "odds": [],
           "eventId": 186406,
@@ -667,15 +1388,15 @@
             "championship": "Футбол. Гамбия. 2-й дивизион",
             "order": 14,
             "start_at": "2026-12-30 16:30:00",
-            "result": null,
-            "score": null,
+            "result": "X",
+            "score": "0:0",
             "quotes": {
-              "pool_win_1": 42.14,
-              "pool_draw": 34.53,
-              "pool_win_2": 23.330000000000002,
-              "bk_win_1": 37,
-              "bk_draw": 31,
-              "bk_win_2": 32
+              "pool_win_1": 42.16,
+              "pool_draw": 34.04,
+              "pool_win_2": 23.799999999999997,
+              "bk_win_1": 40,
+              "bk_draw": 36,
+              "bk_win_2": 24
             }
           }
         },
@@ -690,14 +1411,14 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
+            28.0,
             30.0,
-            27.0,
-            43.0
+            42.0
           ],
           "pool": [
-            34.5,
-            29.7,
-            35.8
+            32.69,
+            28.95,
+            38.36
           ],
           "odds": [],
           "eventId": 186407,
@@ -712,12 +1433,12 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 34.5,
-              "pool_draw": 29.7,
-              "pool_win_2": 35.8,
-              "bk_win_1": 30,
-              "bk_draw": 27,
-              "bk_win_2": 43,
+              "pool_win_1": 32.690000000000005,
+              "pool_draw": 28.95,
+              "pool_win_2": 38.36,
+              "bk_win_1": 28.000000000000004,
+              "bk_draw": 30,
+              "bk_win_2": 42,
               "norm_win_1": null,
               "norm_draw": null,
               "norm_win_2": null
