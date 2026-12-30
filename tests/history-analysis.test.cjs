@@ -276,3 +276,27 @@ test("real TotoBrief snapshot provides a stable 100-completed-draw history windo
   assert.ok(rows.filter(row => row.result).length >= 9000);
   assert.ok(api.drawWindows(rows, 100).availableDraws >= 100);
 });
+
+
+test("completed draws open a dedicated result view inside History", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.ok(html.includes('id="history-draw-detail"'));
+  assert.ok(html.includes("btn.onclick=()=>openDrawResults(i)"));
+  assert.ok(html.includes("function openDrawResults(index)"));
+  assert.ok(html.includes("function backToHistoryArchive()"));
+  assert.ok(html.includes("Результаты тиража №"));
+  assert.ok(html.includes("Загрузить данные тиража в форму"));
+});
+
+test("generated forecasts are archived as immutable snapshots and can be compared with results", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.ok(html.includes('aria-controls="forecasts"'));
+  assert.ok(html.includes('id="forecastArchiveList"'));
+  assert.ok(html.includes("TotoForecastArchive?.append(forecast"));
+  assert.ok(html.includes("function openForecastArchiveRecord(id)"));
+  assert.ok(html.includes("TotoForecastArchive.evaluate(record,draw)"));
+  assert.ok(html.includes("migrateLegacy()"));
+  const module = fs.readFileSync("forecast-archive.js", "utf8");
+  assert.ok(module.includes('const KEY = "totolab_forecast_archive_v1"'));
+  assert.ok(module.includes("entries: clone(forecast.entries)"));
+});
