@@ -1,7 +1,7 @@
 {
   "provider": "SportAPI.ai",
   "matchingVersion": "dynamic-team-names-v2",
-  "checkedAt": "2026-12-30T13:03:50Z",
+  "checkedAt": "2026-12-30T18:58:57Z",
   "drawNumber": "81",
   "drawId": "12506",
   "dates": [
@@ -1345,8 +1345,8 @@
         "teams_count": 47
       }
     ],
-    "rateLimitRemaining": "978",
-    "monthRemaining": "6969"
+    "rateLimitRemaining": "975",
+    "monthRemaining": "6966"
   },
   "fixtureMatches": [
     {
@@ -4631,29 +4631,29 @@
     {
       "endpoint": "/leagues",
       "status": "success",
-      "capturedAt": "2026-12-30T13:03:50Z"
+      "capturedAt": "2026-12-30T18:58:57Z"
     },
     {
       "endpoint": "/fixtures/date/2026-12-30",
       "status": "success",
-      "capturedAt": "2026-12-30T13:03:50Z"
+      "capturedAt": "2026-12-30T18:58:57Z"
     },
     {
       "endpoint": "/fixtures/date/2026-12-31",
       "status": "success",
-      "capturedAt": "2026-12-30T13:03:50Z"
+      "capturedAt": "2026-12-30T18:58:57Z"
     }
   ],
   "dateChecks": [
     {
       "date": "2026-12-30",
       "fixtureCount": 18,
-      "rateLimitRemaining": "977"
+      "rateLimitRemaining": "974"
     },
     {
       "date": "2026-12-31",
       "fixtureCount": 9,
-      "rateLimitRemaining": "976"
+      "rateLimitRemaining": "973"
     }
   ],
   "availableFixtures": [
