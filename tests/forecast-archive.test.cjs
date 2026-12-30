@@ -40,4 +40,4 @@ assert.equal(migrated.drawNumber,"80");
 assert.equal(migrated.legacy,true);
 assert.equal(Archive.read(legacyStorage).length,1);
 assert.equal(Archive.migrateLegacy(legacyStorage),null);
-\nconsole.log("Forecast archive tests passed");
+console.log("Forecast archive tests passed");
