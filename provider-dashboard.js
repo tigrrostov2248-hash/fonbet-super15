@@ -135,7 +135,15 @@ function buildProviderDetail(source,data){
  const toto=data?.toto,pinn=data?.pinn,super15=data?.super15;
  const draw=activeDraw(toto),matches=Array.isArray(draw?.matches)?draw.matches:[];
  if(source==="TotoBrief")return {source,available:!!draw,summary:draw?"Полная запись активного тиража TotoBrief, включая все поля каждого матча.":"Активный тираж не найден.",updatedAt:toto?.updatedAt||null,draw:draw||null};
- if(source==="GOAL API"){\n  const report=data?.goalapi;\n  return report?{source,available:true,summary:"Полный снимок GOAL API: ответы fixtures, statistics, lineups, events, odds, predictions и H2H, включая HTTP-ошибки.",...report}:{source,available:false,detail:"Полный снимок GOAL API ещё не сохранён."};\n }\n if(source==="SportAPI.ai"){\n  const report=data?.sportapi;\n  return report?{source,available:true,summary:"Полный снимок SportAPI.ai: исходные ответы каталога лиг и fixtures по датам.",...report}:{source,available:false,detail:"Полный снимок SportAPI.ai ещё не сохранён."};\n }\n if(source==="PinnAPI"){
+ if(source==="GOAL API"){
+  const report=data?.goalapi;
+  return report?{source,available:true,summary:"Полный снимок GOAL API: ответы fixtures, statistics, lineups, events, odds, predictions и H2H, включая HTTP-ошибки.",...report}:{source,available:false,detail:"Полный снимок GOAL API ещё не сохранён."};
+ }
+ if(source==="SportAPI.ai"){
+  const report=data?.sportapi;
+  return report?{source,available:true,summary:"Полный снимок SportAPI.ai: исходные ответы каталога лиг и fixtures по датам.",...report}:{source,available:false,detail:"Полный снимок SportAPI.ai ещё не сохранён."};
+ }
+ if(source==="PinnAPI"){
   const list=[];
   for(const match of matches){
    const found=providerMatchEvents(match,pinn?.events);
