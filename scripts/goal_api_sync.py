@@ -116,13 +116,16 @@ def main():
             snapshot["matches"].append(item)
         snapshot["requestCount"]=client.calls
         snapshot["matchedCount"]=sum(x["status"]=="matched" for x in snapshot["matches"])
+        def useful(item, endpoint, predicate):
+            body=((item.get("endpoints",{}).get(endpoint) or {}).get("body") or {})
+            return bool(((body.get("data") or {}) if isinstance(body,dict) else {}) and predicate(body))
         snapshot["summary"]={"matchesTotal":15,"matchesMatched":snapshot["matchedCount"],
-          "statisticsAvailable":sum(bool(x.get("endpoints",{}).get("statistics",{}).get("ok")) for x in snapshot["matches"]),
-          "lineupsAvailable":sum(bool(x.get("endpoints",{}).get("lineups",{}).get("ok")) for x in snapshot["matches"]),
-          "eventsAvailable":sum(bool(x.get("endpoints",{}).get("events",{}).get("ok")) for x in snapshot["matches"]),
-          "oddsAvailable":sum(bool(x.get("endpoints",{}).get("odds",{}).get("ok")) for x in snapshot["matches"]),
-          "predictionsAvailable":sum(bool(x.get("endpoints",{}).get("predictions",{}).get("ok")) for x in snapshot["matches"]),
-          "h2hAvailable":sum(bool(x.get("endpoints",{}).get("h2h",{}).get("ok")) for x in snapshot["matches"])}
+          "statisticsAvailable":sum(useful(x,"statistics",lambda b: bool((b.get("data") or {}).get("hasStatistics")) or any((b.get("data") or {}).get("match",{}).values())) for x in snapshot["matches"]),
+          "lineupsAvailable":sum(useful(x,"lineups",lambda b: bool((b.get("data") or {}).get("hasLineups"))) for x in snapshot["matches"]),
+          "eventsAvailable":sum(useful(x,"events",lambda b: int(b.get("count") or 0)>0) for x in snapshot["matches"]),
+          "oddsAvailable":sum(bool((x.get("endpoints",{}).get("odds") or {}).get("ok")) for x in snapshot["matches"]),
+          "predictionsAvailable":sum(bool((x.get("endpoints",{}).get("predictions") or {}).get("ok")) for x in snapshot["matches"]),
+          "h2hAvailable":sum(useful(x,"h2h",lambda b: bool((b.get("data") or {}).get("directMatches") or (b.get("data") or {}).get("team1Recent") or (b.get("data") or {}).get("team2Recent"))) for x in snapshot["matches"])}
         tmp=OUTPUT.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         json.loads(tmp.read_text(encoding="utf-8")); tmp.replace(OUTPUT)
