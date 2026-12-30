@@ -26,9 +26,22 @@
       .replace(/\s+/g, " ");
   }
 
+  const TEAM_ALIASES = new Map([
+    ["karrik reindzhers", "carrick rangers"],
+    ["benfika 2", "benfica ii"],
+    ["sporting 2 lissabon", "sporting lisbon ii"],
+    ["leiriya", "ud leiria"],
+    ["vidad kasablanka", "wydad ac"]
+  ]);
+
+  function canonicalTeamName(value) {
+    const normalized = normalizeName(value);
+    return TEAM_ALIASES.get(normalized) || normalized;
+  }
+
   function nameSimilarity(left, right) {
-    const a = normalizeName(left);
-    const b = normalizeName(right);
+    const a = canonicalTeamName(left);
+    const b = canonicalTeamName(right);
     if (!a || !b) return 0;
     if (a === b) return 1;
     const aTokens = a.split(" ");
@@ -127,11 +140,22 @@
         }
         const fixturesFound = fixtures
           .filter((event) => !usedEvents.has(String(event.eventId)) && sameKickoff(event.starts, match.startAt))
-          .map((event) => ({
-            event,
-            homeScore: nameSimilarity(home, event.home),
-            awayScore: nameSimilarity(away, event.away)
-          }))
+          .map((event) => {
+            const sameGambiaOpponent =
+              nameSimilarity(away, "Gambian Dutch Lions") >= 0.9 &&
+              nameSimilarity(event.away, "Gambian Dutch Lions") >= 0.9;
+            const gambiaHomeAliases = new Set([
+              "harts", "hearts", "hearts gambia", "hart academy", "hart academy fc"
+            ]);
+            const gambiaAliasMatch = sameGambiaOpponent &&
+              gambiaHomeAliases.has(normalizeName(home)) &&
+              gambiaHomeAliases.has(normalizeName(event.home));
+            return {
+              event,
+              homeScore: gambiaAliasMatch ? 0.9 : nameSimilarity(home, event.home),
+              awayScore: nameSimilarity(away, event.away)
+            };
+          })
           .filter((item) => item.homeScore >= 0.68 && item.awayScore >= 0.68)
           .sort((a, b) => (b.homeScore + b.awayScore) - (a.homeScore + a.awayScore));
         if (!fixturesFound.length) {
