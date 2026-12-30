@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2026-12-29T19:38:13+00:00",
+  "generatedAt": "2026-12-30T01:16:59+00:00",
   "method": "walk_forward_date_batch",
   "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training. A bookmaker/Pool/Pinnacle quote is eligible for predictive backtests only when its explicit timezone-aware capture timestamp is earlier than kickoff; current archive quotes without that provenance are descriptive only and excluded from predictive backtests and calibration.",
   "scope": {
-    "draws": 80,
-    "dateBatches": 79,
-    "completedDraws": 65,
+    "draws": 81,
+    "dateBatches": 80,
+    "completedDraws": 66,
     "partialDraws": 15,
     "liveDraws": 0,
     "sameDateMultiDrawBatches": 1,
     "firstDraw": 1,
-    "lastDraw": 80,
-    "featureRows": 1200,
-    "evaluatedMatches": 1168,
-    "matchesWithPool": 1168,
+    "lastDraw": 81,
+    "featureRows": 1215,
+    "evaluatedMatches": 1183,
+    "matchesWithPool": 1183,
     "historicalWindow": "All validated draws currently present in super15-data.json"
   },
   "availableFields": {
@@ -43,457 +43,457 @@
   "poolDescriptiveAnalysis": {
     "warning": "Descriptive only. Archived Pool capture time is unverified; these statistics are not evidence of pre-match predictive value and are excluded from the walk-forward model.",
     "allMatches": {
-      "n": 1168,
+      "n": 1183,
       "outcomePct": {
-        "1": 33.3,
-        "X": 32.62,
-        "2": 34.08
+        "1": 33.22,
+        "X": 32.71,
+        "2": 34.07
       },
-      "bookmakerTop1Pct": 37.33,
-      "poolTop1Pct": 38.1,
-      "bookmakerBrier": 0.661845,
-      "poolBrier": 0.67487,
-      "bookmakerLogLoss": 1.091313,
-      "poolLogLoss": 1.109433
+      "bookmakerTop1Pct": 37.11,
+      "poolTop1Pct": 38.29,
+      "bookmakerBrier": 0.662052,
+      "poolBrier": 0.674414,
+      "bookmakerLogLoss": 1.091517,
+      "poolLogLoss": 1.108655
     },
     "groups": {
       "gap_under_3pp": {
-        "n": 156,
+        "n": 158,
         "outcomePct": {
-          "1": 37.82,
-          "X": 23.08,
-          "2": 39.1
+          "1": 37.34,
+          "X": 24.05,
+          "2": 38.61
         },
-        "bookmakerTop1Pct": 44.87,
-        "poolTop1Pct": 45.51,
-        "bookmakerBrier": 0.640065,
-        "poolBrier": 0.641086,
-        "bookmakerLogLoss": 1.059515,
-        "poolLogLoss": 1.061332
+        "bookmakerTop1Pct": 44.3,
+        "poolTop1Pct": 44.94,
+        "bookmakerBrier": 0.641649,
+        "poolBrier": 0.642706,
+        "bookmakerLogLoss": 1.06178,
+        "poolLogLoss": 1.063668
       },
       "gap_3_to_5pp": {
-        "n": 244,
+        "n": 245,
         "outcomePct": {
-          "1": 34.84,
-          "X": 32.38,
-          "2": 32.79
+          "1": 34.69,
+          "X": 32.24,
+          "2": 33.06
         },
-        "bookmakerTop1Pct": 37.3,
-        "poolTop1Pct": 37.7,
-        "bookmakerBrier": 0.660209,
-        "poolBrier": 0.665258,
-        "bookmakerLogLoss": 1.089555,
-        "poolLogLoss": 1.097712
+        "bookmakerTop1Pct": 37.14,
+        "poolTop1Pct": 37.55,
+        "bookmakerBrier": 0.660051,
+        "poolBrier": 0.665438,
+        "bookmakerLogLoss": 1.089278,
+        "poolLogLoss": 1.097959
       },
       "gap_5_to_8pp": {
-        "n": 311,
+        "n": 315,
         "outcomePct": {
-          "1": 31.51,
-          "X": 36.01,
-          "2": 32.48
+          "1": 31.75,
+          "X": 35.87,
+          "2": 32.38
         },
-        "bookmakerTop1Pct": 34.08,
-        "poolTop1Pct": 37.3,
-        "bookmakerBrier": 0.673077,
-        "poolBrier": 0.680633,
-        "bookmakerLogLoss": 1.10746,
-        "poolLogLoss": 1.118462
+        "bookmakerTop1Pct": 33.97,
+        "poolTop1Pct": 38.1,
+        "bookmakerBrier": 0.672636,
+        "poolBrier": 0.678594,
+        "bookmakerLogLoss": 1.106678,
+        "poolLogLoss": 1.115416
       },
       "gap_8_to_12pp": {
-        "n": 281,
+        "n": 288,
         "outcomePct": {
-          "1": 31.67,
-          "X": 32.38,
-          "2": 35.94
+          "1": 31.6,
+          "X": 32.64,
+          "2": 35.76
         },
-        "bookmakerTop1Pct": 40.57,
-        "poolTop1Pct": 38.08,
-        "bookmakerBrier": 0.653537,
-        "poolBrier": 0.668473,
-        "bookmakerLogLoss": 1.078894,
-        "poolLogLoss": 1.098904
+        "bookmakerTop1Pct": 39.93,
+        "poolTop1Pct": 38.19,
+        "bookmakerBrier": 0.654883,
+        "poolBrier": 0.669399,
+        "bookmakerLogLoss": 1.080661,
+        "poolLogLoss": 1.099807
       },
       "gap_12pp_plus": {
-        "n": 176,
+        "n": 177,
         "outcomePct": {
-          "1": 32.95,
-          "X": 35.8,
-          "2": 31.25
+          "1": 32.77,
+          "X": 35.59,
+          "2": 31.64
         },
-        "bookmakerTop1Pct": 31.25,
-        "poolTop1Pct": 33.52,
-        "bookmakerBrier": 0.676835,
-        "poolBrier": 0.718172,
-        "bookmakerLogLoss": 1.11323,
-        "poolLogLoss": 1.169171
+        "bookmakerTop1Pct": 31.64,
+        "poolTop1Pct": 33.9,
+        "bookmakerBrier": 0.675863,
+        "poolBrier": 0.715863,
+        "bookmakerLogLoss": 1.111842,
+        "poolLogLoss": 1.165987
       },
       "pool_favorite_agrees": {
-        "n": 890,
+        "n": 900,
         "outcomePct": {
-          "1": 32.7,
-          "X": 31.8,
-          "2": 35.51
+          "1": 32.56,
+          "X": 32.0,
+          "2": 35.44
         },
-        "bookmakerTop1Pct": 39.55,
-        "poolTop1Pct": 39.55,
-        "bookmakerBrier": 0.657767,
-        "poolBrier": 0.673585,
-        "bookmakerLogLoss": 1.085343,
-        "poolLogLoss": 1.10722
+        "bookmakerTop1Pct": 39.44,
+        "poolTop1Pct": 39.44,
+        "bookmakerBrier": 0.657946,
+        "poolBrier": 0.673715,
+        "bookmakerLogLoss": 1.085543,
+        "poolLogLoss": 1.107287
       },
       "pool_favorite_differs": {
-        "n": 278,
+        "n": 283,
         "outcomePct": {
-          "1": 35.25,
-          "X": 35.25,
-          "2": 29.5
+          "1": 35.34,
+          "X": 34.98,
+          "2": 29.68
         },
-        "bookmakerTop1Pct": 30.22,
-        "poolTop1Pct": 33.45,
-        "bookmakerBrier": 0.674901,
-        "poolBrier": 0.678985,
-        "bookmakerLogLoss": 1.110425,
-        "poolLogLoss": 1.116516
+        "bookmakerTop1Pct": 29.68,
+        "poolTop1Pct": 34.63,
+        "bookmakerBrier": 0.675112,
+        "poolBrier": 0.676636,
+        "bookmakerLogLoss": 1.110515,
+        "poolLogLoss": 1.113006
       },
       "pool_draw_28_to_32pct": {
-        "n": 345,
+        "n": 349,
         "outcomePct": {
-          "1": 33.91,
-          "X": 31.88,
-          "2": 34.2
+          "1": 33.52,
+          "X": 32.09,
+          "2": 34.38
         },
-        "bookmakerTop1Pct": 35.94,
-        "poolTop1Pct": 38.26,
-        "bookmakerBrier": 0.660255,
-        "poolBrier": 0.666571,
-        "bookmakerLogLoss": 1.089011,
-        "poolLogLoss": 1.098968
+        "bookmakerTop1Pct": 35.53,
+        "poolTop1Pct": 38.11,
+        "bookmakerBrier": 0.660907,
+        "poolBrier": 0.666741,
+        "bookmakerLogLoss": 1.08991,
+        "poolLogLoss": 1.099082
       },
       "bookmaker_draw_28_to_32pct": {
-        "n": 658,
+        "n": 665,
         "outcomePct": {
-          "1": 30.7,
-          "X": 33.59,
-          "2": 35.71
+          "1": 30.53,
+          "X": 33.83,
+          "2": 35.64
         },
-        "bookmakerTop1Pct": 36.02,
-        "poolTop1Pct": 35.26,
-        "bookmakerBrier": 0.665982,
-        "poolBrier": 0.689156,
-        "bookmakerLogLoss": 1.097229,
-        "poolLogLoss": 1.129307
+        "bookmakerTop1Pct": 35.94,
+        "poolTop1Pct": 35.34,
+        "bookmakerBrier": 0.666244,
+        "poolBrier": 0.688578,
+        "bookmakerLogLoss": 1.097596,
+        "poolLogLoss": 1.128416
       }
     }
   },
   "positionDescriptiveAnalysis": {
-    "splitDate": "2026-11-18",
+    "splitDate": "2026-11-19",
     "warning": "Descriptive diagnostics only. Per-position samples are small and should not be used as predictive adjustments without prospective validation.",
     "positions": {
       "1": {
         "all": {
-          "n": 79,
-          "top1AccuracyPct": 39.24,
-          "brier": 0.657392,
-          "logloss": 1.085497
+          "n": 80,
+          "top1AccuracyPct": 38.75,
+          "brier": 0.659055,
+          "logloss": 1.087841
         },
         "earlier": {
-          "n": 40,
-          "top1AccuracyPct": 45.0,
-          "brier": 0.643495,
-          "logloss": 1.065517
+          "n": 41,
+          "top1AccuracyPct": 43.9,
+          "brier": 0.642673,
+          "logloss": 1.063779
         },
         "later": {
           "n": 39,
           "top1AccuracyPct": 33.33,
-          "brier": 0.671646,
-          "logloss": 1.10599
+          "brier": 0.676277,
+          "logloss": 1.113137
         }
       },
       "2": {
         "all": {
-          "n": 79,
-          "top1AccuracyPct": 44.3,
-          "brier": 0.645154,
-          "logloss": 1.067412
+          "n": 80,
+          "top1AccuracyPct": 43.75,
+          "brier": 0.646318,
+          "logloss": 1.069119
         },
         "earlier": {
-          "n": 40,
-          "top1AccuracyPct": 50.0,
-          "brier": 0.62833,
-          "logloss": 1.042184
+          "n": 41,
+          "top1AccuracyPct": 51.22,
+          "brier": 0.628068,
+          "logloss": 1.041683
         },
         "later": {
           "n": 39,
-          "top1AccuracyPct": 38.46,
-          "brier": 0.66241,
-          "logloss": 1.093286
+          "top1AccuracyPct": 35.9,
+          "brier": 0.665503,
+          "logloss": 1.097961
         }
       },
       "3": {
         "all": {
-          "n": 76,
-          "top1AccuracyPct": 31.58,
-          "brier": 0.669992,
-          "logloss": 1.102795
+          "n": 77,
+          "top1AccuracyPct": 31.17,
+          "brier": 0.672332,
+          "logloss": 1.105967
         },
         "earlier": {
-          "n": 38,
-          "top1AccuracyPct": 39.47,
-          "brier": 0.651537,
-          "logloss": 1.07772
+          "n": 39,
+          "top1AccuracyPct": 38.46,
+          "brier": 0.652697,
+          "logloss": 1.079302
         },
         "later": {
           "n": 38,
           "top1AccuracyPct": 23.68,
-          "brier": 0.688447,
-          "logloss": 1.12787
+          "brier": 0.692484,
+          "logloss": 1.133334
         }
       },
       "4": {
         "all": {
-          "n": 78,
-          "top1AccuracyPct": 43.59,
-          "brier": 0.654923,
-          "logloss": 1.082813
+          "n": 79,
+          "top1AccuracyPct": 44.3,
+          "brier": 0.653942,
+          "logloss": 1.081354
         },
         "earlier": {
-          "n": 39,
-          "top1AccuracyPct": 43.59,
-          "brier": 0.656564,
-          "logloss": 1.083693
+          "n": 40,
+          "top1AccuracyPct": 45.0,
+          "brier": 0.65191,
+          "logloss": 1.077125
         },
         "later": {
           "n": 39,
           "top1AccuracyPct": 43.59,
-          "brier": 0.653282,
-          "logloss": 1.081933
+          "brier": 0.656026,
+          "logloss": 1.085692
         }
       },
       "5": {
         "all": {
-          "n": 79,
-          "top1AccuracyPct": 36.71,
-          "brier": 0.657157,
-          "logloss": 1.084344
+          "n": 80,
+          "top1AccuracyPct": 37.5,
+          "brier": 0.655252,
+          "logloss": 1.081633
         },
         "earlier": {
-          "n": 40,
-          "top1AccuracyPct": 30.0,
-          "brier": 0.66876,
-          "logloss": 1.101551
+          "n": 41,
+          "top1AccuracyPct": 31.71,
+          "brier": 0.666161,
+          "logloss": 1.09765
         },
         "later": {
           "n": 39,
           "top1AccuracyPct": 43.59,
-          "brier": 0.645256,
-          "logloss": 1.066695
+          "brier": 0.643785,
+          "logloss": 1.064795
         }
       },
       "6": {
         "all": {
-          "n": 78,
-          "top1AccuracyPct": 37.18,
-          "brier": 0.670777,
-          "logloss": 1.105654
+          "n": 79,
+          "top1AccuracyPct": 36.71,
+          "brier": 0.670154,
+          "logloss": 1.10459
         },
         "earlier": {
-          "n": 39,
-          "top1AccuracyPct": 35.9,
-          "brier": 0.692544,
-          "logloss": 1.138875
+          "n": 40,
+          "top1AccuracyPct": 35.0,
+          "brier": 0.690995,
+          "logloss": 1.135944
         },
         "later": {
           "n": 39,
           "top1AccuracyPct": 38.46,
-          "brier": 0.64901,
+          "brier": 0.648779,
           "logloss": 1.072432
         }
       },
       "7": {
         "all": {
-          "n": 79,
-          "top1AccuracyPct": 36.71,
-          "brier": 0.656772,
-          "logloss": 1.082405
+          "n": 80,
+          "top1AccuracyPct": 36.25,
+          "brier": 0.657813,
+          "logloss": 1.083924
         },
         "earlier": {
-          "n": 40,
-          "top1AccuracyPct": 37.5,
-          "brier": 0.6575,
-          "logloss": 1.081702
+          "n": 41,
+          "top1AccuracyPct": 39.02,
+          "brier": 0.654639,
+          "logloss": 1.077668
         },
         "later": {
           "n": 39,
-          "top1AccuracyPct": 35.9,
-          "brier": 0.656026,
-          "logloss": 1.083125
+          "top1AccuracyPct": 33.33,
+          "brier": 0.661149,
+          "logloss": 1.090502
         }
       },
       "8": {
         "all": {
-          "n": 78,
-          "top1AccuracyPct": 39.74,
-          "brier": 0.654254,
-          "logloss": 1.081564
-        },
-        "earlier": {
-          "n": 39,
-          "top1AccuracyPct": 46.15,
-          "brier": 0.635451,
-          "logloss": 1.052676
-        },
-        "later": {
-          "n": 39,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.673056,
-          "logloss": 1.110451
-        }
-      },
-      "9": {
-        "all": {
-          "n": 77,
-          "top1AccuracyPct": 36.36,
-          "brier": 0.671984,
-          "logloss": 1.107974
-        },
-        "earlier": {
-          "n": 39,
-          "top1AccuracyPct": 35.9,
-          "brier": 0.655051,
-          "logloss": 1.081621
-        },
-        "later": {
-          "n": 38,
-          "top1AccuracyPct": 36.84,
-          "brier": 0.689363,
-          "logloss": 1.13502
-        }
-      },
-      "10": {
-        "all": {
-          "n": 78,
-          "top1AccuracyPct": 34.62,
-          "brier": 0.673713,
-          "logloss": 1.108484
-        },
-        "earlier": {
-          "n": 40,
-          "top1AccuracyPct": 37.5,
-          "brier": 0.673065,
-          "logloss": 1.106946
-        },
-        "later": {
-          "n": 38,
-          "top1AccuracyPct": 31.58,
-          "brier": 0.674395,
-          "logloss": 1.110103
-        }
-      },
-      "11": {
-        "all": {
           "n": 79,
-          "top1AccuracyPct": 34.18,
-          "brier": 0.66063,
-          "logloss": 1.088668
-        },
-        "earlier": {
-          "n": 40,
-          "top1AccuracyPct": 22.5,
-          "brier": 0.6833,
-          "logloss": 1.118623
-        },
-        "later": {
-          "n": 39,
-          "top1AccuracyPct": 46.15,
-          "brier": 0.637379,
-          "logloss": 1.057946
-        }
-      },
-      "12": {
-        "all": {
-          "n": 78,
-          "top1AccuracyPct": 35.9,
-          "brier": 0.668597,
-          "logloss": 1.100844
+          "top1AccuracyPct": 39.24,
+          "brier": 0.653585,
+          "logloss": 1.080458
         },
         "earlier": {
           "n": 40,
           "top1AccuracyPct": 47.5,
-          "brier": 0.648925,
-          "logloss": 1.073239
+          "brier": 0.63181,
+          "logloss": 1.047459
         },
         "later": {
-          "n": 38,
-          "top1AccuracyPct": 23.68,
-          "brier": 0.689305,
-          "logloss": 1.129902
-        }
-      },
-      "13": {
-        "all": {
-          "n": 75,
-          "top1AccuracyPct": 44.0,
-          "brier": 0.653536,
-          "logloss": 1.076919
-        },
-        "earlier": {
-          "n": 38,
-          "top1AccuracyPct": 52.63,
-          "brier": 0.644853,
-          "logloss": 1.06656
-        },
-        "later": {
-          "n": 37,
-          "top1AccuracyPct": 35.14,
-          "brier": 0.662454,
-          "logloss": 1.087558
-        }
-      },
-      "14": {
-        "all": {
-          "n": 77,
-          "top1AccuracyPct": 33.77,
-          "brier": 0.653821,
-          "logloss": 1.077808
-        },
-        "earlier": {
           "n": 39,
+          "top1AccuracyPct": 30.77,
+          "brier": 0.675918,
+          "logloss": 1.114304
+        }
+      },
+      "9": {
+        "all": {
+          "n": 78,
           "top1AccuracyPct": 35.9,
-          "brier": 0.648359,
-          "logloss": 1.071013
+          "brier": 0.672469,
+          "logloss": 1.108377
+        },
+        "earlier": {
+          "n": 40,
+          "top1AccuracyPct": 35.0,
+          "brier": 0.66119,
+          "logloss": 1.091323
+        },
+        "later": {
+          "n": 38,
+          "top1AccuracyPct": 36.84,
+          "brier": 0.684342,
+          "logloss": 1.12633
+        }
+      },
+      "10": {
+        "all": {
+          "n": 79,
+          "top1AccuracyPct": 34.18,
+          "brier": 0.673314,
+          "logloss": 1.107741
+        },
+        "earlier": {
+          "n": 41,
+          "top1AccuracyPct": 36.59,
+          "brier": 0.675298,
+          "logloss": 1.11014
         },
         "later": {
           "n": 38,
           "top1AccuracyPct": 31.58,
-          "brier": 0.659426,
-          "logloss": 1.084783
+          "brier": 0.671174,
+          "logloss": 1.105154
+        }
+      },
+      "11": {
+        "all": {
+          "n": 80,
+          "top1AccuracyPct": 33.75,
+          "brier": 0.66135,
+          "logloss": 1.0897
+        },
+        "earlier": {
+          "n": 41,
+          "top1AccuracyPct": 24.39,
+          "brier": 0.68082,
+          "logloss": 1.114939
+        },
+        "later": {
+          "n": 39,
+          "top1AccuracyPct": 43.59,
+          "brier": 0.640882,
+          "logloss": 1.063166
+        }
+      },
+      "12": {
+        "all": {
+          "n": 79,
+          "top1AccuracyPct": 35.44,
+          "brier": 0.669848,
+          "logloss": 1.102579
+        },
+        "earlier": {
+          "n": 41,
+          "top1AccuracyPct": 48.78,
+          "brier": 0.646312,
+          "logloss": 1.069411
+        },
+        "later": {
+          "n": 38,
+          "top1AccuracyPct": 21.05,
+          "brier": 0.695242,
+          "logloss": 1.138365
+        }
+      },
+      "13": {
+        "all": {
+          "n": 76,
+          "top1AccuracyPct": 43.42,
+          "brier": 0.653945,
+          "logloss": 1.077337
+        },
+        "earlier": {
+          "n": 39,
+          "top1AccuracyPct": 53.85,
+          "brier": 0.643687,
+          "logloss": 1.064706
+        },
+        "later": {
+          "n": 37,
+          "top1AccuracyPct": 32.43,
+          "brier": 0.664757,
+          "logloss": 1.09065
+        }
+      },
+      "14": {
+        "all": {
+          "n": 78,
+          "top1AccuracyPct": 33.33,
+          "brier": 0.654149,
+          "logloss": 1.078204
+        },
+        "earlier": {
+          "n": 40,
+          "top1AccuracyPct": 37.5,
+          "brier": 0.644335,
+          "logloss": 1.065337
+        },
+        "later": {
+          "n": 38,
+          "top1AccuracyPct": 28.95,
+          "brier": 0.664479,
+          "logloss": 1.091748
         }
       },
       "15": {
         "all": {
-          "n": 78,
-          "top1AccuracyPct": 32.05,
-          "brier": 0.6793,
-          "logloss": 1.116911
+          "n": 79,
+          "top1AccuracyPct": 32.91,
+          "brier": 0.677628,
+          "logloss": 1.114372
         },
         "earlier": {
-          "n": 39,
-          "top1AccuracyPct": 30.77,
-          "brier": 0.682559,
-          "logloss": 1.124513
+          "n": 40,
+          "top1AccuracyPct": 30.0,
+          "brier": 0.684475,
+          "logloss": 1.126499
         },
         "later": {
           "n": 39,
-          "top1AccuracyPct": 33.33,
-          "brier": 0.676041,
-          "logloss": 1.10931
+          "top1AccuracyPct": 35.9,
+          "brier": 0.670605,
+          "logloss": 1.101933
         }
       }
     }
   },
   "bookmakerCalibrationAnalysis": {
     "warning": "Descriptive calibration diagnostic on archived bookmaker probabilities. Small bins are noisy; do not use as a model adjustment without a separate walk-forward test.",
-    "sampleSize": 1168,
+    "sampleSize": 1183,
     "topChoiceConfidence": {
       "under_30": {
         "n": 0
@@ -504,19 +504,19 @@
         "observedPct": 22.22
       },
       "35_to_40": {
-        "n": 640,
-        "meanPredictedPct": 37.29,
-        "observedPct": 34.69
+        "n": 647,
+        "meanPredictedPct": 37.3,
+        "observedPct": 34.47
       },
       "40_to_45": {
-        "n": 388,
+        "n": 395,
         "meanPredictedPct": 41.67,
-        "observedPct": 39.95
+        "observedPct": 39.75
       },
       "45_to_50": {
-        "n": 93,
-        "meanPredictedPct": 46.35,
-        "observedPct": 48.39
+        "n": 94,
+        "meanPredictedPct": 46.38,
+        "observedPct": 47.87
       },
       "50_to_60": {
         "n": 26,
@@ -532,29 +532,29 @@
     "classProbabilityBins": {
       "1": {
         "under_30": {
-          "n": 115,
-          "meanPredictedPct": 26.59,
-          "observedPct": 26.96
+          "n": 117,
+          "meanPredictedPct": 26.62,
+          "observedPct": 26.5
         },
         "30_to_35": {
-          "n": 305,
-          "meanPredictedPct": 32.29,
-          "observedPct": 27.54
+          "n": 309,
+          "meanPredictedPct": 32.27,
+          "observedPct": 27.51
         },
         "35_to_40": {
-          "n": 447,
+          "n": 452,
           "meanPredictedPct": 36.87,
-          "observedPct": 36.02
+          "observedPct": 36.06
         },
         "40_to_45": {
-          "n": 220,
+          "n": 223,
           "meanPredictedPct": 41.55,
           "observedPct": 33.18
         },
         "45_to_50": {
-          "n": 62,
-          "meanPredictedPct": 46.37,
-          "observedPct": 56.45
+          "n": 63,
+          "meanPredictedPct": 46.41,
+          "observedPct": 55.56
         },
         "50_to_60": {
           "n": 18,
@@ -569,19 +569,19 @@
       },
       "X": {
         "under_30": {
-          "n": 722,
+          "n": 732,
           "meanPredictedPct": 27.03,
           "observedPct": 30.19
         },
         "30_to_35": {
-          "n": 401,
+          "n": 405,
           "meanPredictedPct": 31.23,
-          "observedPct": 35.16
+          "observedPct": 35.56
         },
         "35_to_40": {
-          "n": 42,
+          "n": 43,
           "meanPredictedPct": 36.21,
-          "observedPct": 50.0
+          "observedPct": 48.84
         },
         "40_to_45": {
           "n": 3,
@@ -600,24 +600,24 @@
       },
       "2": {
         "under_30": {
-          "n": 182,
-          "meanPredictedPct": 26.54,
-          "observedPct": 21.98
+          "n": 185,
+          "meanPredictedPct": 26.52,
+          "observedPct": 21.62
         },
         "30_to_35": {
-          "n": 364,
+          "n": 367,
           "meanPredictedPct": 32.11,
-          "observedPct": 33.52
+          "observedPct": 33.79
         },
         "35_to_40": {
-          "n": 416,
-          "meanPredictedPct": 36.77,
-          "observedPct": 33.65
+          "n": 421,
+          "meanPredictedPct": 36.79,
+          "observedPct": 33.73
         },
         "40_to_45": {
-          "n": 165,
-          "meanPredictedPct": 41.82,
-          "observedPct": 49.09
+          "n": 169,
+          "meanPredictedPct": 41.83,
+          "observedPct": 48.52
         },
         "45_to_50": {
           "n": 31,
@@ -639,20 +639,20 @@
   },
   "drawCalibrationResearch": {
     "warning": "Descriptive calibration, not causal proof. All valid matches are included in each probability band. Wilson intervals quantify sampling uncertainty; overlapping league/period analyses are exploratory. Archived Pool capture timestamps are unverified, so Pool results are descriptive only and never predictive inputs.",
-    "sampleSize": 1168,
+    "sampleSize": 1183,
     "allMatches": {
-      "matches": 1168,
-      "draws": 381,
-      "observedDrawPct": 32.62,
+      "matches": 1183,
+      "draws": 387,
+      "observedDrawPct": 32.71,
       "meanBookmakerXPct": 28.84,
-      "differencePp": 3.78,
+      "differencePp": 3.87,
       "observedDrawWilson95Pct": [
-        29.99,
-        35.36
+        30.1,
+        35.44
       ],
       "differenceWilson95Pp": [
-        1.15,
-        6.52
+        1.26,
+        6.6
       ]
     },
     "bookmakerXProbabilityBands": {
@@ -672,63 +672,63 @@
         ]
       },
       "25_to_under_28": {
-        "matches": 341,
-        "draws": 92,
-        "observedDrawPct": 26.98,
-        "meanBookmakerXPct": 26.31,
-        "differencePp": 0.67,
+        "matches": 347,
+        "draws": 93,
+        "observedDrawPct": 26.8,
+        "meanBookmakerXPct": 26.3,
+        "differencePp": 0.5,
         "observedDrawWilson95Pct": [
-          22.54,
-          31.93
+          22.41,
+          31.7
         ],
         "differenceWilson95Pp": [
-          -3.77,
-          5.62
+          -3.89,
+          5.4
         ]
       },
       "28_to_under_31": {
-        "matches": 478,
-        "draws": 152,
-        "observedDrawPct": 31.8,
-        "meanBookmakerXPct": 28.91,
-        "differencePp": 2.88,
+        "matches": 485,
+        "draws": 156,
+        "observedDrawPct": 32.16,
+        "meanBookmakerXPct": 28.92,
+        "differencePp": 3.25,
         "observedDrawWilson95Pct": [
-          27.78,
-          36.11
+          28.16,
+          36.45
         ],
         "differenceWilson95Pp": [
-          -1.13,
-          7.2
+          -0.76,
+          7.53
         ]
       },
       "31_to_under_34": {
-        "matches": 218,
-        "draws": 87,
-        "observedDrawPct": 39.91,
+        "matches": 219,
+        "draws": 88,
+        "observedDrawPct": 40.18,
         "meanBookmakerXPct": 31.68,
-        "differencePp": 8.23,
+        "differencePp": 8.5,
         "observedDrawWilson95Pct": [
-          33.64,
-          46.53
+          33.91,
+          46.79
         ],
         "differenceWilson95Pp": [
-          1.96,
-          14.85
+          2.23,
+          15.11
         ]
       },
       "34_to_under_37": {
-        "matches": 58,
+        "matches": 59,
         "draws": 25,
-        "observedDrawPct": 43.1,
-        "meanBookmakerXPct": 34.6,
-        "differencePp": 8.5,
+        "observedDrawPct": 42.37,
+        "meanBookmakerXPct": 34.63,
+        "differencePp": 7.75,
         "observedDrawWilson95Pct": [
-          31.18,
-          55.88
+          30.61,
+          55.07
         ],
         "differenceWilson95Pp": [
-          -3.42,
-          21.28
+          -4.02,
+          20.44
         ]
       },
       "37_plus": {
@@ -787,66 +787,66 @@
       {
         "period": 3,
         "from": "2026-12-01",
-        "to": "2026-12-28",
-        "matches": 323,
-        "draws": 104,
-        "observedDrawPct": 32.2,
-        "meanBookmakerXPct": 28.52,
-        "differencePp": 3.68,
+        "to": "2026-12-29",
+        "matches": 337,
+        "draws": 110,
+        "observedDrawPct": 32.64,
+        "meanBookmakerXPct": 28.5,
+        "differencePp": 4.15,
         "observedDrawWilson95Pct": [
-          27.34,
-          37.48
+          27.85,
+          37.82
         ],
         "differenceWilson95Pp": [
-          -1.18,
-          8.96
+          -0.65,
+          9.32
         ]
       }
     ],
     "favoriteProbabilityBands": {
       "under_40": {
-        "matches": 661,
-        "draws": 226,
-        "observedDrawPct": 34.19,
-        "meanBookmakerXPct": 29.73,
-        "differencePp": 4.46,
+        "matches": 668,
+        "draws": 228,
+        "observedDrawPct": 34.13,
+        "meanBookmakerXPct": 29.72,
+        "differencePp": 4.41,
         "observedDrawWilson95Pct": [
-          30.68,
-          37.89
+          30.64,
+          37.81
         ],
         "differenceWilson95Pp": [
-          0.95,
-          8.16
+          0.92,
+          8.09
         ]
       },
       "40_to_under_45": {
-        "matches": 385,
-        "draws": 119,
-        "observedDrawPct": 30.91,
-        "meanBookmakerXPct": 28.02,
-        "differencePp": 2.89,
+        "matches": 392,
+        "draws": 122,
+        "observedDrawPct": 31.12,
+        "meanBookmakerXPct": 28.03,
+        "differencePp": 3.09,
         "observedDrawWilson95Pct": [
-          26.5,
-          35.69
+          26.74,
+          35.87
         ],
         "differenceWilson95Pp": [
-          -1.52,
-          7.67
+          -1.29,
+          7.84
         ]
       },
       "45_to_under_50": {
-        "matches": 93,
-        "draws": 28,
-        "observedDrawPct": 30.11,
-        "meanBookmakerXPct": 27.18,
-        "differencePp": 2.92,
+        "matches": 94,
+        "draws": 29,
+        "observedDrawPct": 30.85,
+        "meanBookmakerXPct": 27.17,
+        "differencePp": 3.68,
         "observedDrawWilson95Pct": [
-          21.73,
-          40.07
+          22.42,
+          40.79
         ],
         "differenceWilson95Pp": [
-          -5.45,
-          12.89
+          -4.75,
+          13.62
         ]
       },
       "50_plus": {
@@ -869,90 +869,90 @@
       {
         "bookmakerXBand": "under_28",
         "favoriteBand": "under_40",
-        "matches": 142,
+        "matches": 145,
         "draws": 39,
-        "observedDrawPct": 27.46,
+        "observedDrawPct": 26.9,
         "meanBookmakerXPct": 26.26,
-        "differencePp": 1.2,
+        "differencePp": 0.64,
         "observedDrawWilson95Pct": [
-          20.79,
-          35.33
+          20.34,
+          34.64
         ],
         "differenceWilson95Pp": [
-          -5.47,
-          9.07
+          -5.92,
+          8.38
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "under_28",
         "favoriteBand": "40_to_under_45",
-        "matches": 176,
+        "matches": 178,
         "draws": 51,
-        "observedDrawPct": 28.98,
-        "meanBookmakerXPct": 26.01,
-        "differencePp": 2.97,
+        "observedDrawPct": 28.65,
+        "meanBookmakerXPct": 26.0,
+        "differencePp": 2.65,
         "observedDrawWilson95Pct": [
-          22.78,
-          36.07
+          22.52,
+          35.69
         ],
         "differenceWilson95Pp": [
-          -3.23,
-          10.06
+          -3.48,
+          9.69
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "under_28",
         "favoriteBand": "45_plus",
-        "matches": 77,
-        "draws": 19,
-        "observedDrawPct": 24.68,
-        "meanBookmakerXPct": 24.96,
-        "differencePp": -0.29,
+        "matches": 78,
+        "draws": 20,
+        "observedDrawPct": 25.64,
+        "meanBookmakerXPct": 24.97,
+        "differencePp": 0.67,
         "observedDrawWilson95Pct": [
-          16.4,
-          35.35
+          17.26,
+          36.31
         ],
         "differenceWilson95Pp": [
-          -8.56,
-          10.39
+          -7.71,
+          11.34
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "28_to_under_31",
         "favoriteBand": "under_40",
-        "matches": 293,
-        "draws": 96,
-        "observedDrawPct": 32.76,
-        "meanBookmakerXPct": 28.97,
-        "differencePp": 3.8,
+        "matches": 296,
+        "draws": 97,
+        "observedDrawPct": 32.77,
+        "meanBookmakerXPct": 28.98,
+        "differencePp": 3.79,
         "observedDrawWilson95Pct": [
-          27.64,
-          38.33
+          27.67,
+          38.31
         ],
         "differenceWilson95Pp": [
-          -1.33,
-          9.36
+          -1.31,
+          9.33
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "28_to_under_31",
         "favoriteBand": "40_to_under_45",
-        "matches": 150,
-        "draws": 41,
-        "observedDrawPct": 27.33,
-        "meanBookmakerXPct": 28.85,
-        "differencePp": -1.51,
+        "matches": 154,
+        "draws": 44,
+        "observedDrawPct": 28.57,
+        "meanBookmakerXPct": 28.84,
+        "differencePp": -0.27,
         "observedDrawWilson95Pct": [
-          20.83,
-          34.96
+          22.03,
+          36.16
         ],
         "differenceWilson95Pp": [
-          -8.02,
-          6.11
+          -6.81,
+          7.32
         ],
         "sampleWarning": null
       },
@@ -977,18 +977,18 @@
       {
         "bookmakerXBand": "31_to_under_34",
         "favoriteBand": "under_40",
-        "matches": 158,
-        "draws": 63,
-        "observedDrawPct": 39.87,
+        "matches": 159,
+        "draws": 64,
+        "observedDrawPct": 40.25,
         "meanBookmakerXPct": 31.72,
-        "differencePp": 8.16,
+        "differencePp": 8.53,
         "observedDrawWilson95Pct": [
-          32.57,
-          47.66
+          32.95,
+          48.02
         ],
         "differenceWilson95Pp": [
-          0.85,
-          15.94
+          1.23,
+          16.3
         ],
         "sampleWarning": null
       },
@@ -1049,18 +1049,18 @@
       {
         "bookmakerXBand": "34_plus",
         "favoriteBand": "40_to_under_45",
-        "matches": 7,
+        "matches": 8,
         "draws": 5,
-        "observedDrawPct": 71.43,
-        "meanBookmakerXPct": 34.57,
-        "differencePp": 36.86,
+        "observedDrawPct": 62.5,
+        "meanBookmakerXPct": 34.75,
+        "differencePp": 27.75,
         "observedDrawWilson95Pct": [
-          35.89,
-          91.78
+          30.57,
+          86.32
         ],
         "differenceWilson95Pp": [
-          1.32,
-          57.21
+          -4.18,
+          51.57
         ],
         "sampleWarning": "Small sample; do not use as a predictive rule."
       },
@@ -1123,37 +1123,37 @@
       {
         "period": 3,
         "from": "2026-12-01",
-        "to": "2026-12-28",
-        "matches": 59,
-        "draws": 21,
-        "observedDrawPct": 35.59,
-        "meanBookmakerXPct": 31.75,
-        "differencePp": 3.85,
+        "to": "2026-12-29",
+        "matches": 60,
+        "draws": 22,
+        "observedDrawPct": 36.67,
+        "meanBookmakerXPct": 31.77,
+        "differencePp": 4.9,
         "observedDrawWilson95Pct": [
-          24.6,
-          48.34
+          25.62,
+          49.32
         ],
         "differenceWilson95Pp": [
-          -7.15,
-          16.59
+          -6.15,
+          17.55
         ]
       }
     ],
     "leaguesMin25Matches": [
       {
         "league": "Футбол.Англия",
-        "matches": 146,
-        "draws": 45,
-        "observedDrawPct": 30.82,
-        "meanBookmakerXPct": 26.94,
-        "differencePp": 3.88,
+        "matches": 156,
+        "draws": 48,
+        "observedDrawPct": 30.77,
+        "meanBookmakerXPct": 26.97,
+        "differencePp": 3.8,
         "observedDrawWilson95Pct": [
-          23.9,
-          38.72
+          24.06,
+          38.4
         ],
         "differenceWilson95Pp": [
-          -3.04,
-          11.78
+          -2.91,
+          11.43
         ]
       },
       {
@@ -1190,18 +1190,18 @@
       },
       {
         "league": "Футбол.Египет",
-        "matches": 50,
-        "draws": 26,
-        "observedDrawPct": 52.0,
-        "meanBookmakerXPct": 33.2,
-        "differencePp": 18.8,
+        "matches": 52,
+        "draws": 27,
+        "observedDrawPct": 51.92,
+        "meanBookmakerXPct": 33.25,
+        "differencePp": 18.67,
         "observedDrawWilson95Pct": [
-          38.51,
-          65.2
+          38.69,
+          64.9
         ],
         "differenceWilson95Pp": [
-          5.31,
-          32.0
+          5.44,
+          31.65
         ]
       },
       {
@@ -1254,18 +1254,18 @@
       },
       {
         "league": "Футбол.Португалия",
-        "matches": 34,
-        "draws": 16,
-        "observedDrawPct": 47.06,
-        "meanBookmakerXPct": 28.21,
-        "differencePp": 18.85,
+        "matches": 35,
+        "draws": 17,
+        "observedDrawPct": 48.57,
+        "meanBookmakerXPct": 28.26,
+        "differencePp": 20.31,
         "observedDrawWilson95Pct": [
-          31.45,
-          63.26
+          32.99,
+          64.43
         ],
         "differenceWilson95Pp": [
-          3.24,
-          35.05
+          4.73,
+          36.17
         ]
       },
       {
@@ -1319,155 +1319,155 @@
     ],
     "poolBookmakerGapAll": {
       "pool_x_5pp_or_more_below_book": {
-        "matches": 94,
+        "matches": 95,
         "draws": 37,
-        "observedDrawPct": 39.36,
-        "meanBookmakerXPct": 29.78,
-        "differencePp": 9.59,
+        "observedDrawPct": 38.95,
+        "meanBookmakerXPct": 29.76,
+        "differencePp": 9.19,
         "observedDrawWilson95Pct": [
-          30.09,
-          49.47
+          29.75,
+          49.0
         ],
         "differenceWilson95Pp": [
-          0.31,
-          19.69
+          -0.01,
+          19.24
         ]
       },
       "pool_x_2_to_5pp_below_book": {
-        "matches": 310,
-        "draws": 99,
-        "observedDrawPct": 31.94,
-        "meanBookmakerXPct": 28.53,
-        "differencePp": 3.4,
+        "matches": 314,
+        "draws": 102,
+        "observedDrawPct": 32.48,
+        "meanBookmakerXPct": 28.52,
+        "differencePp": 3.96,
         "observedDrawWilson95Pct": [
-          26.99,
-          37.32
+          27.54,
+          37.85
         ],
         "differenceWilson95Pp": [
-          -1.54,
-          8.79
+          -0.98,
+          9.33
         ]
       },
       "pool_x_within_2pp": {
-        "matches": 527,
-        "draws": 172,
-        "observedDrawPct": 32.64,
+        "matches": 534,
+        "draws": 173,
+        "observedDrawPct": 32.4,
         "meanBookmakerXPct": 28.45,
-        "differencePp": 4.19,
+        "differencePp": 3.94,
         "observedDrawWilson95Pct": [
-          28.77,
-          36.75
+          28.57,
+          36.48
         ],
         "differenceWilson95Pp": [
-          0.32,
-          8.3
+          0.12,
+          8.03
         ]
       },
       "pool_x_2_to_5pp_above_book": {
-        "matches": 182,
-        "draws": 53,
-        "observedDrawPct": 29.12,
-        "meanBookmakerXPct": 29.59,
-        "differencePp": -0.47,
+        "matches": 184,
+        "draws": 54,
+        "observedDrawPct": 29.35,
+        "meanBookmakerXPct": 29.56,
+        "differencePp": -0.21,
         "observedDrawWilson95Pct": [
-          23.01,
-          36.1
+          23.24,
+          36.3
         ],
         "differenceWilson95Pp": [
-          -6.58,
-          6.51
+          -6.32,
+          6.74
         ]
       },
       "pool_x_5pp_or_more_above_book": {
-        "matches": 55,
-        "draws": 20,
-        "observedDrawPct": 36.36,
-        "meanBookmakerXPct": 30.33,
-        "differencePp": 6.04,
+        "matches": 56,
+        "draws": 21,
+        "observedDrawPct": 37.5,
+        "meanBookmakerXPct": 30.38,
+        "differencePp": 7.12,
         "observedDrawWilson95Pct": [
-          24.93,
-          49.58
+          26.01,
+          50.59
         ],
         "differenceWilson95Pp": [
-          -5.4,
-          19.25
+          -4.36,
+          20.22
         ]
       }
     },
     "poolBookmakerGapWithinBookmakerX25to34": {
       "pool_x_5pp_or_more_below_book": {
-        "matches": 87,
+        "matches": 88,
         "draws": 35,
-        "observedDrawPct": 40.23,
-        "meanBookmakerXPct": 29.49,
-        "differencePp": 10.74,
+        "observedDrawPct": 39.77,
+        "meanBookmakerXPct": 29.48,
+        "differencePp": 10.3,
         "observedDrawWilson95Pct": [
-          30.55,
-          50.74
+          30.18,
+          50.22
         ],
         "differenceWilson95Pp": [
-          1.06,
-          21.25
+          0.7,
+          20.74
         ]
       },
       "pool_x_2_to_5pp_below_book": {
-        "matches": 276,
-        "draws": 84,
-        "observedDrawPct": 30.43,
-        "meanBookmakerXPct": 28.4,
-        "differencePp": 2.04,
+        "matches": 280,
+        "draws": 87,
+        "observedDrawPct": 31.07,
+        "meanBookmakerXPct": 28.39,
+        "differencePp": 2.68,
         "observedDrawWilson95Pct": [
-          25.31,
-          36.1
+          25.94,
+          36.72
         ],
         "differenceWilson95Pp": [
-          -3.09,
-          7.7
+          -2.45,
+          8.33
         ]
       },
       "pool_x_within_2pp": {
-        "matches": 480,
-        "draws": 156,
-        "observedDrawPct": 32.5,
-        "meanBookmakerXPct": 28.42,
-        "differencePp": 4.08,
+        "matches": 486,
+        "draws": 157,
+        "observedDrawPct": 32.3,
+        "meanBookmakerXPct": 28.41,
+        "differencePp": 3.89,
         "observedDrawWilson95Pct": [
-          28.46,
-          36.81
+          28.3,
+          36.59
         ],
         "differenceWilson95Pp": [
-          0.04,
-          8.39
+          -0.11,
+          8.18
         ]
       },
       "pool_x_2_to_5pp_above_book": {
-        "matches": 150,
-        "draws": 42,
-        "observedDrawPct": 28.0,
-        "meanBookmakerXPct": 29.03,
-        "differencePp": -1.03,
+        "matches": 152,
+        "draws": 43,
+        "observedDrawPct": 28.29,
+        "meanBookmakerXPct": 29.01,
+        "differencePp": -0.72,
         "observedDrawWilson95Pct": [
-          21.43,
-          35.67
+          21.73,
+          35.92
         ],
         "differenceWilson95Pp": [
-          -7.6,
-          6.64
+          -7.28,
+          6.91
         ]
       },
       "pool_x_5pp_or_more_above_book": {
-        "matches": 44,
-        "draws": 14,
-        "observedDrawPct": 31.82,
-        "meanBookmakerXPct": 29.48,
-        "differencePp": 2.34,
+        "matches": 45,
+        "draws": 15,
+        "observedDrawPct": 33.33,
+        "meanBookmakerXPct": 29.56,
+        "differencePp": 3.78,
         "observedDrawWilson95Pct": [
-          20.0,
-          46.56
+          21.36,
+          47.93
         ],
         "differenceWilson95Pp": [
-          -9.48,
-          17.08
+          -8.2,
+          18.37
         ]
       }
     },
@@ -1542,20 +1542,20 @@
       },
       "untouchedTest": {
         "from": "2026-12-01",
-        "to": "2026-12-28",
+        "to": "2026-12-29",
         "band": "31_to_under_34",
-        "matches": 59,
-        "draws": 21,
-        "observedDrawPct": 35.59,
-        "meanBookmakerXPct": 31.75,
-        "differencePp": 3.85,
+        "matches": 60,
+        "draws": 22,
+        "observedDrawPct": 36.67,
+        "meanBookmakerXPct": 31.77,
+        "differencePp": 4.9,
         "observedDrawWilson95Pct": [
-          24.6,
-          48.34
+          25.62,
+          49.32
         ],
         "differenceWilson95Pp": [
-          -7.15,
-          16.59
+          -6.15,
+          17.55
         ]
       }
     }
@@ -1582,34 +1582,34 @@
     "preMatchVerifiedMatches": 0,
     "archiveDescriptiveMetrics": {
       "bookmaker": {
-        "n": 1168,
-        "brier": 0.661845,
-        "logloss": 1.091313,
-        "top1AccuracyPct": 37.329
+        "n": 1183,
+        "brier": 0.662052,
+        "logloss": 1.091517,
+        "top1AccuracyPct": 37.109
       },
       "bookmaker_position_10": {
-        "n": 1168,
-        "brier": 0.661145,
-        "logloss": 1.090317,
-        "top1AccuracyPct": 36.815
+        "n": 1183,
+        "brier": 0.66136,
+        "logloss": 1.090547,
+        "top1AccuracyPct": 36.602
       },
       "bookmaker_league_10": {
-        "n": 1168,
-        "brier": 0.661463,
-        "logloss": 1.090894,
-        "top1AccuracyPct": 37.671
+        "n": 1183,
+        "brier": 0.661664,
+        "logloss": 1.0911,
+        "top1AccuracyPct": 37.447
       },
       "bookmaker_team_10": {
-        "n": 1168,
-        "brier": 0.661629,
-        "logloss": 1.091063,
-        "top1AccuracyPct": 37.158
+        "n": 1183,
+        "brier": 0.661813,
+        "logloss": 1.091255,
+        "top1AccuracyPct": 36.94
       },
       "bookmaker_temperature_walkforward": {
-        "n": 1168,
-        "brier": 0.661845,
-        "logloss": 1.091313,
-        "top1AccuracyPct": 37.329
+        "n": 1183,
+        "brier": 0.662052,
+        "logloss": 1.091517,
+        "top1AccuracyPct": 37.109
       }
     },
     "note": "Predictive metrics and temperature calibration use only explicit timezone-aware bookmaker capture timestamps earlier than kickoff. The current archives have no such verified timestamps, so predictive metrics remain unavailable. archiveDescriptiveMetrics score stored historical quote snapshots after the fact and must not be interpreted as pre-match predictive performance. Pool remains descriptive only. No generator changes are made."
@@ -123898,7 +123898,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 1,
       "match": "Эль-Гуна — Газль Эль-Махалла",
       "home": "Эль-Гуна",
@@ -124010,7 +124010,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 2,
       "match": "Эль-Кана — Петроджет",
       "home": "Эль-Кана",
@@ -124121,7 +124121,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 3,
       "match": "ФК Тамуорт — Киддерминстер",
       "home": "ФК Тамуорт",
@@ -124224,7 +124224,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 4,
       "match": "Олтринхэм — Барроу",
       "home": "Олтринхэм",
@@ -124325,7 +124325,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 5,
       "match": "Бедфорд Таун — Кингз Линн Таун",
       "home": "Бедфорд Таун",
@@ -124429,7 +124429,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 6,
       "match": "Скарборо Атлетик — Воркшоп Таун",
       "home": "Скарборо Атлетик",
@@ -124536,7 +124536,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 7,
       "match": "Оксфорд Сити — Херефорд",
       "home": "Оксфорд Сити",
@@ -124645,7 +124645,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 8,
       "match": "Спеннимур Таун — Хебберн Таун",
       "home": "Спеннимур Таун",
@@ -124748,7 +124748,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 9,
       "match": "Биллерикей Таун — Челмсфорд Сити",
       "home": "Биллерикей Таун",
@@ -124854,7 +124854,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 10,
       "match": "Дагенем энд Редбридж — Мейдстон Юнайтед",
       "home": "Дагенем энд Редбридж",
@@ -124959,7 +124959,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 11,
       "match": "Брейнтри Таун — Фолкстоун Инвикта",
       "home": "Брейнтри Таун",
@@ -125062,7 +125062,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 12,
       "match": "Хэмптон энд Ричмонд Боро — Хемел Хемпстед Таун",
       "home": "Хэмптон энд Ричмонд Боро",
@@ -125163,7 +125163,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 13,
       "match": "Брентвуд Таун — Эйвли",
       "home": "Брентвуд Таун",
@@ -125264,7 +125264,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 14,
       "match": "Маккаби Ирони Ашдод — Хапоэль Азор",
       "home": "Маккаби Ирони Ашдод",
@@ -125367,7 +125367,7 @@
     {
       "drawId": 79,
       "drawNumber": 79,
-      "drawDate": "2026-12-28",
+      "drawDate": "2026-12-27",
       "matchOrder": 15,
       "match": "Хартс — Гамбиан Датч Лайонс",
       "home": "Хартс",
@@ -125479,11 +125479,11 @@
       "home": "Тоттенхэм",
       "away": "Брайтон",
       "league": "Футбол. Англия. Премьер-Лига. Сезон 26/27",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.32,
         0.28,
-        0.4
+        0.28,
+        0.44
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -125492,9 +125492,9 @@
         0.4148
       ],
       "poolMinusBookmakerPp": [
-        -3.81,
+        0.19,
         2.33,
-        1.48
+        -2.52
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -125585,11 +125585,11 @@
       "home": "Каса Пия",
       "away": "Фамаликан",
       "league": "Футбол. Португалия. Премьер-Лига",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.32,
+        0.31,
         0.3,
-        0.38
+        0.39
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -125598,9 +125598,9 @@
         0.4559
       ],
       "poolMinusBookmakerPp": [
-        -9.13,
+        -8.13,
         1.54,
-        7.59
+        6.59
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -125689,11 +125689,11 @@
       "home": "Суонси",
       "away": "КПР",
       "league": "Футбол. Англия. Чемпионшип",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.48,
+        0.49,
         0.26,
-        0.26
+        0.25
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -125702,9 +125702,9 @@
         0.1886
       ],
       "poolMinusBookmakerPp": [
-        11.99,
+        10.99,
         -4.85,
-        -7.14
+        -6.14
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -125802,11 +125802,11 @@
       "home": "Бернли",
       "away": "Линкольн Сити",
       "league": "Футбол. Англия. Чемпионшип",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
-        0.4,
+        0.38,
         0.29,
-        0.31
+        0.33
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -125815,11 +125815,12 @@
         0.2513
       ],
       "poolMinusBookmakerPp": [
-        6.88,
+        8.88,
         -1.01,
-        -5.87
+        -7.87
       ],
       "flags": [
+        "pool_bookmaker_gap_8pp",
         "bookmaker_draw_28_32pct"
       ],
       "historyAvailableBeforeDraw": {
@@ -125913,11 +125914,11 @@
       "home": "Бристоль Сити",
       "away": "Сток Сити",
       "league": "Футбол. Англия. Чемпионшип",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.31,
-        0.29,
-        0.4
+        0.3,
+        0.28,
+        0.42
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -125926,9 +125927,9 @@
         0.5458
       ],
       "poolMinusBookmakerPp": [
-        -8.56,
-        -6.02,
-        14.58
+        -7.56,
+        -5.02,
+        12.58
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -126026,7 +126027,7 @@
       "home": "Саутгемптон",
       "away": "Вест Хэм",
       "league": "Футбол. Англия. Чемпионшип",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
         0.38,
         0.26,
@@ -126133,11 +126134,11 @@
       "home": "Уиган Атлетик",
       "away": "Ноттс Каунти",
       "league": "Футбол. Англия. 1-я лига",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.32,
-        0.29,
-        0.39
+        0.3,
+        0.3,
+        0.4
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126146,9 +126147,9 @@
         0.4275
       ],
       "poolMinusBookmakerPp": [
-        -2.04,
-        -1.71,
-        3.75
+        -0.04,
+        -2.71,
+        2.75
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -126243,11 +126244,11 @@
       "home": "Плимут Аргайл",
       "away": "Милтон-Кинс Донс",
       "league": "Футбол. Англия. 1-я лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.38,
+        0.37,
         0.26,
-        0.36
+        0.37
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126256,9 +126257,9 @@
         0.2791
       ],
       "poolMinusBookmakerPp": [
-        7.79,
+        8.79,
         0.3,
-        -8.09
+        -9.09
       ],
       "flags": [
         "pool_bookmaker_gap_8pp"
@@ -126350,11 +126351,11 @@
       "home": "Уолсолл",
       "away": "Честерфилд",
       "league": "Футбол. Англия. 2-я лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
-        0.37,
+        0.32,
         0.25,
-        0.38
+        0.43
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126363,11 +126364,13 @@
         0.3463
       ],
       "poolMinusBookmakerPp": [
-        3.36,
+        8.36,
         0.01,
-        -3.37
+        -8.37
       ],
-      "flags": [],
+      "flags": [
+        "pool_bookmaker_gap_8pp"
+      ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 65,
         "priorMatches": 975
@@ -126453,7 +126456,7 @@
       "home": "Кру Александра",
       "away": "Транмир Роверс",
       "league": "Футбол. Англия. 2-я лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.35,
         0.26,
@@ -126557,11 +126560,11 @@
       "home": "Суиндон Таун",
       "away": "Эксетер Сити",
       "league": "Футбол. Англия. 2-я лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.36,
+        0.39,
         0.3,
-        0.34
+        0.31
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126570,13 +126573,13 @@
         0.3945
       ],
       "poolMinusBookmakerPp": [
-        -4.19,
+        -7.19,
         -1.26,
-        5.45
+        8.45
       ],
       "flags": [
-        "bookmaker_draw_28_32pct",
-        "balanced_bookmaker_line"
+        "pool_bookmaker_gap_8pp",
+        "bookmaker_draw_28_32pct"
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 65,
@@ -126663,11 +126666,11 @@
       "home": "Линфилд",
       "away": "Колрейн",
       "league": "Футбол. Северная Ирландия. Премьер-Лига",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.42,
+        0.43,
         0.29,
-        0.29
+        0.28
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126676,9 +126679,9 @@
         0.211
       ],
       "poolMinusBookmakerPp": [
-        11.58,
+        10.58,
         -3.68,
-        -7.9
+        -6.9
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -126769,11 +126772,11 @@
       "home": "Лимавади Юнайтед",
       "away": "Крузейдерс",
       "league": "Футбол. Северная Ирландия. Премьер-Лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.4,
+        0.41,
         0.26,
-        0.34
+        0.33
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126782,9 +126785,9 @@
         0.4053
       ],
       "poolMinusBookmakerPp": [
-        -3.96,
+        -4.96,
         -2.57,
-        6.53
+        7.53
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -126872,11 +126875,11 @@
       "home": "Фьюче",
       "away": "Аль-Масри",
       "league": "Футбол. Египет. Премьер-Лига",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.26,
-        0.32,
-        0.42
+        0.28,
+        0.33,
+        0.39
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126885,13 +126888,11 @@
         0.3663
       ],
       "poolMinusBookmakerPp": [
-        -1.99,
-        7.36,
-        -5.37
+        -3.99,
+        6.36,
+        -2.37
       ],
-      "flags": [
-        "bookmaker_draw_28_32pct"
-      ],
+      "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 65,
         "priorMatches": 975
@@ -126981,11 +126982,11 @@
       "home": "ЗЕД",
       "away": "Смуха",
       "league": "Футбол. Египет. Премьер-Лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.4,
-        0.34,
-        0.26
+        0.36,
+        0.24
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
@@ -126995,8 +126996,8 @@
       ],
       "poolMinusBookmakerPp": [
         6.65,
-        0.37,
-        -7.02
+        -1.63,
+        -5.02
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -127075,6 +127076,1627 @@
           0.273949,
           0.402008,
           0.324043
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 1,
+      "match": "Астон Вилла — Ливерпуль",
+      "home": "Астон Вилла",
+      "away": "Ливерпуль",
+      "league": "Футбол. Англия. Премьер-Лига. Сезон 26/27",
+      "actual": null,
+      "bookmaker": [
+        0.38,
+        0.25,
+        0.37
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.350265,
+        0.30437,
+        0.345365
+      ],
+      "poolMinusBookmakerPp": [
+        -2.974,
+        5.437,
+        -2.463
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 15,
+          "X": 24,
+          "2": 27
+        },
+        "n": 66,
+        "probabilities": [
+          0.23852,
+          0.360579,
+          0.400901
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 4,
+            "X": 8,
+            "2": 11
+          },
+          "n": 23,
+          "probabilities": [
+            0.21453242098403388,
+            0.34460736396220265,
+            0.44086021505376344
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 3,
+          "X": 7,
+          "2": 7
+        },
+        "n": 17,
+        "probabilities": [
+          0.22602,
+          0.387313,
+          0.386667
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 4,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 2
+          },
+          "recent5": [
+            "2",
+            "1",
+            "X",
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.37697,
+          0.337593,
+          0.285438
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 2,
+      "match": "Эшторил — Алверка",
+      "home": "Эшторил",
+      "away": "Алверка",
+      "league": "Футбол. Португалия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.37,
+        0.28,
+        0.35
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3435,
+        0.3349,
+        0.3216
+      ],
+      "poolMinusBookmakerPp": [
+        -2.65,
+        5.49,
+        -2.84
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 23,
+          "X": 17,
+          "2": 26
+        },
+        "n": 66,
+        "probabilities": [
+          0.346628,
+          0.265984,
+          0.387387
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 4,
+            "X": 6,
+            "2": 6
+          },
+          "n": 16,
+          "probabilities": [
+            0.27710437710437713,
+            0.36178451178451176,
+            0.3611111111111111
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 4,
+          "X": 4,
+          "2": 4
+        },
+        "n": 12,
+        "probabilities": [
+          0.332525,
+          0.334141,
+          0.333333
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "1",
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.330584,
+          0.283187,
+          0.386229
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 3,
+      "match": "Абердин — Мотеруэлл",
+      "home": "Абердин",
+      "away": "Мотеруэлл",
+      "league": "Футбол. Шотландия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.44,
+        0.25,
+        0.31
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.5463,
+        0.2274,
+        0.2263
+      ],
+      "poolMinusBookmakerPp": [
+        10.63,
+        -2.26,
+        -8.37
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 16,
+          "X": 26,
+          "2": 24
+        },
+        "n": 66,
+        "probabilities": [
+          0.252034,
+          0.387606,
+          0.36036
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 8,
+            "X": 8,
+            "2": 9
+          },
+          "n": 25,
+          "probabilities": [
+            0.3227425772880318,
+            0.3237220691766146,
+            0.35353535353535354
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 2,
+          "2": 2
+        },
+        "n": 6,
+        "probabilities": [
+          0.332179,
+          0.334488,
+          0.333333
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 2,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1",
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 3,
+          "counts": {
+            "1": 1,
+            "X": 2,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "1",
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.353737,
+          0.346997,
+          0.299265
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 4,
+      "match": "Килмарнок — Фалкирк",
+      "home": "Килмарнок",
+      "away": "Фалкирк",
+      "league": "Футбол. Шотландия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.44,
+        0.25,
+        0.31
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3887,
+        0.2474,
+        0.3639
+      ],
+      "poolMinusBookmakerPp": [
+        -5.13,
+        -0.26,
+        5.39
+      ],
+      "flags": [],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 26,
+          "X": 16,
+          "2": 24
+        },
+        "n": 66,
+        "probabilities": [
+          0.387169,
+          0.252471,
+          0.36036
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 14,
+            "X": 4,
+            "2": 7
+          },
+          "n": 25,
+          "probabilities": [
+            0.5045607591062137,
+            0.2025099479644934,
+            0.29292929292929293
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 2,
+          "2": 2
+        },
+        "n": 6,
+        "probabilities": [
+          0.332179,
+          0.334488,
+          0.333333
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.295398,
+          0.353648,
+          0.350954
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 5,
+      "match": "Каррик Рейнджерс — Гленторан",
+      "home": "Каррик Рейнджерс",
+      "away": "Гленторан",
+      "league": "Футбол. Северная Ирландия. Премьер-Лига",
+      "actual": null,
+      "bookmaker": [
+        0.35,
+        0.25,
+        0.4
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.2349,
+        0.2845,
+        0.4806
+      ],
+      "poolMinusBookmakerPp": [
+        -11.51,
+        3.45,
+        8.06
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 26,
+          "X": 20,
+          "2": 20
+        },
+        "n": 66,
+        "probabilities": [
+          0.387169,
+          0.306525,
+          0.306306
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 9,
+            "X": 4,
+            "2": 6
+          },
+          "n": 19,
+          "probabilities": [
+            0.4315001870557426,
+            0.24751215862326972,
+            0.32098765432098764
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 1,
+          "2": 2
+        },
+        "n": 5,
+        "probabilities": [
+          0.357731,
+          0.283294,
+          0.358974
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.36936,
+          0.316723,
+          0.313917
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 6,
+      "match": "Бенфика 2 — Спортинг 2 Лиссабон",
+      "home": "Бенфика 2",
+      "away": "Спортинг 2 Лиссабон",
+      "league": "Футбол. Португалия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.4,
+        0.27,
+        0.33
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.6077,
+        0.2003,
+        0.192
+      ],
+      "poolMinusBookmakerPp": [
+        20.77,
+        -6.97,
+        -13.8
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "pool_heavy_favorite_56pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 24,
+          "X": 22,
+          "2": 20
+        },
+        "n": 66,
+        "probabilities": [
+          0.360142,
+          0.333552,
+          0.306306
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 6,
+            "X": 8,
+            "2": 5
+          },
+          "n": 19,
+          "probabilities": [
+            0.32038907594463145,
+            0.3956603067714179,
+            0.2839506172839506
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 6,
+          "2": 1
+        },
+        "n": 9,
+        "probabilities": [
+          0.273559,
+          0.510755,
+          0.215686
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 2,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.299192,
+          0.401818,
+          0.29899
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 7,
+      "match": "Лузитания Лороза — Лейрия",
+      "home": "Лузитания Лороза",
+      "away": "Лейрия",
+      "league": "Футбол. Португалия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.41,
+        0.29,
+        0.3
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.586059,
+        0.215722,
+        0.19822
+      ],
+      "poolMinusBookmakerPp": [
+        17.606,
+        -7.428,
+        -10.178
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "pool_heavy_favorite_56pct",
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 16,
+          "X": 17,
+          "2": 33
+        },
+        "n": 66,
+        "probabilities": [
+          0.252034,
+          0.265984,
+          0.481982
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 3,
+            "X": 5,
+            "2": 8
+          },
+          "n": 16,
+          "probabilities": [
+            0.23543771043771045,
+            0.3201178451178451,
+            0.4444444444444444
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 2,
+          "X": 6,
+          "2": 1
+        },
+        "n": 9,
+        "probabilities": [
+          0.273559,
+          0.510755,
+          0.215686
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 4,
+          "counts": {
+            "1": 1,
+            "X": 2,
+            "2": 1
+          },
+          "recent5": [
+            "X",
+            "X",
+            "1",
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.300253,
+          0.344164,
+          0.355584
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 8,
+      "match": "Картахинес — Депортиво Саприсса",
+      "home": "Картахинес",
+      "away": "Депортиво Саприсса",
+      "league": "Футбол. Коста-Рика. Премьер-дивизион. Гранд-финал. Первый матч",
+      "actual": null,
+      "bookmaker": [
+        0.29,
+        0.3,
+        0.41
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3828,
+        0.266,
+        0.3512
+      ],
+      "poolMinusBookmakerPp": [
+        9.28,
+        -3.4,
+        -5.88
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 27,
+          "X": 19,
+          "2": 20
+        },
+        "n": 66,
+        "probabilities": [
+          0.400683,
+          0.293011,
+          0.306306
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 6,
+            "X": 7,
+            "2": 6
+          },
+          "n": 19,
+          "probabilities": [
+            0.32038907594463145,
+            0.3586232697343808,
+            0.32098765432098764
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 0,
+          "2": 0
+        },
+        "n": 0,
+        "probabilities": [
+          0.331313,
+          0.335354,
+          0.333333
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "1",
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 2
+          },
+          "recent5": [
+            "2",
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.415859,
+          0.318283,
+          0.265859
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 9,
+      "match": "Аль-Кува Аль-Джавия — Аль-Джолан",
+      "home": "Аль-Кува Аль-Джавия",
+      "away": "Аль-Джолан",
+      "league": "Футбол. Ирак. Старз Лига",
+      "actual": null,
+      "bookmaker": [
+        0.41,
+        0.28,
+        0.31
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.4758,
+        0.2971,
+        0.2271
+      ],
+      "poolMinusBookmakerPp": [
+        6.58,
+        1.71,
+        -8.29
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 19,
+          "X": 30,
+          "2": 17
+        },
+        "n": 66,
+        "probabilities": [
+          0.292574,
+          0.44166,
+          0.265766
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 3,
+            "X": 12,
+            "2": 3
+          },
+          "n": 18,
+          "probabilities": [
+            0.21732711732711735,
+            0.5647241647241648,
+            0.21794871794871792
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 4,
+          "X": 3,
+          "2": 3
+        },
+        "n": 10,
+        "probabilities": [
+          0.369473,
+          0.315713,
+          0.314815
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2",
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": [
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.330673,
+          0.283187,
+          0.386139
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 10,
+      "match": "Навруз — Эрбиль",
+      "home": "Навруз",
+      "away": "Эрбиль",
+      "league": "Футбол. Ирак. Старз Лига",
+      "actual": null,
+      "bookmaker": [
+        0.4,
+        0.29,
+        0.31
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.489551,
+        0.289271,
+        0.221178
+      ],
+      "poolMinusBookmakerPp": [
+        8.955,
+        -0.073,
+        -8.882
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 25,
+          "X": 20,
+          "2": 21
+        },
+        "n": 66,
+        "probabilities": [
+          0.373655,
+          0.306525,
+          0.31982
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 9,
+            "X": 7,
+            "2": 8
+          },
+          "n": 24,
+          "probabilities": [
+            0.3640782828282828,
+            0.3025883838383838,
+            0.3333333333333333
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 4,
+          "X": 3,
+          "2": 3
+        },
+        "n": 10,
+        "probabilities": [
+          0.369473,
+          0.315713,
+          0.314815
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2",
+            "1"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.330584,
+          0.338743,
+          0.330673
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 11,
+      "match": "Видад Касабланка — ФАР Рабат",
+      "home": "Видад Касабланка",
+      "away": "ФАР Рабат",
+      "league": "Футбол. Марокко. Высшая лига",
+      "actual": null,
+      "bookmaker": [
+        0.32,
+        0.31,
+        0.37
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.2353,
+        0.3791,
+        0.3856
+      ],
+      "poolMinusBookmakerPp": [
+        -8.47,
+        6.91,
+        1.56
+      ],
+      "flags": [
+        "pool_bookmaker_gap_8pp",
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 18,
+          "X": 25,
+          "2": 23
+        },
+        "n": 66,
+        "probabilities": [
+          0.279061,
+          0.374092,
+          0.346847
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 4,
+            "X": 12,
+            "2": 6
+          },
+          "n": 22,
+          "probabilities": [
+            0.22168350168350168,
+            0.48942760942760943,
+            0.28888888888888886
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 8,
+          "X": 8,
+          "2": 1
+        },
+        "n": 17,
+        "probabilities": [
+          0.42602,
+          0.427313,
+          0.146667
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 1
+          },
+          "recent5": [
+            "X",
+            "2"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.336229,
+          0.333187,
+          0.330584
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 12,
+      "match": "Дифаа Эль-Джадида — Магреб Фес",
+      "home": "Дифаа Эль-Джадида",
+      "away": "Магреб Фес",
+      "league": "Футбол. Марокко. Высшая лига",
+      "actual": null,
+      "bookmaker": [
+        0.26,
+        0.32,
+        0.42
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.20402,
+        0.355536,
+        0.440444
+      ],
+      "poolMinusBookmakerPp": [
+        -5.598,
+        3.554,
+        2.044
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 21,
+          "X": 26,
+          "2": 19
+        },
+        "n": 66,
+        "probabilities": [
+          0.319601,
+          0.387606,
+          0.292793
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 10,
+            "X": 10,
+            "2": 5
+          },
+          "n": 25,
+          "probabilities": [
+            0.3833486378940924,
+            0.3843281297826752,
+            0.2323232323232323
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 8,
+          "X": 8,
+          "2": 1
+        },
+        "n": 17,
+        "probabilities": [
+          0.42602,
+          0.427313,
+          0.146667
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 2,
+          "counts": {
+            "1": 1,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "1"
+          ]
+        },
+        "away": {
+          "matches": 3,
+          "counts": {
+            "1": 0,
+            "X": 3,
+            "2": 0
+          },
+          "recent5": [
+            "X",
+            "X",
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.303737,
+          0.442452,
+          0.253811
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 13,
+      "match": "Юник Глобал — Гамбия Армед Форсес",
+      "home": "Юник Глобал",
+      "away": "Гамбия Армед Форсес",
+      "league": "Футбол. Гамбия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.34,
+        0.32,
+        0.34
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.3041,
+        0.3929,
+        0.303
+      ],
+      "poolMinusBookmakerPp": [
+        -3.59,
+        7.29,
+        -3.7
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 21,
+          "X": 24,
+          "2": 21
+        },
+        "n": 66,
+        "probabilities": [
+          0.319601,
+          0.360579,
+          0.31982
+        ],
+        "transition": {
+          "previousResult": "2",
+          "counts": {
+            "1": 7,
+            "X": 8,
+            "2": 5
+          },
+          "n": 20,
+          "probabilities": [
+            0.3446608946608946,
+            0.3815295815295815,
+            0.2738095238095238
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 1,
+          "2": 1
+        },
+        "n": 3,
+        "probabilities": [
+          0.331864,
+          0.334803,
+          0.333333
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 1
+          },
+          "recent5": [
+            "2"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.350954,
+          0.353648,
+          0.295398
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 14,
+      "match": "Сэмджер — ФК Стив Бико",
+      "home": "Сэмджер",
+      "away": "ФК Стив Бико",
+      "league": "Футбол. Гамбия. 2-й дивизион",
+      "actual": null,
+      "bookmaker": [
+        0.37,
+        0.31,
+        0.32
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.40196,
+        0.340266,
+        0.257774
+      ],
+      "poolMinusBookmakerPp": [
+        3.196,
+        3.027,
+        -6.223
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 25,
+          "X": 20,
+          "2": 21
+        },
+        "n": 66,
+        "probabilities": [
+          0.373655,
+          0.306525,
+          0.31982
+        ],
+        "transition": {
+          "previousResult": "X",
+          "counts": {
+            "1": 4,
+            "X": 6,
+            "2": 9
+          },
+          "n": 19,
+          "probabilities": [
+            0.24631500187055744,
+            0.32158623269734377,
+            0.43209876543209874
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 1,
+          "X": 1,
+          "2": 1
+        },
+        "n": 3,
+        "probabilities": [
+          0.331864,
+          0.334803,
+          0.333333
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "matchPerspectivePrior": [
+          0.332323,
+          0.335354,
+          0.332323
+        ]
+      },
+      "quoteProvenance": {
+        "bookmaker": "unverified",
+        "pool": "unverified"
+      }
+    },
+    {
+      "drawId": 81,
+      "drawNumber": 81,
+      "drawDate": "2026-12-30",
+      "matchOrder": 15,
+      "match": "Юниспорт Бафанг — Коломб Джа Лобо",
+      "home": "Юниспорт Бафанг",
+      "away": "Коломб Джа Лобо",
+      "league": "Футбол. Камерун. 1-я лига",
+      "actual": null,
+      "bookmaker": [
+        0.33,
+        0.29,
+        0.38
+      ],
+      "bookmakerTemperatureAlpha": 1.0,
+      "pool": [
+        0.388,
+        0.3001,
+        0.3119
+      ],
+      "poolMinusBookmakerPp": [
+        5.8,
+        1.01,
+        -6.81
+      ],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
+      "historyAvailableBeforeDraw": {
+        "completedDraws": 66,
+        "priorMatches": 990
+      },
+      "positionHistory": {
+        "counts": {
+          "1": 26,
+          "X": 26,
+          "2": 14
+        },
+        "n": 66,
+        "probabilities": [
+          0.387169,
+          0.387606,
+          0.225225
+        ],
+        "transition": {
+          "previousResult": "1",
+          "counts": {
+            "1": 10,
+            "X": 9,
+            "2": 6
+          },
+          "n": 25,
+          "probabilities": [
+            0.3833486378940924,
+            0.35402509947964494,
+            0.2626262626262626
+          ]
+        }
+      },
+      "leagueHistory": {
+        "counts": {
+          "1": 0,
+          "X": 1,
+          "2": 0
+        },
+        "n": 1,
+        "probabilities": [
+          0.294501,
+          0.409203,
+          0.296296
+        ]
+      },
+      "teamHistory": {
+        "home": {
+          "matches": 0,
+          "counts": {
+            "1": 0,
+            "X": 0,
+            "2": 0
+          },
+          "recent5": []
+        },
+        "away": {
+          "matches": 1,
+          "counts": {
+            "1": 0,
+            "X": 1,
+            "2": 0
+          },
+          "recent5": [
+            "X"
+          ]
+        },
+        "matchPerspectivePrior": [
+          0.313805,
+          0.372278,
+          0.313917
         ]
       },
       "quoteProvenance": {
