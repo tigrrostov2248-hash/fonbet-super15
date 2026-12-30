@@ -54,4 +54,4 @@ jobs:
           name: sportapi-provider-audit
           path: sportapi-audit.json
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 30\n      - name: Commit current provider snapshot\n        if: success()\n        run: |\n          git config user.name "github-actions[bot]"\n          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"\n          git add sportapi-data.json\n          if git diff --cached --quiet; then\n            echo "SportAPI snapshot unchanged."\n          else\n            git commit -m "Store full SportAPI provider snapshot"\n            git fetch origin "$GITHUB_REF_NAME"\n            git rebase "origin/$GITHUB_REF_NAME"\n            git push origin "HEAD:$GITHUB_REF_NAME"\n          fi
