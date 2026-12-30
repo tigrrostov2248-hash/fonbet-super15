@@ -82,13 +82,11 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <link rel="stylesheet" href="./super15-diagnostics.css?v=20261225-1">
 <link rel="stylesheet" href="./strategy-5-10.css?v=20261226-2">
 <link rel="stylesheet" href="./forecast-statistics.css?v=20261230-1">
-<link rel="stylesheet" href="./provider-dashboard.css?v=20261230-1">
 <script src="./history-analysis.js?v=20261229-1" defer></script>
 <script src="./super15-diagnostics.js?v=20261225-1" defer></script>
 <script src="./forecast-15.js?v=20261225-2" defer></script>
 <script src="./forecast-archive.js?v=20261230-1" defer></script>
 <script src="./forecast-statistics.js?v=20261230-1" defer></script>
-<script src="./provider-dashboard.js?v=20261230-1" defer></script>
 <script src="./strategy-5-10.js?v=20261227-1" defer onerror="window.__strategy510LoadFailed=true"></script>
 <script src="./stage6-signals.js?v=20261225-1" defer></script>
 <script src="./stage6-generator.js?v=20261226-copy1" defer></script>
@@ -107,7 +105,6 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 <button type="button" aria-controls="history" onclick="tab('history',this)">История</button>
 <button type="button" aria-controls="forecasts" onclick="tab('forecasts',this)">Мои прогнозы</button>
 <button type="button" aria-controls="forecast-statistics" onclick="tab('forecast-statistics',this)">Статистика прогнозов</button>
-<button type="button" aria-controls="provider-data" onclick="tab('provider-data',this)">Поставщики данных</button>
 <button type="button" aria-controls="history-analysis" onclick="tab('history-analysis',this)">Анализ истории</button>
 <button type="button" aria-controls="stage7-backtest" onclick="tab('stage7-backtest',this)">Историческое тестирование</button>
 <button type="button" aria-controls="settings" onclick="tab('settings',this)">Настройки</button>
@@ -247,12 +244,6 @@ hr{border:0;border-top:1px solid #30415a;margin:15px 0}
 </div>
 </section>
 
-<section id="provider-data" class="hidden">
-<div class="panel">
-<div id="provider-dashboard-root" aria-live="polite"><p class="muted">Панель поставщиков ещё не загружена.</p></div>
-</div>
-</section>
-
 <section id="history-analysis" class="hidden">
 <div class="panel">
 <button type="button" id="historySourceDiagnosticsToggle" aria-expanded="false" aria-controls="historySourceDiagnostics" onclick="toggleHistorySourceDiagnostics()">Показать диагностику источников</button>
@@ -389,7 +380,6 @@ else b.removeAttribute("aria-current");
 if(id==="history")showHistory();
 if(id==="forecasts")showForecastArchive();
 if(id==="forecast-statistics")showForecastStatistics();
-if(id==="provider-data"&&!window.__providerDataMounted){if(window.TotoProviderDashboard&&typeof window.TotoProviderDashboard.mount==="function"){window.TotoProviderDashboard.mount("provider-dashboard-root");window.__providerDataMounted=true;}else{const root=document.getElementById("provider-dashboard-root");if(root)root.textContent="Модуль панели поставщиков не загружен. Обнови страницу и попробуй снова.";}}
 if(id==="history-analysis"&&!window.__historyAnalysisMounted){TotoHistoryAnalysis.mount("history-analysis-root");window.__historyAnalysisMounted=true;}
 if(id==="super15-diagnostics"&&!window.__super15DiagnosticsMounted){TotoSuper15Diagnostics.mount("super15-diagnostics-root");window.__super15DiagnosticsMounted=true;}
 if(id==="stage7-backtest"&&!window.__stage7BacktestMounted){const root=document.getElementById("stage7-backtest-root");try{if(!window.TotoStage7Backtest||typeof window.TotoStage7Backtest.mount!=="function")throw new Error("Модуль исторического тестирования не загружен.");window.TotoStage7Backtest.mount("stage7-backtest-root",()=>data.draws,()=>super15Archive,()=>loadSuper15Archive());window.__stage7BacktestMounted=true;}catch(error){if(root)root.textContent="Не удалось открыть историческое тестирование: "+String(error&&error.message||error);console.error("Stage 7 mount failed:",error);}}
