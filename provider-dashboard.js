@@ -57,12 +57,16 @@ function matchPinnapi(match,events,used){
  if(!home||!away||!match?.startAt)return {status:"insufficient",event:null};
  const candidates=(Array.isArray(events)?events:[]).filter(event=>{
   const id=String(event.eventId??"");
-  if(!id||used.has(id)||!sameKickoff(event.starts,match.startAt))return false;
-  return similarity(home,event.home)>=.88&&similarity(away,event.away)>=.88&&validVector(event.probabilities);
- });
- if(candidates.length!==1)return {status:candidates.length?"ambiguous":"not-found",event:null,candidates:candidates.length};
- used.add(String(candidates[0].eventId));
- return {status:"matched",event:candidates[0],candidates:1};
+  if(!id||used.has(id)||!sameKickoff(event.starts,match.startAt)||!validVector(event.probabilities))return false;
+  return similarity(home,event.home)>=.68&&similarity(away,event.away)>=.68;
+ }).map(event=>({event,score:(similarity(home,event.home)+similarity(away,event.away))/2}))
+  .sort((a,b)=>b.score-a.score);
+ if(!candidates.length)return {status:"not-found",event:null,candidates:0};
+ if(candidates[1]&&candidates[0].score-candidates[1].score<.08)
+  return {status:"ambiguous",event:null,candidates:candidates.length};
+ const selected=candidates[0].event;
+ used.add(String(selected.eventId));
+ return {status:"matched",event:selected,candidates:candidates.length};
 }
 function activeDraw(payload){
  const draws=Array.isArray(payload?.draws)?payload.draws:[];
