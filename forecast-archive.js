@@ -40,6 +40,36 @@
     write(records.slice(-1000), storage);
     return record;
   }
+  function migrateLegacy(storage) {
+    const target = storage || root.localStorage;
+    let legacy;
+    try {
+      legacy = JSON.parse(target.getItem("totolab_forecast15") || "null");
+    } catch (_) {
+      return null;
+    }
+    if (!legacy || !Array.isArray(legacy.entries) || legacy.entries.length !== 15) return null;
+    const records = read(target);
+    const createdAt = legacy.createdAt || null;
+    const drawNumber = String(legacy.draw || legacy.drawNumber || "").trim() || null;
+    const id = "legacy-" + (createdAt || "undated") + "-" + (drawNumber || "unknown");
+    if (records.some(record => record.id === id)) return null;
+    const record = {
+      id,
+      drawNumber,
+      createdAt,
+      method: legacy.method || "",
+      warning: legacy.warning || null,
+      backtestEligible: legacy.backtestEligible === true,
+      verifiedPreMatchCount: Number(legacy.verifiedPreMatchCount) || 0,
+      entries: clone(legacy.entries),
+      matchSnapshot: [],
+      legacy: true
+    };
+    records.push(record);
+    write(records.slice(-1000), target);
+    return record;
+  }
   function normalizeName(value) {
     return String(value || "").toLowerCase().normalize("NFKC")
       .replace(/[–—-]/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ")
@@ -89,7 +119,7 @@
     });
   }
 
-  const api = { KEY, read, append, evaluate, forDraw, normalizeName, normalizeResult };
+  const api = { KEY, read, append, migrateLegacy, evaluate, forDraw, normalizeName, normalizeResult };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.TotoForecastArchive = api;
 })(typeof window !== "undefined" ? window : globalThis);
