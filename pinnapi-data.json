@@ -1,59 +1,59 @@
 {
   "source": "PinnAPI",
   "provider": "pinnapi.com (independent third-party service; not Pinnacle official API)",
-  "capturedAt": "2026-12-30T01:44:11Z",
+  "capturedAt": "2026-12-30T07:48:14Z",
   "stale": false,
   "successfulSports": 13,
   "requestedSports": 13,
-  "eventCount": 406,
+  "eventCount": 425,
   "sportStatus": [
     {
       "sportId": 1,
       "ok": true,
       "stale": false,
-      "events": 728,
-      "threeWayPrematch": 406,
-      "lastChange": 1798595037
+      "events": 789,
+      "threeWayPrematch": 425,
+      "lastChange": 1798616888
     },
     {
       "sportId": 2,
       "ok": true,
       "stale": false,
-      "events": 139,
+      "events": 119,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 3,
       "ok": true,
       "stale": false,
-      "events": 149,
+      "events": 166,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 4,
       "ok": true,
       "stale": false,
-      "events": 130,
+      "events": 145,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 5,
       "ok": true,
       "stale": false,
-      "events": 31,
+      "events": 28,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 6,
       "ok": true,
       "stale": false,
-      "events": 4,
+      "events": 0,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 7,
@@ -61,7 +61,7 @@
       "stale": false,
       "events": 0,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 8,
@@ -69,7 +69,7 @@
       "stale": false,
       "events": 1,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 9,
@@ -77,15 +77,15 @@
       "stale": false,
       "events": 6,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 10,
       "ok": true,
       "stale": false,
-      "events": 29,
+      "events": 49,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 11,
@@ -93,7 +93,7 @@
       "stale": false,
       "events": 3,
       "threeWayPrematch": 0,
-      "lastChange": 1798595037
+      "lastChange": 1798616888
     },
     {
       "sportId": 12,
@@ -101,39 +101,18 @@
       "stale": false,
       "events": 0,
       "threeWayPrematch": 0,
-      "lastChange": 1798595054
+      "lastChange": 1798616888
     },
     {
       "sportId": 13,
       "ok": true,
       "stale": false,
-      "events": 6,
+      "events": 4,
       "threeWayPrematch": 0,
-      "lastChange": 1798595054
+      "lastChange": 1798616888
     }
   ],
   "events": [
-    {
-      "eventId": "1642530032",
-      "sportId": 1,
-      "sportName": "Soccer",
-      "league": "Australia - A League Women",
-      "home": "Brisbane Roar",
-      "away": "Perth Glory",
-      "starts": "2026-12-30T05:50:00Z",
-      "odds": [
-        4.04,
-        3.61,
-        1.917
-      ],
-      "probabilities": [
-        23.65983,
-        26.478036,
-        49.862134
-      ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
-    },
     {
       "eventId": "1642530072",
       "sportId": 1,
@@ -143,17 +122,17 @@
       "away": "Ratchaburi",
       "starts": "2026-12-30T08:00:00Z",
       "odds": [
-        11.79,
-        8.09,
-        1.126
+        9.51,
+        7.08,
+        1.163
       ],
       "probabilities": [
-        7.73512,
-        11.272814,
-        80.992066
+        9.505389,
+        12.767831,
+        77.72678
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566485",
@@ -164,17 +143,17 @@
       "away": "Lebanon",
       "starts": "2026-12-30T08:30:00Z",
       "odds": [
-        1.625,
-        3.5,
-        4.56
+        1.637,
+        3.56,
+        4.67
       ],
       "probabilities": [
-        54.925579,
-        25.501161,
-        19.57326
+        55.237425,
+        25.399906,
+        19.362669
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642466425",
@@ -185,17 +164,17 @@
       "away": "Perth Glory",
       "starts": "2026-12-30T08:40:00Z",
       "odds": [
-        1.87,
-        3.91,
-        4.14
+        2.04,
+        3.76,
+        3.62
       ],
       "probabilities": [
-        51.814768,
-        24.780976,
-        23.404255
+        47.481372,
+        25.76117,
+        26.757458
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642528377",
@@ -206,17 +185,17 @@
       "away": "BG Pathum United",
       "starts": "2026-12-30T11:00:00Z",
       "odds": [
-        1.358,
-        5.06,
-        8.16
+        1.298,
+        5.46,
+        9.79
       ],
       "probabilities": [
-        69.696076,
-        18.704994,
-        11.59893
+        72.976017,
+        17.348511,
+        9.675472
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531939",
@@ -227,17 +206,17 @@
       "away": "Port FC",
       "starts": "2026-12-30T11:00:00Z",
       "odds": [
-        3.59,
-        3.41,
-        2.0
+        3.16,
+        3.34,
+        2.2
       ],
       "probabilities": [
-        25.988972,
-        27.360824,
-        46.650204
+        29.564182,
+        27.970903,
+        42.464916
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535634",
@@ -248,17 +227,17 @@
       "away": "Penang",
       "starts": "2026-12-30T12:15:00Z",
       "odds": [
-        1.34,
-        5.04,
-        7.16
+        1.366,
+        4.93,
+        6.65
       ],
       "probabilities": [
-        68.821995,
-        18.297911,
-        12.880094
+        67.45396,
+        18.690083,
+        13.855956
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566482",
@@ -278,8 +257,8 @@
         27.943562,
         27.612869
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535637",
@@ -290,17 +269,17 @@
       "away": "Proxy",
       "starts": "2026-12-30T12:30:00Z",
       "odds": [
-        1.99,
-        2.91,
-        4.19
+        2.0,
+        2.88,
+        4.21
       ],
       "probabilities": [
-        46.322264,
-        31.677425,
-        22.000312
+        46.093489,
+        32.009367,
+        21.897144
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642538782",
@@ -320,8 +299,8 @@
         28.339123,
         48.04494
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535639",
@@ -341,8 +320,8 @@
         35.843792,
         34.631032
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642538779",
@@ -362,8 +341,8 @@
         33.048268,
         24.264386
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642538781",
@@ -383,8 +362,8 @@
         26.553517,
         15.05567
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536318",
@@ -396,16 +375,16 @@
       "starts": "2026-12-30T12:30:00Z",
       "odds": [
         1.885,
-        2.74,
-        5.25
+        2.75,
+        5.26
       ],
       "probabilities": [
-        48.851887,
-        33.607959,
-        17.540154
+        48.927998,
+        33.537919,
+        17.534083
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535638",
@@ -416,17 +395,17 @@
       "away": "La Viena",
       "starts": "2026-12-30T12:30:00Z",
       "odds": [
-        1.8,
-        2.98,
-        5.17
+        1.787,
+        3.0,
+        5.2
       ],
       "probabilities": [
-        51.22454,
-        30.940997,
-        17.834463
+        51.564452,
+        30.715225,
+        17.720322
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535636",
@@ -437,17 +416,17 @@
       "away": "Dayrout",
       "starts": "2026-12-30T12:30:00Z",
       "odds": [
-        1.699,
-        3.23,
-        5.35
+        1.714,
+        3.18,
+        5.34
       ],
       "probabilities": [
-        54.242399,
-        28.531838,
-        17.225764
+        53.76438,
+        28.978663,
+        17.256957
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536319",
@@ -459,16 +438,16 @@
       "starts": "2026-12-30T12:30:00Z",
       "odds": [
         2.14,
-        2.72,
-        4.01
+        2.71,
+        4.02
       ],
       "probabilities": [
-        43.095451,
-        33.90598,
-        22.99857
+        43.066207,
+        34.008001,
+        22.925792
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536321",
@@ -479,17 +458,17 @@
       "away": "Al-Jabalain",
       "starts": "2026-12-30T12:40:00Z",
       "odds": [
-        3.46,
-        2.97,
-        2.24
+        3.44,
+        2.98,
+        2.25
       ],
       "probabilities": [
-        26.956895,
-        31.404329,
-        41.638776
+        27.149926,
+        31.340854,
+        41.50922
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536322",
@@ -509,8 +488,8 @@
         26.396038,
         20.842121
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531936",
@@ -521,17 +500,17 @@
       "away": "Hatta",
       "starts": "2026-12-30T12:55:00Z",
       "odds": [
-        1.394,
-        5.15,
-        7.19
+        1.4,
+        5.07,
+        7.15
       ],
       "probabilities": [
-        68.279893,
-        18.481975,
-        13.238132
+        67.937629,
+        18.759898,
+        13.302473
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564800",
@@ -551,8 +530,8 @@
         21.455675,
         11.446576
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531940",
@@ -563,17 +542,17 @@
       "away": "Al Ittihad Kalba",
       "starts": "2026-12-30T12:55:00Z",
       "odds": [
-        1.559,
-        4.5,
-        5.38
+        1.565,
+        4.45,
+        5.37
       ],
       "probabilities": [
-        61.116424,
-        21.173445,
-        17.710131
+        60.859854,
+        21.403522,
+        17.736624
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642538784",
@@ -593,8 +572,8 @@
         30.630439,
         35.597538
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642669401",
@@ -614,8 +593,8 @@
         33.365264,
         27.993767
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642668539",
@@ -635,8 +614,8 @@
         26.43936,
         51.28906
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536326",
@@ -656,8 +635,8 @@
         32.670249,
         44.361073
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575057",
@@ -668,17 +647,17 @@
       "away": "Al-Shorta",
       "starts": "2026-12-30T13:30:00Z",
       "odds": [
-        3.36,
-        3.1,
-        2.06
+        4.17,
+        3.16,
+        1.82
       ],
       "probabilities": [
-        26.918343,
-        29.17601,
-        43.905647
+        21.688074,
+        28.620021,
+        49.691905
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575621",
@@ -698,8 +677,8 @@
         34.006962,
         38.329881
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535648",
@@ -710,17 +689,38 @@
       "away": "Al-Zulfi",
       "starts": "2026-12-30T14:40:00Z",
       "odds": [
-        4.07,
-        3.53,
-        1.847
+        4.08,
+        3.35,
+        1.893
       ],
       "probabilities": [
-        22.953954,
-        26.465324,
-        50.580722
+        22.866449,
+        27.849287,
+        49.284264
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642536360",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Uganda - Premier League",
+      "home": "Entebbe UPPC",
+      "away": "SC Villa",
+      "starts": "2026-12-30T15:00:00Z",
+      "odds": [
+        2.67,
+        2.8,
+        2.68
+      ],
+      "probabilities": [
+        33.900143,
+        32.326208,
+        33.77365
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564689",
@@ -740,8 +740,8 @@
         27.062142,
         24.536342
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531937",
@@ -752,17 +752,17 @@
       "away": "Bani Yas",
       "starts": "2026-12-30T15:45:00Z",
       "odds": [
-        1.408,
-        4.93,
-        6.92
+        1.411,
+        5.02,
+        6.99
       ],
       "probabilities": [
-        67.156164,
-        19.179691,
-        13.664144
+        67.433816,
+        18.954007,
+        13.612177
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535660",
@@ -773,17 +773,59 @@
       "away": "Al Salt",
       "starts": "2026-12-30T16:00:00Z",
       "odds": [
-        1.461,
-        3.76,
-        7.46
+        1.578,
+        3.46,
+        6.21
       ],
       "probabilities": [
-        63.115043,
-        24.524223,
-        12.360734
+        58.473526,
+        26.667984,
+        14.85849
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642575555",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Iraq - Stars League",
+      "home": "Al-Quwa Al-Jawiya",
+      "away": "Al Jolan",
+      "starts": "2026-12-30T16:00:00Z",
+      "odds": [
+        1.847,
+        3.44,
+        3.66
+      ],
+      "probabilities": [
+        48.982069,
+        26.299384,
+        24.718547
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642575554",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Iraq - Stars League",
+      "home": "Newroz",
+      "away": "Erbil",
+      "starts": "2026-12-30T16:00:00Z",
+      "odds": [
+        2.57,
+        2.89,
+        2.7
+      ],
+      "probabilities": [
+        35.197322,
+        31.300041,
+        33.502637
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535655",
@@ -794,17 +836,17 @@
       "away": "Raja Casablanca",
       "starts": "2026-12-30T16:00:00Z",
       "odds": [
-        3.29,
-        3.11,
-        2.17
+        2.88,
+        3.0,
+        2.47
       ],
       "probabilities": [
-        27.979801,
-        29.599211,
-        42.420988
+        31.989846,
+        30.710252,
+        37.299902
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531938",
@@ -815,17 +857,17 @@
       "away": "Maccabi Netanya",
       "starts": "2026-12-30T17:45:00Z",
       "odds": [
-        3.64,
-        3.68,
-        1.98
+        3.7,
+        3.71,
+        1.971
       ],
       "probabilities": [
-        26.126617,
-        25.842632,
-        48.030751
+        25.80962,
+        25.740053,
+        48.450327
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536387",
@@ -836,17 +878,38 @@
       "away": "Sporting Lisbon II",
       "starts": "2026-12-30T18:00:00Z",
       "odds": [
-        2.36,
-        3.65,
-        2.84
+        2.29,
+        3.68,
+        2.96
       ],
       "probabilities": [
-        40.362271,
-        26.097249,
-        33.540479
+        41.737425,
+        25.972473,
+        32.290102
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642561394",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Club Friendlies",
+      "home": "Club Tijuana",
+      "away": "FC Juarez",
+      "starts": "2026-12-30T18:00:00Z",
+      "odds": [
+        1.943,
+        3.34,
+        3.42
+      ],
+      "probabilities": [
+        46.514545,
+        27.05921,
+        26.426246
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642530034",
@@ -857,17 +920,17 @@
       "away": "Tondela",
       "starts": "2026-12-30T18:00:00Z",
       "odds": [
-        4.55,
-        3.43,
-        1.84
+        4.59,
+        3.45,
+        1.855
       ],
       "probabilities": [
-        20.836126,
-        27.639759,
-        51.524115
+        20.812398,
+        27.689538,
+        51.498063
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642530033",
@@ -878,17 +941,17 @@
       "away": "Hapoel Tel Aviv",
       "starts": "2026-12-30T18:00:00Z",
       "odds": [
-        6.69,
-        4.46,
-        1.463
+        7.01,
+        4.57,
+        1.45
       ],
       "probabilities": [
-        14.138681,
-        21.208021,
-        64.653298
+        13.571468,
+        20.817504,
+        65.611028
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642677681",
@@ -908,8 +971,8 @@
         28.087896,
         43.999758
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642560642",
@@ -920,17 +983,38 @@
       "away": "FAR Rabat",
       "starts": "2026-12-30T18:00:00Z",
       "odds": [
-        2.9,
-        2.95,
-        2.49
+        3.01,
+        2.88,
+        2.47
       ],
       "probabilities": [
-        31.769133,
-        31.230673,
-        37.000195
+        30.639486,
+        32.022518,
+        37.337997
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642712656",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Club Friendlies",
+      "home": "CSA",
+      "away": "America SE",
+      "starts": "2026-12-30T18:15:00Z",
+      "odds": [
+        1.19,
+        6.08,
+        10.36
+      ],
+      "probabilities": [
+        76.301598,
+        14.93403,
+        8.764373
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642530030",
@@ -941,17 +1025,38 @@
       "away": "Hapoel Beer Sheva",
       "starts": "2026-12-30T18:30:00Z",
       "odds": [
-        1.893,
-        4.04,
-        3.63
+        1.877,
+        4.1,
+        3.69
       ],
       "probabilities": [
-        50.249944,
-        23.545333,
-        26.204723
+        50.852363,
+        23.28046,
+        25.867177
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642575635",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Club Friendlies",
+      "home": "America RN",
+      "away": "Serra Branca",
+      "starts": "2026-12-30T19:00:00Z",
+      "odds": [
+        1.641,
+        3.52,
+        4.71
+      ],
+      "probabilities": [
+        55.108539,
+        25.691225,
+        19.200236
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642675793",
@@ -971,8 +1076,8 @@
         24.532525,
         11.31585
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642538867",
@@ -983,17 +1088,38 @@
       "away": "Castro",
       "starts": "2026-12-30T19:00:00Z",
       "odds": [
-        1.513,
-        4.09,
-        5.57
+        1.51,
+        3.95,
+        5.46
       ],
       "probabilities": [
-        60.917649,
-        22.535062,
-        16.54729
+        60.283262,
+        23.044994,
+        16.671745
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642702022",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Club Friendlies",
+      "home": "Sampaio Correa MA",
+      "away": "Maranhao",
+      "starts": "2026-12-30T19:00:00Z",
+      "odds": [
+        2.72,
+        2.85,
+        2.59
+      ],
+      "probabilities": [
+        33.282533,
+        31.764382,
+        34.953085
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642449850",
@@ -1004,17 +1130,17 @@
       "away": "Brentford",
       "starts": "2026-12-30T19:30:00Z",
       "odds": [
-        4.52,
-        4.26,
-        1.735
+        4.51,
+        4.17,
+        1.752
       ],
       "probabilities": [
-        21.430622,
-        22.738594,
-        55.830784
+        21.478883,
+        23.230158,
+        55.290959
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642455948",
@@ -1025,17 +1151,17 @@
       "away": "Bournemouth",
       "starts": "2026-12-30T19:30:00Z",
       "odds": [
-        3.82,
         3.79,
-        1.971
+        3.75,
+        1.99
       ],
       "probabilities": [
-        25.342003,
-        25.542599,
-        49.115398
+        25.541549,
+        25.813992,
+        48.644458
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642460878",
@@ -1046,17 +1172,17 @@
       "away": "Arsenal",
       "starts": "2026-12-30T19:30:00Z",
       "odds": [
-        6.61,
-        4.47,
-        1.516
+        6.48,
+        4.28,
+        1.546
       ],
       "probabilities": [
-        14.622223,
-        21.622571,
-        63.755206
+        14.913174,
+        22.578825,
+        62.508001
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642354465",
@@ -1067,17 +1193,17 @@
       "away": "Sunderland",
       "starts": "2026-12-30T19:30:00Z",
       "odds": [
-        1.595,
-        4.52,
-        5.38
+        1.61,
+        4.36,
+        5.45
       ],
       "probabilities": [
-        60.630147,
-        21.39493,
-        17.974923
+        60.071645,
+        22.182419,
+        17.745936
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642352290",
@@ -1088,17 +1214,17 @@
       "away": "Nottingham Forest",
       "starts": "2026-12-30T19:30:00Z",
       "odds": [
-        2.14,
-        3.6,
-        3.5
+        2.1,
+        3.58,
+        3.61
       ],
       "probabilities": [
-        45.333525,
-        26.948262,
-        27.718213
+        46.118875,
+        27.052971,
+        26.828154
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642449859",
@@ -1109,17 +1235,17 @@
       "away": "Motherwell",
       "starts": "2026-12-30T19:45:00Z",
       "odds": [
-        2.24,
-        3.68,
-        3.15
+        2.26,
+        3.66,
+        3.18
       ],
       "probabilities": [
-        43.107039,
-        26.239067,
-        30.653894
+        42.952039,
+        26.522298,
+        30.525663
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642528350",
@@ -1130,17 +1256,17 @@
       "away": "Glentoran",
       "starts": "2026-12-30T19:45:00Z",
       "odds": [
-        2.7,
-        3.7,
-        2.45
+        2.73,
+        3.64,
+        2.48
       ],
       "probabilities": [
-        35.313596,
-        25.769381,
-        38.917024
+        35.077793,
+        26.308345,
+        38.613861
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642460891",
@@ -1151,17 +1277,17 @@
       "away": "Celtic",
       "starts": "2026-12-30T19:45:00Z",
       "odds": [
-        5.63,
-        4.8,
-        1.526
+        5.69,
+        4.85,
+        1.532
       ],
       "probabilities": [
-        17.058149,
-        20.007788,
-        62.934063
+        16.985729,
+        19.927587,
+        63.086683
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642460890",
@@ -1172,17 +1298,17 @@
       "away": "St Mirren",
       "starts": "2026-12-30T19:45:00Z",
       "odds": [
-        1.752,
-        4.1,
-        4.45
+        1.833,
+        4.03,
+        4.18
       ],
       "probabilities": [
-        54.91413,
-        23.465745,
-        21.620125
+        52.816284,
+        24.022891,
+        23.160825
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642455957",
@@ -1193,17 +1319,17 @@
       "away": "Falkirk",
       "starts": "2026-12-30T19:45:00Z",
       "odds": [
-        2.22,
-        3.76,
-        3.13
+        2.16,
+        3.84,
+        3.24
       ],
       "probabilities": [
-        43.484108,
-        25.674128,
-        30.841764
+        44.859813,
+        25.233645,
+        29.906542
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642460889",
@@ -1214,17 +1340,17 @@
       "away": "Dundee FC",
       "starts": "2026-12-30T19:45:00Z",
       "odds": [
-        1.145,
-        9.15,
-        15.12
+        1.139,
+        9.54,
+        16.85
       ],
       "probabilities": [
-        83.273368,
-        10.420547,
-        6.306085
+        84.246816,
+        10.058399,
+        5.694785
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642460892",
@@ -1235,17 +1361,17 @@
       "away": "Hearts",
       "starts": "2026-12-30T19:45:00Z",
       "odds": [
-        5.13,
-        4.58,
-        1.595
+        4.96,
+        4.55,
+        1.633
       ],
       "probabilities": [
-        18.739266,
-        20.989615,
-        60.271119
+        19.502817,
+        21.260214,
+        59.23697
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642560674",
@@ -1265,8 +1391,29 @@
         32.689913,
         40.971357
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642712512",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Jamaica - Premier League",
+      "home": "Dunbeholden",
+      "away": "Montego Bay United",
+      "starts": "2026-12-30T20:00:00Z",
+      "odds": [
+        6.51,
+        4.65,
+        1.397
+      ],
+      "probabilities": [
+        14.164335,
+        19.830069,
+        66.005597
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642561428",
@@ -1277,17 +1424,17 @@
       "away": "FUS Rabat",
       "starts": "2026-12-30T20:00:00Z",
       "odds": [
-        1.694,
-        3.4,
-        4.99
+        1.758,
+        3.29,
+        4.71
       ],
       "probabilities": [
-        54.415424,
-        27.111685,
-        18.472891
+        52.422031,
+        28.011529,
+        19.56644
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642362320",
@@ -1298,17 +1445,17 @@
       "away": "Liverpool",
       "starts": "2026-12-30T20:15:00Z",
       "odds": [
-        2.54,
-        3.93,
-        2.62
+        2.51,
+        4.01,
+        2.61
       ],
       "probabilities": [
-        38.229572,
-        24.708171,
-        37.062257
+        38.645536,
+        24.1896,
+        37.164864
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642495681",
@@ -1319,17 +1466,17 @@
       "away": "Alverca",
       "starts": "2026-12-30T20:15:00Z",
       "odds": [
-        2.6,
-        3.42,
-        2.8
+        2.56,
+        3.41,
+        2.84
       ],
       "probabilities": [
-        37.191238,
-        28.274041,
-        34.534721
+        37.705378,
+        28.306676,
+        33.987946
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642271845",
@@ -1340,17 +1487,17 @@
       "away": "Chelsea",
       "starts": "2026-12-30T20:15:00Z",
       "odds": [
-        4.93,
-        4.36,
-        1.662
+        5.09,
+        4.1,
+        1.685
       ],
       "probabilities": [
-        19.619232,
-        22.184131,
-        58.196637
+        19.003332,
+        23.591942,
+        57.404725
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642530031",
@@ -1361,17 +1508,38 @@
       "away": "UD Leiria",
       "starts": "2026-12-30T20:15:00Z",
       "odds": [
-        2.3,
-        3.31,
-        3.19
+        2.46,
+        3.22,
+        3.0
       ],
       "probabilities": [
-        41.393004,
-        28.76251,
-        29.844486
+        38.700062,
+        29.565886,
+        31.734051
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642177727",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Jamaica - Premier League",
+      "home": "Humble Lions",
+      "away": "Treasure Beach",
+      "starts": "2026-12-30T20:30:00Z",
+      "odds": [
+        2.81,
+        3.95,
+        2.02
+      ],
+      "probabilities": [
+        32.232263,
+        22.929787,
+        44.83795
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642563191",
@@ -1382,17 +1550,17 @@
       "away": "Chapelton",
       "starts": "2026-12-31T00:00:00Z",
       "odds": [
-        1.256,
-        5.59,
-        9.37
+        1.251,
+        5.65,
+        9.43
       ],
       "probabilities": [
-        73.598044,
-        16.536519,
-        9.865437
+        73.851009,
+        16.35179,
+        9.797202
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642644440",
@@ -1403,17 +1571,17 @@
       "away": "Deportivo Saprissa",
       "starts": "2026-12-31T02:00:00Z",
       "odds": [
-        3.3,
-        3.02,
-        2.35
+        3.47,
+        3.06,
+        2.3
       ],
       "probabilities": [
-        28.59618,
-        31.247482,
-        40.156338
+        27.452296,
+        31.130545,
+        41.417159
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642563212",
@@ -1424,17 +1592,17 @@
       "away": "Melbourne City",
       "starts": "2026-12-31T05:15:00Z",
       "odds": [
-        4.21,
-        3.89,
-        1.752
+        4.27,
+        3.94,
+        1.769
       ],
       "probabilities": [
-        22.295399,
-        24.129468,
-        53.575132
+        22.23433,
+        24.096597,
+        53.669073
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642466424",
@@ -1454,8 +1622,29 @@
         22.790905,
         57.773906
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642563254",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Portugal - Cup",
+      "home": "Felgueiras",
+      "away": "Estrela da Amadora",
+      "starts": "2026-12-31T11:00:00Z",
+      "odds": [
+        3.31,
+        3.13,
+        2.28
+      ],
+      "probabilities": [
+        28.496017,
+        30.134766,
+        41.369218
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642563261",
@@ -1475,8 +1664,8 @@
         24.49119,
         53.078177
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642563265",
@@ -1496,8 +1685,8 @@
         21.397384,
         12.445712
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642563264",
@@ -1517,8 +1706,8 @@
         29.35663,
         24.321852
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642560695",
@@ -1538,8 +1727,8 @@
         24.615132,
         26.051015
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642560735",
@@ -1559,8 +1748,8 @@
         27.035255,
         41.454058
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642560694",
@@ -1580,8 +1769,8 @@
         24.614899,
         29.292496
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642563215",
@@ -1601,8 +1790,50 @@
         20.737108,
         16.634044
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642174846",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Jamaica - Premier League",
+      "home": "Portmore United",
+      "away": "Arnett Gardens",
+      "starts": "2026-12-31T20:30:00Z",
+      "odds": [
+        1.826,
+        3.38,
+        3.91
+      ],
+      "probabilities": [
+        49.819545,
+        26.914346,
+        23.26611
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642177728",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Jamaica - Premier League",
+      "home": "Racing United",
+      "away": "Molynes United",
+      "starts": "2026-12-31T20:30:00Z",
+      "odds": [
+        1.654,
+        3.84,
+        4.16
+      ],
+      "probabilities": [
+        54.694861,
+        23.558672,
+        21.746467
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465733",
@@ -1622,8 +1853,8 @@
         23.994528,
         29.310239
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642663383",
@@ -1643,8 +1874,8 @@
         32.084472,
         24.351291
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564791",
@@ -1664,8 +1895,29 @@
         20.163969,
         63.951343
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642564690",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Hong Kong - Premier League",
+      "home": "North District",
+      "away": "Eastern",
+      "starts": "2027-01-01T07:00:00Z",
+      "odds": [
+        1.862,
+        3.93,
+        3.31
+      ],
+      "probabilities": [
+        49.107975,
+        23.266934,
+        27.625091
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642472447",
@@ -1685,8 +1937,8 @@
         20.420826,
         19.782675
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564824",
@@ -1697,17 +1949,17 @@
       "away": "Wolverhampton",
       "starts": "2027-01-01T12:30:00Z",
       "odds": [
-        3.57,
-        3.69,
-        2.01
+        3.61,
+        3.71,
+        1.99
       ],
       "probabilities": [
-        26.712262,
-        25.843571,
-        47.444167
+        26.405316,
+        25.693583,
+        47.901101
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564674",
@@ -1727,8 +1979,8 @@
         27.262112,
         33.711214
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566473",
@@ -1739,17 +1991,17 @@
       "away": "Al-Ahli",
       "starts": "2027-01-01T14:00:00Z",
       "odds": [
-        3.72,
+        3.75,
         3.94,
-        1.84
+        1.833
       ],
       "probabilities": [
-        25.214948,
-        23.807006,
-        50.978046
+        25.014989,
+        23.808683,
+        51.176328
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564774",
@@ -1760,17 +2012,17 @@
       "away": "Peterborough United",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        2.77,
-        3.65,
-        2.4
+        2.99,
+        3.68,
+        2.24
       ],
       "probabilities": [
-        34.328037,
-        26.051688,
-        39.620275
+        31.77305,
+        25.815603,
+        42.411348
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564733",
@@ -1790,8 +2042,8 @@
         26.959532,
         24.701142
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642666217",
@@ -1802,17 +2054,17 @@
       "away": "Petrojet",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        1.282,
-        4.87,
-        7.51
+        1.299,
+        4.71,
+        7.32
       ],
       "probabilities": [
-        69.737435,
-        18.357986,
-        11.904579
+        68.811039,
+        18.977822,
+        12.211139
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564677",
@@ -1832,8 +2084,8 @@
         26.377742,
         37.239165
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564732",
@@ -1844,17 +2096,17 @@
       "away": "Portsmouth",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        1.781,
-        3.72,
-        4.55
+        1.769,
+        3.74,
+        4.57
       ],
       "probabilities": [
-        53.470445,
-        25.599694,
-        20.92986
+        53.761002,
+        25.428667,
+        20.810331
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564673",
@@ -1874,8 +2126,8 @@
         26.830872,
         41.296212
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564728",
@@ -1886,17 +2138,17 @@
       "away": "West Ham United",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        4.94,
-        4.2,
-        1.637
+        5.12,
+        4.26,
+        1.606
       ],
       "probabilities": [
-        19.253333,
-        22.645587,
-        58.101079
+        18.553142,
+        22.298611,
+        59.148247
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566472",
@@ -1907,17 +2159,17 @@
       "away": "Stevenage",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        3.11,
-        3.4,
-        2.29
+        2.97,
+        3.38,
+        2.38
       ],
       "probabilities": [
-        30.555021,
-        27.948858,
-        41.496121
+        31.983651,
+        28.103977,
+        39.912371
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566516",
@@ -1937,8 +2189,8 @@
         28.806119,
         31.494691
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575488",
@@ -1958,8 +2210,8 @@
         27.006566,
         38.114105
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564731",
@@ -1970,17 +2222,17 @@
       "away": "Blackburn Rovers",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        2.3,
-        3.58,
-        2.99
+        2.29,
+        3.67,
+        2.97
       ],
       "probabilities": [
-        41.464718,
-        26.639344,
-        31.895937
+        41.75327,
+        26.053131,
+        32.193599
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566517",
@@ -1991,17 +2243,17 @@
       "away": "Tranmere Rovers",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        1.87,
-        3.85,
-        3.74
+        1.758,
+        3.96,
+        4.12
       ],
       "probabilities": [
-        50.359712,
-        24.460432,
-        25.179856
+        53.457685,
+        23.731972,
+        22.810342
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564792",
@@ -2021,8 +2273,8 @@
         27.465582,
         41.680225
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564730",
@@ -2033,17 +2285,17 @@
       "away": "Preston North End",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        1.282,
-        6.18,
-        8.89
+        1.287,
+        6.07,
+        8.91
       ],
       "probabilities": [
-        73.983631,
-        15.347413,
-        10.668956
+        73.720717,
+        15.630735,
+        10.648548
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575489",
@@ -2063,8 +2315,8 @@
         25.822083,
         41.337985
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564840",
@@ -2084,8 +2336,8 @@
         22.484809,
         20.766538
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575010",
@@ -2105,8 +2357,8 @@
         28.74847,
         26.561966
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564676",
@@ -2126,8 +2378,8 @@
         24.983956,
         23.554526
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575490",
@@ -2138,17 +2390,17 @@
       "away": "Chesterfield",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        4.83,
-        4.31,
-        1.595
+        5.01,
+        4.38,
+        1.568
       ],
       "probabilities": [
-        19.421764,
-        21.764993,
-        58.813242
+        18.730139,
+        21.4242,
+        59.845661
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564773",
@@ -2168,8 +2420,8 @@
         26.587038,
         45.414223
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566515",
@@ -2189,8 +2441,8 @@
         21.78608,
         16.931784
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566518",
@@ -2210,8 +2462,8 @@
         25.090673,
         22.776485
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575491",
@@ -2231,8 +2483,8 @@
         20.747925,
         17.594863
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575493",
@@ -2243,17 +2495,17 @@
       "away": "Queens Park Rangers",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        2.95,
-        3.51,
-        2.37
+        2.9,
+        3.53,
+        2.39
       ],
       "probabilities": [
-        32.413003,
-        27.241698,
-        40.345299
+        32.94981,
+        27.069249,
+        39.980941
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566519",
@@ -2273,8 +2525,8 @@
         28.140677,
         24.398182
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564655",
@@ -2285,17 +2537,17 @@
       "away": "Bradford City",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        3.3,
-        3.23,
-        2.27
+        3.33,
+        3.18,
+        2.29
       ],
       "probabilities": [
-        28.773531,
-        29.397106,
-        41.829363
+        28.560671,
+        29.907873,
+        41.531456
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642566520",
@@ -2315,8 +2567,8 @@
         26.015811,
         24.105789
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564775",
@@ -2327,17 +2579,17 @@
       "away": "Leicester City",
       "starts": "2027-01-01T15:00:00Z",
       "odds": [
-        3.06,
-        3.66,
-        2.21
+        2.92,
+        3.62,
+        2.3
       ],
       "probabilities": [
-        31.049334,
-        25.95928,
-        42.991386
+        32.507692,
+        26.221674,
+        41.270635
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575492",
@@ -2357,8 +2609,8 @@
         24.467861,
         31.717597
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642564675",
@@ -2378,8 +2630,8 @@
         26.492749,
         46.559039
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575499",
@@ -2399,8 +2651,8 @@
         27.858028,
         42.093848
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642354461",
@@ -2411,17 +2663,17 @@
       "away": "Everton",
       "starts": "2027-01-01T20:00:00Z",
       "odds": [
-        1.833,
-        3.59,
-        4.4
+        1.752,
+        3.72,
+        4.75
       ],
       "probabilities": [
-        51.8894,
-        26.493947,
-        21.616652
+        54.353443,
+        25.598718,
+        20.047838
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465734",
@@ -2441,8 +2693,29 @@
         22.778507,
         26.086071
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642575059",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Australia - A League Women",
+      "home": "Sydney FC",
+      "away": "Brisbane Roar",
+      "starts": "2027-01-02T05:50:00Z",
+      "odds": [
+        2.11,
+        3.82,
+        3.07
+      ],
+      "probabilities": [
+        44.649785,
+        24.662578,
+        30.687637
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575556",
@@ -2462,8 +2735,8 @@
         29.095554,
         34.785828
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575628",
@@ -2483,8 +2756,8 @@
         26.686995,
         40.258587
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642472448",
@@ -2504,8 +2777,8 @@
         25.697024,
         24.571124
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180850",
@@ -2525,8 +2798,8 @@
         32.049729,
         33.143576
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642352287",
@@ -2546,8 +2819,8 @@
         22.071848,
         20.861768
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642668494",
@@ -2567,8 +2840,8 @@
         23.136542,
         51.612286
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642644389",
@@ -2588,8 +2861,8 @@
         15.319054,
         72.607791
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494012",
@@ -2609,8 +2882,8 @@
         23.58428,
         20.0094
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642605946",
@@ -2630,8 +2903,8 @@
         20.705444,
         16.985229
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180867",
@@ -2642,17 +2915,17 @@
       "away": "Atletico Madrid",
       "starts": "2027-01-02T13:00:00Z",
       "odds": [
-        4.76,
-        4.03,
-        1.741
+        4.98,
+        4.1,
+        1.699
       ],
       "probabilities": [
-        20.345042,
-        24.030373,
-        55.624585
+        19.433437,
+        23.604516,
+        56.962047
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642416678",
@@ -2672,8 +2945,8 @@
         23.620001,
         21.024979
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642605947",
@@ -2693,8 +2966,8 @@
         25.786888,
         26.590446
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180848",
@@ -2714,8 +2987,8 @@
         24.628647,
         47.567093
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177809",
@@ -2735,8 +3008,8 @@
         29.559221,
         28.10268
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642605968",
@@ -2756,8 +3029,8 @@
         24.589689,
         47.202318
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642429323",
@@ -2777,8 +3050,8 @@
         21.066167,
         56.23542
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642435124",
@@ -2798,8 +3071,8 @@
         25.062569,
         30.695525
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575027",
@@ -2819,8 +3092,8 @@
         13.036639,
         7.671723
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575029",
@@ -2840,8 +3113,8 @@
         26.206342,
         26.061154
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642429326",
@@ -2852,17 +3125,17 @@
       "away": "Eastleigh",
       "starts": "2027-01-02T15:00:00Z",
       "odds": [
-        2.02,
-        4.08,
+        2.03,
+        4.05,
         3.09
       ],
       "probabilities": [
-        46.537175,
-        23.040464,
-        30.422361
+        46.33507,
+        23.224739,
+        30.440191
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575590",
@@ -2873,17 +3146,17 @@
       "away": "Crystal Palace",
       "starts": "2027-01-02T15:00:00Z",
       "odds": [
-        1.645,
-        4.28,
-        4.75
+        1.649,
+        4.27,
+        4.74
       ],
       "probabilities": [
-        57.781372,
-        22.208027,
-        20.010601
+        57.6677,
+        22.270266,
+        20.062033
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575605",
@@ -2894,17 +3167,17 @@
       "away": "Mansfield Town",
       "starts": "2027-01-02T15:00:00Z",
       "odds": [
-        2.22,
-        3.41,
-        3.24
+        2.26,
+        3.4,
+        3.17
       ],
       "probabilities": [
-        42.804342,
-        27.866757,
-        29.328901
+        42.058518,
+        27.956544,
+        29.984937
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642449781",
@@ -2924,8 +3197,8 @@
         19.43912,
         15.583695
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575028",
@@ -2936,17 +3209,17 @@
       "away": "Linfield",
       "starts": "2027-01-02T15:00:00Z",
       "odds": [
-        9.39,
-        6.13,
-        1.242
+        9.59,
+        6.16,
+        1.246
       ],
       "probabilities": [
-        9.908645,
-        15.178169,
-        74.913186
+        9.752817,
+        15.183363,
+        75.063819
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575524",
@@ -2966,8 +3239,8 @@
         18.809812,
         15.029705
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642449783",
@@ -2987,8 +3260,8 @@
         26.031526,
         32.27196
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642610904",
@@ -3008,8 +3281,8 @@
         28.091398,
         31.048387
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642606026",
@@ -3029,8 +3302,8 @@
         22.238265,
         61.675293
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642429325",
@@ -3050,8 +3323,8 @@
         22.881881,
         38.795618
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642449782",
@@ -3071,8 +3344,8 @@
         27.658814,
         37.27927
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642607237",
@@ -3092,8 +3365,8 @@
         29.799334,
         40.588749
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575522",
@@ -3113,8 +3386,8 @@
         21.100204,
         14.077395
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642352269",
@@ -3134,8 +3407,8 @@
         14.378874,
         9.91855
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642607239",
@@ -3146,17 +3419,17 @@
       "away": "Bristol Rovers",
       "starts": "2027-01-02T15:00:00Z",
       "odds": [
-        2.7,
-        3.09,
-        2.73
+        2.71,
+        3.05,
+        2.76
       ],
       "probabilities": [
-        34.930869,
-        30.522118,
-        34.547013
+        34.838245,
+        30.954637,
+        34.207117
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575521",
@@ -3176,8 +3449,8 @@
         27.40125,
         23.088704
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575606",
@@ -3197,8 +3470,8 @@
         23.480408,
         49.023694
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642606027",
@@ -3218,8 +3491,8 @@
         25.354561,
         54.383695
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642610901",
@@ -3239,8 +3512,8 @@
         24.5747,
         16.870199
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642610902",
@@ -3260,8 +3533,8 @@
         22.184952,
         61.673583
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575044",
@@ -3281,8 +3554,8 @@
         15.161946,
         9.635775
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642352293",
@@ -3302,8 +3575,8 @@
         28.798799,
         24.011089
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642435122",
@@ -3323,8 +3596,8 @@
         27.24673,
         45.107027
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642435123",
@@ -3344,8 +3617,8 @@
         21.238616,
         20.18584
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642429324",
@@ -3365,8 +3638,8 @@
         24.385193,
         26.970443
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642435121",
@@ -3386,8 +3659,8 @@
         24.633739,
         24.828729
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642495696",
@@ -3407,8 +3680,8 @@
         26.244994,
         24.057911
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642184246",
@@ -3428,8 +3701,8 @@
         28.799425,
         33.582721
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642644392",
@@ -3449,8 +3722,8 @@
         20.901129,
         19.266884
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641842882",
@@ -3470,8 +3743,8 @@
         25.661196,
         37.596636
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642610918",
@@ -3491,8 +3764,8 @@
         26.286428,
         27.356225
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642610928",
@@ -3512,8 +3785,8 @@
         14.306083,
         12.699099
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177807",
@@ -3533,8 +3806,8 @@
         17.221475,
         16.831442
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642352294",
@@ -3554,8 +3827,8 @@
         25.442799,
         31.385031
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642623907",
@@ -3575,8 +3848,8 @@
         22.703246,
         57.843557
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179542",
@@ -3596,8 +3869,8 @@
         21.890109,
         18.860484
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494643",
@@ -3617,8 +3890,8 @@
         26.38393,
         23.931153
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486189",
@@ -3638,8 +3911,8 @@
         28.974086,
         41.140693
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494603",
@@ -3659,8 +3932,8 @@
         26.97677,
         37.983292
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642493966",
@@ -3680,8 +3953,8 @@
         27.546089,
         33.345266
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642493967",
@@ -3701,8 +3974,8 @@
         30.391947,
         31.708932
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486190",
@@ -3722,8 +3995,8 @@
         26.333605,
         25.347855
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494604",
@@ -3743,8 +4016,8 @@
         26.180181,
         37.268258
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180847",
@@ -3764,8 +4037,8 @@
         24.310285,
         55.574344
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179543",
@@ -3776,17 +4049,17 @@
       "away": "Barcelona",
       "starts": "2027-01-02T20:00:00Z",
       "odds": [
-        14.5,
-        7.95,
-        1.185
+        16.43,
+        8.5,
+        1.163
       ],
       "probabilities": [
-        6.640024,
-        12.110736,
-        81.24924
+        5.861597,
+        11.330121,
+        82.808282
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494015",
@@ -3806,8 +4079,8 @@
         28.945631,
         34.734757
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641842883",
@@ -3827,8 +4100,8 @@
         25.367067,
         18.409243
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641849760",
@@ -3848,8 +4121,8 @@
         24.95428,
         25.21422
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641846080",
@@ -3869,8 +4142,8 @@
         20.780393,
         15.814865
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641849761",
@@ -3890,8 +4163,8 @@
         24.800757,
         48.48548
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642575591",
@@ -3911,8 +4184,8 @@
         18.273349,
         11.371545
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642466426",
@@ -3932,8 +4205,8 @@
         23.095547,
         19.823678
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642645841",
@@ -3953,8 +4226,8 @@
         19.408369,
         17.03977
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177810",
@@ -3974,8 +4247,8 @@
         12.981402,
         9.548944
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494013",
@@ -3995,8 +4268,8 @@
         24.681155,
         25.203507
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642184247",
@@ -4016,8 +4289,8 @@
         24.389123,
         24.890699
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642354459",
@@ -4037,8 +4310,8 @@
         23.851094,
         24.031784
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177806",
@@ -4058,8 +4331,8 @@
         14.663773,
         9.288947
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641849762",
@@ -4079,8 +4352,8 @@
         26.4797,
         49.649437
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177808",
@@ -4100,8 +4373,8 @@
         25.966483,
         46.121419
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642495695",
@@ -4121,8 +4394,8 @@
         28.399949,
         34.325118
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642184248",
@@ -4133,17 +4406,17 @@
       "away": "Getafe",
       "starts": "2027-01-03T15:15:00Z",
       "odds": [
-        1.091,
-        13.02,
-        24.73
+        1.087,
+        13.5,
+        26.38
       ],
       "probabilities": [
-        88.659507,
-        7.429149,
-        3.911343
+        89.148491,
+        7.178104,
+        3.673404
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494002",
@@ -4163,8 +4436,8 @@
         29.076712,
         34.410929
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642480811",
@@ -4184,8 +4457,8 @@
         25.206254,
         49.176521
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641849765",
@@ -4205,8 +4478,8 @@
         26.606532,
         24.031706
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641846084",
@@ -4226,8 +4499,8 @@
         17.249689,
         10.662059
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642352285",
@@ -4238,17 +4511,17 @@
       "away": "Tottenham Hotspur",
       "starts": "2027-01-03T16:30:00Z",
       "odds": [
-        1.676,
-        4.38,
-        4.41
+        1.699,
+        4.26,
+        4.4
       ],
       "probabilities": [
-        56.731352,
-        21.708161,
-        21.560487
+        56.023581,
+        22.343677,
+        21.632742
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180851",
@@ -4268,8 +4541,8 @@
         19.291006,
         68.206027
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494642",
@@ -4289,8 +4562,8 @@
         29.182192,
         26.433731
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179544",
@@ -4310,8 +4583,8 @@
         26.610621,
         35.448455
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642184256",
@@ -4331,8 +4604,8 @@
         21.648551,
         56.458006
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642495694",
@@ -4352,8 +4625,8 @@
         26.569485,
         49.524637
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180849",
@@ -4373,8 +4646,8 @@
         28.711969,
         46.65695
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641842884",
@@ -4394,8 +4667,8 @@
         21.098712,
         58.600426
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180876",
@@ -4415,8 +4688,8 @@
         26.48047,
         23.638664
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494014",
@@ -4436,8 +4709,8 @@
         25.884872,
         21.948463
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494001",
@@ -4457,8 +4730,8 @@
         22.08646,
         16.720384
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642666203",
@@ -4478,8 +4751,8 @@
         23.69459,
         14.615354
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642509029",
@@ -4499,8 +4772,8 @@
         24.392747,
         20.458433
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642675761",
@@ -4511,17 +4784,17 @@
       "away": "Modern Sport",
       "starts": "2027-01-04T18:00:00Z",
       "odds": [
-        3.32,
-        2.25,
-        3.19
+        3.24,
+        2.32,
+        3.12
       ],
       "probabilities": [
-        28.43892,
-        41.963207,
-        29.597873
+        29.111969,
+        40.656371,
+        30.23166
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642670925",
@@ -4541,8 +4814,8 @@
         29.031498,
         42.88744
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642666204",
@@ -4562,8 +4835,8 @@
         30.818616,
         21.708263
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494605",
@@ -4583,8 +4856,8 @@
         23.749405,
         56.096516
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642493968",
@@ -4604,8 +4877,8 @@
         27.136775,
         42.02598
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642493985",
@@ -4625,8 +4898,8 @@
         23.798125,
         22.659458
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642505151",
@@ -4646,8 +4919,8 @@
         24.575725,
         19.772985
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642184255",
@@ -4667,8 +4940,8 @@
         22.644971,
         20.442712
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642677642",
@@ -4688,8 +4961,8 @@
         20.077971,
         70.765376
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642472442",
@@ -4709,8 +4982,8 @@
         28.937934,
         31.105923
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465724",
@@ -4730,8 +5003,8 @@
         20.495797,
         63.68828
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642670953",
@@ -4751,8 +5024,8 @@
         36.979327,
         41.540654
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642675794",
@@ -4772,8 +5045,8 @@
         30.822638,
         36.987166
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642466417",
@@ -4793,8 +5066,8 @@
         23.986024,
         22.726615
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465728",
@@ -4814,8 +5087,8 @@
         21.729812,
         14.453467
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465729",
@@ -4835,8 +5108,8 @@
         24.812718,
         34.362937
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642466422",
@@ -4856,8 +5129,8 @@
         28.672007,
         24.294602
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642472445",
@@ -4877,8 +5150,8 @@
         25.402646,
         44.84223
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642466423",
@@ -4898,8 +5171,8 @@
         24.784812,
         40.262248
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465731",
@@ -4919,8 +5192,8 @@
         27.540323,
         30.72827
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465732",
@@ -4940,8 +5213,8 @@
         19.444442,
         12.534858
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642378915",
@@ -4961,8 +5234,8 @@
         12.36917,
         8.203387
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179521",
@@ -4982,8 +5255,8 @@
         21.216389,
         21.455852
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642371489",
@@ -5003,8 +5276,8 @@
         20.922565,
         17.604621
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642378919",
@@ -5024,8 +5297,8 @@
         23.292992,
         23.065744
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642371488",
@@ -5045,8 +5318,8 @@
         28.123051,
         38.640615
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869993",
@@ -5066,8 +5339,8 @@
         11.816525,
         82.282607
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486142",
@@ -5087,8 +5360,8 @@
         30.597015,
         30.597015
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531982",
@@ -5108,8 +5381,8 @@
         27.105168,
         29.722801
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531981",
@@ -5129,8 +5402,8 @@
         27.134446,
         30.225711
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536288",
@@ -5150,8 +5423,8 @@
         20.547417,
         61.642251
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869996",
@@ -5171,8 +5444,8 @@
         27.382998,
         34.302889
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857894",
@@ -5192,8 +5465,8 @@
         19.494079,
         63.536256
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857891",
@@ -5213,8 +5486,8 @@
         19.359364,
         66.068749
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869986",
@@ -5234,8 +5507,8 @@
         27.03876,
         29.023256
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486143",
@@ -5255,8 +5528,8 @@
         12.56536,
         8.822736
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642670868",
@@ -5276,8 +5549,8 @@
         30.618419,
         43.422486
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642669397",
@@ -5297,8 +5570,8 @@
         29.325976,
         39.83445
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642670867",
@@ -5318,8 +5591,8 @@
         27.464943,
         24.883382
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642668533",
@@ -5339,8 +5612,8 @@
         31.591047,
         43.56391
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642663404",
@@ -5360,8 +5633,8 @@
         28.037139,
         37.939144
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642668532",
@@ -5381,8 +5654,8 @@
         30.062574,
         37.198048
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180845",
@@ -5402,8 +5675,8 @@
         20.701991,
         18.966494
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179523",
@@ -5423,8 +5696,8 @@
         27.128615,
         42.06728
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179522",
@@ -5444,8 +5717,8 @@
         20.025619,
         21.867056
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180846",
@@ -5465,8 +5738,8 @@
         18.42068,
         65.335056
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177805",
@@ -5486,8 +5759,8 @@
         20.051841,
         28.602475
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857893",
@@ -5507,8 +5780,8 @@
         25.25912,
         27.615656
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869992",
@@ -5528,8 +5801,8 @@
         21.234172,
         59.242674
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869995",
@@ -5549,8 +5822,8 @@
         18.481078,
         13.219285
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641876588",
@@ -5570,8 +5843,8 @@
         24.204836,
         48.608071
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857895",
@@ -5591,8 +5864,8 @@
         25.575684,
         50.39477
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855820",
@@ -5612,8 +5885,8 @@
         23.338285,
         53.827135
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857890",
@@ -5633,8 +5906,8 @@
         25.769064,
         31.590646
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869990",
@@ -5654,8 +5927,8 @@
         27.858159,
         37.84714
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855822",
@@ -5675,8 +5948,8 @@
         25.11717,
         22.653524
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486147",
@@ -5696,8 +5969,8 @@
         27.603718,
         32.266508
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642455929",
@@ -5717,8 +5990,8 @@
         26.300021,
         30.501302
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642668534",
@@ -5738,8 +6011,8 @@
         15.50841,
         9.462759
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857886",
@@ -5759,8 +6032,8 @@
         25.848405,
         44.157692
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869987",
@@ -5780,8 +6053,8 @@
         24.710501,
         21.607584
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177804",
@@ -5801,8 +6074,8 @@
         15.294725,
         72.112009
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486144",
@@ -5822,8 +6095,8 @@
         24.570755,
         18.077723
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869989",
@@ -5843,8 +6116,8 @@
         12.657098,
         6.58063
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855821",
@@ -5864,8 +6137,8 @@
         22.141367,
         16.577044
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642455962",
@@ -5885,8 +6158,8 @@
         26.725451,
         40.59994
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642669398",
@@ -5906,8 +6179,8 @@
         25.999004,
         53.041446
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642460910",
@@ -5927,8 +6200,8 @@
         14.533822,
         74.261236
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642465659",
@@ -5948,8 +6221,8 @@
         23.626027,
         25.457991
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855829",
@@ -5960,17 +6233,17 @@
       "away": "Manchester City",
       "starts": "2027-01-09T20:00:00Z",
       "odds": [
-        22.46,
-        10.9,
-        1.089
+        21.37,
+        10.66,
+        1.093
       ],
       "probabilities": [
-        4.222086,
-        8.699821,
-        87.078094
+        4.433335,
+        8.887464,
+        86.679201
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642480240",
@@ -5990,8 +6263,8 @@
         5.898047,
         3.903084
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535602",
@@ -6011,8 +6284,8 @@
         27.596703,
         37.298668
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535604",
@@ -6032,8 +6305,8 @@
         19.217658,
         16.200551
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535603",
@@ -6053,8 +6326,8 @@
         24.43814,
         24.375638
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535600",
@@ -6074,8 +6347,8 @@
         27.97597,
         44.999084
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642472458",
@@ -6095,8 +6368,8 @@
         20.211407,
         20.786349
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855827",
@@ -6116,8 +6389,8 @@
         12.122227,
         7.819491
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642480238",
@@ -6137,8 +6410,8 @@
         26.24909,
         32.388708
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642472486",
@@ -6158,8 +6431,8 @@
         25.651534,
         27.109007
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642466448",
@@ -6179,8 +6452,8 @@
         23.873233,
         39.955202
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855828",
@@ -6200,8 +6473,8 @@
         13.268304,
         78.152738
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641869985",
@@ -6221,8 +6494,8 @@
         20.506638,
         16.864251
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857887",
@@ -6242,8 +6515,8 @@
         25.812334,
         44.595957
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855826",
@@ -6263,8 +6536,8 @@
         22.386094,
         20.185751
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855825",
@@ -6284,8 +6557,8 @@
         22.383039,
         60.125031
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642184259",
@@ -6305,8 +6578,8 @@
         20.177868,
         19.595414
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641855830",
@@ -6326,8 +6599,8 @@
         28.238846,
         25.924187
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486145",
@@ -6347,8 +6620,8 @@
         27.379732,
         41.187615
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642480818",
@@ -6368,8 +6641,8 @@
         21.236996,
         23.608372
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642663403",
@@ -6389,8 +6662,8 @@
         25.470835,
         25.068664
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857897",
@@ -6410,8 +6683,8 @@
         23.714644,
         26.555117
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179551",
@@ -6431,8 +6704,8 @@
         18.38282,
         66.193546
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642486146",
@@ -6452,8 +6725,8 @@
         24.043439,
         26.521453
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642480861",
@@ -6473,8 +6746,8 @@
         14.873025,
         75.375684
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535601",
@@ -6494,8 +6767,8 @@
         16.492798,
         12.364223
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642530081",
@@ -6515,8 +6788,8 @@
         27.06866,
         31.744973
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641857892",
@@ -6536,8 +6809,8 @@
         17.993093,
         68.222725
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642480239",
@@ -6557,8 +6830,8 @@
         27.152312,
         23.132188
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494595",
@@ -6578,8 +6851,8 @@
         18.902544,
         23.889396
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494606",
@@ -6599,8 +6872,8 @@
         21.661203,
         22.858818
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642495656",
@@ -6620,8 +6893,8 @@
         23.788821,
         46.307364
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642493969",
@@ -6641,8 +6914,8 @@
         25.44616,
         38.948205
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642352257",
@@ -6662,8 +6935,8 @@
         23.668208,
         53.7853
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494594",
@@ -6683,8 +6956,8 @@
         24.051938,
         37.445566
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494598",
@@ -6704,8 +6977,8 @@
         19.091464,
         24.315982
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494597",
@@ -6725,8 +6998,8 @@
         19.52515,
         14.163019
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494596",
@@ -6746,8 +7019,8 @@
         25.894996,
         34.620484
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642354413",
@@ -6767,8 +7040,8 @@
         19.642587,
         15.107277
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494607",
@@ -6788,8 +7061,8 @@
         26.47629,
         36.620463
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536289",
@@ -6800,17 +7073,17 @@
       "away": "Galatasaray",
       "starts": "2027-01-15T17:00:00Z",
       "odds": [
-        5.34,
-        4.69,
-        1.532
+        5.9,
+        4.86,
+        1.474
       ],
       "probabilities": [
-        17.780204,
-        20.244411,
-        61.975385
+        16.08569,
+        19.527896,
+        64.386414
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535607",
@@ -6830,8 +7103,8 @@
         26.184184,
         29.773294
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535608",
@@ -6851,8 +7124,8 @@
         24.963128,
         29.508882
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642666223",
@@ -6872,8 +7145,8 @@
         18.011165,
         62.73552
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179518",
@@ -6893,8 +7166,8 @@
         27.337984,
         31.179596
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531986",
@@ -6914,8 +7187,8 @@
         26.861909,
         41.577564
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531985",
@@ -6935,8 +7208,8 @@
         23.177349,
         25.948554
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535611",
@@ -6956,8 +7229,8 @@
         25.650696,
         33.808161
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536293",
@@ -6977,8 +7250,8 @@
         28.749238,
         30.109612
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642668517",
@@ -6998,8 +7271,8 @@
         20.639401,
         61.972092
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531984",
@@ -7019,8 +7292,8 @@
         17.772014,
         13.854388
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177802",
@@ -7040,8 +7313,8 @@
         11.617877,
         80.828647
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536295",
@@ -7061,8 +7334,8 @@
         21.657522,
         23.888573
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536298",
@@ -7082,8 +7355,8 @@
         23.606503,
         28.468738
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642666222",
@@ -7103,8 +7376,8 @@
         12.698811,
         7.194383
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535609",
@@ -7124,8 +7397,8 @@
         19.391661,
         18.45396
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531988",
@@ -7145,8 +7418,8 @@
         20.429077,
         21.540863
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179516",
@@ -7166,8 +7439,8 @@
         26.305804,
         38.196028
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642663391",
@@ -7187,8 +7460,8 @@
         23.722189,
         23.430044
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179517",
@@ -7208,8 +7481,8 @@
         21.28281,
         15.980023
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642180844",
@@ -7229,8 +7502,8 @@
         24.604276,
         31.402826
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642668518",
@@ -7250,8 +7523,8 @@
         27.04707,
         27.917006
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177801",
@@ -7271,8 +7544,8 @@
         24.320028,
         20.362165
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536291",
@@ -7292,8 +7565,8 @@
         23.085993,
         19.856845
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531983",
@@ -7313,8 +7586,8 @@
         27.13797,
         26.168757
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535610",
@@ -7334,8 +7607,8 @@
         20.292419,
         19.267549
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536294",
@@ -7355,8 +7628,8 @@
         25.896952,
         29.862422
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642677742",
@@ -7376,8 +7649,8 @@
         20.983701,
         19.680366
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535605",
@@ -7397,8 +7670,8 @@
         25.46375,
         44.413517
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536290",
@@ -7409,17 +7682,17 @@
       "away": "Trabzonspor",
       "starts": "2027-01-17T13:00:00Z",
       "odds": [
-        4.57,
-        4.11,
-        1.699
+        4.9,
+        4.14,
+        1.649
       ],
       "probabilities": [
-        20.825785,
-        23.156652,
-        56.017563
+        19.398368,
+        22.959421,
+        57.64221
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642535606",
@@ -7439,8 +7712,8 @@
         23.240467,
         59.445597
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536296",
@@ -7460,8 +7733,8 @@
         25.30715,
         31.909015
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177803",
@@ -7481,8 +7754,8 @@
         22.320024,
         21.082772
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642677649",
@@ -7502,8 +7775,8 @@
         25.128498,
         47.744146
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642531987",
@@ -7523,8 +7796,8 @@
         23.524104,
         36.17722
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536297",
@@ -7544,8 +7817,8 @@
         16.640433,
         13.359221
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642536292",
@@ -7565,8 +7838,8 @@
         23.830284,
         54.802787
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642179519",
@@ -7586,8 +7859,8 @@
         22.45697,
         19.229349
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642675840",
@@ -7607,8 +7880,8 @@
         26.671363,
         30.702084
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642675839",
@@ -7628,8 +7901,8 @@
         24.471199,
         30.297675
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177800",
@@ -7649,8 +7922,8 @@
         25.93711,
         21.932994
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641979900",
@@ -7670,8 +7943,8 @@
         22.760368,
         53.031404
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641979899",
@@ -7691,8 +7964,8 @@
         22.380263,
         21.470907
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641979967",
@@ -7712,8 +7985,8 @@
         22.517032,
         54.364753
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641994170",
@@ -7733,8 +8006,8 @@
         25.040659,
         27.494211
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641994172",
@@ -7754,8 +8027,8 @@
         24.184261,
         34.99188
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641979901",
@@ -7775,8 +8048,8 @@
         10.865437,
         5.414114
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641994171",
@@ -7796,8 +8069,8 @@
         20.615722,
         17.830859
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641978805",
@@ -7817,8 +8090,8 @@
         8.277621,
         5.880389
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641978895",
@@ -7838,8 +8111,8 @@
         22.779874,
         28.322752
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641978793",
@@ -7859,8 +8132,8 @@
         26.528336,
         32.483677
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641994173",
@@ -7880,8 +8153,8 @@
         17.154292,
         69.293817
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641978896",
@@ -7901,8 +8174,8 @@
         25.569074,
         46.297401
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641979903",
@@ -7922,8 +8195,8 @@
         17.443452,
         68.663081
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641978900",
@@ -7943,8 +8216,8 @@
         23.272251,
         47.003068
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641978795",
@@ -7964,8 +8237,8 @@
         18.778366,
         15.9112
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641978899",
@@ -7985,8 +8258,8 @@
         25.05936,
         52.32174
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641985816",
@@ -8006,8 +8279,8 @@
         19.540622,
         61.42783
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1641979902",
@@ -8027,8 +8300,8 @@
         22.606389,
         41.120242
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041629",
@@ -8048,8 +8321,8 @@
         24.97017,
         52.853526
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642042341",
@@ -8069,8 +8342,8 @@
         24.652568,
         31.178248
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041628",
@@ -8090,8 +8363,8 @@
         28.032678,
         46.951284
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041645",
@@ -8111,8 +8384,8 @@
         25.934179,
         47.481482
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041630",
@@ -8132,8 +8405,8 @@
         13.685551,
         78.623945
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041625",
@@ -8153,8 +8426,8 @@
         20.129994,
         58.614173
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642044245",
@@ -8174,8 +8447,8 @@
         25.320157,
         30.892231
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642042338",
@@ -8195,8 +8468,8 @@
         20.869329,
         17.391108
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642042339",
@@ -8216,8 +8489,8 @@
         21.439983,
         16.319437
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041627",
@@ -8237,8 +8510,8 @@
         23.905519,
         25.919299
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642177277",
@@ -8258,8 +8531,8 @@
         27.529362,
         40.306703
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642044244",
@@ -8279,8 +8552,8 @@
         14.499315,
         10.00743
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041655",
@@ -8300,8 +8573,8 @@
         25.724582,
         33.138263
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041656",
@@ -8321,8 +8594,8 @@
         21.99132,
         20.256397
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642042360",
@@ -8342,8 +8615,8 @@
         18.172806,
         70.216172
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642044246",
@@ -8363,8 +8636,8 @@
         19.157754,
         14.153863
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642041626",
@@ -8384,8 +8657,8 @@
         24.959698,
         57.494831
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642042340",
@@ -8405,8 +8678,8 @@
         17.931691,
         12.319305
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494623",
@@ -8426,8 +8699,8 @@
         25.862987,
         22.607077
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494622",
@@ -8447,8 +8720,8 @@
         25.490699,
         33.306662
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642493986",
@@ -8468,8 +8741,8 @@
         20.122185,
         63.614678
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494621",
@@ -8489,8 +8762,8 @@
         15.527648,
         72.478176
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642495677",
@@ -8510,8 +8783,8 @@
         17.401452,
         11.66518
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642494620",
@@ -8531,8 +8804,8 @@
         21.451289,
         58.914576
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1642645818",
@@ -8552,8 +8825,134 @@
         30.223881,
         29.477612
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642712522",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Spain - Super Cup",
+      "home": "Barcelona",
+      "away": "Atletico Madrid",
+      "starts": "2027-02-02T19:00:00Z",
+      "odds": [
+        1.535,
+        5.02,
+        5.64
+      ],
+      "probabilities": [
+        63.373765,
+        19.378233,
+        17.248002
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642712521",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Germany - Cup",
+      "home": "Eintracht Frankfurt",
+      "away": "Freiburg",
+      "starts": "2027-02-02T19:45:00Z",
+      "odds": [
+        2.62,
+        3.6,
+        2.51
+      ],
+      "probabilities": [
+        36.08021,
+        26.258375,
+        37.661415
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642712665",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Spain - Super Cup",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "starts": "2027-02-03T19:00:00Z",
+      "odds": [
+        6.07,
+        5.34,
+        1.478
+      ],
+      "probabilities": [
+        16.016387,
+        18.205893,
+        65.77772
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642712664",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Germany - Cup",
+      "home": "Augsburg",
+      "away": "Bayern Munich",
+      "starts": "2027-02-03T19:45:00Z",
+      "odds": [
+        6.03,
+        5.33,
+        1.403
+      ],
+      "probabilities": [
+        15.553877,
+        17.5966,
+        66.849522
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642707085",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Germany - Cup",
+      "home": "Holstein Kiel",
+      "away": "Stuttgart",
+      "starts": "2027-02-09T19:45:00Z",
+      "odds": [
+        5.19,
+        4.7,
+        1.588
+      ],
+      "probabilities": [
+        18.613249,
+        20.553779,
+        60.832973
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
+    },
+    {
+      "eventId": "1642707086",
+      "sportId": 1,
+      "sportName": "Soccer",
+      "league": "Germany - Cup",
+      "home": "Darmstadt",
+      "away": "RB Leipzig",
+      "starts": "2027-02-10T19:45:00Z",
+      "odds": [
+        8.79,
+        6.49,
+        1.304
+      ],
+      "probabilities": [
+        10.994824,
+        14.891295,
+        74.113882
+      ],
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1640800573",
@@ -8573,8 +8972,8 @@
         27.310924,
         36.344538
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1640800574",
@@ -8594,8 +8993,8 @@
         25.510735,
         27.761682
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1640800575",
@@ -8615,8 +9014,8 @@
         25.249196,
         47.692926
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     },
     {
       "eventId": "1640831607",
@@ -8636,8 +9035,8 @@
         25.951557,
         29.065744
       ],
-      "capturedAt": "2026-12-30T01:44:11Z",
-      "sourceLast": 1798595051
+      "capturedAt": "2026-12-30T07:48:14Z",
+      "sourceLast": 1798616894
     }
   ]
 }
