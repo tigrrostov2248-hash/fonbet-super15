@@ -125,7 +125,7 @@ def main():
       counts[f["competition"]]["matched"]+=int(f["matched"])
     report["summary"]={"matchesTotal":15,"matchesFound":sum(x["matched"] for x in report["fixtureMatches"]),
       "competitions":counts,"dateFixturesReturned":len(fixtures)}
-  OUTPUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+  OUTPUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
   print("SportAPI key accepted; active TotoBrief draw", report["drawNumber"])
   print("Fixtures found: %d/15" % report["summary"]["matchesFound"])
   for x in report["fixtureMatches"]:
