@@ -11,7 +11,7 @@ function complete(d){return !!d&&Array.isArray(d.matches)&&d.matches.length===15
 function teamRecords(prior){
  const map=new Map();
  function add(name,outcome){const key=normName(name);if(!key)return;let v=map.get(key);if(!v){v={W:0,D:0,L:0,n:0};map.set(key,v);}v[outcome]++;v.n++;}
- for(const d of prior)for(const m of d.matches||[]){const r=String(m.result||"").toUpperCase();if(!SIGNS.includes(r))continue;add(m.home,r==="1"?"W":r==="X"?"D":"L");add(m.away,r==="2"?"W":r==="X"?"D":"L");}
+ for(const d of prior)for(const m of d.matches||[]){if(!String(m.championship||"").toLocaleLowerCase("ru-RU").startsWith("футбол"))continue;const r=String(m.result||"").toUpperCase();if(!SIGNS.includes(r))continue;add(m.home,r==="1"?"W":r==="X"?"D":"L");add(m.away,r==="2"?"W":r==="X"?"D":"L");}
  return map;
 }
 function teamPrior(map,name,side,minMatches=3){
