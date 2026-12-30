@@ -136,7 +136,7 @@ def normalize_draw(row: dict, detail: dict) -> dict:
             "pool": pool,
             "odds": odds,
             "eventId": event.get("id"),
-            "startAt": event.get("start_at") or "",
+            "startAt": event.get("start_at") or "",\n            "rawEvent": event,
         })
     draw_id = detail.get("id") or row.get("id")
     if draw_id is None:
