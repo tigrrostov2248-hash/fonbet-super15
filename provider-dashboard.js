@@ -135,7 +135,7 @@ function buildProviderDetail(source,data){
  const toto=data?.toto,pinn=data?.pinn,super15=data?.super15;
  const draw=activeDraw(toto),matches=Array.isArray(draw?.matches)?draw.matches:[];
  if(source==="TotoBrief")return {source,available:!!draw,summary:draw?"Полная запись активного тиража TotoBrief, включая все поля каждого матча.":"Активный тираж не найден.",updatedAt:toto?.updatedAt||null,draw:draw||null};
- if(source==="PinnAPI"){
+ if(source==="SportAPI.ai"){\n  const report=data?.sportapi;\n  return report?{source,available:true,summary:"Полный снимок SportAPI.ai: исходные ответы каталога лиг и fixtures по датам.",...report}:{source,available:false,detail:"Полный снимок SportAPI.ai ещё не сохранён."};\n }\n if(source==="PinnAPI"){
   const list=[];
   for(const match of matches){
    const found=providerMatchEvents(match,pinn?.events);
@@ -168,14 +168,14 @@ async function getJson(path){
 let loadedProviderData={toto:null,pinn:null,super15:null};
 async function load(root){
  root.innerHTML='<p class="provider-muted">Загружаю снимки поставщиков…</p>';
- const [totoResult,pinnResult,superResult]=await Promise.allSettled([getJson("totobrief-data.json"),getJson("pinnapi-data.json"),getJson("super15-data.json")]);
+ const [totoResult,pinnResult,superResult,sportResult]=await Promise.allSettled([getJson("totobrief-data.json"),getJson("pinnapi-data.json"),getJson("super15-data.json"),getJson("sportapi-data.json")]);
  const errors=[];
  const toto=totoResult.status==="fulfilled"?totoResult.value:null;
  const pinn=pinnResult.status==="fulfilled"?pinnResult.value:null;
- const super15=superResult.status==="fulfilled"?superResult.value:null;
- for(const r of [totoResult,pinnResult,superResult])if(r.status==="rejected")errors.push(String(r.reason?.message||r.reason));
+ const super15=superResult.status==="fulfilled"?superResult.value:null;\n const sportapi=sportResult.status==="fulfilled"?sportResult.value:null;
+ for(const r of [totoResult,pinnResult,superResult,sportResult])if(r.status==="rejected")errors.push(String(r.reason?.message||r.reason));
  if(!toto){root.innerHTML='<p class="provider-error">Не удалось загрузить основной архив TotoBrief. '+esc(errors.join("; "))+'</p>';return;}
- loadedProviderData={toto,pinn,super15};
+ loadedProviderData={toto,pinn,super15,sportapi};
  const report=buildReport(toto,pinn);
  root.innerHTML=render(report,super15);
  if(errors.length){const note=document.createElement("p");note.className="provider-error";note.textContent="Не все снимки загрузились: "+errors.join("; ");root.querySelector(".provider-dashboard")?.appendChild(note);}
