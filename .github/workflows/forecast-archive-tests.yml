@@ -1,15 +1,19 @@
-name: Forecast archive tests
+name: Forecast archive and statistics tests
 on:
   push:
     branches: [main, "feat/history-results-forecast-archive-20261230", "feat/forecast-statistics-dashboard-20261230"]
     paths:
       - "forecast-archive.js"
+      - "forecast-statistics.js"
       - "tests/forecast-archive.test.cjs"
+      - "tests/forecast-statistics.test.cjs"
       - ".github/workflows/forecast-archive-tests.yml"
   pull_request:
     paths:
       - "forecast-archive.js"
+      - "forecast-statistics.js"
       - "tests/forecast-archive.test.cjs"
+      - "tests/forecast-statistics.test.cjs"
       - ".github/workflows/forecast-archive-tests.yml"
   workflow_dispatch:
 permissions:
@@ -22,4 +26,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tests/forecast-archive.test.cjs\n      - run: node tests/forecast-statistics.test.cjs
+      - run: node tests/forecast-archive.test.cjs
+      - run: node tests/forecast-statistics.test.cjs
