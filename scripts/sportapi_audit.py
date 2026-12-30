@@ -9,7 +9,7 @@ import requests
 BASE = "https://sportapi.ai/api"
 KEY = os.environ.get("SPORTAPI_API_KEY", "").strip()
 INPUT = Path("totobrief-data.json")
-OUTPUT = Path("sportapi-audit.json")
+OUTPUT = Path("sportapi-data.json")
 ALIASES = {
   1: (("el gouna", "el gouna fc"), ("ghazl el mahalla", "ghazl el mahallah")),
   2: (("el kanah", "el kana", "el-kanah"), ("petrojet",)),
@@ -81,9 +81,9 @@ def main():
     dates = [str(active.get("date",""))[:10]]
   report = {"provider":"SportAPI.ai","checkedAt":datetime.utcnow().isoformat(timespec="seconds")+"Z",
     "drawNumber":active.get("number"),"drawId":active.get("id"),"dates":dates,
-    "apiKeyAccepted":False,"catalogue":{},"fixtureMatches":[],"summary":{}}
+    "apiKeyAccepted":False,"catalogue":{},"fixtureMatches":[],"summary":{},\n    "rawResponses":{"leagues":None,"fixturesByDate":{}},"requestLog":[]}
   with requests.Session() as s:
-    leagues, lh = get_json(s, BASE+"/leagues")
+    leagues, lh = get_json(s, BASE+"/leagues")\n    report["rawResponses"]["leagues"] = leagues\n    report["requestLog"].append({"endpoint":"/leagues","status":"success","capturedAt":report["checkedAt"]})
     report["apiKeyAccepted"] = True
     league_rows=[]
     for country in leagues.get("data",[]):
@@ -125,7 +125,7 @@ def main():
   print("Fixtures found: %d/15" % report["summary"]["matchesFound"])
   for x in report["fixtureMatches"]:
     print("%02d %s: %s" % (x["order"], "FOUND" if x["matched"] else "NOT FOUND", x["totoBriefName"]))
-  print("Full audit written to sportapi-audit.json (no API key or secret value included).")
+  print("Full raw provider snapshot written to sportapi-data.json (no API key or secret value included).")
 
 if __name__=="__main__":
   try: main()
