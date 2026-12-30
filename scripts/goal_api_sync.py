@@ -13,8 +13,12 @@ OUTPUT=Path("goalapi-data.json")
 TIMEOUT=25
 MAX_REQUESTS=125
 
+CYRILLIC=str.maketrans({"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"zh","з":"z","и":"i","й":"i","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"kh","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"})
+ALIASES={"liverpul":"liverpool","aston villa":"aston villa","estoril":"estoril","alverka":"alverca","motervell":"motherwell","kilmarnok":"kilmarnock","falkirk":"falkirk","karrik reindzhers":"carrick rangers","glentoran":"glentoran","benfika 2":"benfica b","sporting 2 lisabon":"sporting b","luzitaniya loroza":"lusitania lourosa","leiriya":"leiria","kartakhines":"cartagines","deportivo saprissa":"deportivo saprissa","al kuva al dzhaviya":"al quwa al jawiya","al dzholan":"al jolan","navruz":"navruz","erbil":"erbil","vidad kasablanka":"wydad casablanca","far rabat":"far rabat","difaa el dzhadida":"difaa el jadida","magreb fes":"maghreb fes","yunik global":"unique global","gambiya armed forsis":"gambia armed forces","semger":"samger","stiv biko":"steve biko","yunisport bafang":"unisport bafang","kolomb dzha lobo":"colombe dja"}
 def norm(value):
-    return re.sub(r"[^a-z0-9]+","",str(value or "").casefold().replace("&","and"))
+    text=str(value or "").casefold().translate(CYRILLIC).replace("&"," and ")
+    text=re.sub(r"[^a-z0-9]+"," ",text).strip()
+    return re.sub(r"[^a-z0-9]+","",ALIASES.get(text,text))
 
 def split_match(match):
     home=str(match.get("home") or "").strip()
