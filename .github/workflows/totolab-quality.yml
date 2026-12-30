@@ -50,6 +50,9 @@ jobs:
           fi
           echo "Checked $count JavaScript files."
 
+      - name: Test provider dashboard matching and source isolation
+        run: node --test tests/provider-dashboard.test.cjs
+
       - name: Install Playwright
         run: |
           npm init -y
