@@ -1,6 +1,6 @@
 {
   "provider": "GOAL API",
-  "capturedAt": "2026-12-30T11:00:40Z",
+  "capturedAt": "2026-12-30T11:48:54Z",
   "draw": {
     "id": "12506",
     "number": "81",
@@ -14,7 +14,7 @@
     "2026-12-30": {
       "httpStatus": 200,
       "ok": true,
-      "capturedAt": "2026-12-30T11:00:41Z",
+      "capturedAt": "2026-12-30T11:48:54Z",
       "body": {
         "success": true,
         "date": "2026-12-30",
@@ -6141,25 +6141,25 @@
             "matchDate": "2026-12-30",
             "matchTime": "11:00",
             "kickoffUtc": "2026-12-30T11:00:00.000Z",
-            "matchStatus": "SCHEDULED",
-            "matchLive": "0",
-            "matchMinute": "",
-            "matchElapsed": null,
+            "matchStatus": "HALF_TIME",
+            "matchLive": "1",
+            "matchMinute": "Half Time",
+            "matchElapsed": 45,
             "matchExtra": null,
-            "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T11:00:20.813Z",
+            "matchPeriod": "HALF_TIME",
+            "clockUpdatedAt": "2026-12-30T11:48:46.752Z",
             "homeTeamId": "cmr7be2oa0ql6rx06dxk7vdib",
             "homeTeamName": "Buriram",
-            "homeTeamScore": null,
-            "homeTeamHalftimeScore": null,
+            "homeTeamScore": "0",
+            "homeTeamHalftimeScore": "0",
             "homeTeamExtraScore": null,
             "homeTeamPenaltyScore": null,
             "homeTeamFtScore": null,
             "homeTeamSystem": null,
             "awayTeamId": "cmr7bfbm116eprx06b7un2wv9",
             "awayTeamName": "Pathum United",
-            "awayTeamScore": null,
-            "awayTeamHalftimeScore": null,
+            "awayTeamScore": "0",
+            "awayTeamHalftimeScore": "0",
             "awayTeamExtraScore": null,
             "awayTeamPenaltyScore": null,
             "awayTeamFtScore": null,
@@ -6175,7 +6175,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:44.246Z",
-            "updatedAt": "2026-12-30T11:00:20.813Z",
+            "updatedAt": "2026-12-30T11:48:46.752Z",
             "league": {
               "id": "cmr77dwgb00jxrx067wx4esvl",
               "name": "Thai League 1",
@@ -6204,25 +6204,25 @@
             "matchDate": "2026-12-30",
             "matchTime": "11:00",
             "kickoffUtc": "2026-12-30T11:00:00.000Z",
-            "matchStatus": "SCHEDULED",
-            "matchLive": "0",
-            "matchMinute": "",
-            "matchElapsed": null,
+            "matchStatus": "LIVE",
+            "matchLive": "1",
+            "matchMinute": "45+",
+            "matchElapsed": 45,
             "matchExtra": null,
-            "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T11:00:20.814Z",
+            "matchPeriod": "FIRST_HALF",
+            "clockUpdatedAt": "2026-12-30T11:48:06.673Z",
             "homeTeamId": "cmr7bfaqn167krx06lxsaw9w8",
             "homeTeamName": "Svay Rieng",
-            "homeTeamScore": null,
-            "homeTeamHalftimeScore": null,
+            "homeTeamScore": "0",
+            "homeTeamHalftimeScore": "0",
             "homeTeamExtraScore": null,
             "homeTeamPenaltyScore": null,
             "homeTeamFtScore": null,
             "homeTeamSystem": null,
             "awayTeamId": "cmr7bfapp1675rx06hzy3j3gf",
             "awayTeamName": "Phnom Penh Crown",
-            "awayTeamScore": null,
-            "awayTeamHalftimeScore": null,
+            "awayTeamScore": "0",
+            "awayTeamHalftimeScore": "0",
             "awayTeamExtraScore": null,
             "awayTeamPenaltyScore": null,
             "awayTeamFtScore": null,
@@ -6238,7 +6238,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:44.247Z",
-            "updatedAt": "2026-12-30T11:00:20.814Z",
+            "updatedAt": "2026-12-30T11:48:06.673Z",
             "league": {
               "id": "cmr77dxa100tcrx067qlcam0t",
               "name": "Premier League",
@@ -6267,25 +6267,25 @@
             "matchDate": "2026-12-30",
             "matchTime": "11:00",
             "kickoffUtc": "2026-12-30T11:00:00.000Z",
-            "matchStatus": "SCHEDULED",
-            "matchLive": "0",
-            "matchMinute": "",
-            "matchElapsed": null,
+            "matchStatus": "LIVE",
+            "matchLive": "1",
+            "matchMinute": "45+",
+            "matchElapsed": 45,
             "matchExtra": null,
-            "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T11:00:20.812Z",
+            "matchPeriod": "FIRST_HALF",
+            "clockUpdatedAt": "2026-12-30T11:48:06.672Z",
             "homeTeamId": "cmrib690sft1alb07gsjsr1p0",
             "homeTeamName": "Chiangrai Utd",
-            "homeTeamScore": null,
-            "homeTeamHalftimeScore": null,
+            "homeTeamScore": "0",
+            "homeTeamHalftimeScore": "0",
             "homeTeamExtraScore": null,
             "homeTeamPenaltyScore": null,
             "homeTeamFtScore": null,
             "homeTeamSystem": null,
             "awayTeamId": "cmr7becif0ua3rx06b28awao8",
             "awayTeamName": "Port FC",
-            "awayTeamScore": null,
-            "awayTeamHalftimeScore": null,
+            "awayTeamScore": "0",
+            "awayTeamHalftimeScore": "0",
             "awayTeamExtraScore": null,
             "awayTeamPenaltyScore": null,
             "awayTeamFtScore": null,
@@ -6301,7 +6301,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:44.247Z",
-            "updatedAt": "2026-12-30T11:00:20.812Z",
+            "updatedAt": "2026-12-30T11:48:06.672Z",
             "league": {
               "id": "cmr77dwgb00jxrx067wx4esvl",
               "name": "Thai League 1",
@@ -6332,7 +6332,7 @@
     "2026-12-31": {
       "httpStatus": 200,
       "ok": true,
-      "capturedAt": "2026-12-30T11:00:41Z",
+      "capturedAt": "2026-12-30T11:48:54Z",
       "body": {
         "success": true,
         "date": "2026-12-31",
@@ -6354,7 +6354,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.691Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.905Z",
             "homeTeamId": "cmr7sje9b7nw3rx06js5q3qsr",
             "homeTeamName": "Atlante",
             "homeTeamScore": null,
@@ -6382,7 +6382,7 @@
             "stageName": null,
             "videosCheckedAt": null,
             "createdAt": "2026-12-24T04:00:27.839Z",
-            "updatedAt": "2026-12-30T10:00:15.691Z",
+            "updatedAt": "2026-12-30T11:00:23.905Z",
             "league": {
               "id": "cmr77dwv800nxrx065czxdl0q",
               "name": "Club Friendlies",
@@ -6417,7 +6417,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.692Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.915Z",
             "homeTeamId": "cmr7fpl0g2tuurx06vxsv8yjx",
             "homeTeamName": "Atl. San Luis",
             "homeTeamScore": null,
@@ -6445,7 +6445,7 @@
             "stageName": null,
             "videosCheckedAt": null,
             "createdAt": "2026-12-24T04:00:27.843Z",
-            "updatedAt": "2026-12-30T10:00:15.692Z",
+            "updatedAt": "2026-12-30T11:00:23.915Z",
             "league": {
               "id": "cmr77dwv800nxrx065czxdl0q",
               "name": "Club Friendlies",
@@ -6480,7 +6480,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.693Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.787Z",
             "homeTeamId": "cmr7fpl0i2tuvrx06gsam76b8",
             "homeTeamName": "Queretaro",
             "homeTeamScore": null,
@@ -6508,7 +6508,7 @@
             "stageName": null,
             "videosCheckedAt": null,
             "createdAt": "2026-12-24T04:00:27.843Z",
-            "updatedAt": "2026-12-30T10:00:15.693Z",
+            "updatedAt": "2026-12-30T11:00:23.787Z",
             "league": {
               "id": "cmr77dwv800nxrx065czxdl0q",
               "name": "Club Friendlies",
@@ -6543,7 +6543,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.686Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.899Z",
             "homeTeamId": "cmrjf247f9l58t5071ku31d7p",
             "homeTeamName": "Portmore",
             "homeTeamScore": null,
@@ -6571,7 +6571,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-30T10:00:15.689Z",
-            "updatedAt": "2026-12-30T10:00:15.689Z",
+            "updatedAt": "2026-12-30T11:00:23.899Z",
             "league": {
               "id": "cmr77dxek00v3rx06sid7w3j7",
               "name": "Premier League",
@@ -6606,7 +6606,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.690Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.903Z",
             "homeTeamId": "cmrjf247h9l59t507f6az5aos",
             "homeTeamName": "Tivoli",
             "homeTeamScore": null,
@@ -6634,7 +6634,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-30T10:00:15.691Z",
-            "updatedAt": "2026-12-30T10:00:15.691Z",
+            "updatedAt": "2026-12-30T11:00:23.903Z",
             "league": {
               "id": "cmr77dxek00v3rx06sid7w3j7",
               "name": "Premier League",
@@ -6669,7 +6669,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.796Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.796Z",
             "homeTeamId": "cmr7dko6g210krx06t73d1phv",
             "homeTeamName": "Cavalier",
             "homeTeamScore": null,
@@ -6697,7 +6697,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-30T10:00:15.801Z",
-            "updatedAt": "2026-12-30T10:00:15.801Z",
+            "updatedAt": "2026-12-30T11:00:23.796Z",
             "league": {
               "id": "cmr77dxek00v3rx06sid7w3j7",
               "name": "Premier League",
@@ -6732,7 +6732,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.797Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.900Z",
             "homeTeamId": "cmrjf246v9l52t507u9fe13df",
             "homeTeamName": "Racing United",
             "homeTeamScore": null,
@@ -6760,7 +6760,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-30T10:00:15.802Z",
-            "updatedAt": "2026-12-30T10:00:15.802Z",
+            "updatedAt": "2026-12-30T11:00:23.900Z",
             "league": {
               "id": "cmr77dxek00v3rx06sid7w3j7",
               "name": "Premier League",
@@ -6795,7 +6795,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.685Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.794Z",
             "homeTeamId": "cmrjf2b7h9ndkt507dp4yxag7",
             "homeTeamName": "Gendrim",
             "homeTeamScore": null,
@@ -6823,7 +6823,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-22T01:10:03.576Z",
-            "updatedAt": "2026-12-30T10:00:15.685Z",
+            "updatedAt": "2026-12-30T11:00:23.795Z",
             "league": {
               "id": "cmr77dxgn00vsrx06ffzou4dr",
               "name": "Premier League",
@@ -6858,7 +6858,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.902Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.882Z",
             "homeTeamId": "cmr7be2s70qmerx06rnxbkmry",
             "homeTeamName": "Al Ittihad",
             "homeTeamScore": null,
@@ -6886,7 +6886,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T15:39:53.970Z",
-            "updatedAt": "2026-12-30T10:00:14.902Z",
+            "updatedAt": "2026-12-30T11:00:22.882Z",
             "league": {
               "id": "cmr77dvw600b9rx06euixf818",
               "name": "Saudi League",
@@ -6921,7 +6921,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.684Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.783Z",
             "homeTeamId": "cmsvbngbxedtkpg074ctthicv",
             "homeTeamName": "Nahariya",
             "homeTeamScore": null,
@@ -6949,7 +6949,7 @@
             "stageName": "North",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:46.871Z",
-            "updatedAt": "2026-12-30T10:00:15.684Z",
+            "updatedAt": "2026-12-30T11:00:23.783Z",
             "league": {
               "id": "cmr77dwbc00i1rx065ki2yury",
               "name": "Liga Alef",
@@ -6984,7 +6984,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:15.682Z",
+            "clockUpdatedAt": "2026-12-30T11:00:23.790Z",
             "homeTeamId": "cmrjf2b7s9ndrt507c8mt95d0",
             "homeTeamName": "Nouakchott Academy",
             "homeTeamScore": null,
@@ -7012,7 +7012,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-22T01:10:03.566Z",
-            "updatedAt": "2026-12-30T10:00:15.682Z",
+            "updatedAt": "2026-12-30T11:00:23.790Z",
             "league": {
               "id": "cmr77dxgn00vsrx06ffzou4dr",
               "name": "Premier League",
@@ -7047,7 +7047,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.901Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.873Z",
             "homeTeamId": "cmt5a8lys8pm3t107jql5bh2u",
             "homeTeamName": "Ironi Beit Shemesh",
             "homeTeamScore": null,
@@ -7075,7 +7075,7 @@
             "stageName": "South",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:46.873Z",
-            "updatedAt": "2026-12-30T10:00:14.901Z",
+            "updatedAt": "2026-12-30T11:00:22.873Z",
             "league": {
               "id": "cmr77dwbc00i1rx065ki2yury",
               "name": "Liga Alef",
@@ -7110,7 +7110,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.899Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.869Z",
             "homeTeamId": "cmrjf1fm79cibt507i5feztn2",
             "homeTeamName": "Naft Missan",
             "homeTeamScore": null,
@@ -7138,7 +7138,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:43.074Z",
-            "updatedAt": "2026-12-30T10:00:14.899Z",
+            "updatedAt": "2026-12-30T11:00:22.869Z",
             "league": {
               "id": "cmr77dxa700terx06zygnd5xe",
               "name": "Iraqi League",
@@ -7173,7 +7173,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.892Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.855Z",
             "homeTeamId": "cmrjf1r919gput507dy45qxmc",
             "homeTeamName": "JKT Tanzania",
             "homeTeamScore": null,
@@ -7201,7 +7201,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.694Z",
-            "updatedAt": "2026-12-30T10:00:14.894Z",
+            "updatedAt": "2026-12-30T11:00:22.855Z",
             "league": {
               "id": "cmr77dxbb00u0rx06vqu9f3rk",
               "name": "Ligi kuu Bara",
@@ -7236,7 +7236,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.896Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.864Z",
             "homeTeamId": "cmri8zi25eguolb07u6zksruo",
             "homeTeamName": "SC Dimona",
             "homeTeamScore": null,
@@ -7264,7 +7264,7 @@
             "stageName": "South",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.739Z",
-            "updatedAt": "2026-12-30T10:00:14.896Z",
+            "updatedAt": "2026-12-30T11:00:22.864Z",
             "league": {
               "id": "cmr77dwbc00i1rx065ki2yury",
               "name": "Liga Alef",
@@ -7299,7 +7299,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.895Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.857Z",
             "homeTeamId": "cmri8zi1negudlb07w8ga4rml",
             "homeTeamName": "Hapoel Tirat Karmel",
             "homeTeamScore": null,
@@ -7327,7 +7327,7 @@
             "stageName": "North",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:46.871Z",
-            "updatedAt": "2026-12-30T10:00:14.895Z",
+            "updatedAt": "2026-12-30T11:00:22.857Z",
             "league": {
               "id": "cmr77dwbc00i1rx065ki2yury",
               "name": "Liga Alef",
@@ -7362,7 +7362,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.898Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.865Z",
             "homeTeamId": "cmri8zi1ueguglb07ejkk0jdo",
             "homeTeamName": "Hapoel Herzliya",
             "homeTeamScore": null,
@@ -7390,7 +7390,7 @@
             "stageName": "South",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:46.873Z",
-            "updatedAt": "2026-12-30T10:00:14.898Z",
+            "updatedAt": "2026-12-30T11:00:22.865Z",
             "league": {
               "id": "cmr77dwbc00i1rx065ki2yury",
               "name": "Liga Alef",
@@ -7425,7 +7425,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.900Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.872Z",
             "homeTeamId": "cmrjf2b7s9ndqt507auksuncj",
             "homeTeamName": "Nzeidane",
             "homeTeamScore": null,
@@ -7453,7 +7453,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-22T01:10:03.531Z",
-            "updatedAt": "2026-12-30T10:00:14.900Z",
+            "updatedAt": "2026-12-30T11:00:22.872Z",
             "league": {
               "id": "cmr77dxgn00vsrx06ffzou4dr",
               "name": "Premier League",
@@ -7488,7 +7488,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.891Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.843Z",
             "homeTeamId": "cmrjf2euy9ogrt5077igo6j39",
             "homeTeamName": "Sohar",
             "homeTeamScore": null,
@@ -7516,7 +7516,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-28T12:00:26.370Z",
-            "updatedAt": "2026-12-30T10:00:14.891Z",
+            "updatedAt": "2026-12-30T11:00:22.843Z",
             "league": {
               "id": "cmr77dxis00wfrx06qapoikkl",
               "name": "Professional League",
@@ -7551,7 +7551,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.890Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.834Z",
             "homeTeamId": "cmr7wtoat9gfmrx06aimkye9s",
             "homeTeamName": "Al Kholood",
             "homeTeamScore": null,
@@ -7579,7 +7579,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T15:39:53.970Z",
-            "updatedAt": "2026-12-30T10:00:14.890Z",
+            "updatedAt": "2026-12-30T11:00:22.834Z",
             "league": {
               "id": "cmr77dvw600b9rx06euixf818",
               "name": "Saudi League",
@@ -7614,7 +7614,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.885Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.825Z",
             "homeTeamId": "cmril0cwtfsehs10725m5u91t",
             "homeTeamName": "Ards",
             "homeTeamScore": null,
@@ -7642,7 +7642,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.740Z",
-            "updatedAt": "2026-12-30T10:00:14.885Z",
+            "updatedAt": "2026-12-30T11:00:22.825Z",
             "league": {
               "id": "cmr77dwun00nlrx062m7s5adr",
               "name": "Championship",
@@ -7677,7 +7677,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.886Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.833Z",
             "homeTeamId": "cmril0ek3fsxos107hqa91stc",
             "homeTeamName": "Strabane Athletic",
             "homeTeamScore": null,
@@ -7705,7 +7705,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.741Z",
-            "updatedAt": "2026-12-30T10:00:14.886Z",
+            "updatedAt": "2026-12-30T11:00:22.833Z",
             "league": {
               "id": "cmr77dwun00nlrx062m7s5adr",
               "name": "Championship",
@@ -7740,7 +7740,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.883Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.818Z",
             "homeTeamId": "cmrjf179i99oft507rbcybx4x",
             "homeTeamName": "Ammanford",
             "homeTeamScore": null,
@@ -7768,7 +7768,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.694Z",
-            "updatedAt": "2026-12-30T10:00:14.883Z",
+            "updatedAt": "2026-12-30T11:00:22.818Z",
             "league": {
               "id": "cmr77dx8b00slrx06b733ce6d",
               "name": "Premier League",
@@ -7803,7 +7803,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.884Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.824Z",
             "homeTeamId": "cmri8zi24egunlb077n1k3z9i",
             "homeTeamName": "Jerusalem FC",
             "homeTeamScore": null,
@@ -7831,7 +7831,7 @@
             "stageName": "South",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:46.873Z",
-            "updatedAt": "2026-12-30T10:00:14.884Z",
+            "updatedAt": "2026-12-30T11:00:22.824Z",
             "league": {
               "id": "cmr77dwbc00i1rx065ki2yury",
               "name": "Liga Alef",
@@ -7866,7 +7866,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.882Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.814Z",
             "homeTeamId": "cmrjf1flz9ci6t507kf5tja90",
             "homeTeamName": "Al Gharraf",
             "homeTeamScore": null,
@@ -7894,7 +7894,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:43.073Z",
-            "updatedAt": "2026-12-30T10:00:14.882Z",
+            "updatedAt": "2026-12-30T11:00:22.814Z",
             "league": {
               "id": "cmr77dxa700terx06zygnd5xe",
               "name": "Iraqi League",
@@ -7929,7 +7929,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.828Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.812Z",
             "homeTeamId": "cmrjf1r8x9gpot507s56bdkpb",
             "homeTeamName": "Polisi Tanzania",
             "homeTeamScore": null,
@@ -7957,7 +7957,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.694Z",
-            "updatedAt": "2026-12-30T10:00:14.828Z",
+            "updatedAt": "2026-12-30T11:00:22.812Z",
             "league": {
               "id": "cmr77dxbb00u0rx06vqu9f3rk",
               "name": "Ligi kuu Bara",
@@ -7992,7 +7992,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.827Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.810Z",
             "homeTeamId": "cmr7wtntf9gbzrx06ppe18bvg",
             "homeTeamName": "Al Ettifaq",
             "homeTeamScore": null,
@@ -8020,7 +8020,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T15:39:53.970Z",
-            "updatedAt": "2026-12-30T10:00:14.827Z",
+            "updatedAt": "2026-12-30T11:00:22.810Z",
             "league": {
               "id": "cmr77dvw600b9rx06euixf818",
               "name": "Saudi League",
@@ -8055,7 +8055,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.823Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.782Z",
             "homeTeamId": "cmrjf28e89mf2t507ly5fxrgf",
             "homeTeamName": "Bugesera",
             "homeTeamScore": null,
@@ -8083,7 +8083,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T15:36:51.840Z",
-            "updatedAt": "2026-12-30T10:00:14.823Z",
+            "updatedAt": "2026-12-30T11:00:22.782Z",
             "league": {
               "id": "cmr77dxg200vmrx06xqb9o9dx",
               "name": "Premier League",
@@ -8118,7 +8118,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.824Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.783Z",
             "homeTeamId": "cmrjf26kb9lxpt507i5dip3c2",
             "homeTeamName": "Damascus Al Ahli",
             "homeTeamScore": null,
@@ -8146,7 +8146,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-10-14T01:31:50.564Z",
-            "updatedAt": "2026-12-30T10:00:14.824Z",
+            "updatedAt": "2026-12-30T11:00:22.783Z",
             "league": {
               "id": "cmr77dxex00v7rx06ythou6kl",
               "name": "Premier League",
@@ -8181,7 +8181,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.825Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.793Z",
             "homeTeamId": "cmr7becj70uadrx06zpt19qsp",
             "homeTeamName": "Maniema",
             "homeTeamScore": null,
@@ -8209,7 +8209,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-10-15T22:11:35.280Z",
-            "updatedAt": "2026-12-30T10:00:14.825Z",
+            "updatedAt": "2026-12-30T11:00:22.793Z",
             "league": {
               "id": "cmr77dxbp00u4rx069v76fl73",
               "name": "Ligue 1",
@@ -8244,7 +8244,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.826Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.798Z",
             "homeTeamId": "cmr7bedh70ujprx064xliy292",
             "homeTeamName": "Pyramids",
             "homeTeamScore": null,
@@ -8272,7 +8272,7 @@
             "stageName": "1/8-finals",
             "videosCheckedAt": null,
             "createdAt": "2026-11-13T01:12:42.684Z",
-            "updatedAt": "2026-12-30T10:00:14.826Z",
+            "updatedAt": "2026-12-30T11:00:22.798Z",
             "league": {
               "id": "cmr77dwd000isrx066z98kmq5",
               "name": "Cup",
@@ -8307,7 +8307,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.827Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.802Z",
             "homeTeamId": "cmr7becky0uayrx06x58p1nut",
             "homeTeamName": "Zamalek",
             "homeTeamScore": null,
@@ -8335,7 +8335,7 @@
             "stageName": "1/8-finals",
             "videosCheckedAt": null,
             "createdAt": "2026-11-13T01:12:42.684Z",
-            "updatedAt": "2026-12-30T10:00:14.827Z",
+            "updatedAt": "2026-12-30T11:00:22.802Z",
             "league": {
               "id": "cmr77dwd000isrx066z98kmq5",
               "name": "Cup",
@@ -8370,7 +8370,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.821Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.778Z",
             "homeTeamId": "cmrjf2eul9oght507vgcov068",
             "homeTeamName": "Sur Club",
             "homeTeamScore": null,
@@ -8398,7 +8398,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-28T12:00:26.351Z",
-            "updatedAt": "2026-12-30T10:00:14.821Z",
+            "updatedAt": "2026-12-30T11:00:22.778Z",
             "league": {
               "id": "cmr77dxis00wfrx06qapoikkl",
               "name": "Professional League",
@@ -8433,7 +8433,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.816Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.766Z",
             "homeTeamId": "cmril1ux2g7sbs107x2twjd9g",
             "homeTeamName": "Cardiff Metropolitan",
             "homeTeamScore": null,
@@ -8461,7 +8461,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.691Z",
-            "updatedAt": "2026-12-30T10:00:14.816Z",
+            "updatedAt": "2026-12-30T11:00:22.766Z",
             "league": {
               "id": "cmr77dx8b00slrx06b733ce6d",
               "name": "Premier League",
@@ -8496,7 +8496,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.817Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.767Z",
             "homeTeamId": "cmril1v54g7xus107lqgnp0c8",
             "homeTeamName": "Airbus",
             "homeTeamScore": null,
@@ -8524,7 +8524,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.739Z",
-            "updatedAt": "2026-12-30T10:00:14.817Z",
+            "updatedAt": "2026-12-30T11:00:22.767Z",
             "league": {
               "id": "cmr77dx8b00slrx06b733ce6d",
               "name": "Premier League",
@@ -8559,7 +8559,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.819Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.930Z",
             "homeTeamId": "cmri0gkd1br7blb07gimhcz0j",
             "homeTeamName": "TNS",
             "homeTeamScore": null,
@@ -8587,7 +8587,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.740Z",
-            "updatedAt": "2026-12-30T10:00:14.819Z",
+            "updatedAt": "2026-12-30T11:00:22.930Z",
             "league": {
               "id": "cmr77dx8b00slrx06b733ce6d",
               "name": "Premier League",
@@ -8622,7 +8622,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.804Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.763Z",
             "homeTeamId": "cmrjf04xp8wjtt5072s9snq47",
             "homeTeamName": "Doqarah",
             "homeTeamScore": null,
@@ -8650,7 +8650,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-10-13T07:05:09.401Z",
-            "updatedAt": "2026-12-30T10:00:14.805Z",
+            "updatedAt": "2026-12-30T11:00:22.763Z",
             "league": {
               "id": "cmr77dx2800ptrx06hci0dhby",
               "name": "League",
@@ -8685,7 +8685,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.815Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.764Z",
             "homeTeamId": "cmr7bfnp11ayprx061gvvr3tq",
             "homeTeamName": "Iraq U20",
             "homeTeamScore": null,
@@ -8713,7 +8713,7 @@
             "stageName": "Group Stage",
             "videosCheckedAt": null,
             "createdAt": "2026-12-28T07:00:22.393Z",
-            "updatedAt": "2026-12-30T10:00:14.815Z",
+            "updatedAt": "2026-12-30T11:00:22.764Z",
             "league": {
               "id": "cmr77dwv800nzrx06faqngjwh",
               "name": "Friendlies",
@@ -8748,7 +8748,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.801Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.753Z",
             "homeTeamId": "cmrjf1fmb9cift5078j2e2xbj",
             "homeTeamName": "Al Karkh",
             "homeTeamScore": null,
@@ -8776,7 +8776,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:43.073Z",
-            "updatedAt": "2026-12-30T10:00:14.801Z",
+            "updatedAt": "2026-12-30T11:00:22.753Z",
             "league": {
               "id": "cmr77dxa700terx06zygnd5xe",
               "name": "Iraqi League",
@@ -8811,7 +8811,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.804Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.755Z",
             "homeTeamId": "cmrjf1fm39ci8t507pketojgo",
             "homeTeamName": "Duhok",
             "homeTeamScore": null,
@@ -8839,7 +8839,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:43.074Z",
-            "updatedAt": "2026-12-30T10:00:14.804Z",
+            "updatedAt": "2026-12-30T11:00:22.755Z",
             "league": {
               "id": "cmr77dxa700terx06zygnd5xe",
               "name": "Iraqi League",
@@ -8874,7 +8874,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.799Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.742Z",
             "homeTeamId": "cmr7dk9eh1vnrrx06egiwofvy",
             "homeTeamName": "Coastal Union",
             "homeTeamScore": null,
@@ -8902,7 +8902,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.696Z",
-            "updatedAt": "2026-12-30T10:00:14.799Z",
+            "updatedAt": "2026-12-30T11:00:22.742Z",
             "league": {
               "id": "cmr77dxbb00u0rx06vqu9f3rk",
               "name": "Ligi kuu Bara",
@@ -8937,7 +8937,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.800Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.746Z",
             "homeTeamId": "cmr7upbrr8vn2rx06x7j9hcx3",
             "homeTeamName": "Felgueiras",
             "homeTeamScore": null,
@@ -8965,7 +8965,7 @@
             "stageName": "1/8-finals",
             "videosCheckedAt": null,
             "createdAt": "2026-11-19T09:18:00.782Z",
-            "updatedAt": "2026-12-30T10:00:14.800Z",
+            "updatedAt": "2026-12-30T11:00:22.746Z",
             "league": {
               "id": "cmr77dvun00aerx06p2kmt5nl",
               "name": "Taça de Portugal",
@@ -8996,11 +8996,11 @@
             "kickoffUtc": "2026-12-31T08:00:00.000Z",
             "matchStatus": "SCHEDULED",
             "matchLive": "0",
-            "matchMinute": "",
+            "matchMinute": "Not Started",
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.798Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.736Z",
             "homeTeamId": "cmr79kq8h0muzrx06wb5qbftq",
             "homeTeamName": "Central Coast Mariners",
             "homeTeamScore": null,
@@ -9028,7 +9028,7 @@
             "stageName": "Group Stage",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.688Z",
-            "updatedAt": "2026-12-30T10:00:14.798Z",
+            "updatedAt": "2026-12-30T11:00:22.736Z",
             "league": {
               "id": "cmr77dvgx000frx0621wwabup",
               "name": "A-League Men",
@@ -9063,7 +9063,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.796Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.735Z",
             "homeTeamId": "cmr79kq6e0mu2rx06qxskdwua",
             "homeTeamName": "Central Coast Mariners W",
             "homeTeamScore": null,
@@ -9091,7 +9091,7 @@
             "stageName": "Group Stage",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T16:07:45.681Z",
-            "updatedAt": "2026-12-30T10:00:14.796Z",
+            "updatedAt": "2026-12-30T11:00:22.735Z",
             "league": {
               "id": "cmr77dvgx000grx06q41bungf",
               "name": "A-League Women",
@@ -9126,7 +9126,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.794Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.717Z",
             "homeTeamId": "cmr7dkobi211qrx06rigqx0dz",
             "homeTeamName": "Cartagines",
             "homeTeamScore": null,
@@ -9154,7 +9154,7 @@
             "stageName": "Apertura - Final",
             "videosCheckedAt": null,
             "createdAt": "2026-12-28T07:00:22.382Z",
-            "updatedAt": "2026-12-30T10:00:14.795Z",
+            "updatedAt": "2026-12-30T11:00:22.717Z",
             "league": {
               "id": "cmr77dwvj00o4rx06obpfwwsh",
               "name": "Primera División",
@@ -9189,7 +9189,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.793Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.714Z",
             "homeTeamId": "cmr7dkznx226wrx061itbfqye",
             "homeTeamName": "Waterhouse",
             "homeTeamScore": null,
@@ -9217,7 +9217,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-12-30T10:00:14.795Z",
-            "updatedAt": "2026-12-30T10:00:14.795Z",
+            "updatedAt": "2026-12-30T11:00:22.714Z",
             "league": {
               "id": "cmr77dxek00v3rx06sid7w3j7",
               "name": "Premier League",
@@ -9257,7 +9257,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:41Z",
+          "capturedAt": "2026-12-30T11:48:54Z",
           "body": {
             "success": true,
             "data": {
@@ -9277,7 +9277,7 @@
               "matchElapsed": null,
               "matchExtra": null,
               "matchPeriod": "NOT_STARTED",
-              "clockUpdatedAt": "2026-12-30T10:00:14.755Z",
+              "clockUpdatedAt": "2026-12-30T11:00:22.718Z",
               "homeTeamId": "cmr7hvawd3yvgrx06qjdxxr4v",
               "homeTeamName": "Aston Villa",
               "homeTeamScore": null,
@@ -9305,7 +9305,7 @@
               "stageName": "Current",
               "videosCheckedAt": null,
               "createdAt": "2026-09-18T16:07:44.762Z",
-              "updatedAt": "2026-12-30T10:00:14.755Z",
+              "updatedAt": "2026-12-30T11:00:22.718Z",
               "league": {
                 "id": "cmr77dvkr005nrx06lp7rvp49",
                 "name": "Premier League",
@@ -9333,7 +9333,7 @@
               "substitutions": [],
               "lineups": [
                 {
-                  "id": "cmy9yrxm09skio807s4d37mtc",
+                  "id": "cmya0x9hjasn8o807i06tzxbu",
                   "fixtureId": "cmu75jsg74cc4km083gbc49gu",
                   "playerId": null,
                   "playerKey": "4238919445",
@@ -9342,11 +9342,11 @@
                   "lineupPosition": "",
                   "team": "home",
                   "type": "coach",
-                  "createdAt": "2026-12-30T10:00:15.174Z",
-                  "updatedAt": "2026-12-30T10:00:15.174Z"
+                  "createdAt": "2026-12-30T11:00:23.044Z",
+                  "updatedAt": "2026-12-30T11:00:23.044Z"
                 },
                 {
-                  "id": "cmy9yrxm09skjo80791hpvp0i",
+                  "id": "cmya0x9hjasn9o80769ug7owr",
                   "fixtureId": "cmu75jsg74cc4km083gbc49gu",
                   "playerId": null,
                   "playerKey": "4051421742",
@@ -9355,20 +9355,20 @@
                   "lineupPosition": "",
                   "team": "away",
                   "type": "coach",
-                  "createdAt": "2026-12-30T10:00:15.174Z",
-                  "updatedAt": "2026-12-30T10:00:15.174Z"
+                  "createdAt": "2026-12-30T11:00:23.044Z",
+                  "updatedAt": "2026-12-30T11:00:23.044Z"
                 }
               ],
               "statistics": [],
               "videos": []
             },
-            "source": "cache"
+            "source": "database"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:41Z",
+          "capturedAt": "2026-12-30T11:48:55Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsg74cc4km083gbc49gu",
@@ -9390,7 +9390,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:41Z",
+          "capturedAt": "2026-12-30T11:48:55Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsg74cc4km083gbc49gu",
@@ -9455,7 +9455,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:41Z",
+          "capturedAt": "2026-12-30T11:48:55Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsg74cc4km083gbc49gu",
@@ -9473,7 +9473,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:42Z",
+          "capturedAt": "2026-12-30T11:48:55Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -9485,7 +9485,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:42Z",
+          "capturedAt": "2026-12-30T11:48:55Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -9497,7 +9497,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:42Z",
+          "capturedAt": "2026-12-30T11:48:55Z",
           "body": {
             "success": true,
             "data": {
@@ -10242,7 +10242,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:42Z",
+          "capturedAt": "2026-12-30T11:48:56Z",
           "body": {
             "success": true,
             "data": {
@@ -10353,7 +10353,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:42Z",
+          "capturedAt": "2026-12-30T11:48:56Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jqoz4bsikm08hu062o2f",
@@ -10375,7 +10375,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:42Z",
+          "capturedAt": "2026-12-30T11:48:56Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jqoz4bsikm08hu062o2f",
@@ -10440,7 +10440,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:43Z",
+          "capturedAt": "2026-12-30T11:48:56Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jqoz4bsikm08hu062o2f",
@@ -10458,7 +10458,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:43Z",
+          "capturedAt": "2026-12-30T11:48:56Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -10470,7 +10470,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:43Z",
+          "capturedAt": "2026-12-30T11:48:56Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -10482,7 +10482,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:43Z",
+          "capturedAt": "2026-12-30T11:48:56Z",
           "body": {
             "success": true,
             "data": {
@@ -11343,7 +11343,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:43Z",
+          "capturedAt": "2026-12-30T11:48:57Z",
           "body": {
             "success": true,
             "data": {
@@ -11454,7 +11454,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:43Z",
+          "capturedAt": "2026-12-30T11:48:57Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jseq4cbwkm083ou9p2a2",
@@ -11476,7 +11476,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:44Z",
+          "capturedAt": "2026-12-30T11:48:57Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jseq4cbwkm083ou9p2a2",
@@ -11541,7 +11541,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:44Z",
+          "capturedAt": "2026-12-30T11:48:57Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jseq4cbwkm083ou9p2a2",
@@ -11559,7 +11559,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:44Z",
+          "capturedAt": "2026-12-30T11:48:57Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -11571,7 +11571,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:44Z",
+          "capturedAt": "2026-12-30T11:48:58Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -11583,7 +11583,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:44Z",
+          "capturedAt": "2026-12-30T11:48:58Z",
           "body": {
             "success": true,
             "data": {
@@ -12236,7 +12236,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:44Z",
+          "capturedAt": "2026-12-30T11:48:58Z",
           "body": {
             "success": true,
             "data": {
@@ -12347,7 +12347,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:45Z",
+          "capturedAt": "2026-12-30T11:48:58Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsew4cc2km084ae6k10t",
@@ -12369,7 +12369,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:45Z",
+          "capturedAt": "2026-12-30T11:48:58Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsew4cc2km084ae6k10t",
@@ -12434,7 +12434,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:45Z",
+          "capturedAt": "2026-12-30T11:48:58Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jsew4cc2km084ae6k10t",
@@ -12452,7 +12452,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:45Z",
+          "capturedAt": "2026-12-30T11:48:58Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -12464,7 +12464,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:45Z",
+          "capturedAt": "2026-12-30T11:48:59Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -12476,7 +12476,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:45Z",
+          "capturedAt": "2026-12-30T11:48:59Z",
           "body": {
             "success": true,
             "data": {
@@ -13558,7 +13558,7 @@
             "matchElapsed": null,
             "matchExtra": null,
             "matchPeriod": "NOT_STARTED",
-            "clockUpdatedAt": "2026-12-30T10:00:14.902Z",
+            "clockUpdatedAt": "2026-12-30T11:00:22.882Z",
             "homeTeamId": "cmr7be2s70qmerx06rnxbkmry",
             "homeTeamName": "Al Ittihad",
             "homeTeamScore": null,
@@ -13586,7 +13586,7 @@
             "stageName": "Current",
             "videosCheckedAt": null,
             "createdAt": "2026-09-18T15:39:53.970Z",
-            "updatedAt": "2026-12-30T10:00:14.902Z",
+            "updatedAt": "2026-12-30T11:00:22.882Z",
             "league": {
               "id": "cmr77dvw600b9rx06euixf818",
               "name": "Saudi League",
@@ -13683,7 +13683,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:46Z",
+          "capturedAt": "2026-12-30T11:48:59Z",
           "body": {
             "success": true,
             "data": {
@@ -14637,7 +14637,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:46Z",
+          "capturedAt": "2026-12-30T11:48:59Z",
           "body": {
             "success": true,
             "fixtureId": "cmy6xgwh97n3zlj0638bkvnk1",
@@ -17306,7 +17306,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:46Z",
+          "capturedAt": "2026-12-30T11:48:59Z",
           "body": {
             "success": true,
             "fixtureId": "cmy6xgwh97n3zlj0638bkvnk1",
@@ -18167,7 +18167,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:46Z",
+          "capturedAt": "2026-12-30T11:49:00Z",
           "body": {
             "success": true,
             "fixtureId": "cmy6xgwh97n3zlj0638bkvnk1",
@@ -18185,7 +18185,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:46Z",
+          "capturedAt": "2026-12-30T11:49:00Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -18197,7 +18197,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:46Z",
+          "capturedAt": "2026-12-30T11:49:00Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -18209,7 +18209,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:47Z",
+          "capturedAt": "2026-12-30T11:49:00Z",
           "body": {
             "success": true,
             "data": {
@@ -18943,7 +18943,7 @@
         "matchElapsed": null,
         "matchExtra": null,
         "matchPeriod": "NOT_STARTED",
-        "clockUpdatedAt": "2026-12-30T10:00:14.794Z",
+        "clockUpdatedAt": "2026-12-30T11:00:22.717Z",
         "homeTeamId": "cmr7dkobi211qrx06rigqx0dz",
         "homeTeamName": "Cartagines",
         "homeTeamScore": null,
@@ -18971,7 +18971,7 @@
         "stageName": "Apertura - Final",
         "videosCheckedAt": null,
         "createdAt": "2026-12-28T07:00:22.382Z",
-        "updatedAt": "2026-12-30T10:00:14.795Z",
+        "updatedAt": "2026-12-30T11:00:22.717Z",
         "league": {
           "id": "cmr77dwvj00o4rx06obpfwwsh",
           "name": "Primera División",
@@ -19000,7 +19000,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:47Z",
+          "capturedAt": "2026-12-30T11:49:00Z",
           "body": {
             "success": true,
             "data": {
@@ -19020,7 +19020,7 @@
               "matchElapsed": null,
               "matchExtra": null,
               "matchPeriod": "NOT_STARTED",
-              "clockUpdatedAt": "2026-12-30T10:00:14.188Z",
+              "clockUpdatedAt": "2026-12-30T11:00:22.021Z",
               "homeTeamId": "cmr7djfqr1kuyrx066rj995w5",
               "homeTeamName": "Al Quwa Al Jawiya",
               "homeTeamScore": null,
@@ -19048,7 +19048,7 @@
               "stageName": "Current",
               "videosCheckedAt": null,
               "createdAt": "2026-09-18T16:07:43.074Z",
-              "updatedAt": "2026-12-30T10:00:14.188Z",
+              "updatedAt": "2026-12-30T11:00:22.021Z",
               "league": {
                 "id": "cmr77dxa700terx06zygnd5xe",
                 "name": "Iraqi League",
@@ -19076,7 +19076,7 @@
               "substitutions": [],
               "lineups": [
                 {
-                  "id": "cmy9yrx279sgao807rholebl8",
+                  "id": "cmya0x8y9ask7o807psyolt71",
                   "fixtureId": "cmu75jr8k4byukm08tohfqykc",
                   "playerId": null,
                   "playerKey": "797436970",
@@ -19085,20 +19085,20 @@
                   "lineupPosition": "",
                   "team": "home",
                   "type": "coach",
-                  "createdAt": "2026-12-30T10:00:14.516Z",
-                  "updatedAt": "2026-12-30T10:00:14.516Z"
+                  "createdAt": "2026-12-30T11:00:22.425Z",
+                  "updatedAt": "2026-12-30T11:00:22.425Z"
                 }
               ],
               "statistics": [],
               "videos": []
             },
-            "source": "cache"
+            "source": "database"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:47Z",
+          "capturedAt": "2026-12-30T11:49:00Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jr8k4byukm08tohfqykc",
@@ -19120,7 +19120,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:47Z",
+          "capturedAt": "2026-12-30T11:49:01Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jr8k4byukm08tohfqykc",
@@ -19166,7 +19166,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:47Z",
+          "capturedAt": "2026-12-30T11:49:01Z",
           "body": {
             "success": true,
             "fixtureId": "cmu75jr8k4byukm08tohfqykc",
@@ -19184,7 +19184,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:47Z",
+          "capturedAt": "2026-12-30T11:49:01Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -19196,7 +19196,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:48Z",
+          "capturedAt": "2026-12-30T11:49:01Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -19208,7 +19208,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:48Z",
+          "capturedAt": "2026-12-30T11:49:01Z",
           "body": {
             "success": true,
             "data": {
@@ -19976,7 +19976,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:48Z",
+          "capturedAt": "2026-12-30T11:49:01Z",
           "body": {
             "success": true,
             "data": {
@@ -20087,7 +20087,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:48Z",
+          "capturedAt": "2026-12-30T11:49:01Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc6ujrwgs107877qcwuy",
@@ -20109,7 +20109,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:48Z",
+          "capturedAt": "2026-12-30T11:49:02Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc6ujrwgs107877qcwuy",
@@ -20174,7 +20174,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:48Z",
+          "capturedAt": "2026-12-30T11:49:02Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc6ujrwgs107877qcwuy",
@@ -20192,7 +20192,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:48Z",
+          "capturedAt": "2026-12-30T11:49:02Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -20204,7 +20204,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:49Z",
+          "capturedAt": "2026-12-30T11:49:02Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -20216,7 +20216,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:49Z",
+          "capturedAt": "2026-12-30T11:49:02Z",
           "body": {
             "success": true,
             "data": {
@@ -20961,7 +20961,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:49Z",
+          "capturedAt": "2026-12-30T11:49:02Z",
           "body": {
             "success": true,
             "data": {
@@ -21072,7 +21072,7 @@
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:49Z",
+          "capturedAt": "2026-12-30T11:49:03Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc9ljrwks107c6hjjr00",
@@ -21094,7 +21094,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:49Z",
+          "capturedAt": "2026-12-30T11:49:03Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc9ljrwks107c6hjjr00",
@@ -21159,7 +21159,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:49Z",
+          "capturedAt": "2026-12-30T11:49:03Z",
           "body": {
             "success": true,
             "fixtureId": "cmxpfoc9ljrwks107c6hjjr00",
@@ -21177,7 +21177,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:50Z",
+          "capturedAt": "2026-12-30T11:49:03Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -21189,7 +21189,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:50Z",
+          "capturedAt": "2026-12-30T11:49:03Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -21201,7 +21201,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:50Z",
+          "capturedAt": "2026-12-30T11:49:03Z",
           "body": {
             "success": true,
             "data": {
@@ -22316,7 +22316,7 @@
         "detail": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:50Z",
+          "capturedAt": "2026-12-30T11:49:04Z",
           "body": {
             "success": true,
             "data": {
@@ -22336,7 +22336,7 @@
               "matchElapsed": null,
               "matchExtra": null,
               "matchPeriod": "NOT_STARTED",
-              "clockUpdatedAt": "2026-12-30T10:00:14.201Z",
+              "clockUpdatedAt": "2026-12-30T11:00:22.107Z",
               "homeTeamId": "cmrjf0ps493out507jyyy9d73",
               "homeTeamName": "Unisport Bafang",
               "homeTeamScore": null,
@@ -22364,7 +22364,7 @@
               "stageName": "Current",
               "videosCheckedAt": null,
               "createdAt": "2026-10-13T07:10:16.803Z",
-              "updatedAt": "2026-12-30T10:00:14.201Z",
+              "updatedAt": "2026-12-30T11:00:22.108Z",
               "league": {
                 "id": "cmr77dx6w00rirx06ec3r7hha",
                 "name": "Elite One",
@@ -22394,13 +22394,13 @@
               "statistics": [],
               "videos": []
             },
-            "source": "cache"
+            "source": "database"
           }
         },
         "statistics": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:50Z",
+          "capturedAt": "2026-12-30T11:49:04Z",
           "body": {
             "success": true,
             "fixtureId": "cmv6cd0iai4mfo207w8cxywcx",
@@ -22422,7 +22422,7 @@
         "lineups": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:50Z",
+          "capturedAt": "2026-12-30T11:49:04Z",
           "body": {
             "success": true,
             "fixtureId": "cmv6cd0iai4mfo207w8cxywcx",
@@ -22449,7 +22449,7 @@
         "events": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:51Z",
+          "capturedAt": "2026-12-30T11:49:04Z",
           "body": {
             "success": true,
             "fixtureId": "cmv6cd0iai4mfo207w8cxywcx",
@@ -22467,7 +22467,7 @@
         "odds": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:51Z",
+          "capturedAt": "2026-12-30T11:49:04Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -22479,7 +22479,7 @@
         "predictions": {
           "httpStatus": 403,
           "ok": false,
-          "capturedAt": "2026-12-30T11:00:51Z",
+          "capturedAt": "2026-12-30T11:49:04Z",
           "body": {
             "success": false,
             "error": "Feature not available in your plan",
@@ -22491,7 +22491,7 @@
         "h2h": {
           "httpStatus": 200,
           "ok": true,
-          "capturedAt": "2026-12-30T11:00:51Z",
+          "capturedAt": "2026-12-30T11:49:04Z",
           "body": {
             "success": true,
             "data": {
