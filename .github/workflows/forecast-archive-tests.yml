@@ -1,7 +1,7 @@
 name: Forecast archive tests
 on:
   push:
-    branches: [main, "feat/history-results-forecast-archive-20261230"]
+    branches: [main, "feat/history-results-forecast-archive-20261230", "feat/forecast-statistics-dashboard-20261230"]
     paths:
       - "forecast-archive.js"
       - "tests/forecast-archive.test.cjs"
@@ -22,4 +22,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tests/forecast-archive.test.cjs
+      - run: node tests/forecast-archive.test.cjs\n      - run: node tests/forecast-statistics.test.cjs
