@@ -180,7 +180,9 @@ async function load(root){
  const errors=[];
  const toto=totoResult.status==="fulfilled"?totoResult.value:null;
  const pinn=pinnResult.status==="fulfilled"?pinnResult.value:null;
- const super15=superResult.status==="fulfilled"?superResult.value:null;\n const sportapi=sportResult.status==="fulfilled"?sportResult.value:null;\n const goalapi=goalResult.status==="fulfilled"?goalResult.value:null;
+ const super15=superResult.status==="fulfilled"?superResult.value:null;
+ const sportapi=sportResult.status==="fulfilled"?sportResult.value:null;
+ const goalapi=goalResult.status==="fulfilled"?goalResult.value:null;
  for(const r of [totoResult,pinnResult,superResult,sportResult,goalResult])if(r.status==="rejected")errors.push(String(r.reason?.message||r.reason));
  if(!toto){root.innerHTML='<p class="provider-error">Не удалось загрузить основной архив TotoBrief. '+esc(errors.join("; "))+'</p>';return;}
  loadedProviderData={toto,pinn,super15,sportapi,goalapi};
