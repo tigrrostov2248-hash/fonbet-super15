@@ -63,7 +63,15 @@ jobs:
             echo "SportAPI snapshot unchanged."
           else
             git commit -m "Store full SportAPI provider snapshot"
-            git fetch origin "$GITHUB_REF_NAME"
-            git rebase "origin/$GITHUB_REF_NAME"
-            git push origin "HEAD:$GITHUB_REF_NAME"
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              git rebase "origin/$GITHUB_REF_NAME"
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
+                exit 0
+              fi
+              echo "Push raced with another snapshot commit; retry $attempt/3."
+              sleep 2
+            done
+            echo "Could not persist provider snapshot after retries."
+            exit 1
           fi
