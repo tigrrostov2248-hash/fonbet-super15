@@ -1,0 +1,25 @@
+name: Forecast archive tests
+on:
+  push:
+    branches: [main, "feat/history-results-forecast-archive-20261230"]
+    paths:
+      - "forecast-archive.js"
+      - "tests/forecast-archive.test.cjs"
+      - ".github/workflows/forecast-archive-tests.yml"
+  pull_request:
+    paths:
+      - "forecast-archive.js"
+      - "tests/forecast-archive.test.cjs"
+      - ".github/workflows/forecast-archive-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/forecast-archive.test.cjs
