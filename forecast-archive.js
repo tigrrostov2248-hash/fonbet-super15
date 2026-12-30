@@ -42,8 +42,8 @@
   }
   function normalizeName(value) {
     return String(value || "").toLowerCase().normalize("NFKC")
-      .replace(/[–—-]/g, " ").replace(/[^\\p{L}\\p{N}]+/gu, " ")
-      .trim().replace(/\\s+/g, " ");
+      .replace(/[–—-]/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim().replace(/\s+/g, " ");
   }
   function normalizeResult(value) {
     const result = String(value == null ? "" : value).trim().toUpperCase();
