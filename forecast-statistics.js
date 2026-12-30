@@ -1,7 +1,7 @@
 (function(root){
 "use strict";
 const SIGNS=["1","X","2"];
-function normalizeName(value){return String(value||"").toLowerCase().normalize("NFKC").replace(/[–—-]/g," ").replace(/[^\\p{L}\\p{N}]+/gu," ").trim().replace(/\\s+/g," ");}
+function normalizeName(value){return String(value||"").toLowerCase().normalize("NFKC").replace(/[–—-]/g," ").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");}
 function normalizeResult(value){const result=String(value==null?"":value).trim().toUpperCase();return SIGNS.includes(result)?result:null;}
 function evaluate(record,draw){
  const matches=Array.isArray(draw&&draw.matches)?draw.matches:[];
