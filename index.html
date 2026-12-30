@@ -402,7 +402,7 @@ if(!result.ok){status.textContent=result.error;view.innerHTML="";return;}
 const draw=document.getElementById("drawNo").value||"без номера";
 const forecast={...result,draw};
 localStorage.setItem("totolab_forecast15",JSON.stringify(forecast));
-const archived=window.TotoForecastArchive?.append(forecast,{drawNumber:draw,matches});
+let archived=null;try{archived=window.TotoForecastArchive?.append(forecast,{drawNumber:draw,matches})||null;}catch(error){console.error("Forecast archive save failed:",error);}
 status.textContent="Прогноз готов: 15/15 матчей. Pinnacle: "+(result.entries.filter(x=>x.pinnacle).length)+"/15. Предматчевые отметки подтверждены: "+result.verifiedPreMatchCount+"/15. "+(result.warning||"Все 15 котировок имеют подтверждённое время до начала матчей.")+(archived?" Прогноз сохранён в «Мои прогнозы».":" Не удалось сохранить копию в архив прогнозов.");
 view.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>1</th><th>X</th><th>2</th><th>Источники</th></tr></thead><tbody>'+result.entries.map(x=>'<tr><td>'+x.index+'</td><td>'+escapeHtml(x.name)+'</td><td><b>'+x.sign+'</b></td>'+x.probs.map(v=>'<td>'+ (v*100).toFixed(1)+'%</td>').join("")+'<td>'+x.sources.join(" + ")+'</td></tr>').join("")+'</tbody></table></div><p class="muted">Коэффициенты Pinnacle из TotoBrief norm_* преобразуются в вероятности без маржи и включаются в расчёт. Время получения исходных котировок не подтверждено, поэтому прогноз не считается проверенным предматчевым.</p>';
 }
@@ -1472,6 +1472,10 @@ detail.innerHTML='<div class="history-detail-actions"><button type="button" oncl
 }
 
 function showHistory(){
+document.getElementById("history-draw-detail")?.classList.add("hidden");
+const historyTabs=document.querySelector("#history .history-tabs");if(historyTabs)historyTabs.style.display="";
+document.getElementById("history-archive")?.classList.remove("hidden");
+document.getElementById("history-audit")?.classList.add("hidden");
 if(!document.getElementById("archiveStats")?.classList.contains("hidden"))archiveDiagnostics();
 const box=document.getElementById("historyView");
 box.innerHTML="";
