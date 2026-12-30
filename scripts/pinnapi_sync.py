@@ -125,6 +125,7 @@ def normalize_event(event: dict[str, Any], sport_id: int, captured_at: str) -> d
         "probabilities": odds_to_probabilities(odds),
         "capturedAt": captured_at,
         "sourceLast": event.get("last"),
+        "rawEvent": event,
     }
 
 

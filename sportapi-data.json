@@ -1,0 +1,4850 @@
+{
+  "provider": "SportAPI.ai",
+  "matchingVersion": "dynamic-team-names-v2",
+  "checkedAt": "2026-12-30T11:00:37Z",
+  "drawNumber": "81",
+  "drawId": "12506",
+  "dates": [
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "apiKeyAccepted": true,
+  "catalogue": {
+    "leagueCount": 148,
+    "leagues": [
+      {
+        "country": "Africa",
+        "name": "CAF Africa Cup of Nations",
+        "id": 123,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 52,
+        "teams_count": 20
+      },
+      {
+        "country": "Africa",
+        "name": "CAF Africa Cup of Nations Qualifiers",
+        "id": 72,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 108,
+        "teams_count": 54
+      },
+      {
+        "country": "Africa",
+        "name": "CAF Champions League",
+        "id": 68116,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 200,
+        "teams_count": 65
+      },
+      {
+        "country": "Africa",
+        "name": "CAF Confederation Cup",
+        "id": 68117,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 190,
+        "teams_count": 66
+      },
+      {
+        "country": "Africa",
+        "name": "FIFA World Cup Qualifying - African",
+        "id": 103,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 111,
+        "teams_count": 0
+      },
+      {
+        "country": "Argentina",
+        "name": "Argentine Liga Profesional",
+        "id": 68090,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 525,
+        "teams_count": 30
+      },
+      {
+        "country": "Argentina",
+        "name": "Argentine Primera Nacional",
+        "id": 68091,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 670,
+        "teams_count": 36
+      },
+      {
+        "country": "Asia",
+        "name": "AFC Asian Cup",
+        "id": 153518,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 48,
+        "teams_count": 24
+      },
+      {
+        "country": "Asia",
+        "name": "AFC Champions League Elite",
+        "id": 68084,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 215,
+        "teams_count": 45
+      },
+      {
+        "country": "Asia",
+        "name": "AFC Champions League Two",
+        "id": 68085,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 220,
+        "teams_count": 44
+      },
+      {
+        "country": "Asia",
+        "name": "AFC Women's Asian Cup",
+        "id": 96,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 27,
+        "teams_count": 12
+      },
+      {
+        "country": "Asia",
+        "name": "FIFA World Cup Qualifying - Asia",
+        "id": 110,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 8,
+        "teams_count": 0
+      },
+      {
+        "country": "Australia",
+        "name": "Australian A-League Men",
+        "id": 83,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 241,
+        "teams_count": 12
+      },
+      {
+        "country": "Austria",
+        "name": "Austrian Bundesliga",
+        "id": 4,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 298,
+        "teams_count": 13
+      },
+      {
+        "country": "Belgium",
+        "name": "Belgian Pro League",
+        "id": 5,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 467,
+        "teams_count": 19
+      },
+      {
+        "country": "Bolivia",
+        "name": "Bolivian División Profesional",
+        "id": 68100,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 240,
+        "teams_count": 16
+      },
+      {
+        "country": "Brazil",
+        "name": "Brazilian Serie A",
+        "id": 36,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 612,
+        "teams_count": 22
+      },
+      {
+        "country": "Brazil",
+        "name": "Brazilian Serie B",
+        "id": 68092,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 384,
+        "teams_count": 20
+      },
+      {
+        "country": "Chile",
+        "name": "Chilean Primera División",
+        "id": 68093,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 240,
+        "teams_count": 16
+      },
+      {
+        "country": "China",
+        "name": "Chinese Super League",
+        "id": 85,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 336,
+        "teams_count": 18
+      },
+      {
+        "country": "Colombia",
+        "name": "Colombian Primera A",
+        "id": 68094,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 430,
+        "teams_count": 22
+      },
+      {
+        "country": "Costa Rica",
+        "name": "Costa Rican Primera División",
+        "id": 68110,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 204,
+        "teams_count": 12
+      },
+      {
+        "country": "Croatia",
+        "name": "Croatia Prva HNL",
+        "id": 6,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 275,
+        "teams_count": 11
+      },
+      {
+        "country": "Czechia",
+        "name": "Czech First League",
+        "id": 7,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 405,
+        "teams_count": 18
+      },
+      {
+        "country": "Denmark",
+        "name": "Danish Superligaen",
+        "id": 19,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 283,
+        "teams_count": 14
+      },
+      {
+        "country": "Ecuador",
+        "name": "Ecuadorian LigaPro",
+        "id": 68097,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 313,
+        "teams_count": 16
+      },
+      {
+        "country": "El Salvador",
+        "name": "Salvadoran Primera División",
+        "id": 68112,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 286,
+        "teams_count": 14
+      },
+      {
+        "country": "England",
+        "name": "Championship",
+        "id": 53,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 894,
+        "teams_count": 24
+      },
+      {
+        "country": "England",
+        "name": "English Community Shield",
+        "id": 26,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 2,
+        "teams_count": 2
+      },
+      {
+        "country": "England",
+        "name": "English FA Trophy",
+        "id": 61,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 655,
+        "teams_count": 337
+      },
+      {
+        "country": "England",
+        "name": "English Football League Trophy",
+        "id": 60,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 247,
+        "teams_count": 67
+      },
+      {
+        "country": "England",
+        "name": "English League Cup",
+        "id": 25,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 182,
+        "teams_count": 92
+      },
+      {
+        "country": "England",
+        "name": "English WSL 2",
+        "id": 80,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 204,
+        "teams_count": 13
+      },
+      {
+        "country": "England",
+        "name": "FA Cup",
+        "id": 58,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 1710,
+        "teams_count": 743
+      },
+      {
+        "country": "England",
+        "name": "League One",
+        "id": 54,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 881,
+        "teams_count": 24
+      },
+      {
+        "country": "England",
+        "name": "League Two",
+        "id": 55,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 881,
+        "teams_count": 24
+      },
+      {
+        "country": "England",
+        "name": "National League",
+        "id": 56,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 906,
+        "teams_count": 24
+      },
+      {
+        "country": "England",
+        "name": "National League Cup",
+        "id": 62,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 139,
+        "teams_count": 33
+      },
+      {
+        "country": "England",
+        "name": "National League N / S",
+        "id": 57,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 1812,
+        "teams_count": 56
+      },
+      {
+        "country": "England",
+        "name": "Premier League",
+        "id": 24,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 600,
+        "teams_count": 20
+      },
+      {
+        "country": "England",
+        "name": "Women's FA Cup",
+        "id": 90,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 401,
+        "teams_count": 194
+      },
+      {
+        "country": "England",
+        "name": "Women's League Cup",
+        "id": 95,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 114,
+        "teams_count": 26
+      },
+      {
+        "country": "England",
+        "name": "Women's Super League",
+        "id": 59,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 245,
+        "teams_count": 14
+      },
+      {
+        "country": "England",
+        "name": "WSL/WSL2 Play-off",
+        "id": 17341,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 1,
+        "teams_count": 2
+      },
+      {
+        "country": "Europe",
+        "name": "FIFA World Cup Qualifying - European",
+        "id": 74,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 156,
+        "teams_count": 16
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Champions League",
+        "id": 18,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 457,
+        "teams_count": 96
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Conference League",
+        "id": 23,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 659,
+        "teams_count": 181
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Europa League",
+        "id": 22,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 463,
+        "teams_count": 99
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Nations League",
+        "id": 35,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 160,
+        "teams_count": 54
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Super Cup",
+        "id": 27,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 2,
+        "teams_count": 2
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Under 17 Championship",
+        "id": 162,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 15,
+        "teams_count": 8
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Under 19 Championship",
+        "id": 14024,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 16,
+        "teams_count": 8
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Under 21 Championship Qualifiers",
+        "id": 76,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 245,
+        "teams_count": 51
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Women's Champions League",
+        "id": 67,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 278,
+        "teams_count": 76
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Women's Nations League",
+        "id": 111,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 20,
+        "teams_count": 0
+      },
+      {
+        "country": "Europe",
+        "name": "UEFA Women's Under 19 Championship",
+        "id": 14023,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 15,
+        "teams_count": 8
+      },
+      {
+        "country": "Europe",
+        "name": "Women's European World Cup Qualifiers",
+        "id": 125,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 198,
+        "teams_count": 53
+      },
+      {
+        "country": "Finland",
+        "name": "Finnish Veikkausliiga",
+        "id": 20,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 252,
+        "teams_count": 14
+      },
+      {
+        "country": "France",
+        "name": "Coupe de France",
+        "id": 28,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 388,
+        "teams_count": 208
+      },
+      {
+        "country": "France",
+        "name": "French Champions' Trophy",
+        "id": 43643,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 1,
+        "teams_count": 2
+      },
+      {
+        "country": "France",
+        "name": "French Ligue 1",
+        "id": 9,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 460,
+        "teams_count": 18
+      },
+      {
+        "country": "France",
+        "name": "French Ligue 2",
+        "id": 68105,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 321,
+        "teams_count": 18
+      },
+      {
+        "country": "Germany",
+        "name": "German 2. Bundesliga",
+        "id": 68103,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 317,
+        "teams_count": 18
+      },
+      {
+        "country": "Germany",
+        "name": "German Bundesliga",
+        "id": 2,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 469,
+        "teams_count": 18
+      },
+      {
+        "country": "Germany",
+        "name": "German DFB Pokal",
+        "id": 31,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 119,
+        "teams_count": 64
+      },
+      {
+        "country": "Germany",
+        "name": "German Super Cup",
+        "id": 43644,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 1,
+        "teams_count": 2
+      },
+      {
+        "country": "Greece",
+        "name": "Greek Super League",
+        "id": 10,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 363,
+        "teams_count": 16
+      },
+      {
+        "country": "Guatemala",
+        "name": "Guatemalan Liga Nacional",
+        "id": 68111,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 300,
+        "teams_count": 14
+      },
+      {
+        "country": "Honduras",
+        "name": "Honduran Liga Nacional",
+        "id": 68109,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 238,
+        "teams_count": 13
+      },
+      {
+        "country": "India",
+        "name": "Indian Super League",
+        "id": 64,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 176,
+        "teams_count": 15
+      },
+      {
+        "country": "Italy",
+        "name": "Coppa Italia",
+        "id": 30,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 81,
+        "teams_count": 44
+      },
+      {
+        "country": "Italy",
+        "name": "Italian Serie A",
+        "id": 3,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 590,
+        "teams_count": 20
+      },
+      {
+        "country": "Italy",
+        "name": "Italian Serie B",
+        "id": 68104,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 431,
+        "teams_count": 20
+      },
+      {
+        "country": "Italy",
+        "name": "Italian Super Cup",
+        "id": 33,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 4,
+        "teams_count": 2
+      },
+      {
+        "country": "Japan",
+        "name": "Japanese J1 League",
+        "id": 100,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 339,
+        "teams_count": 23
+      },
+      {
+        "country": "Mexico",
+        "name": "Liga de Expansión MX",
+        "id": 68107,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 275,
+        "teams_count": 17
+      },
+      {
+        "country": "Mexico",
+        "name": "Liga MX",
+        "id": 65,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 504,
+        "teams_count": 19
+      },
+      {
+        "country": "N/C America",
+        "name": "Campeones Cup",
+        "id": 108,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 2,
+        "teams_count": 2
+      },
+      {
+        "country": "N/C America",
+        "name": "Concacaf Central American Cup",
+        "id": 68115,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 58,
+        "teams_count": 20
+      },
+      {
+        "country": "N/C America",
+        "name": "CONCACAF Champions Cup",
+        "id": 68114,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 51,
+        "teams_count": 27
+      },
+      {
+        "country": "N/C America",
+        "name": "Concacaf Nations League",
+        "id": 43635,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 106,
+        "teams_count": 41
+      },
+      {
+        "country": "N/C America",
+        "name": "FIFA World Cup Qualifying - North/Central America",
+        "id": 104,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 36,
+        "teams_count": 0
+      },
+      {
+        "country": "Netherlands",
+        "name": "Dutch Eerste Divisie",
+        "id": 68106,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 409,
+        "teams_count": 20
+      },
+      {
+        "country": "Netherlands",
+        "name": "Dutch Eredivisie",
+        "id": 8,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 486,
+        "teams_count": 18
+      },
+      {
+        "country": "Netherlands",
+        "name": "Dutch Johan Cruyff Shield",
+        "id": 29,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 2,
+        "teams_count": 2
+      },
+      {
+        "country": "Nigeria",
+        "name": "Nigerian Premier League",
+        "id": 66,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 610,
+        "teams_count": 24
+      },
+      {
+        "country": "Northern Ireland",
+        "name": "Irish Cup",
+        "id": 86,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 99,
+        "teams_count": 62
+      },
+      {
+        "country": "Northern Ireland",
+        "name": "Northern Ireland Charity Shield",
+        "id": 40553,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 1,
+        "teams_count": 2
+      },
+      {
+        "country": "Northern Ireland",
+        "name": "Northern Ireland League Cup",
+        "id": 97,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 63,
+        "teams_count": 28
+      },
+      {
+        "country": "Northern Ireland",
+        "name": "Northern Irish Premiership",
+        "id": 81,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 389,
+        "teams_count": 13
+      },
+      {
+        "country": "Norway",
+        "name": "Norwegian Eliteserien",
+        "id": 11,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 353,
+        "teams_count": 19
+      },
+      {
+        "country": "Paraguay",
+        "name": "Paraguayan Primera División",
+        "id": 68098,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 270,
+        "teams_count": 14
+      },
+      {
+        "country": "Peru",
+        "name": "Peruvian Liga 1",
+        "id": 68095,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 310,
+        "teams_count": 18
+      },
+      {
+        "country": "Poland",
+        "name": "Polish Ekstraklasa",
+        "id": 12,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 453,
+        "teams_count": 21
+      },
+      {
+        "country": "Portugal",
+        "name": "Portuguese Primeira Liga",
+        "id": 13,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 477,
+        "teams_count": 20
+      },
+      {
+        "country": "Republic of Ireland",
+        "name": "Irish FAI Cup",
+        "id": 102,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 58,
+        "teams_count": 44
+      },
+      {
+        "country": "Republic of Ireland",
+        "name": "League of Ireland Premier Division",
+        "id": 84,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 235,
+        "teams_count": 11
+      },
+      {
+        "country": "Russia",
+        "name": "Russian Premier League",
+        "id": 68101,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 232,
+        "teams_count": 16
+      },
+      {
+        "country": "Saudi Arabia",
+        "name": "Saudi Arabian League",
+        "id": 87,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 492,
+        "teams_count": 21
+      },
+      {
+        "country": "Scotland",
+        "name": "Highland / Lowland",
+        "id": 70,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 1162,
+        "teams_count": 52
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish Challenge Cup",
+        "id": 91,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 269,
+        "teams_count": 51
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish Championship",
+        "id": 68,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 295,
+        "teams_count": 10
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish Championship Play-offs",
+        "id": 127,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 6,
+        "teams_count": 4
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish Cup",
+        "id": 99,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 252,
+        "teams_count": 137
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish League Cup",
+        "id": 101,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 110,
+        "teams_count": 45
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish League One",
+        "id": 78,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 295,
+        "teams_count": 10
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish League One Play-offs",
+        "id": 128,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 6,
+        "teams_count": 4
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish League Two",
+        "id": 69,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 290,
+        "teams_count": 10
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish League Two Play-offs",
+        "id": 135,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 2,
+        "teams_count": 2
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish Premiership",
+        "id": 88,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 373,
+        "teams_count": 12
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish Premiership Play-offs",
+        "id": 126,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 6,
+        "teams_count": 4
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish SWF Cup",
+        "id": 112,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 79,
+        "teams_count": 45
+      },
+      {
+        "country": "Scotland",
+        "name": "Scottish SWPL 1",
+        "id": 82,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 212,
+        "teams_count": 11
+      },
+      {
+        "country": "Serbia",
+        "name": "Serbian Super Liga",
+        "id": 14,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 408,
+        "teams_count": 18
+      },
+      {
+        "country": "South Africa",
+        "name": "South Africa PSL",
+        "id": 92,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 375,
+        "teams_count": 18
+      },
+      {
+        "country": "South America",
+        "name": "CONMEBOL Libertadores",
+        "id": 94,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 184,
+        "teams_count": 47
+      },
+      {
+        "country": "South America",
+        "name": "CONMEBOL Sudamericana",
+        "id": 68113,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 157,
+        "teams_count": 56
+      },
+      {
+        "country": "South America",
+        "name": "FIFA World Cup Qualifying - South America",
+        "id": 105,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 10,
+        "teams_count": 0
+      },
+      {
+        "country": "Spain",
+        "name": "Spanish Copa Del Rey",
+        "id": 32,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 265,
+        "teams_count": 126
+      },
+      {
+        "country": "Spain",
+        "name": "Spanish La Liga",
+        "id": 1,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 592,
+        "teams_count": 20
+      },
+      {
+        "country": "Spain",
+        "name": "Spanish La Liga 2",
+        "id": 68102,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 512,
+        "teams_count": 23
+      },
+      {
+        "country": "Spain",
+        "name": "Spanish Supercopa",
+        "id": 34,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 3,
+        "teams_count": 4
+      },
+      {
+        "country": "Sweden",
+        "name": "Swedish Allsvenskan",
+        "id": 21,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 342,
+        "teams_count": 19
+      },
+      {
+        "country": "Switzerland",
+        "name": "Swiss Super League",
+        "id": 15,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 342,
+        "teams_count": 13
+      },
+      {
+        "country": "Türkiye",
+        "name": "Turkish Super Lig",
+        "id": 16,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 469,
+        "teams_count": 21
+      },
+      {
+        "country": "Ukraine",
+        "name": "Ukraine Premier League",
+        "id": 17,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 373,
+        "teams_count": 19
+      },
+      {
+        "country": "Uruguay",
+        "name": "Uruguayan Primera División",
+        "id": 68096,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 300,
+        "teams_count": 16
+      },
+      {
+        "country": "USA",
+        "name": "US Major League Soccer",
+        "id": 89,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 721,
+        "teams_count": 30
+      },
+      {
+        "country": "USA",
+        "name": "USL Championship",
+        "id": 68108,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 390,
+        "teams_count": 25
+      },
+      {
+        "country": "Venezuela",
+        "name": "Venezuelan Primera División",
+        "id": 68099,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 234,
+        "teams_count": 14
+      },
+      {
+        "country": "Wales",
+        "name": "Cymru Premier",
+        "id": 79,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 379,
+        "teams_count": 18
+      },
+      {
+        "country": "Wales",
+        "name": "Welsh Cup",
+        "id": 106,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 201,
+        "teams_count": 109
+      },
+      {
+        "country": "Wales",
+        "name": "Welsh League Cup",
+        "id": 98,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 31,
+        "teams_count": 2
+      },
+      {
+        "country": "Wales",
+        "name": "Welsh Premier Women's League",
+        "id": 73,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 132,
+        "teams_count": 9
+      },
+      {
+        "country": "World",
+        "name": "Emirates Cup",
+        "id": 42669,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 1,
+        "teams_count": 2
+      },
+      {
+        "country": "World",
+        "name": "FIFA Intercontinental Cup",
+        "id": 43642,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 5,
+        "teams_count": 6
+      },
+      {
+        "country": "World",
+        "name": "FIFA U20 World Cup",
+        "id": 107,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 52,
+        "teams_count": 0
+      },
+      {
+        "country": "World",
+        "name": "FIFA Women's Champions Cup",
+        "id": 109,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 10,
+        "teams_count": 9
+      },
+      {
+        "country": "World",
+        "name": "FIFA World Cup",
+        "id": 14022,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 104,
+        "teams_count": 48
+      },
+      {
+        "country": "World",
+        "name": "FIFA World Cup Qualifying - Intercontinental",
+        "id": 75,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 4,
+        "teams_count": 6
+      },
+      {
+        "country": "World",
+        "name": "Friendly",
+        "id": 42234,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 3953,
+        "teams_count": 2701
+      },
+      {
+        "country": "World",
+        "name": "Hybrid Friendlies",
+        "id": 42668,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 1,
+        "teams_count": 2
+      },
+      {
+        "country": "World",
+        "name": "Internationals",
+        "id": 71,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 617,
+        "teams_count": 197
+      },
+      {
+        "country": "World",
+        "name": "Internationals Women",
+        "id": 93,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 410,
+        "teams_count": 127
+      },
+      {
+        "country": "World",
+        "name": "SheBelieves Cup",
+        "id": 124,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 6,
+        "teams_count": 4
+      },
+      {
+        "country": "World",
+        "name": "Sydney Super Cup",
+        "id": 42571,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 3,
+        "teams_count": 4
+      },
+      {
+        "country": "World",
+        "name": "Tournoi Maurice Revello",
+        "id": 4523,
+        "has_standings": true,
+        "has_fixtures": true,
+        "fixtures_count": 22,
+        "teams_count": 10
+      },
+      {
+        "country": "World",
+        "name": "Under 21 Internationals",
+        "id": 77,
+        "has_standings": false,
+        "has_fixtures": true,
+        "fixtures_count": 65,
+        "teams_count": 47
+      }
+    ],
+    "rateLimitRemaining": "984",
+    "monthRemaining": "6975"
+  },
+  "fixtureMatches": [
+    {
+      "order": 1,
+      "totoBriefName": "Астон Вилла — Ливерпуль",
+      "competition": "Футбол. Англия. Премьер-Лига. Сезон 26/27",
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554951,
+      "sportApiLeague": "Premier League",
+      "sportApiHome": "Aston Villa",
+      "sportApiAway": "Liverpool",
+      "kickoffUtc": "2026-12-30T20:15:00Z",
+      "updatedAt": "2026-12-30T08:25:02Z"
+    },
+    {
+      "order": 2,
+      "totoBriefName": "Эшторил — Алверка",
+      "competition": "Футбол. Португалия. Премьер-Лига",
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554945,
+      "sportApiLeague": "Portuguese Primeira Liga",
+      "sportApiHome": "Estoril",
+      "sportApiAway": "Alverca",
+      "kickoffUtc": "2026-12-30T20:15:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
+    },
+    {
+      "order": 3,
+      "totoBriefName": "Абердин — Мотеруэлл",
+      "competition": "Футбол. Шотландия. Премьер-Лига",
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554960,
+      "sportApiLeague": "Scottish Premiership",
+      "sportApiHome": "Aberdeen",
+      "sportApiAway": "Motherwell",
+      "kickoffUtc": "2026-12-30T19:45:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
+    },
+    {
+      "order": 4,
+      "totoBriefName": "Килмарнок — Фалкирк",
+      "competition": "Футбол. Шотландия. Премьер-Лига",
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554963,
+      "sportApiLeague": "Scottish Premiership",
+      "sportApiHome": "Kilmarnock",
+      "sportApiAway": "Falkirk",
+      "kickoffUtc": "2026-12-30T19:45:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
+    },
+    {
+      "order": 5,
+      "totoBriefName": "Каррик Рейнджерс — Гленторан",
+      "competition": "Футбол. Северная Ирландия. Премьер-Лига",
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554966,
+      "sportApiLeague": "Northern Irish Premiership",
+      "sportApiHome": "Carrick Rangers",
+      "sportApiAway": "Glentoran",
+      "kickoffUtc": "2026-12-30T19:45:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
+    },
+    {
+      "order": 6,
+      "totoBriefName": "Бенфика 2 — Спортинг 2 Лиссабон",
+      "competition": "Футбол. Португалия. 2-й дивизион",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 7,
+      "totoBriefName": "Лузитания Лороза — Лейрия",
+      "competition": "Футбол. Португалия. 2-й дивизион",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 8,
+      "totoBriefName": "Картахинес — Депортиво Саприсса",
+      "competition": "Футбол. Коста-Рика. Премьер-дивизион. Гранд-финал. Первый матч",
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 20255208,
+      "sportApiLeague": "Costa Rican Primera División",
+      "sportApiHome": "Cartaginés",
+      "sportApiAway": "Saprissa",
+      "kickoffUtc": "2026-12-31T02:00:00Z",
+      "updatedAt": "2026-12-28T17:41:36Z"
+    },
+    {
+      "order": 9,
+      "totoBriefName": "Аль-Кува Аль-Джавия — Аль-Джолан",
+      "competition": "Футбол. Ирак. Старз Лига",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 10,
+      "totoBriefName": "Навруз — Эрбиль",
+      "competition": "Футбол. Ирак. Старз Лига",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 11,
+      "totoBriefName": "Видад Касабланка — ФАР Рабат",
+      "competition": "Футбол. Марокко. Высшая лига",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 12,
+      "totoBriefName": "Дифаа Эль-Джадида — Магреб Фес",
+      "competition": "Футбол. Марокко. Высшая лига",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 13,
+      "totoBriefName": "Юник Глобал — Гамбия Армед Форсес",
+      "competition": "Футбол. Гамбия. 2-й дивизион",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 14,
+      "totoBriefName": "Сэмджер — Стив Бико",
+      "competition": "Футбол. Гамбия. 2-й дивизион",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    },
+    {
+      "order": 15,
+      "totoBriefName": "Юниспорт Бафанг — Коломб Джа Лобо",
+      "competition": "Футбол. Камерун. 1-я лига",
+      "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
+      "sportApiFixtureId": null,
+      "sportApiLeague": null,
+      "sportApiHome": null,
+      "sportApiAway": null,
+      "kickoffUtc": null,
+      "updatedAt": null
+    }
+  ],
+  "summary": {
+    "matchesTotal": 15,
+    "matchesFound": 6,
+    "matchesMissing": 9,
+    "ambiguousMatches": 0,
+    "competitions": {
+      "Футбол. Англия. Премьер-Лига. Сезон 26/27": {
+        "total": 1,
+        "matched": 1
+      },
+      "Футбол. Португалия. Премьер-Лига": {
+        "total": 1,
+        "matched": 1
+      },
+      "Футбол. Шотландия. Премьер-Лига": {
+        "total": 2,
+        "matched": 2
+      },
+      "Футбол. Северная Ирландия. Премьер-Лига": {
+        "total": 1,
+        "matched": 1
+      },
+      "Футбол. Португалия. 2-й дивизион": {
+        "total": 2,
+        "matched": 0
+      },
+      "Футбол. Коста-Рика. Премьер-дивизион. Гранд-финал. Первый матч": {
+        "total": 1,
+        "matched": 1
+      },
+      "Футбол. Ирак. Старз Лига": {
+        "total": 2,
+        "matched": 0
+      },
+      "Футбол. Марокко. Высшая лига": {
+        "total": 2,
+        "matched": 0
+      },
+      "Футбол. Гамбия. 2-й дивизион": {
+        "total": 2,
+        "matched": 0
+      },
+      "Футбол. Камерун. 1-я лига": {
+        "total": 1,
+        "matched": 0
+      }
+    },
+    "dateFixturesReturned": 27
+  },
+  "rawResponses": {
+    "leagues": {
+      "success": true,
+      "data": [
+        {
+          "country": "Africa",
+          "geo": "",
+          "leagues": [
+            {
+              "id": 123,
+              "name": "CAF Africa Cup of Nations",
+              "slug": "africa-cup-of-nations",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 52,
+              "teams_count": 20
+            },
+            {
+              "id": 72,
+              "name": "CAF Africa Cup of Nations Qualifiers",
+              "slug": "african-cup-of-nations-qualifiers",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 108,
+              "teams_count": 54
+            },
+            {
+              "id": 68116,
+              "name": "CAF Champions League",
+              "slug": "caf-champions-league",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 200,
+              "teams_count": 65
+            },
+            {
+              "id": 68117,
+              "name": "CAF Confederation Cup",
+              "slug": "caf-confederation-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 190,
+              "teams_count": 66
+            },
+            {
+              "id": 103,
+              "name": "FIFA World Cup Qualifying - African",
+              "slug": "world-cup-qualifying-african",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 111,
+              "teams_count": 0
+            }
+          ]
+        },
+        {
+          "country": "Argentina",
+          "geo": "AR",
+          "leagues": [
+            {
+              "id": 68090,
+              "name": "Argentine Liga Profesional",
+              "slug": "argentine-liga-profesional",
+              "geo": "AR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 525,
+              "teams_count": 30
+            },
+            {
+              "id": 68091,
+              "name": "Argentine Primera Nacional",
+              "slug": "argentine-primera-nacional",
+              "geo": "AR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 670,
+              "teams_count": 36
+            }
+          ]
+        },
+        {
+          "country": "Asia",
+          "geo": "",
+          "leagues": [
+            {
+              "id": 153518,
+              "name": "AFC Asian Cup",
+              "slug": "asian-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 48,
+              "teams_count": 24
+            },
+            {
+              "id": 68084,
+              "name": "AFC Champions League Elite",
+              "slug": "afc-champions-league-elite",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 215,
+              "teams_count": 45
+            },
+            {
+              "id": 68085,
+              "name": "AFC Champions League Two",
+              "slug": "afc-champions-league-two",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 220,
+              "teams_count": 44
+            },
+            {
+              "id": 96,
+              "name": "AFC Women's Asian Cup",
+              "slug": "womens-asian-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 27,
+              "teams_count": 12
+            },
+            {
+              "id": 110,
+              "name": "FIFA World Cup Qualifying - Asia",
+              "slug": "world-cup-qualifying-asia",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 8,
+              "teams_count": 0
+            }
+          ]
+        },
+        {
+          "country": "Australia",
+          "geo": "AU",
+          "leagues": [
+            {
+              "id": 83,
+              "name": "Australian A-League Men",
+              "slug": "australian-a-league",
+              "geo": "AU",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 241,
+              "teams_count": 12
+            }
+          ]
+        },
+        {
+          "country": "Austria",
+          "geo": "AT",
+          "leagues": [
+            {
+              "id": 4,
+              "name": "Austrian Bundesliga",
+              "slug": "austrian-bundesliga",
+              "geo": "AT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 298,
+              "teams_count": 13
+            }
+          ]
+        },
+        {
+          "country": "Belgium",
+          "geo": "BE",
+          "leagues": [
+            {
+              "id": 5,
+              "name": "Belgian Pro League",
+              "slug": "belgian-pro-league",
+              "geo": "BE",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 467,
+              "teams_count": 19
+            }
+          ]
+        },
+        {
+          "country": "Bolivia",
+          "geo": "BO",
+          "leagues": [
+            {
+              "id": 68100,
+              "name": "Bolivian División Profesional",
+              "slug": "bolivian-division-profesional",
+              "geo": "BO",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 240,
+              "teams_count": 16
+            }
+          ]
+        },
+        {
+          "country": "Brazil",
+          "geo": "BR",
+          "leagues": [
+            {
+              "id": 36,
+              "name": "Brazilian Serie A",
+              "slug": "brazilian-league",
+              "geo": "BR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 612,
+              "teams_count": 22
+            },
+            {
+              "id": 68092,
+              "name": "Brazilian Serie B",
+              "slug": "brazilian-serie-b",
+              "geo": "BR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 384,
+              "teams_count": 20
+            }
+          ]
+        },
+        {
+          "country": "Chile",
+          "geo": "CL",
+          "leagues": [
+            {
+              "id": 68093,
+              "name": "Chilean Primera División",
+              "slug": "chilean-primera-division",
+              "geo": "CL",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 240,
+              "teams_count": 16
+            }
+          ]
+        },
+        {
+          "country": "China",
+          "geo": "CN",
+          "leagues": [
+            {
+              "id": 85,
+              "name": "Chinese Super League",
+              "slug": "chinese-super-league",
+              "geo": "CN",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 336,
+              "teams_count": 18
+            }
+          ]
+        },
+        {
+          "country": "Colombia",
+          "geo": "CO",
+          "leagues": [
+            {
+              "id": 68094,
+              "name": "Colombian Primera A",
+              "slug": "colombian-primera-a",
+              "geo": "CO",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 430,
+              "teams_count": 22
+            }
+          ]
+        },
+        {
+          "country": "Costa Rica",
+          "geo": "CR",
+          "leagues": [
+            {
+              "id": 68110,
+              "name": "Costa Rican Primera División",
+              "slug": "costa-rican-primera-division",
+              "geo": "CR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 204,
+              "teams_count": 12
+            }
+          ]
+        },
+        {
+          "country": "Croatia",
+          "geo": "HR",
+          "leagues": [
+            {
+              "id": 6,
+              "name": "Croatia Prva HNL",
+              "slug": "croatian-prva-hnl",
+              "geo": "HR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 275,
+              "teams_count": 11
+            }
+          ]
+        },
+        {
+          "country": "Czechia",
+          "geo": "CZ",
+          "leagues": [
+            {
+              "id": 7,
+              "name": "Czech First League",
+              "slug": "czech-first-league",
+              "geo": "CZ",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 405,
+              "teams_count": 18
+            }
+          ]
+        },
+        {
+          "country": "Denmark",
+          "geo": "DK",
+          "leagues": [
+            {
+              "id": 19,
+              "name": "Danish Superligaen",
+              "slug": "danish-superliga",
+              "geo": "DK",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 283,
+              "teams_count": 14
+            }
+          ]
+        },
+        {
+          "country": "Ecuador",
+          "geo": "EC",
+          "leagues": [
+            {
+              "id": 68097,
+              "name": "Ecuadorian LigaPro",
+              "slug": "ecuadorian-ligapro",
+              "geo": "EC",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 313,
+              "teams_count": 16
+            }
+          ]
+        },
+        {
+          "country": "El Salvador",
+          "geo": "SV",
+          "leagues": [
+            {
+              "id": 68112,
+              "name": "Salvadoran Primera División",
+              "slug": "salvadoran-primera-division",
+              "geo": "SV",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 286,
+              "teams_count": 14
+            }
+          ]
+        },
+        {
+          "country": "England",
+          "geo": "GB-ENG",
+          "leagues": [
+            {
+              "id": 53,
+              "name": "Championship",
+              "slug": "championship",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 894,
+              "teams_count": 24
+            },
+            {
+              "id": 26,
+              "name": "English Community Shield",
+              "slug": "fa-community-shield",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 2,
+              "teams_count": 2
+            },
+            {
+              "id": 61,
+              "name": "English FA Trophy",
+              "slug": "fa-trophy",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 655,
+              "teams_count": 337
+            },
+            {
+              "id": 60,
+              "name": "English Football League Trophy",
+              "slug": "football-league-trophy",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 247,
+              "teams_count": 67
+            },
+            {
+              "id": 25,
+              "name": "English League Cup",
+              "slug": "league-cup",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 182,
+              "teams_count": 92
+            },
+            {
+              "id": 80,
+              "name": "English WSL 2",
+              "slug": "womens-super-league-two",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 204,
+              "teams_count": 13
+            },
+            {
+              "id": 58,
+              "name": "FA Cup",
+              "slug": "fa-cup",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 1710,
+              "teams_count": 743
+            },
+            {
+              "id": 54,
+              "name": "League One",
+              "slug": "league-one",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 881,
+              "teams_count": 24
+            },
+            {
+              "id": 55,
+              "name": "League Two",
+              "slug": "league-two",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 881,
+              "teams_count": 24
+            },
+            {
+              "id": 56,
+              "name": "National League",
+              "slug": "national-league",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 906,
+              "teams_count": 24
+            },
+            {
+              "id": 62,
+              "name": "National League Cup",
+              "slug": "national-league-cup",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 139,
+              "teams_count": 33
+            },
+            {
+              "id": 57,
+              "name": "National League N / S",
+              "slug": "national-league-north",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 1812,
+              "teams_count": 56
+            },
+            {
+              "id": 24,
+              "name": "Premier League",
+              "slug": "premier-league",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 600,
+              "teams_count": 20
+            },
+            {
+              "id": 90,
+              "name": "Women's FA Cup",
+              "slug": "fa-womens-cup",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 401,
+              "teams_count": 194
+            },
+            {
+              "id": 95,
+              "name": "Women's League Cup",
+              "slug": "fa-wsl-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 114,
+              "teams_count": 26
+            },
+            {
+              "id": 59,
+              "name": "Women's Super League",
+              "slug": "womens-super-league",
+              "geo": "GB-ENG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 245,
+              "teams_count": 14
+            },
+            {
+              "id": 17341,
+              "name": "WSL/WSL2 Play-off",
+              "slug": "womens-super-league-1-2",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 1,
+              "teams_count": 2
+            }
+          ]
+        },
+        {
+          "country": "Europe",
+          "geo": "",
+          "leagues": [
+            {
+              "id": 74,
+              "name": "FIFA World Cup Qualifying - European",
+              "slug": "world-cup-qualifying-european",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 156,
+              "teams_count": 16
+            },
+            {
+              "id": 18,
+              "name": "UEFA Champions League",
+              "slug": "champions-league",
+              "geo": "EU",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 457,
+              "teams_count": 96
+            },
+            {
+              "id": 23,
+              "name": "UEFA Conference League",
+              "slug": "europa-conference-league",
+              "geo": "EU",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 659,
+              "teams_count": 181
+            },
+            {
+              "id": 22,
+              "name": "UEFA Europa League",
+              "slug": "europa-league",
+              "geo": "EU",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 463,
+              "teams_count": 99
+            },
+            {
+              "id": 35,
+              "name": "UEFA Nations League",
+              "slug": "nations-league",
+              "geo": "EU",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 160,
+              "teams_count": 54
+            },
+            {
+              "id": 27,
+              "name": "UEFA Super Cup",
+              "slug": "super-cup",
+              "geo": "EU",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 2,
+              "teams_count": 2
+            },
+            {
+              "id": 162,
+              "name": "UEFA Under 17 Championship",
+              "slug": "euro-under-17-championship",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 15,
+              "teams_count": 8
+            },
+            {
+              "id": 14024,
+              "name": "UEFA Under 19 Championship",
+              "slug": "euro-under-19-championship",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 16,
+              "teams_count": 8
+            },
+            {
+              "id": 76,
+              "name": "UEFA Under 21 Championship Qualifiers",
+              "slug": "euro-under-21-qualifying",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 245,
+              "teams_count": 51
+            },
+            {
+              "id": 67,
+              "name": "UEFA Women's Champions League",
+              "slug": "womens-champions-league",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 278,
+              "teams_count": 76
+            },
+            {
+              "id": 111,
+              "name": "UEFA Women's Nations League",
+              "slug": "uefa-womens-nations-league",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 20,
+              "teams_count": 0
+            },
+            {
+              "id": 14023,
+              "name": "UEFA Women's Under 19 Championship",
+              "slug": "womens-euro-under-19-championship",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 15,
+              "teams_count": 8
+            },
+            {
+              "id": 125,
+              "name": "Women's European World Cup Qualifiers",
+              "slug": "womens-world-cup-qualifying-european",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 198,
+              "teams_count": 53
+            }
+          ]
+        },
+        {
+          "country": "Finland",
+          "geo": "FI",
+          "leagues": [
+            {
+              "id": 20,
+              "name": "Finnish Veikkausliiga",
+              "slug": "finnish-veikkausliiga",
+              "geo": "FI",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 252,
+              "teams_count": 14
+            }
+          ]
+        },
+        {
+          "country": "France",
+          "geo": "FR",
+          "leagues": [
+            {
+              "id": 28,
+              "name": "Coupe de France",
+              "slug": "french-cup",
+              "geo": "FR",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 388,
+              "teams_count": 208
+            },
+            {
+              "id": 43643,
+              "name": "French Champions' Trophy",
+              "slug": "french-super-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 1,
+              "teams_count": 2
+            },
+            {
+              "id": 9,
+              "name": "French Ligue 1",
+              "slug": "french-ligue-one",
+              "geo": "FR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 460,
+              "teams_count": 18
+            },
+            {
+              "id": 68105,
+              "name": "French Ligue 2",
+              "slug": "french-ligue-2",
+              "geo": "FR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 321,
+              "teams_count": 18
+            }
+          ]
+        },
+        {
+          "country": "Germany",
+          "geo": "DE",
+          "leagues": [
+            {
+              "id": 68103,
+              "name": "German 2. Bundesliga",
+              "slug": "german-2-bundesliga",
+              "geo": "DE",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 317,
+              "teams_count": 18
+            },
+            {
+              "id": 2,
+              "name": "German Bundesliga",
+              "slug": "german-bundesliga",
+              "geo": "DE",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 469,
+              "teams_count": 18
+            },
+            {
+              "id": 31,
+              "name": "German DFB Pokal",
+              "slug": "german-cup",
+              "geo": "DE",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 119,
+              "teams_count": 64
+            },
+            {
+              "id": 43644,
+              "name": "German Super Cup",
+              "slug": "german-super-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 1,
+              "teams_count": 2
+            }
+          ]
+        },
+        {
+          "country": "Greece",
+          "geo": "GR",
+          "leagues": [
+            {
+              "id": 10,
+              "name": "Greek Super League",
+              "slug": "greek-superleague",
+              "geo": "GR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 363,
+              "teams_count": 16
+            }
+          ]
+        },
+        {
+          "country": "Guatemala",
+          "geo": "GT",
+          "leagues": [
+            {
+              "id": 68111,
+              "name": "Guatemalan Liga Nacional",
+              "slug": "guatemalan-liga-nacional",
+              "geo": "GT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 300,
+              "teams_count": 14
+            }
+          ]
+        },
+        {
+          "country": "Honduras",
+          "geo": "HN",
+          "leagues": [
+            {
+              "id": 68109,
+              "name": "Honduran Liga Nacional",
+              "slug": "honduran-liga-nacional",
+              "geo": "HN",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 238,
+              "teams_count": 13
+            }
+          ]
+        },
+        {
+          "country": "India",
+          "geo": "IN",
+          "leagues": [
+            {
+              "id": 64,
+              "name": "Indian Super League",
+              "slug": "indian-super-league",
+              "geo": "IN",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 176,
+              "teams_count": 15
+            }
+          ]
+        },
+        {
+          "country": "Italy",
+          "geo": "IT",
+          "leagues": [
+            {
+              "id": 30,
+              "name": "Coppa Italia",
+              "slug": "italian-cup",
+              "geo": "IT",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 81,
+              "teams_count": 44
+            },
+            {
+              "id": 3,
+              "name": "Italian Serie A",
+              "slug": "italian-serie-a",
+              "geo": "IT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 590,
+              "teams_count": 20
+            },
+            {
+              "id": 68104,
+              "name": "Italian Serie B",
+              "slug": "italian-serie-b",
+              "geo": "IT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 431,
+              "teams_count": 20
+            },
+            {
+              "id": 33,
+              "name": "Italian Super Cup",
+              "slug": "italian-super-cup",
+              "geo": "IT",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 4,
+              "teams_count": 2
+            }
+          ]
+        },
+        {
+          "country": "Japan",
+          "geo": "jp",
+          "leagues": [
+            {
+              "id": 100,
+              "name": "Japanese J1 League",
+              "slug": "japanese-j1-league",
+              "geo": "",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 339,
+              "teams_count": 23
+            }
+          ]
+        },
+        {
+          "country": "Mexico",
+          "geo": "MX",
+          "leagues": [
+            {
+              "id": 68107,
+              "name": "Liga de Expansión MX",
+              "slug": "liga-de-expansion-mx",
+              "geo": "MX",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 275,
+              "teams_count": 17
+            },
+            {
+              "id": 65,
+              "name": "Liga MX",
+              "slug": "mexican-liga-mx",
+              "geo": "MX",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 504,
+              "teams_count": 19
+            }
+          ]
+        },
+        {
+          "country": "N/C America",
+          "geo": "",
+          "leagues": [
+            {
+              "id": 108,
+              "name": "Campeones Cup",
+              "slug": "nafu-campeones-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 2,
+              "teams_count": 2
+            },
+            {
+              "id": 68115,
+              "name": "Concacaf Central American Cup",
+              "slug": "concacaf-central-american-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 58,
+              "teams_count": 20
+            },
+            {
+              "id": 68114,
+              "name": "CONCACAF Champions Cup",
+              "slug": "concacaf-champions-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 51,
+              "teams_count": 27
+            },
+            {
+              "id": 43635,
+              "name": "Concacaf Nations League",
+              "slug": "concacaf-nations-league",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 106,
+              "teams_count": 41
+            },
+            {
+              "id": 104,
+              "name": "FIFA World Cup Qualifying - North/Central America",
+              "slug": "world-cup-qualifying-concacaf",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 36,
+              "teams_count": 0
+            }
+          ]
+        },
+        {
+          "country": "Netherlands",
+          "geo": "NL",
+          "leagues": [
+            {
+              "id": 68106,
+              "name": "Dutch Eerste Divisie",
+              "slug": "dutch-eerste-divisie",
+              "geo": "NL",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 409,
+              "teams_count": 20
+            },
+            {
+              "id": 8,
+              "name": "Dutch Eredivisie",
+              "slug": "dutch-eredivisie",
+              "geo": "NL",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 486,
+              "teams_count": 18
+            },
+            {
+              "id": 29,
+              "name": "Dutch Johan Cruyff Shield",
+              "slug": "dutch-super-cup",
+              "geo": "NL",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 2,
+              "teams_count": 2
+            }
+          ]
+        },
+        {
+          "country": "Nigeria",
+          "geo": "NG",
+          "leagues": [
+            {
+              "id": 66,
+              "name": "Nigerian Premier League",
+              "slug": "nigerian-premier-league",
+              "geo": "NG",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 610,
+              "teams_count": 24
+            }
+          ]
+        },
+        {
+          "country": "Northern Ireland",
+          "geo": "GB-NIR",
+          "leagues": [
+            {
+              "id": 86,
+              "name": "Irish Cup",
+              "slug": "irish-cup",
+              "geo": "GB-NIR",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 99,
+              "teams_count": 62
+            },
+            {
+              "id": 40553,
+              "name": "Northern Ireland Charity Shield",
+              "slug": "nifl-charity-shield",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 1,
+              "teams_count": 2
+            },
+            {
+              "id": 97,
+              "name": "Northern Ireland League Cup",
+              "slug": "northern-irish-league-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 63,
+              "teams_count": 28
+            },
+            {
+              "id": 81,
+              "name": "Northern Irish Premiership",
+              "slug": "irish-premiership",
+              "geo": "GB-NIR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 389,
+              "teams_count": 13
+            }
+          ]
+        },
+        {
+          "country": "Norway",
+          "geo": "NO",
+          "leagues": [
+            {
+              "id": 11,
+              "name": "Norwegian Eliteserien",
+              "slug": "norwegian-tippeligaen",
+              "geo": "NO",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 353,
+              "teams_count": 19
+            }
+          ]
+        },
+        {
+          "country": "Paraguay",
+          "geo": "PY",
+          "leagues": [
+            {
+              "id": 68098,
+              "name": "Paraguayan Primera División",
+              "slug": "paraguayan-primera-division",
+              "geo": "PY",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 270,
+              "teams_count": 14
+            }
+          ]
+        },
+        {
+          "country": "Peru",
+          "geo": "PE",
+          "leagues": [
+            {
+              "id": 68095,
+              "name": "Peruvian Liga 1",
+              "slug": "peruvian-liga-1",
+              "geo": "PE",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 310,
+              "teams_count": 18
+            }
+          ]
+        },
+        {
+          "country": "Poland",
+          "geo": "PL",
+          "leagues": [
+            {
+              "id": 12,
+              "name": "Polish Ekstraklasa",
+              "slug": "polish-ekstraklasa",
+              "geo": "PL",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 453,
+              "teams_count": 21
+            }
+          ]
+        },
+        {
+          "country": "Portugal",
+          "geo": "PT",
+          "leagues": [
+            {
+              "id": 13,
+              "name": "Portuguese Primeira Liga",
+              "slug": "portuguese-primeira-liga",
+              "geo": "PT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 477,
+              "teams_count": 20
+            }
+          ]
+        },
+        {
+          "country": "Republic of Ireland",
+          "geo": "ie",
+          "leagues": [
+            {
+              "id": 102,
+              "name": "Irish FAI Cup",
+              "slug": "fai-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 58,
+              "teams_count": 44
+            },
+            {
+              "id": 84,
+              "name": "League of Ireland Premier Division",
+              "slug": "league-of-ireland-premier",
+              "geo": "IE",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 235,
+              "teams_count": 11
+            }
+          ]
+        },
+        {
+          "country": "Russia",
+          "geo": "RU",
+          "leagues": [
+            {
+              "id": 68101,
+              "name": "Russian Premier League",
+              "slug": "russian-premier-league",
+              "geo": "RU",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 232,
+              "teams_count": 16
+            }
+          ]
+        },
+        {
+          "country": "Saudi Arabia",
+          "geo": "SA",
+          "leagues": [
+            {
+              "id": 87,
+              "name": "Saudi Arabian League",
+              "slug": "saudi-pro-league",
+              "geo": "SA",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 492,
+              "teams_count": 21
+            }
+          ]
+        },
+        {
+          "country": "Scotland",
+          "geo": "GB-SCT",
+          "leagues": [
+            {
+              "id": 70,
+              "name": "Highland / Lowland",
+              "slug": "scottish-lowland-league",
+              "geo": "GB-SCT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 1162,
+              "teams_count": 52
+            },
+            {
+              "id": 91,
+              "name": "Scottish Challenge Cup",
+              "slug": "scottish-challenge-cup",
+              "geo": "GB-SCT",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 269,
+              "teams_count": 51
+            },
+            {
+              "id": 68,
+              "name": "Scottish Championship",
+              "slug": "scottish-championship",
+              "geo": "GB-SCT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 295,
+              "teams_count": 10
+            },
+            {
+              "id": 127,
+              "name": "Scottish Championship Play-offs",
+              "slug": "scottish-championship-play-offs-2-3",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 6,
+              "teams_count": 4
+            },
+            {
+              "id": 99,
+              "name": "Scottish Cup",
+              "slug": "scottish-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 252,
+              "teams_count": 137
+            },
+            {
+              "id": 101,
+              "name": "Scottish League Cup",
+              "slug": "scottish-league-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 110,
+              "teams_count": 45
+            },
+            {
+              "id": 78,
+              "name": "Scottish League One",
+              "slug": "scottish-league-one",
+              "geo": "GB-SCT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 295,
+              "teams_count": 10
+            },
+            {
+              "id": 128,
+              "name": "Scottish League One Play-offs",
+              "slug": "scottish-league-one-play-offs-3-4",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 6,
+              "teams_count": 4
+            },
+            {
+              "id": 69,
+              "name": "Scottish League Two",
+              "slug": "scottish-league-two",
+              "geo": "GB-SCT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 290,
+              "teams_count": 10
+            },
+            {
+              "id": 135,
+              "name": "Scottish League Two Play-offs",
+              "slug": "scottish-league-two-play-offs-4-5",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 2,
+              "teams_count": 2
+            },
+            {
+              "id": 88,
+              "name": "Scottish Premiership",
+              "slug": "scottish-premiership",
+              "geo": "GB-SCT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 373,
+              "teams_count": 12
+            },
+            {
+              "id": 126,
+              "name": "Scottish Premiership Play-offs",
+              "slug": "scottish-premiership-play-offs-1-2",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 6,
+              "teams_count": 4
+            },
+            {
+              "id": 112,
+              "name": "Scottish SWF Cup",
+              "slug": "scottish-womens-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 79,
+              "teams_count": 45
+            },
+            {
+              "id": 82,
+              "name": "Scottish SWPL 1",
+              "slug": "scottish-womens-premier-league",
+              "geo": "GB-SCT",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 212,
+              "teams_count": 11
+            }
+          ]
+        },
+        {
+          "country": "Serbia",
+          "geo": "RS",
+          "leagues": [
+            {
+              "id": 14,
+              "name": "Serbian Super Liga",
+              "slug": "serbian-super-liga",
+              "geo": "RS",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 408,
+              "teams_count": 18
+            }
+          ]
+        },
+        {
+          "country": "South Africa",
+          "geo": "ZA",
+          "leagues": [
+            {
+              "id": 92,
+              "name": "South Africa PSL",
+              "slug": "south-africa-psl",
+              "geo": "ZA",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 375,
+              "teams_count": 18
+            }
+          ]
+        },
+        {
+          "country": "South America",
+          "geo": "",
+          "leagues": [
+            {
+              "id": 94,
+              "name": "CONMEBOL Libertadores",
+              "slug": "copa-libertadores",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 184,
+              "teams_count": 47
+            },
+            {
+              "id": 68113,
+              "name": "CONMEBOL Sudamericana",
+              "slug": "copa-sudamericana",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 157,
+              "teams_count": 56
+            },
+            {
+              "id": 105,
+              "name": "FIFA World Cup Qualifying - South America",
+              "slug": "world-cup-qualifying-conmebol",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 10,
+              "teams_count": 0
+            }
+          ]
+        },
+        {
+          "country": "Spain",
+          "geo": "ES",
+          "leagues": [
+            {
+              "id": 32,
+              "name": "Spanish Copa Del Rey",
+              "slug": "spanish-cup",
+              "geo": "ES",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 265,
+              "teams_count": 126
+            },
+            {
+              "id": 1,
+              "name": "Spanish La Liga",
+              "slug": "spanish-la-liga",
+              "geo": "ES",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 592,
+              "teams_count": 20
+            },
+            {
+              "id": 68102,
+              "name": "Spanish La Liga 2",
+              "slug": "spanish-la-liga-2",
+              "geo": "ES",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 512,
+              "teams_count": 23
+            },
+            {
+              "id": 34,
+              "name": "Spanish Supercopa",
+              "slug": "spanish-super-cup",
+              "geo": "ES",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 3,
+              "teams_count": 4
+            }
+          ]
+        },
+        {
+          "country": "Sweden",
+          "geo": "SE",
+          "leagues": [
+            {
+              "id": 21,
+              "name": "Swedish Allsvenskan",
+              "slug": "swedish-allsvenskan",
+              "geo": "SE",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 342,
+              "teams_count": 19
+            }
+          ]
+        },
+        {
+          "country": "Switzerland",
+          "geo": "CH",
+          "leagues": [
+            {
+              "id": 15,
+              "name": "Swiss Super League",
+              "slug": "swiss-super-league",
+              "geo": "CH",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 342,
+              "teams_count": 13
+            }
+          ]
+        },
+        {
+          "country": "Türkiye",
+          "geo": "TR",
+          "leagues": [
+            {
+              "id": 16,
+              "name": "Turkish Super Lig",
+              "slug": "turkish-super-lig",
+              "geo": "TR",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 469,
+              "teams_count": 21
+            }
+          ]
+        },
+        {
+          "country": "Ukraine",
+          "geo": "UA",
+          "leagues": [
+            {
+              "id": 17,
+              "name": "Ukraine Premier League",
+              "slug": "ukrainian-premier-league",
+              "geo": "UA",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 373,
+              "teams_count": 19
+            }
+          ]
+        },
+        {
+          "country": "Uruguay",
+          "geo": "UY",
+          "leagues": [
+            {
+              "id": 68096,
+              "name": "Uruguayan Primera División",
+              "slug": "uruguayan-primera-division",
+              "geo": "UY",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 300,
+              "teams_count": 16
+            }
+          ]
+        },
+        {
+          "country": "USA",
+          "geo": "US",
+          "leagues": [
+            {
+              "id": 89,
+              "name": "US Major League Soccer",
+              "slug": "us-major-league",
+              "geo": "US",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 721,
+              "teams_count": 30
+            },
+            {
+              "id": 68108,
+              "name": "USL Championship",
+              "slug": "usl-championship",
+              "geo": "US",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 390,
+              "teams_count": 25
+            }
+          ]
+        },
+        {
+          "country": "Venezuela",
+          "geo": "VE",
+          "leagues": [
+            {
+              "id": 68099,
+              "name": "Venezuelan Primera División",
+              "slug": "venezuelan-primera-division",
+              "geo": "VE",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 234,
+              "teams_count": 14
+            }
+          ]
+        },
+        {
+          "country": "Wales",
+          "geo": "GB-WLS",
+          "leagues": [
+            {
+              "id": 79,
+              "name": "Cymru Premier",
+              "slug": "welsh-premier-league",
+              "geo": "GB-WLS",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 379,
+              "teams_count": 18
+            },
+            {
+              "id": 106,
+              "name": "Welsh Cup",
+              "slug": "welsh-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 201,
+              "teams_count": 109
+            },
+            {
+              "id": 98,
+              "name": "Welsh League Cup",
+              "slug": "welsh-league-cup",
+              "geo": "",
+              "domestic": 1,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 31,
+              "teams_count": 2
+            },
+            {
+              "id": 73,
+              "name": "Welsh Premier Women's League",
+              "slug": "womens-welsh-premier-league",
+              "geo": "GB-WLS",
+              "domestic": 1,
+              "format": "league",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 132,
+              "teams_count": 9
+            }
+          ]
+        },
+        {
+          "country": "World",
+          "geo": "",
+          "leagues": [
+            {
+              "id": 42669,
+              "name": "Emirates Cup",
+              "slug": "emirates-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 1,
+              "teams_count": 2
+            },
+            {
+              "id": 43642,
+              "name": "FIFA Intercontinental Cup",
+              "slug": "fifa-intercontinental-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 5,
+              "teams_count": 6
+            },
+            {
+              "id": 107,
+              "name": "FIFA U20 World Cup",
+              "slug": "under-20-world-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 52,
+              "teams_count": 0
+            },
+            {
+              "id": 109,
+              "name": "FIFA Women's Champions Cup",
+              "slug": "womens-champions-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 10,
+              "teams_count": 9
+            },
+            {
+              "id": 14022,
+              "name": "FIFA World Cup",
+              "slug": "world-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 104,
+              "teams_count": 48
+            },
+            {
+              "id": 75,
+              "name": "FIFA World Cup Qualifying - Intercontinental",
+              "slug": "world-cup-qualifiying-play-off-afc-conmebol",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 4,
+              "teams_count": 6
+            },
+            {
+              "id": 42234,
+              "name": "Friendly",
+              "slug": "club-friendlies",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 3953,
+              "teams_count": 2701
+            },
+            {
+              "id": 42668,
+              "name": "Hybrid Friendlies",
+              "slug": "hybrid-friendlies",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 1,
+              "teams_count": 2
+            },
+            {
+              "id": 71,
+              "name": "Internationals",
+              "slug": "international-friendlies",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 617,
+              "teams_count": 197
+            },
+            {
+              "id": 93,
+              "name": "Internationals Women",
+              "slug": "womens-international-friendlies",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 410,
+              "teams_count": 127
+            },
+            {
+              "id": 124,
+              "name": "SheBelieves Cup",
+              "slug": "shebelieves-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 6,
+              "teams_count": 4
+            },
+            {
+              "id": 42571,
+              "name": "Sydney Super Cup",
+              "slug": "sydney-super-cup",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 3,
+              "teams_count": 4
+            },
+            {
+              "id": 4523,
+              "name": "Tournoi Maurice Revello",
+              "slug": "tournoi-maurice-revello",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": true,
+              "has_fixtures": true,
+              "fixtures_count": 22,
+              "teams_count": 10
+            },
+            {
+              "id": 77,
+              "name": "Under 21 Internationals",
+              "slug": "under-21-friendlies",
+              "geo": "",
+              "domestic": 0,
+              "format": "cup",
+              "has_standings": false,
+              "has_fixtures": true,
+              "fixtures_count": 65,
+              "teams_count": 47
+            }
+          ]
+        }
+      ]
+    },
+    "fixturesByDate": {
+      "2026-12-30": {
+        "success": true,
+        "date": "2026-12-30",
+        "data": [
+          {
+            "id": 19554967,
+            "home_id": 24565,
+            "away_id": 24651,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 09:40:00",
+            "kickoff_utc": "2026-12-30T08:40:00Z",
+            "updated_at": "2026-12-30T10:42:03Z",
+            "home_score": 1,
+            "away_score": 3,
+            "result": -1,
+            "status": "FT",
+            "minute": null,
+            "stage": "",
+            "league_id": 83,
+            "league_name": "Australian A-League Men",
+            "league_geo": "AU",
+            "league_zone": "Australia",
+            "league_slug": "australian-a-league",
+            "home_slug": "brisbane-roar",
+            "away_slug": "perth-glory",
+            "home_team": "Brisbane Roar",
+            "home_short": "Brisbane",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Perth Glory",
+            "away_short": "Perth",
+            "away_logo": "",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": "away"
+          },
+          {
+            "id": 19626465,
+            "home_id": 24012,
+            "away_id": 23983,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "Lowland League West",
+            "league_id": 70,
+            "league_name": "Highland / Lowland",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-lowland-league",
+            "home_slug": "cumbernauld-colts",
+            "away_slug": "albion-rovers",
+            "home_team": "Cumbernauld Colts",
+            "home_short": "Cumbernauld C.",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Albion Rovers",
+            "away_short": "Albion",
+            "away_logo": "",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19626471,
+            "home_id": 1343522,
+            "away_id": 180670,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "Lowland League West",
+            "league_id": 70,
+            "league_name": "Highland / Lowland",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-lowland-league",
+            "home_slug": "renfrew-2",
+            "away_slug": "johnstone-burgh",
+            "home_team": "Renfrew",
+            "home_short": "Renfrew",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Johnstone Burgh",
+            "away_short": "Johnstone",
+            "away_logo": "",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554966,
+            "home_id": 24306,
+            "away_id": 24302,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 81,
+            "league_name": "Northern Irish Premiership",
+            "league_geo": "GB-NIR",
+            "league_zone": "Northern Ireland",
+            "league_slug": "irish-premiership",
+            "home_slug": "carrick-rangers",
+            "away_slug": "glentoran",
+            "home_team": "Carrick Rangers",
+            "home_short": "Carrick",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Glentoran",
+            "away_short": "Glentoran",
+            "away_logo": "logo-1cf2e9ad0267f795.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554945,
+            "home_id": 303,
+            "away_id": 77,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 21:15:00",
+            "kickoff_utc": "2026-12-30T20:15:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 13,
+            "league_name": "Portuguese Primeira Liga",
+            "league_geo": "PT",
+            "league_zone": "Portugal",
+            "league_slug": "portuguese-primeira-liga",
+            "home_slug": "estoril",
+            "away_slug": "alverca",
+            "home_team": "Estoril",
+            "home_short": "Estoril",
+            "home_logo": "logo-4afd18399d506368.png",
+            "home_geo": "",
+            "away_team": "Alverca",
+            "away_short": "Alverca",
+            "away_logo": "logo-b04459ebfdd33a26.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554946,
+            "home_id": 10156,
+            "away_id": 366,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:30:00",
+            "kickoff_utc": "2026-12-30T19:30:00Z",
+            "updated_at": "2026-12-30T08:25:02Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 24,
+            "league_name": "Premier League",
+            "league_geo": "GB-ENG",
+            "league_zone": "England",
+            "league_slug": "premier-league",
+            "home_slug": "coventry-city",
+            "away_slug": "brentford",
+            "home_team": "Coventry City",
+            "home_short": "Coventry",
+            "home_logo": "wiki-8c72093f9018b885ab96b76c7d9625dd.png",
+            "home_geo": "",
+            "away_team": "Brentford",
+            "away_short": "Brentford",
+            "away_logo": "logo-d20a08e441580acf.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554947,
+            "home_id": 342,
+            "away_id": 370,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:30:00",
+            "kickoff_utc": "2026-12-30T19:30:00Z",
+            "updated_at": "2026-12-30T08:25:02Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 24,
+            "league_name": "Premier League",
+            "league_geo": "GB-ENG",
+            "league_zone": "England",
+            "league_slug": "premier-league",
+            "home_slug": "crystal-palace",
+            "away_slug": "afc-bournemouth",
+            "home_team": "Crystal Palace",
+            "home_short": "Crystal Palace",
+            "home_logo": "logo-3af25590bd7f0c35.png",
+            "home_geo": "",
+            "away_team": "AFC Bournemouth",
+            "away_short": "Bournemouth",
+            "away_logo": "logo-31188b922675bd2d.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554948,
+            "home_id": 359,
+            "away_id": 311,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:30:00",
+            "kickoff_utc": "2026-12-30T19:30:00Z",
+            "updated_at": "2026-12-30T08:25:02Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 24,
+            "league_name": "Premier League",
+            "league_geo": "GB-ENG",
+            "league_zone": "England",
+            "league_slug": "premier-league",
+            "home_slug": "fulham",
+            "away_slug": "arsenal",
+            "home_team": "Fulham",
+            "home_short": "Fulham",
+            "home_logo": "logo-4a859640292049ca.png",
+            "home_geo": "",
+            "away_team": "Arsenal",
+            "away_short": "Arsenal",
+            "away_logo": "logo-f265ba38fd842c75.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554949,
+            "home_id": 350,
+            "away_id": 363,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:30:00",
+            "kickoff_utc": "2026-12-30T19:30:00Z",
+            "updated_at": "2026-12-30T08:25:02Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 24,
+            "league_name": "Premier League",
+            "league_geo": "GB-ENG",
+            "league_zone": "England",
+            "league_slug": "premier-league",
+            "home_slug": "manchester-united",
+            "away_slug": "sunderland",
+            "home_team": "Manchester United",
+            "home_short": "Man Utd",
+            "home_logo": "logo-3bb4c81df8c02b76.png",
+            "home_geo": "",
+            "away_team": "Sunderland",
+            "away_short": "Sunderland",
+            "away_logo": "logo-03dd8fe68e795b9f.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554950,
+            "home_id": 325,
+            "away_id": 328,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:30:00",
+            "kickoff_utc": "2026-12-30T19:30:00Z",
+            "updated_at": "2026-12-30T08:25:02Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 24,
+            "league_name": "Premier League",
+            "league_geo": "GB-ENG",
+            "league_zone": "England",
+            "league_slug": "premier-league",
+            "home_slug": "newcastle-united",
+            "away_slug": "nottingham-forest",
+            "home_team": "Newcastle United",
+            "home_short": "Newcastle",
+            "home_logo": "logo-3ed554b408136397.png",
+            "home_geo": "",
+            "away_team": "Nottingham Forest",
+            "away_short": "Nottm Forest",
+            "away_logo": "logo-09010c224a1aa079.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554951,
+            "home_id": 329,
+            "away_id": 312,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 21:15:00",
+            "kickoff_utc": "2026-12-30T20:15:00Z",
+            "updated_at": "2026-12-30T08:25:02Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 24,
+            "league_name": "Premier League",
+            "league_geo": "GB-ENG",
+            "league_zone": "England",
+            "league_slug": "premier-league",
+            "home_slug": "aston-villa",
+            "away_slug": "liverpool",
+            "home_team": "Aston Villa",
+            "home_short": "Aston Villa",
+            "home_logo": "logo-699628ccc6484550.png",
+            "home_geo": "",
+            "away_team": "Liverpool",
+            "away_short": "Liverpool",
+            "away_logo": "logo-533903e321591951.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554952,
+            "home_id": 10158,
+            "away_id": 322,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 21:15:00",
+            "kickoff_utc": "2026-12-30T20:15:00Z",
+            "updated_at": "2026-12-30T08:25:02Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 24,
+            "league_name": "Premier League",
+            "league_geo": "GB-ENG",
+            "league_zone": "England",
+            "league_slug": "premier-league",
+            "home_slug": "ipswich-town",
+            "away_slug": "chelsea",
+            "home_team": "Ipswich Town",
+            "home_short": "Ipswich",
+            "home_logo": "wiki-cb98234f948445bbb39d91735df88b78.png",
+            "home_geo": "",
+            "away_team": "Chelsea",
+            "away_short": "Chelsea",
+            "away_logo": "logo-c560633b5354a7bf.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554960,
+            "home_id": 336,
+            "away_id": 24631,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "1st Phase",
+            "league_id": 88,
+            "league_name": "Scottish Premiership",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-premiership",
+            "home_slug": "aberdeen",
+            "away_slug": "motherwell",
+            "home_team": "Aberdeen",
+            "home_short": "Aberdeen",
+            "home_logo": "scottish-premiership--aberdeen.svg",
+            "home_geo": "",
+            "away_team": "Motherwell",
+            "away_short": "Motherwell",
+            "away_logo": "wiki2-24631.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554961,
+            "home_id": 2412,
+            "away_id": 327,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "1st Phase",
+            "league_id": 88,
+            "league_name": "Scottish Premiership",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-premiership",
+            "home_slug": "dundee-united",
+            "away_slug": "celtic",
+            "home_team": "Dundee United",
+            "home_short": "Dundee Utd",
+            "home_logo": "scottish-premiership--dundee-united.svg",
+            "home_geo": "",
+            "away_team": "Celtic",
+            "away_short": "Celtic",
+            "away_logo": "scottish-premiership--celtic.svg",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554962,
+            "home_id": 2410,
+            "away_id": 24635,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "1st Phase",
+            "league_id": 88,
+            "league_name": "Scottish Premiership",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-premiership",
+            "home_slug": "hibernian",
+            "away_slug": "st-mirren",
+            "home_team": "Hibernian",
+            "home_short": "Hibernian",
+            "home_logo": "scottish-premiership--hibernian.svg",
+            "home_geo": "",
+            "away_team": "St. Mirren",
+            "away_short": "St. Mirren",
+            "away_logo": "wiki2-24635.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554963,
+            "home_id": 24630,
+            "away_id": 24632,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "1st Phase",
+            "league_id": 88,
+            "league_name": "Scottish Premiership",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-premiership",
+            "home_slug": "kilmarnock",
+            "away_slug": "falkirk",
+            "home_team": "Kilmarnock",
+            "home_short": "Kilmarnock",
+            "home_logo": "wiki2-24630.png",
+            "home_geo": "",
+            "away_team": "Falkirk",
+            "away_short": "Falkirk",
+            "away_logo": "wiki2-24632.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554964,
+            "home_id": 333,
+            "away_id": 24684,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "1st Phase",
+            "league_id": 88,
+            "league_name": "Scottish Premiership",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-premiership",
+            "home_slug": "rangers",
+            "away_slug": "dundee",
+            "home_team": "Rangers",
+            "home_short": "Rangers",
+            "home_logo": "wiki-a77711d971d344aa42ed3f2a7968515f.png",
+            "home_geo": "",
+            "away_team": "Dundee",
+            "away_short": "Dundee",
+            "away_logo": "wiki2-24684.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19554965,
+            "home_id": 24269,
+            "away_id": 24683,
+            "date": "2026-12-30",
+            "datetime": "2026-12-30 20:45:00",
+            "kickoff_utc": "2026-12-30T19:45:00Z",
+            "updated_at": "2026-12-30T01:00:58Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "1st Phase",
+            "league_id": 88,
+            "league_name": "Scottish Premiership",
+            "league_geo": "GB-SCT",
+            "league_zone": "Scotland",
+            "league_slug": "scottish-premiership",
+            "home_slug": "st-johnstone",
+            "away_slug": "heart-of-midlothian",
+            "home_team": "St. Johnstone",
+            "home_short": "St. Johnstone",
+            "home_logo": "wiki2-24269.png",
+            "home_geo": "",
+            "away_team": "Hearts",
+            "away_short": "Hearts",
+            "away_logo": "wiki2-24683.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          }
+        ]
+      },
+      "2026-12-31": {
+        "success": true,
+        "date": "2026-12-31",
+        "data": [
+          {
+            "id": 19574063,
+            "home_id": 24650,
+            "away_id": 24652,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 09:00:00",
+            "kickoff_utc": "2026-12-31T08:00:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 83,
+            "league_name": "Australian A-League Men",
+            "league_geo": "AU",
+            "league_zone": "Australia",
+            "league_slug": "australian-a-league",
+            "home_slug": "central-coast-mariners",
+            "away_slug": "melbourne-city",
+            "home_team": "Central Coast Mariners",
+            "home_short": "Central Coast",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Melbourne City",
+            "away_short": "Melbourne City",
+            "away_logo": "logo-acf6593371d602f9.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 20255208,
+            "home_id": 4971893,
+            "away_id": 4971890,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 03:00:00",
+            "kickoff_utc": "2026-12-31T02:00:00Z",
+            "updated_at": "2026-12-28T17:41:36Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "Apertura - Grand Final",
+            "league_id": 68110,
+            "league_name": "Costa Rican Primera División",
+            "league_geo": "CR",
+            "league_zone": "Costa Rica",
+            "league_slug": "costa-rican-primera-division",
+            "home_slug": "cartagines",
+            "away_slug": "saprissa",
+            "home_team": "Cartaginés",
+            "home_short": "Cartaginés",
+            "home_logo": "logo-60d6f1027cab09cc.png",
+            "home_geo": "",
+            "away_team": "Saprissa",
+            "away_short": "Saprissa",
+            "away_logo": "logo-13abc0eb5cee0289.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19574061,
+            "home_id": 24312,
+            "away_id": 24350,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 13:30:00",
+            "kickoff_utc": "2026-12-31T12:30:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 79,
+            "league_name": "Cymru Premier",
+            "league_geo": "GB-WLS",
+            "league_zone": "Wales",
+            "league_slug": "welsh-premier-league",
+            "home_slug": "cardiff-metropolitan-university",
+            "away_slug": "barry-town-united",
+            "home_team": "Cardiff Met",
+            "home_short": "Cardiff Met",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Barry Town United",
+            "away_short": "Barry Town",
+            "away_logo": "",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19602282,
+            "home_id": 180558,
+            "away_id": 24349,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 13:30:00",
+            "kickoff_utc": "2026-12-31T12:30:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 79,
+            "league_name": "Cymru Premier",
+            "league_geo": "GB-WLS",
+            "league_zone": "Wales",
+            "league_slug": "welsh-premier-league",
+            "home_slug": "airbus-uk-broughton",
+            "away_slug": "connahs-quay",
+            "home_team": "Airbus UK",
+            "home_short": "Airbus",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Connah's Quay Nomads",
+            "away_short": "Connah's Quay Nomads",
+            "away_logo": "",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19602286,
+            "home_id": 24240,
+            "away_id": 180548,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 13:30:00",
+            "kickoff_utc": "2026-12-31T12:30:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 79,
+            "league_name": "Cymru Premier",
+            "league_geo": "GB-WLS",
+            "league_zone": "Wales",
+            "league_slug": "welsh-premier-league",
+            "home_slug": "new-saints",
+            "away_slug": "holywell",
+            "home_team": "The New Saints",
+            "home_short": "TNS",
+            "home_logo": "logo-bc4e3aed9c8cf3db.png",
+            "home_geo": "",
+            "away_team": "Holywell",
+            "away_short": "Holywell",
+            "away_logo": "",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19574062,
+            "home_id": 181588,
+            "away_id": 180553,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 15:30:00",
+            "kickoff_utc": "2026-12-31T14:30:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 79,
+            "league_name": "Cymru Premier",
+            "league_geo": "GB-WLS",
+            "league_zone": "Wales",
+            "league_slug": "welsh-premier-league",
+            "home_slug": "ammanford",
+            "away_slug": "trefelin",
+            "home_team": "Ammanford",
+            "home_short": "Ammanford",
+            "home_logo": "",
+            "home_geo": "",
+            "away_team": "Trefelin",
+            "away_short": "Trefelin",
+            "away_logo": "",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19574064,
+            "home_id": 24714,
+            "away_id": 24673,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 14:10:00",
+            "kickoff_utc": "2026-12-31T13:10:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 87,
+            "league_name": "Saudi Arabian League",
+            "league_geo": "SA",
+            "league_zone": "Saudi Arabia",
+            "league_slug": "saudi-pro-league",
+            "home_slug": "al-ettifaq",
+            "away_slug": "al-fayha",
+            "home_team": "Al Ettifaq",
+            "home_short": "Ettifaq",
+            "home_logo": "wiki2-24714.png",
+            "home_geo": "",
+            "away_team": "Al Fayha",
+            "away_short": "Fayha",
+            "away_logo": "wiki2-24673.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19574065,
+            "home_id": 24586,
+            "away_id": 24589,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 16:10:00",
+            "kickoff_utc": "2026-12-31T15:10:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 87,
+            "league_name": "Saudi Arabian League",
+            "league_geo": "SA",
+            "league_zone": "Saudi Arabia",
+            "league_slug": "saudi-pro-league",
+            "home_slug": "al-kholood",
+            "away_slug": "al-hazem",
+            "home_team": "Al Kholood",
+            "home_short": "Al Kholood",
+            "home_logo": "wiki2-24586.png",
+            "home_geo": "",
+            "away_team": "Al Hazem",
+            "away_short": "Hazem",
+            "away_logo": "wiki2-24589.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          },
+          {
+            "id": 19574066,
+            "home_id": 24588,
+            "away_id": 24675,
+            "date": "2026-12-31",
+            "datetime": "2026-12-31 18:00:00",
+            "kickoff_utc": "2026-12-31T17:00:00Z",
+            "updated_at": "2026-12-30T01:01:05Z",
+            "home_score": null,
+            "away_score": null,
+            "result": null,
+            "status": "Scheduled",
+            "minute": null,
+            "stage": "",
+            "league_id": 87,
+            "league_name": "Saudi Arabian League",
+            "league_geo": "SA",
+            "league_zone": "Saudi Arabia",
+            "league_slug": "saudi-pro-league",
+            "home_slug": "al-ittihad",
+            "away_slug": "al-taawoun",
+            "home_team": "Al Ittihad",
+            "home_short": "Ittihad",
+            "home_logo": "wiki2-24588.png",
+            "home_geo": "",
+            "away_team": "Al Taawoun",
+            "away_short": "Taawoun",
+            "away_logo": "wiki2-24675.png",
+            "away_geo": "",
+            "penalty_home": null,
+            "penalty_away": null,
+            "winner": null
+          }
+        ]
+      }
+    }
+  },
+  "requestLog": [
+    {
+      "endpoint": "/leagues",
+      "status": "success",
+      "capturedAt": "2026-12-30T11:00:37Z"
+    },
+    {
+      "endpoint": "/fixtures/date/2026-12-30",
+      "status": "success",
+      "capturedAt": "2026-12-30T11:00:37Z"
+    },
+    {
+      "endpoint": "/fixtures/date/2026-12-31",
+      "status": "success",
+      "capturedAt": "2026-12-30T11:00:37Z"
+    }
+  ],
+  "dateChecks": [
+    {
+      "date": "2026-12-30",
+      "fixtureCount": 18,
+      "rateLimitRemaining": "983"
+    },
+    {
+      "date": "2026-12-31",
+      "fixtureCount": 9,
+      "rateLimitRemaining": "982"
+    }
+  ],
+  "availableFixtures": [
+    {
+      "id": 19554967,
+      "home": "Brisbane Roar",
+      "away": "Perth Glory",
+      "league": "Australian A-League Men",
+      "kickoffUtc": "2026-12-30T08:40:00Z"
+    },
+    {
+      "id": 19626465,
+      "home": "Cumbernauld Colts",
+      "away": "Albion Rovers",
+      "league": "Highland / Lowland",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19626471,
+      "home": "Renfrew",
+      "away": "Johnstone Burgh",
+      "league": "Highland / Lowland",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554966,
+      "home": "Carrick Rangers",
+      "away": "Glentoran",
+      "league": "Northern Irish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554945,
+      "home": "Estoril",
+      "away": "Alverca",
+      "league": "Portuguese Primeira Liga",
+      "kickoffUtc": "2026-12-30T20:15:00Z"
+    },
+    {
+      "id": 19554946,
+      "home": "Coventry City",
+      "away": "Brentford",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554947,
+      "home": "Crystal Palace",
+      "away": "AFC Bournemouth",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554948,
+      "home": "Fulham",
+      "away": "Arsenal",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554949,
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554950,
+      "home": "Newcastle United",
+      "away": "Nottingham Forest",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554951,
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T20:15:00Z"
+    },
+    {
+      "id": 19554952,
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T20:15:00Z"
+    },
+    {
+      "id": 19554960,
+      "home": "Aberdeen",
+      "away": "Motherwell",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554961,
+      "home": "Dundee United",
+      "away": "Celtic",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554962,
+      "home": "Hibernian",
+      "away": "St. Mirren",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554963,
+      "home": "Kilmarnock",
+      "away": "Falkirk",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554964,
+      "home": "Rangers",
+      "away": "Dundee",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554965,
+      "home": "St. Johnstone",
+      "away": "Hearts",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19574063,
+      "home": "Central Coast Mariners",
+      "away": "Melbourne City",
+      "league": "Australian A-League Men",
+      "kickoffUtc": "2026-12-31T08:00:00Z"
+    },
+    {
+      "id": 20255208,
+      "home": "Cartaginés",
+      "away": "Saprissa",
+      "league": "Costa Rican Primera División",
+      "kickoffUtc": "2026-12-31T02:00:00Z"
+    },
+    {
+      "id": 19574061,
+      "home": "Cardiff Met",
+      "away": "Barry Town United",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T12:30:00Z"
+    },
+    {
+      "id": 19602282,
+      "home": "Airbus UK",
+      "away": "Connah's Quay Nomads",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T12:30:00Z"
+    },
+    {
+      "id": 19602286,
+      "home": "The New Saints",
+      "away": "Holywell",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T12:30:00Z"
+    },
+    {
+      "id": 19574062,
+      "home": "Ammanford",
+      "away": "Trefelin",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T14:30:00Z"
+    },
+    {
+      "id": 19574064,
+      "home": "Al Ettifaq",
+      "away": "Al Fayha",
+      "league": "Saudi Arabian League",
+      "kickoffUtc": "2026-12-31T13:10:00Z"
+    },
+    {
+      "id": 19574065,
+      "home": "Al Kholood",
+      "away": "Al Hazem",
+      "league": "Saudi Arabian League",
+      "kickoffUtc": "2026-12-31T15:10:00Z"
+    },
+    {
+      "id": 19574066,
+      "home": "Al Ittihad",
+      "away": "Al Taawoun",
+      "league": "Saudi Arabian League",
+      "kickoffUtc": "2026-12-31T17:00:00Z"
+    }
+  ]
+}

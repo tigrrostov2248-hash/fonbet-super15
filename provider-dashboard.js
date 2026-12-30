@@ -115,34 +115,95 @@ function render(report,super15){
   {name:"PitchAPI",status:"Покрытие не подтверждено",detail:"В пилоте находились отдельные xG-данные, но актуальные 15 матчей не подтверждены.",meta:"Не влияет на расчёт"},
   {name:"Footy Ferret / API-Football",status:"Не активированы",detail:"Проверки не доказали пригодное покрытие текущего тиража.",meta:"Не влияют на расчёт"}
  ];
- const cardHtml=cards.map(c=>'<article class="provider-card"><div class="provider-card-head"><strong>'+esc(c.name)+'</strong><span class="provider-state">'+esc(c.status)+'</span></div><p>'+esc(c.detail)+'</p><small>'+esc(c.meta)+'</small></article>').join("");
+ const cardHtml=cards.map(c=>'<button type="button" class="provider-card" data-provider-source="'+esc(c.name)+'"><span class="provider-card-head"><strong>'+esc(c.name)+'</strong><span class="provider-state">'+esc(c.status)+'</span></span><span class="provider-card-copy">'+esc(c.detail)+'</span><small>'+esc(c.meta)+'</small><span class="provider-open-hint">Нажми, чтобы посмотреть данные →</span></button>').join("");
  const rows=report.rows.map(r=>'<tr><td>'+r.order+'</td><td><strong>'+esc(r.name)+'</strong><small class="provider-muted">'+esc(r.competition)+'</small></td><td>'+vectorLabel(r.bookmaker)+'</td><td>'+vectorLabel(r.pool)+'</td><td>'+vectorLabel(r.pinnacle)+'</td><td>'+vectorLabel(r.pinnapi)+'<small class="provider-match-state">'+esc(statusLabel(r.pinnapiStatus))+'</small></td></tr>').join("");
- return '<div class="provider-dashboard"><div class="provider-dashboard-top"><div><h3>Состояние поставщиков</h3><p class="provider-muted">Отображаются только реально загруженные данные. Отсутствие источника не заменяется данными другого поставщика.</p></div><button type="button" class="primary" data-provider-refresh>Обновить данные</button></div><div class="provider-cards">'+cardHtml+'</div><div class="provider-section"><h3>Сравнение данных по матчам</h3><p class="provider-muted">Вероятности 1 / X / 2 в процентах. PinnAPI показывается только при однозначном совпадении команд и времени начала (допуск до 4 часов). Эти данные пока диагностические и не меняют основной прогноз.</p><div class="provider-table-wrap"><table class="provider-table"><thead><tr><th>№</th><th>Матч / турнир</th><th>Bookmaker</th><th>Pool</th><th>Pinnacle<br><small>TotoBrief</small></th><th>PinnAPI<br><small>внешний сервис</small></th></tr></thead><tbody>'+rows+'</tbody></table></div></div><div class="provider-footnote"><strong>Важно:</strong> текущая модель прогноза по-прежнему использует Bookmaker и Pinnacle из TotoBrief по действующим правилам. Данные других поставщиков не подключаются к прогнозу автоматически. Следующий этап — аудит точности и полезности каждого источника на истории.</div></div>';
+ return '<div class="provider-dashboard"><div class="provider-dashboard-top"><div><h3>Состояние поставщиков</h3><p class="provider-muted">Отображаются только реально загруженные данные. Отсутствие источника не заменяется данными другого поставщика.</p></div><button type="button" class="primary" data-provider-refresh>Обновить данные</button></div><div class="provider-cards">'+cardHtml+'</div><div id="provider-detail" class="provider-detail hidden" aria-live="polite"></div><div class="provider-section"><h3>Сравнение данных по матчам</h3><p class="provider-muted">Вероятности 1 / X / 2 в процентах. PinnAPI показывается только при однозначном совпадении команд и времени начала (допуск до 4 часов). Эти данные пока диагностические и не меняют основной прогноз.</p><div class="provider-table-wrap"><table class="provider-table"><thead><tr><th>№</th><th>Матч / турнир</th><th>Bookmaker</th><th>Pool</th><th>Pinnacle<br><small>TotoBrief</small></th><th>PinnAPI<br><small>внешний сервис</small></th></tr></thead><tbody>'+rows+'</tbody></table></div></div><div class="provider-footnote"><strong>Важно:</strong> текущая модель прогноза по-прежнему использует Bookmaker и Pinnacle из TotoBrief по действующим правилам. Данные других поставщиков не подключаются к прогнозу автоматически. Следующий этап — аудит точности и полезности каждого источника на истории.</div></div>';
+}
+function pretty(value){return JSON.stringify(value,null,2);}
+function providerMatchEvents(match,events){
+ const [home,away]=splitTeams(match);
+ if(!home||!away)return [];
+ return (Array.isArray(events)?events:[]).map(event=>{
+  const hs=similarity(home,event.home),as=similarity(away,event.away);
+  const left=Date.parse(match.startAt||""),right=Date.parse(event.starts||"");
+  const hours=Number.isFinite(left)&&Number.isFinite(right)?Math.abs(left-right)/3600000:Infinity;
+  return {event,homeScore:hs,awayScore:as,hours,score:(hs+as)/2};
+ }).filter(x=>x.homeScore>=.55&&x.awayScore>=.55&&x.hours<=24)
+  .sort((a,b)=>b.score-a.score);
+}
+function buildProviderDetail(source,data){
+ const toto=data?.toto,pinn=data?.pinn,super15=data?.super15;
+ const draw=activeDraw(toto),matches=Array.isArray(draw?.matches)?draw.matches:[];
+ if(source==="TotoBrief")return {source,available:!!draw,summary:draw?"Полная запись активного тиража TotoBrief, включая все поля каждого матча.":"Активный тираж не найден.",updatedAt:toto?.updatedAt||null,draw:draw||null};
+ if(source==="GOAL API"){
+  const report=data?.goalapi;
+  return report?{source,available:true,summary:"Полный снимок GOAL API: ответы fixtures, statistics, lineups, events, odds, predictions и H2H, включая HTTP-ошибки.",...report}:{source,available:false,detail:"Полный снимок GOAL API ещё не сохранён."};
+ }
+ if(source==="SportAPI.ai"){
+  const report=data?.sportapi;
+  return report?{source,available:true,summary:"Полный снимок SportAPI.ai: исходные ответы каталога лиг и fixtures по датам.",...report}:{source,available:false,detail:"Полный снимок SportAPI.ai ещё не сохранён."};
+ }
+ if(source==="PinnAPI"){
+  const list=[];
+  for(const match of matches){
+   const found=providerMatchEvents(match,pinn?.events);
+   list.push({match:match.name||match.order,matchStart:match.startAt||null,candidateCount:found.length,candidates:found.map(x=>({matchScore:Number(x.score.toFixed(3)),homeScore:Number(x.homeScore.toFixed(3)),awayScore:Number(x.awayScore.toFixed(3)),kickoffDifferenceHours:Number(x.hours.toFixed(2)),event:x.event}))});
+  }
+  return {source,available:!!pinn,summary:pinn?"Все события снимка PinnAPI, похожие на матчи текущего тиража по обеим командам и времени (окно до 24 часов).":"Снимок PinnAPI не загружен.",snapshot:pinn?{provider:pinn.provider,capturedAt:pinn.capturedAt,stale:pinn.stale,successfulSports:pinn.successfulSports,requestedSports:pinn.requestedSports,eventCount:pinn.eventCount,sportStatus:pinn.sportStatus}:null,drawMatches:list};
+ }
+ if(source==="Super15"){
+  const number=String(draw?.number??"");
+  const same=Array.isArray(super15?.draws)?super15.draws.find(d=>String(d.number)===number||String(d.id)===number):null;
+  return {source,available:!!super15,summary:same?"Найден тираж Super15 с тем же номером.":"В архиве Super15 нет отдельной записи с номером текущего тиража TotoBrief; показываем метаданные архива, не подменяя тиражи.",archive:super15?{updatedAt:super15.updatedAt,archiveCount:super15.archiveCount,parsedCount:super15.parsedCount,completedArchiveCount:super15.completedArchiveCount,partialArchiveCount:super15.partialArchiveCount,liveDrawCount:super15.liveDrawCount,failures:super15.failures}:null,matchingDraw:same||null};
+ }
+ const notes={
+  "SportAPI.ai":{status:"Нет опубликованного снимка",detail:"Подробный снимок SportAPI.ai появится здесь после успешного запуска сборщика; показываются исходные ответы API, сохранённые в снимке.",known:"6/15 сопоставлено в последнем известном аудите; исходные ответы в публичном снимке отсутствуют."},
+  "GOAL API":{status:"Нет опубликованного снимка",detail:"В последнем аудите было найдено 15/15 fixtures, 15/15 H2H и 13/15 events, но полезной статистики 0/15. Odds и Predictions вернули HTTP 403 на действующем тарифе. Полные ответы API не сохранены в публичном файле сайта.",known:"fixtures 15/15; H2H 15/15; events 13/15; полезная статистика 0/15; Odds/Predictions HTTP 403."},
+  "PitchAPI":{status:"Нет опубликованного снимка",detail:"Пилот ранее находил отдельные xG-данные. Снимка по матчам текущего тиража и полного набора ответов в публичных файлах сайта нет.",known:"Отдельные xG-данные в пилоте; покрытие текущего тиража не подтверждено."},
+  "Footy Ferret / API-Football":{status:"Нет опубликованного снимка",detail:"Полный набор ответов по матчам текущего тиража не сохранён в публичных данных сайта. Пригодное покрытие не подтверждено.",known:"Нет подтверждённого полного снимка матчей текущего тиража."}
+ };
+ return {source,available:false,...(notes[source]||{status:"Нет опубликованного снимка",detail:"Данные этого поставщика не сохранены в публичном снимке сайта."})};
+}
+function renderProviderDetail(source,data){
+ const detail=buildProviderDetail(source,data);
+ return '<div class="provider-detail-head"><div><h3>'+esc(source)+' · подробные данные</h3><p class="provider-muted">'+esc(detail.summary||detail.detail||"")+'</p></div><button type="button" data-provider-close>Закрыть</button></div><pre class="provider-json">'+esc(pretty(detail))+'</pre>';
 }
 async function getJson(path){
  const response=await fetch("./"+path+"?provider-dashboard="+Date.now(),{cache:"no-store",headers:{Accept:"application/json"}});
  if(!response.ok)throw new Error(path+": HTTP "+response.status);
  return response.json();
 }
+let loadedProviderData={toto:null,pinn:null,super15:null};
 async function load(root){
  root.innerHTML='<p class="provider-muted">Загружаю снимки поставщиков…</p>';
- const [totoResult,pinnResult,superResult]=await Promise.allSettled([getJson("totobrief-data.json"),getJson("pinnapi-data.json"),getJson("super15-data.json")]);
+ const [totoResult,pinnResult,superResult,sportResult,goalResult]=await Promise.allSettled([getJson("totobrief-data.json"),getJson("pinnapi-data.json"),getJson("super15-data.json"),getJson("sportapi-data.json"),getJson("goalapi-data.json")]);
  const errors=[];
  const toto=totoResult.status==="fulfilled"?totoResult.value:null;
  const pinn=pinnResult.status==="fulfilled"?pinnResult.value:null;
  const super15=superResult.status==="fulfilled"?superResult.value:null;
- for(const r of [totoResult,pinnResult,superResult])if(r.status==="rejected")errors.push(String(r.reason?.message||r.reason));
+ const sportapi=sportResult.status==="fulfilled"?sportResult.value:null;
+ const goalapi=goalResult.status==="fulfilled"?goalResult.value:null;
+ for(const r of [totoResult,pinnResult,superResult,sportResult,goalResult])if(r.status==="rejected")errors.push(String(r.reason?.message||r.reason));
  if(!toto){root.innerHTML='<p class="provider-error">Не удалось загрузить основной архив TotoBrief. '+esc(errors.join("; "))+'</p>';return;}
+ loadedProviderData={toto,pinn,super15,sportapi,goalapi};
  const report=buildReport(toto,pinn);
  root.innerHTML=render(report,super15);
  if(errors.length){const note=document.createElement("p");note.className="provider-error";note.textContent="Не все снимки загрузились: "+errors.join("; ");root.querySelector(".provider-dashboard")?.appendChild(note);}
  root.querySelector("[data-provider-refresh]")?.addEventListener("click",()=>load(root));
+ root.querySelectorAll("[data-provider-source]").forEach(button=>button.addEventListener("click",()=>{
+  const detail=root.querySelector("#provider-detail");
+  if(!detail)return;
+  detail.innerHTML=renderProviderDetail(button.dataset.providerSource,loadedProviderData);
+  detail.classList.remove("hidden");
+  detail.querySelector("[data-provider-close]")?.addEventListener("click",()=>detail.classList.add("hidden"));
+  detail.scrollIntoView({behavior:"smooth",block:"start"});
+ }));
 }
 function mount(id){
  const rootEl=document.getElementById(id);if(!rootEl)return;
  load(rootEl).catch(error=>{rootEl.textContent="Ошибка панели поставщиков: "+String(error?.message||error);});
 }
-const api={normalizeName,similarity,splitTeams,sameKickoff,validVector,oddsToProbabilities,matchPinnapi,activeDraw,buildReport,mount,load};
+const api={normalizeName,similarity,splitTeams,sameKickoff,validVector,oddsToProbabilities,matchPinnapi,activeDraw,buildReport,providerMatchEvents,buildProviderDetail,renderProviderDetail,mount,load};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(root)root.TotoProviderDashboard=api;
 })(typeof window!=="undefined"?window:globalThis);

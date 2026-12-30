@@ -50,3 +50,22 @@ test("builds a report without substituting missing sources",()=>{
  assert.equal(report.summary.pinnapi,0);
  assert.equal(report.rows[0].pinnapi,null);
 });
+
+test("shows the complete active TotoBrief draw in provider detail",()=>{
+ const draw={number:81,status:"active",matches:[{order:1,name:"Home — Away",bookmaker:[40,30,30],odds:[2,3,4],eventId:123,customField:{x:1}}]};
+ const detail=api.buildProviderDetail("TotoBrief",{toto:{updatedAt:"2026-12-30T10:00:00Z",draws:[draw]}});
+ assert.equal(detail.draw.number,81);
+ assert.equal(detail.draw.matches[0].customField.x,1);
+});
+test("includes PinnAPI raw event fields related to draw matches",()=>{
+ const match={name:"Aston Villa — Liverpool",startAt:"2026-12-30T20:00:00Z"};
+ const event={eventId:"abc",home:"Aston Villa",away:"Liverpool",starts:"2026-12-30T20:30:00Z",odds:[2,3,4],probabilities:[40,30,30],extraMarket:"visible"};
+ const detail=api.buildProviderDetail("PinnAPI",{toto:{draws:[{status:"active",matches:[match]}]},pinn:{provider:"pinnapi",capturedAt:"2026-12-30T19:00:00Z",events:[event],eventCount:1,sportStatus:[]}});
+ assert.equal(detail.drawMatches[0].candidates[0].event.extraMarket,"visible");
+ assert.equal(detail.drawMatches[0].candidateCount,1);
+});
+test("does not claim unavailable providers have a public raw snapshot",()=>{
+ const detail=api.buildProviderDetail("GOAL API",{toto:{draws:[]}});
+ assert.equal(detail.available,false);
+ assert.match(detail.detail,/ещё не сохранён/);
+});

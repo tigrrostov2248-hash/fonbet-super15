@@ -1,0 +1,63 @@
+name: GOAL API full provider data collection
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "39 */6 * * *"
+  push:
+    branches: [main, feat/provider-full-data-drilldown-20261230]
+    paths:
+      - "scripts/goal_api_sync.py"
+      - ".github/workflows/goal-api-data-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: goal-api-provider-data
+  cancel-in-progress: true
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Collect full GOAL API responses
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: python scripts/goal_api_sync.py
+      - name: Upload provider snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: goal-api-provider-data
+          path: goalapi-data.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit current provider snapshot
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add goalapi-data.json
+          if git diff --cached --quiet; then
+            echo "GOAL API snapshot unchanged."
+          else
+            git commit -m "Store full GOAL API provider snapshot"
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              git rebase "origin/$GITHUB_REF_NAME"
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
+                exit 0
+              fi
+              echo "Push raced with another snapshot commit; retry $attempt/3."
+              sleep 2
+            done
+            echo "Could not persist provider snapshot after retries."
+            exit 1
+          fi
