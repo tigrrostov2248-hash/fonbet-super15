@@ -57,9 +57,17 @@ function matchPinnapi(match,events,used){
  if(!home||!away||!match?.startAt)return {status:"insufficient",event:null};
  const candidates=(Array.isArray(events)?events:[]).filter(event=>{
   const id=String(event.eventId??"");
-  if(!id||used.has(id)||!sameKickoff(event.starts,match.startAt)||!validVector(event.probabilities))return false;
-  return similarity(home,event.home)>=.68&&similarity(away,event.away)>=.68;
- }).map(event=>({event,score:(similarity(home,event.home)+similarity(away,event.away))/2}))
+  if(!id||used.has(id)||!sameKickoff(event.starts,match.startAt)||!validVector(event.probabilities)||
+   !Array.isArray(event.odds)||event.odds.length!==3||event.odds.some(value=>!Number.isFinite(Number(value))||Number(value)<=1))return false;
+  return true;
+ }).map(event=>{
+  const sameGambiaOpponent=similarity(away,"Gambian Dutch Lions")>=.9&&similarity(event.away,"Gambian Dutch Lions")>=.9;
+  const aliases=new Set(["harts","hearts","hearts gambia","hart academy","hart academy fc"]);
+  const gambiaAlias=sameGambiaOpponent&&aliases.has(normalizeName(home))&&aliases.has(normalizeName(event.home));
+  const homeScore=gambiaAlias?.9:similarity(home,event.home);
+  const awayScore=similarity(away,event.away);
+  return {event,homeScore,awayScore,score:(homeScore+awayScore)/2};
+ }).filter(item=>item.homeScore>=.68&&item.awayScore>=.68)
   .sort((a,b)=>b.score-a.score);
  if(!candidates.length)return {status:"not-found",event:null,candidates:0};
  if(candidates[1]&&candidates[0].score-candidates[1].score<.08)
