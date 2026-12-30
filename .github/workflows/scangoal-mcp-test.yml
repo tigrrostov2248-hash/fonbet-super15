@@ -1,0 +1,133 @@
+name: ScanGoal MCP isolated test
+
+on:
+  push:
+    branches:
+      - test/scangoal-mcp-20261231
+
+permissions:
+  contents: read
+
+jobs:
+  scangoal-mcp-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Query ScanGoal MCP and test Toto 81 teams
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, sys, time
+          import urllib.request
+          from urllib.error import HTTPError
+
+          URL = "https://scangoal.com/mcp"
+          TEAMS = [
+              "Aston Villa", "Liverpool", "Estoril", "Alverca",
+              "Aberdeen", "Motherwell", "Kilmarnock", "Falkirk",
+              "Carrick Rangers", "Glentoran", "Benfica B", "Sporting B",
+              "Lusitania Lourosa", "Leiria", "Cartagines", "Saprissa",
+              "Al-Quwa Al-Jawiya", "Al-Jolan", "Navruz", "Erbil",
+              "Wydad Casablanca", "FAR Rabat", "Difaa El Jadida", "Maghreb Fez",
+              "Unique Global FC", "Gambia Armed Forces", "Samger", "Steve Biko",
+              "Unisport Bafang", "Colombe Sportive du Dja et Lobo"
+          ]
+          session_id = None
+          counter = 0
+
+          def request(method, params=None, notification=False):
+              global session_id, counter
+              payload = {"jsonrpc": "2.0", "method": method}
+              if params is not None:
+                  payload["params"] = params
+              if not notification:
+                  counter += 1
+                  payload["id"] = counter
+              headers = {
+                  "Content-Type": "application/json",
+                  "Accept": "application/json, text/event-stream",
+                  "User-Agent": "TotoLab-ScanGoal-audit/1.0"
+              }
+              if session_id:
+                  headers["Mcp-Session-Id"] = session_id
+              req = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers=headers, method="POST")
+              try:
+                  with urllib.request.urlopen(req, timeout=35) as resp:
+                      sid = resp.headers.get("Mcp-Session-Id")
+                      if sid:
+                          session_id = sid
+                      body = resp.read().decode("utf-8", "replace")
+              except HTTPError as e:
+                  body = e.read().decode("utf-8", "replace")
+                  raise RuntimeError(f"HTTP {e.code}: {body[:1000]}")
+              if notification or not body.strip():
+                  return None
+              parsed = []
+              try:
+                  return json.loads(body)
+              except Exception:
+                  for line in body.splitlines():
+                      if line.startswith("data:"):
+                          raw = line[5:].strip()
+                          if raw and raw != "[DONE]":
+                              try:
+                                  parsed.append(json.loads(raw))
+                              except Exception:
+                                  pass
+              if parsed:
+                  return next((x for x in reversed(parsed) if x.get("id") == counter), parsed[-1])
+              raise RuntimeError("Unrecognized MCP response: " + body[:1000])
+
+          report = {"endpoint": URL, "teams_tested": [], "tool_catalog": [], "errors": []}
+          init = request("initialize", {
+              "protocolVersion": "2025-03-26",
+              "capabilities": {},
+              "clientInfo": {"name": "totolab-isolated-audit", "version": "1.0"}
+          })
+          report["initialize"] = init
+          request("notifications/initialized", notification=True)
+          catalog = request("tools/list", {})
+          tools = catalog.get("result", {}).get("tools", []) if catalog else []
+          report["tool_catalog"] = [{"name": t.get("name"), "description": t.get("description", "")[:240],
+                                     "inputSchema": t.get("inputSchema", {})} for t in tools]
+          match_tool = next((t for t in tools if t.get("name") == "match_strength"), None)
+          if not match_tool:
+              report["errors"].append("MCP tools/list did not expose match_strength")
+          else:
+              schema = match_tool.get("inputSchema", {})
+              props = schema.get("properties", {})
+              required = schema.get("required", [])
+              team_key = next((k for k in required if "team" in k.lower()), None)
+              if not team_key:
+                  team_key = next((k for k in props if "team" in k.lower()), None)
+              if not team_key:
+                  report["errors"].append("Could not identify team argument in match_strength schema")
+              else:
+                  for team in TEAMS:
+                      args = {team_key: team}
+                      if "lang" in props:
+                          args["lang"] = "en"
+                      try:
+                          result = request("tools/call", {"name": "match_strength", "arguments": args})
+                          report["teams_tested"].append({"team": team, "response": result})
+                      except Exception as e:
+                          report["teams_tested"].append({"team": team, "error": str(e)})
+                      time.sleep(3.1)
+          out = "scangoal-mcp-results.json"
+          with open(out, "w", encoding="utf-8") as f:
+              json.dump(report, f, ensure_ascii=False, indent=2)
+          successful = sum(1 for x in report["teams_tested"] if "response" in x and not x["response"].get("error"))
+          print("MCP endpoint:", URL)
+          print("Tools exposed:", ", ".join(t["name"] for t in report["tool_catalog"]))
+          print("Team calls:", len(report["teams_tested"]), "| calls with a response:", successful)
+          print("Errors:", json.dumps(report["errors"], ensure_ascii=False))
+          print("Full responses saved to workflow artifact.")
+          if not report["tool_catalog"]:
+              sys.exit(2)
+          PY
+      - name: Upload raw audit results
+        uses: actions/upload-artifact@v4
+        with:
+          name: scangoal-mcp-toto81-audit
+          path: scangoal-mcp-results.json
+          retention-days: 7
