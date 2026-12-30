@@ -242,6 +242,7 @@ async function load(root){
   detail.innerHTML=renderProviderDetail(button.dataset.providerSource,loadedProviderData);
   detail.classList.remove("hidden");
   detail.querySelector("[data-provider-close]")?.addEventListener("click",()=>detail.classList.add("hidden"));
+  detail.querySelector("[data-provider-raw-toggle]")?.addEventListener("click",event=>{const raw=detail.querySelector(".provider-json");if(!raw)return;const opening=raw.classList.contains("hidden");raw.classList.toggle("hidden",!opening);event.currentTarget.textContent=opening?"Скрыть исходный JSON":"Показать исходный JSON";});
   detail.scrollIntoView({behavior:"smooth",block:"start"});
  }));
 }
