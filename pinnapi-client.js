@@ -27,11 +27,11 @@
   }
 
   const TEAM_ALIASES = new Map([
-    ["karrik reyndzhers", "carrick rangers"],
-    ["benfica 2", "benfica ii"],
-    ["sporting 2 lisbon", "sporting lisbon ii"],
-    ["leiria", "ud leiria"],
-    ["wydad casablanca", "wydad ac"]
+    ["karrik reindzhers", "carrick rangers"],
+    ["benfika 2", "benfica ii"],
+    ["sporting 2 lissabon", "sporting lisbon ii"],
+    ["leiriya", "ud leiria"],
+    ["vidad kasablanka", "wydad ac"]
   ]);
 
   function canonicalTeamName(value) {
