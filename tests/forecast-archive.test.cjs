@@ -32,4 +32,12 @@ const mismatch = {...draw,matches:matches.map((m,i)=>i===0?{...m,name:"Different
 assert.equal(Archive.evaluate(saved,mismatch).checked,14);
 assert.equal(Archive.evaluate(saved,mismatch).items[0].hit,null);
 assert.throws(()=>Archive.append({ok:true,entries:[]},{},storage),/полный прогноз/);
-console.log("Forecast archive tests passed");
+
+const legacyStorage = memoryStorage();
+legacyStorage.setItem("totolab_forecast15", JSON.stringify({...forecast, draw:"80"}));
+const migrated = Archive.migrateLegacy(legacyStorage);
+assert.equal(migrated.drawNumber,"80");
+assert.equal(migrated.legacy,true);
+assert.equal(Archive.read(legacyStorage).length,1);
+assert.equal(Archive.migrateLegacy(legacyStorage),null);
+\nconsole.log("Forecast archive tests passed");
