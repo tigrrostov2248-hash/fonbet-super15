@@ -67,5 +67,5 @@ test("includes PinnAPI raw event fields related to draw matches",()=>{
 test("does not claim unavailable providers have a public raw snapshot",()=>{
  const detail=api.buildProviderDetail("GOAL API",{toto:{draws:[]}});
  assert.equal(detail.available,false);
- assert.match(detail.detail,/публичном файле сайта/);
+ assert.match(detail.detail,/ещё не сохранён/);
 });
