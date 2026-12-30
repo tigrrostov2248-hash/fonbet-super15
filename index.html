@@ -396,6 +396,7 @@ return {b,p,pool,market,source:b&&p?"Bookmaker + Pinnacle":b?"Bookmaker":"Pinnac
 }
 function buildForecast15(rows){return window.TotoForecast15.build(rows);}
 function generateForecast15(){
+window.TotoForecastArchive?.migrateLegacy();
 const status=document.getElementById("forecast15Status"),view=document.getElementById("forecast15View");
 const result=buildForecast15(matches);
 if(!result.ok){status.textContent=result.error;view.innerHTML="";return;}
@@ -1418,7 +1419,9 @@ const evaluation=window.TotoForecastArchive.evaluate(record,draw);
 const score=evaluation.checked?evaluation.hits+"/"+evaluation.checked+" ("+(evaluation.accuracy*100).toFixed(1)+"%)":"результат пока не опубликован";
 return '<p><b>Проверка по фактическим результатам:</b> '+score+(evaluation.complete?" · все 15 матчей проверены":" · проверено "+evaluation.checked+" из 15")+'</p>';
 }
+function forecastDateLabel(record){const t=Date.parse(record?.createdAt||"");return Number.isFinite(t)?new Date(t).toLocaleString("ru-RU"):"Дата создания не сохранилась";}
 function showForecastArchive(){
+window.TotoForecastArchive?.migrateLegacy();
 const list=document.getElementById("forecastArchiveList"),detail=document.getElementById("forecastArchiveDetail");
 if(!list||!detail)return;
 detail.classList.add("hidden");list.classList.remove("hidden");
@@ -1427,7 +1430,7 @@ if(!records.length){list.textContent="Пока нет сохранённых п�
 list.innerHTML='<div class="muted">Сохранено прогнозов: '+records.length+'</div>'+records.slice().reverse().map(record=>{
 const draw=linkedDrawForForecast(record),evaluation=draw&&window.TotoForecastArchive?window.TotoForecastArchive.evaluate(record,draw):null;
 const result=evaluation&&evaluation.checked?evaluation.hits+"/"+evaluation.checked+" угадано":"результат ожидается";
-return '<div class="forecast-archive-item"><div><strong>Тираж №'+escapeHtml(record.drawNumber||"без номера")+'</strong><small>'+escapeHtml(new Date(record.createdAt).toLocaleString("ru-RU"))+' · '+escapeHtml(result)+'</small></div><button type="button" onclick="openForecastArchiveRecord(\''+escapeHtml(record.id)+'\')">Открыть прогноз</button></div>';
+return '<div class="forecast-archive-item"><div><strong>Тираж №'+escapeHtml(record.drawNumber||"без номера")+'</strong><small>'+escapeHtml(forecastDateLabel(record))+' · '+escapeHtml(result)+'</small></div><button type="button" onclick="openForecastArchiveRecord(\''+escapeHtml(record.id)+'\')">Открыть прогноз</button></div>';
 }).join("");
 }
 function openForecastArchiveRecord(id){
@@ -1443,7 +1446,7 @@ const cls=item?.hit===true?"hit":item?.hit===false?"miss":"";
 return '<tr><td>'+entry.index+'</td><td>'+escapeHtml(entry.name)+'</td><td><b>'+escapeHtml(entry.sign)+'</b></td><td>'+entry.probs.map(v=>(Number(v)*100).toFixed(1)+"%").join(" / ")+'</td><td>'+escapeHtml((entry.second||"—"))+'</td><td class="'+cls+'">'+actual+'</td><td>'+escapeHtml((entry.sources||[]).join(" + "))+'</td></tr>';
 }).join("");
 list.classList.add("hidden");detail.classList.remove("hidden");
-detail.innerHTML='<div class="history-detail-actions"><button type="button" onclick="showForecastArchive()">← К списку прогнозов</button></div><h3>Прогноз на тираж №'+escapeHtml(record.drawNumber||"без номера")+'</h3><p class="muted">Создан: '+escapeHtml(new Date(record.createdAt).toLocaleString("ru-RU"))+' · Предматчевые отметки: '+record.verifiedPreMatchCount+'/15 · '+(record.backtestEligible?"Допущен к предматчевому бэктесту":"Предварительный прогноз")+'</p><p>'+escapeHtml(record.method)+'</p>'+forecastEvaluationHtml(record,draw)+'<div style="overflow-x:auto"><table class="history-detail-table"><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>Вероятности 1 / X / 2</th><th>Второй исход</th><th>Факт</th><th>Источники</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(record.warning?'<p class="muted">'+escapeHtml(record.warning)+'</p>':"");
+detail.innerHTML='<div class="history-detail-actions"><button type="button" onclick="showForecastArchive()">← К списку прогнозов</button></div><h3>Прогноз на тираж №'+escapeHtml(record.drawNumber||"без номера")+'</h3><p class="muted">Создан: '+escapeHtml(forecastDateLabel(record))+' · Предматчевые отметки: '+record.verifiedPreMatchCount+'/15 · '+(record.backtestEligible?"Допущен к предматчевому бэктесту":"Предварительный прогноз")+'</p><p>'+escapeHtml(record.method)+'</p>'+forecastEvaluationHtml(record,draw)+'<div style="overflow-x:auto"><table class="history-detail-table"><thead><tr><th>№</th><th>Матч</th><th>Прогноз</th><th>Вероятности 1 / X / 2</th><th>Второй исход</th><th>Факт</th><th>Источники</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(record.warning?'<p class="muted">'+escapeHtml(record.warning)+'</p>':"");
 }
 function backToHistoryArchive(){
 document.getElementById("history-draw-detail")?.classList.add("hidden");
@@ -1466,7 +1469,7 @@ return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(match.name||("Матч "+(i+1)))+
 }).join("");
 let forecastHtml=records.length?records.slice().reverse().map(record=>{
 const evaluation=window.TotoForecastArchive.evaluate(record,draw);
-return '<div class="history-result-card"><b>Сохранённый прогноз · '+escapeHtml(new Date(record.createdAt).toLocaleString("ru-RU"))+'</b>'+forecastEvaluationHtml(record,draw)+'<button type="button" onclick="tab(\'forecasts\',document.querySelector(\'nav button[aria-controls=forecasts]\'));openForecastArchiveRecord(\''+escapeHtml(record.id)+'\')">Открыть прогноз</button></div>';
+return '<div class="history-result-card"><b>Сохранённый прогноз · '+escapeHtml(forecastDateLabel(record))+'</b>'+forecastEvaluationHtml(record,draw)+'<button type="button" onclick="tab(\'forecasts\',document.querySelector(\'nav button[aria-controls=forecasts]\'));openForecastArchiveRecord(\''+escapeHtml(record.id)+'\')">Открыть прогноз</button></div>';
 }).join(""):'<p class="muted">Сохранённого прогноза для этого тиража пока нет.</p>';
 detail.innerHTML='<div class="history-detail-actions"><button type="button" onclick="backToHistoryArchive()">← Назад к истории</button><button type="button" onclick="loadDrawFromHistory('+index+')">Загрузить данные тиража в форму</button></div><h3>Результаты тиража №'+escapeHtml(draw.number||"без номера")+'</h3><p class="muted">'+escapeHtml(draw.date?new Date(draw.date).toLocaleString("ru-RU"):"Дата не указана")+' · '+escapeHtml(draw.source||"Сохранённый тираж")+'</p><div style="overflow-x:auto"><table class="history-detail-table"><thead><tr><th>№</th><th>Матч</th><th>Результат 1 / X / 2</th><th>Счёт</th><th>Лига</th></tr></thead><tbody>'+matchRows+'</tbody></table></div><h3>Сравнение с сохранёнными прогнозами</h3>'+forecastHtml;
 }
