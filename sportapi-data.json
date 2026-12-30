@@ -1,6 +1,7 @@
 {
   "provider": "SportAPI.ai",
-  "checkedAt": "2026-12-30T10:59:20Z",
+  "matchingVersion": "dynamic-team-names-v2",
+  "checkedAt": "2026-12-30T11:00:37Z",
   "drawNumber": "81",
   "drawId": "12506",
   "dates": [
@@ -1344,75 +1345,87 @@
         "teams_count": 47
       }
     ],
-    "rateLimitRemaining": "990",
-    "monthRemaining": "6981"
+    "rateLimitRemaining": "984",
+    "monthRemaining": "6975"
   },
   "fixtureMatches": [
     {
       "order": 1,
       "totoBriefName": "Астон Вилла — Ливерпуль",
       "competition": "Футбол. Англия. Премьер-Лига. Сезон 26/27",
-      "matched": false,
-      "sportApiFixtureId": null,
-      "sportApiLeague": null,
-      "sportApiHome": null,
-      "sportApiAway": null,
-      "kickoffUtc": null,
-      "updatedAt": null
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554951,
+      "sportApiLeague": "Premier League",
+      "sportApiHome": "Aston Villa",
+      "sportApiAway": "Liverpool",
+      "kickoffUtc": "2026-12-30T20:15:00Z",
+      "updatedAt": "2026-12-30T08:25:02Z"
     },
     {
       "order": 2,
       "totoBriefName": "Эшторил — Алверка",
       "competition": "Футбол. Португалия. Премьер-Лига",
-      "matched": false,
-      "sportApiFixtureId": null,
-      "sportApiLeague": null,
-      "sportApiHome": null,
-      "sportApiAway": null,
-      "kickoffUtc": null,
-      "updatedAt": null
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554945,
+      "sportApiLeague": "Portuguese Primeira Liga",
+      "sportApiHome": "Estoril",
+      "sportApiAway": "Alverca",
+      "kickoffUtc": "2026-12-30T20:15:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
     },
     {
       "order": 3,
       "totoBriefName": "Абердин — Мотеруэлл",
       "competition": "Футбол. Шотландия. Премьер-Лига",
-      "matched": false,
-      "sportApiFixtureId": null,
-      "sportApiLeague": null,
-      "sportApiHome": null,
-      "sportApiAway": null,
-      "kickoffUtc": null,
-      "updatedAt": null
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554960,
+      "sportApiLeague": "Scottish Premiership",
+      "sportApiHome": "Aberdeen",
+      "sportApiAway": "Motherwell",
+      "kickoffUtc": "2026-12-30T19:45:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
     },
     {
       "order": 4,
       "totoBriefName": "Килмарнок — Фалкирк",
       "competition": "Футбол. Шотландия. Премьер-Лига",
-      "matched": false,
-      "sportApiFixtureId": null,
-      "sportApiLeague": null,
-      "sportApiHome": null,
-      "sportApiAway": null,
-      "kickoffUtc": null,
-      "updatedAt": null
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554963,
+      "sportApiLeague": "Scottish Premiership",
+      "sportApiHome": "Kilmarnock",
+      "sportApiAway": "Falkirk",
+      "kickoffUtc": "2026-12-30T19:45:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
     },
     {
       "order": 5,
       "totoBriefName": "Каррик Рейнджерс — Гленторан",
       "competition": "Футбол. Северная Ирландия. Премьер-Лига",
-      "matched": false,
-      "sportApiFixtureId": null,
-      "sportApiLeague": null,
-      "sportApiHome": null,
-      "sportApiAway": null,
-      "kickoffUtc": null,
-      "updatedAt": null
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 19554966,
+      "sportApiLeague": "Northern Irish Premiership",
+      "sportApiHome": "Carrick Rangers",
+      "sportApiAway": "Glentoran",
+      "kickoffUtc": "2026-12-30T19:45:00Z",
+      "updatedAt": "2026-12-30T01:00:58Z"
     },
     {
       "order": 6,
       "totoBriefName": "Бенфика 2 — Спортинг 2 Лиссабон",
       "competition": "Футбол. Португалия. 2-й дивизион",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1425,6 +1438,8 @@
       "totoBriefName": "Лузитания Лороза — Лейрия",
       "competition": "Футбол. Португалия. 2-й дивизион",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1436,19 +1451,23 @@
       "order": 8,
       "totoBriefName": "Картахинес — Депортиво Саприсса",
       "competition": "Футбол. Коста-Рика. Премьер-дивизион. Гранд-финал. Первый матч",
-      "matched": false,
-      "sportApiFixtureId": null,
-      "sportApiLeague": null,
-      "sportApiHome": null,
-      "sportApiAway": null,
-      "kickoffUtc": null,
-      "updatedAt": null
+      "matched": true,
+      "candidateCount": 1,
+      "ambiguous": false,
+      "sportApiFixtureId": 20255208,
+      "sportApiLeague": "Costa Rican Primera División",
+      "sportApiHome": "Cartaginés",
+      "sportApiAway": "Saprissa",
+      "kickoffUtc": "2026-12-31T02:00:00Z",
+      "updatedAt": "2026-12-28T17:41:36Z"
     },
     {
       "order": 9,
       "totoBriefName": "Аль-Кува Аль-Джавия — Аль-Джолан",
       "competition": "Футбол. Ирак. Старз Лига",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1461,6 +1480,8 @@
       "totoBriefName": "Навруз — Эрбиль",
       "competition": "Футбол. Ирак. Старз Лига",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1473,6 +1494,8 @@
       "totoBriefName": "Видад Касабланка — ФАР Рабат",
       "competition": "Футбол. Марокко. Высшая лига",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1485,6 +1508,8 @@
       "totoBriefName": "Дифаа Эль-Джадида — Магреб Фес",
       "competition": "Футбол. Марокко. Высшая лига",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1497,6 +1522,8 @@
       "totoBriefName": "Юник Глобал — Гамбия Армед Форсес",
       "competition": "Футбол. Гамбия. 2-й дивизион",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1509,6 +1536,8 @@
       "totoBriefName": "Сэмджер — Стив Бико",
       "competition": "Футбол. Гамбия. 2-й дивизион",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1521,6 +1550,8 @@
       "totoBriefName": "Юниспорт Бафанг — Коломб Джа Лобо",
       "competition": "Футбол. Камерун. 1-я лига",
       "matched": false,
+      "candidateCount": 0,
+      "ambiguous": false,
       "sportApiFixtureId": null,
       "sportApiLeague": null,
       "sportApiHome": null,
@@ -1531,23 +1562,25 @@
   ],
   "summary": {
     "matchesTotal": 15,
-    "matchesFound": 0,
+    "matchesFound": 6,
+    "matchesMissing": 9,
+    "ambiguousMatches": 0,
     "competitions": {
       "Футбол. Англия. Премьер-Лига. Сезон 26/27": {
         "total": 1,
-        "matched": 0
+        "matched": 1
       },
       "Футбол. Португалия. Премьер-Лига": {
         "total": 1,
-        "matched": 0
+        "matched": 1
       },
       "Футбол. Шотландия. Премьер-Лига": {
         "total": 2,
-        "matched": 0
+        "matched": 2
       },
       "Футбол. Северная Ирландия. Премьер-Лига": {
         "total": 1,
-        "matched": 0
+        "matched": 1
       },
       "Футбол. Португалия. 2-й дивизион": {
         "total": 2,
@@ -1555,7 +1588,7 @@
       },
       "Футбол. Коста-Рика. Премьер-дивизион. Гранд-финал. Первый матч": {
         "total": 1,
-        "matched": 0
+        "matched": 1
       },
       "Футбол. Ирак. Старз Лига": {
         "total": 2,
@@ -4598,29 +4631,220 @@
     {
       "endpoint": "/leagues",
       "status": "success",
-      "capturedAt": "2026-12-30T10:59:20Z"
+      "capturedAt": "2026-12-30T11:00:37Z"
     },
     {
       "endpoint": "/fixtures/date/2026-12-30",
       "status": "success",
-      "capturedAt": "2026-12-30T10:59:20Z"
+      "capturedAt": "2026-12-30T11:00:37Z"
     },
     {
       "endpoint": "/fixtures/date/2026-12-31",
       "status": "success",
-      "capturedAt": "2026-12-30T10:59:20Z"
+      "capturedAt": "2026-12-30T11:00:37Z"
     }
   ],
   "dateChecks": [
     {
       "date": "2026-12-30",
       "fixtureCount": 18,
-      "rateLimitRemaining": "989"
+      "rateLimitRemaining": "983"
     },
     {
       "date": "2026-12-31",
       "fixtureCount": 9,
-      "rateLimitRemaining": "988"
+      "rateLimitRemaining": "982"
+    }
+  ],
+  "availableFixtures": [
+    {
+      "id": 19554967,
+      "home": "Brisbane Roar",
+      "away": "Perth Glory",
+      "league": "Australian A-League Men",
+      "kickoffUtc": "2026-12-30T08:40:00Z"
+    },
+    {
+      "id": 19626465,
+      "home": "Cumbernauld Colts",
+      "away": "Albion Rovers",
+      "league": "Highland / Lowland",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19626471,
+      "home": "Renfrew",
+      "away": "Johnstone Burgh",
+      "league": "Highland / Lowland",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554966,
+      "home": "Carrick Rangers",
+      "away": "Glentoran",
+      "league": "Northern Irish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554945,
+      "home": "Estoril",
+      "away": "Alverca",
+      "league": "Portuguese Primeira Liga",
+      "kickoffUtc": "2026-12-30T20:15:00Z"
+    },
+    {
+      "id": 19554946,
+      "home": "Coventry City",
+      "away": "Brentford",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554947,
+      "home": "Crystal Palace",
+      "away": "AFC Bournemouth",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554948,
+      "home": "Fulham",
+      "away": "Arsenal",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554949,
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554950,
+      "home": "Newcastle United",
+      "away": "Nottingham Forest",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": 19554951,
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T20:15:00Z"
+    },
+    {
+      "id": 19554952,
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "league": "Premier League",
+      "kickoffUtc": "2026-12-30T20:15:00Z"
+    },
+    {
+      "id": 19554960,
+      "home": "Aberdeen",
+      "away": "Motherwell",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554961,
+      "home": "Dundee United",
+      "away": "Celtic",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554962,
+      "home": "Hibernian",
+      "away": "St. Mirren",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554963,
+      "home": "Kilmarnock",
+      "away": "Falkirk",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554964,
+      "home": "Rangers",
+      "away": "Dundee",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19554965,
+      "home": "St. Johnstone",
+      "away": "Hearts",
+      "league": "Scottish Premiership",
+      "kickoffUtc": "2026-12-30T19:45:00Z"
+    },
+    {
+      "id": 19574063,
+      "home": "Central Coast Mariners",
+      "away": "Melbourne City",
+      "league": "Australian A-League Men",
+      "kickoffUtc": "2026-12-31T08:00:00Z"
+    },
+    {
+      "id": 20255208,
+      "home": "Cartaginés",
+      "away": "Saprissa",
+      "league": "Costa Rican Primera División",
+      "kickoffUtc": "2026-12-31T02:00:00Z"
+    },
+    {
+      "id": 19574061,
+      "home": "Cardiff Met",
+      "away": "Barry Town United",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T12:30:00Z"
+    },
+    {
+      "id": 19602282,
+      "home": "Airbus UK",
+      "away": "Connah's Quay Nomads",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T12:30:00Z"
+    },
+    {
+      "id": 19602286,
+      "home": "The New Saints",
+      "away": "Holywell",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T12:30:00Z"
+    },
+    {
+      "id": 19574062,
+      "home": "Ammanford",
+      "away": "Trefelin",
+      "league": "Cymru Premier",
+      "kickoffUtc": "2026-12-31T14:30:00Z"
+    },
+    {
+      "id": 19574064,
+      "home": "Al Ettifaq",
+      "away": "Al Fayha",
+      "league": "Saudi Arabian League",
+      "kickoffUtc": "2026-12-31T13:10:00Z"
+    },
+    {
+      "id": 19574065,
+      "home": "Al Kholood",
+      "away": "Al Hazem",
+      "league": "Saudi Arabian League",
+      "kickoffUtc": "2026-12-31T15:10:00Z"
+    },
+    {
+      "id": 19574066,
+      "home": "Al Ittihad",
+      "away": "Al Taawoun",
+      "league": "Saudi Arabian League",
+      "kickoffUtc": "2026-12-31T17:00:00Z"
     }
   ]
 }
