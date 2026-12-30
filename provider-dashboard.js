@@ -64,7 +64,7 @@ function matchPinnapi(match,events,used){
   const sameGambiaOpponent=similarity(away,"Gambian Dutch Lions")>=.9&&similarity(event.away,"Gambian Dutch Lions")>=.9;
   const aliases=new Set(["harts","hearts","hearts gambia","hart academy","hart academy fc"]);
   const gambiaAlias=sameGambiaOpponent&&aliases.has(normalizeName(home))&&aliases.has(normalizeName(event.home));
-  const homeScore=gambiaAlias?.9:similarity(home,event.home);
+  const homeScore=gambiaAlias ? 0.9 : similarity(home,event.home);
   const awayScore=similarity(away,event.away);
   return {event,homeScore,awayScore,score:(homeScore+awayScore)/2};
  }).filter(item=>item.homeScore>=.68&&item.awayScore>=.68)
