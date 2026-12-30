@@ -81,9 +81,12 @@ def main():
     dates = [str(active.get("date",""))[:10]]
   report = {"provider":"SportAPI.ai","checkedAt":datetime.utcnow().isoformat(timespec="seconds")+"Z",
     "drawNumber":active.get("number"),"drawId":active.get("id"),"dates":dates,
-    "apiKeyAccepted":False,"catalogue":{},"fixtureMatches":[],"summary":{},\n    "rawResponses":{"leagues":None,"fixturesByDate":{}},"requestLog":[]}
+    "apiKeyAccepted":False,"catalogue":{},"fixtureMatches":[],"summary":{},
+    "rawResponses":{"leagues":None,"fixturesByDate":{}},"requestLog":[]}
   with requests.Session() as s:
-    leagues, lh = get_json(s, BASE+"/leagues")\n    report["rawResponses"]["leagues"] = leagues\n    report["requestLog"].append({"endpoint":"/leagues","status":"success","capturedAt":report["checkedAt"]})
+    leagues, lh = get_json(s, BASE+"/leagues")
+    report["rawResponses"]["leagues"] = leagues
+    report["requestLog"].append({"endpoint":"/leagues","status":"success","capturedAt":report["checkedAt"]})
     report["apiKeyAccepted"] = True
     league_rows=[]
     for country in leagues.get("data",[]):
@@ -98,6 +101,8 @@ def main():
     fixtures=[]
     for day in dates:
       payload, headers = get_json(s, BASE+"/fixtures/date/"+day)
+      report["rawResponses"]["fixturesByDate"][day] = payload
+      report["requestLog"].append({"endpoint":"/fixtures/date/"+day,"status":"success","capturedAt":report["checkedAt"]})
       fixtures.extend(payload.get("data") or [])
       report.setdefault("dateChecks",[]).append({"date":day,"fixtureCount":len(payload.get("data") or []),
         "rateLimitRemaining":headers.get("X-RateLimit-Remaining")})
@@ -120,7 +125,8 @@ def main():
       counts[f["competition"]]["matched"]+=int(f["matched"])
     report["summary"]={"matchesTotal":15,"matchesFound":sum(x["matched"] for x in report["fixtureMatches"]),
       "competitions":counts,"dateFixturesReturned":len(fixtures)}
-  OUTPUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+  OUTPUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"
+",encoding="utf-8")
   print("SportAPI key accepted; active TotoBrief draw", report["drawNumber"])
   print("Fixtures found: %d/15" % report["summary"]["matchesFound"])
   for x in report["fixtureMatches"]:
