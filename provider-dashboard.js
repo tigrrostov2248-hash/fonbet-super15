@@ -164,9 +164,55 @@ function buildProviderDetail(source,data){
  };
  return {source,available:false,...(notes[source]||{status:"Нет опубликованного снимка",detail:"Данные этого поставщика не сохранены в публичном снимке сайта."})};
 }
+const FIELD_LABELS={
+ provider:"Поставщик",source:"Источник",capturedAt:"Время получения",checkedAt:"Время проверки",updatedAt:"Обновлено",
+ draw:"Тираж",drawNumber:"Номер тиража",number:"Номер",id:"ID",dates:"Даты матчей",date:"Дата",
+ apiKeyAccepted:"API-ключ принят",catalogue:"Каталог лиг",leagueCount:"Количество лиг",leagues:"Лиги",
+ country:"Страна",name:"Название",home:"Хозяева",away:"Гости",homeTeamName:"Хозяева",awayTeamName:"Гости",
+ matchDate:"Дата матча",matchTime:"Время матча",kickoffUtc:"Начало (UTC)",matchStatus:"Статус матча",
+ status:"Статус",httpStatus:"HTTP-статус",ok:"Успешно",success:"Успешно",error:"Ошибка",
+ fixtures:"Матчи",statistics:"Статистика",lineups:"Составы",events:"События",odds:"Коэффициенты",
+ predictions:"Прогнозы",h2h:"Личные встречи",dateResponses:"Ответы по датам",endpointResponses:"Ответы API",
+ requestBudget:"Лимит запросов",eventCount:"Количество событий",successfulSports:"Успешных видов спорта",
+ requestedSports:"Запрошено видов спорта",sportStatus:"Статусы видов спорта",stale:"Устарел",
+ matches:"Матчи тиража",drawMatches:"Сопоставление матчей",candidateCount:"Кандидатов",
+ candidates:"Кандидаты",matchScore:"Общая оценка совпадения",homeScore:"Совпадение хозяев",
+ awayScore:"Совпадение гостей",kickoffDifferenceHours:"Разница времени начала (ч)",
+ probabilities:"Вероятности 1 / X / 2",score:"Счёт",result:"Результат",leagueName:"Лига",
+ matchMinute:"Минута",matchPeriod:"Период",matchLive:"Матч идёт",body:"Тело ответа",
+ data:"Данные",message:"Сообщение",total:"Всего",count:"Количество",url:"Ссылка"
+};
+function readableLabel(key){return FIELD_LABELS[key]||String(key).replace(/([a-z])([A-Z])/g,"$1 $2").replace(/[_-]+/g," ").replace(/^./,c=>c.toUpperCase());}
+function readableScalar(value,key){
+ if(value===null||value===undefined||value==="")return '<span class="provider-no-data">Нет данных</span>';
+ if(typeof value==="boolean")return value?"Да":"Нет";
+ if(typeof value==="number")return esc(Number.isInteger(value)?value:Number(value.toFixed(3)));
+ if(typeof value==="string"){
+  if(/^https?:\/\//i.test(value))return '<a class="provider-data-link" href="'+esc(value)+'" target="_blank" rel="noopener noreferrer">Открыть ссылку</a>';
+  if(/At$|Date$|Utc$|updatedAt|capturedAt|checkedAt/i.test(key)&&!Number.isNaN(Date.parse(value)))return esc(dateLabel(value));
+  return esc(value);
+ }
+ return esc(value);
+}
+function readableValue(value,key,depth){
+ if(value===null||typeof value!=="object")return readableScalar(value,key||"");
+ if(Array.isArray(value)){
+  if(!value.length)return '<span class="provider-no-data">Список пуст</span>';
+  const limit=depth===0?30:12;
+  const items=value.slice(0,limit).map((item,index)=>'<details class="provider-data-item"><summary>'+esc((typeof item==="object"&&item&&!Array.isArray(item)?(item.name||item.homeTeamName||item.home||item.title||"Запись"):"Запись")+' · '+(index+1))+'</summary>'+readableValue(item,String(index+1),depth+1)+'</details>').join("");
+  return '<div class="provider-data-list">'+items+(value.length>limit?'<p class="provider-muted">Показаны первые '+limit+' из '+value.length+'. Остальные записи доступны в исходном ответе.</p>':"")+'</div>';
+ }
+ const entries=Object.entries(value);
+ if(!entries.length)return '<span class="provider-no-data">Нет полей</span>';
+ return '<div class="provider-data-fields">'+entries.map(([k,v])=>'<div class="provider-data-field"><div class="provider-data-label">'+esc(readableLabel(k))+'</div><div class="provider-data-value">'+(v&&typeof v==="object"?'<details class="provider-data-nested"><summary>'+ (Array.isArray(v)?'Записей: '+v.length:'Показать подробности')+'</summary>'+readableValue(v,k,depth+1)+'</details>':readableValue(v,k,depth+1))+'</div></div>').join("")+'</div>';
+}
 function renderProviderDetail(source,data){
  const detail=buildProviderDetail(source,data);
- return '<div class="provider-detail-head"><div><h3>'+esc(source)+' · подробные данные</h3><p class="provider-muted">'+esc(detail.summary||detail.detail||"")+'</p></div><button type="button" data-provider-close>Закрыть</button></div><pre class="provider-json">'+esc(pretty(detail))+'</pre>';
+ const rawId="provider-raw-"+Date.now();
+ return '<div class="provider-detail-head"><div><h3>'+esc(source)+' · подробные данные</h3><p class="provider-muted">'+esc(detail.summary||detail.detail||"")+'</p></div><button type="button" data-provider-close>Закрыть</button></div>'+
+ '<div class="provider-readable-summary"><span class="provider-data-pill">'+(detail.available===false?'Нет полного снимка':'Данные доступны')+'</span><span class="provider-muted">Сведения сгруппированы по полям; вложенные записи раскрываются нажатием.</span></div>'+
+ '<div class="provider-readable-content">'+readableValue(detail,"",0)+'</div>'+
+ '<button type="button" class="provider-raw-toggle" data-provider-raw-toggle>Показать исходный JSON</button><pre class="provider-json hidden" id="'+rawId+'">'+esc(pretty(detail))+'</pre>';
 }
 async function getJson(path){
  const response=await fetch("./"+path+"?provider-dashboard="+Date.now(),{cache:"no-store",headers:{Accept:"application/json"}});
