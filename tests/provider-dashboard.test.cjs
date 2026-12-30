@@ -20,6 +20,10 @@ test("requires valid three-way vectors",()=>{
 test("matches a unique fixture by both teams and kickoff",()=>{
  const match={name:"Астон Вилла — Ливерпуль",startAt:"2026-12-30T20:15:00Z"};
  const events=[{eventId:"1",home:"Aston Villa",away:"Liverpool",starts:"2026-12-30T20:15:00Z",probabilities:[38,25,37]}];
+ assert.deepEqual(api.splitTeams(match),["Астон Вилла","Ливерпуль"]);
+ assert.equal(api.similarity("Астон Вилла","Aston Villa"),1);
+ assert.equal(api.sameKickoff(match.startAt,events[0].starts),true);
+ assert.equal(api.validVector(events[0].probabilities),true);
  const result=api.matchPinnapi(match,events,new Set());
  assert.equal(result.status,"matched");
  assert.equal(result.event.eventId,"1");
