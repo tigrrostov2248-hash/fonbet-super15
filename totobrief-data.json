@@ -1,7 +1,7 @@
 {
   "source": "TotoBrief",
   "sourceId": "fonbet-main",
-  "updatedAt": "2026-12-31T01:31:00.084531+00:00",
+  "updatedAt": "2026-12-31T07:43:45.435304+00:00",
   "drawCount": 676,
   "matchCount": 10140,
   "draws": [
@@ -11,8 +11,8 @@
       "date": "2027-01-01T15:00:00.000000Z",
       "source": "TotoBrief fonbet-main",
       "status": "active",
-      "jackpot": 141440711,
-      "poolSum": 1894528,
+      "jackpot": 144018767,
+      "poolSum": 4452269,
       "matches": [
         {
           "order": 1,
@@ -30,14 +30,14 @@
             32.0
           ],
           "pool": [
-            52.13,
-            23.86,
-            24.01
+            51.61,
+            23.63,
+            24.76
           ],
           "odds": [
             2.32,
-            3.51,
-            3.02
+            3.52,
+            3.01
           ],
           "eventId": 186468,
           "startAt": "2027-01-01 15:00:00",
@@ -51,15 +51,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 52.129999999999995,
-              "pool_draw": 23.86,
-              "pool_win_2": 24.01,
+              "pool_win_1": 51.61,
+              "pool_draw": 23.630000000000003,
+              "pool_win_2": 24.759999999999998,
               "bk_win_1": 41,
               "bk_draw": 27,
               "bk_win_2": 32,
               "norm_win_1": 2.32,
-              "norm_draw": 3.51,
-              "norm_win_2": 3.02
+              "norm_draw": 3.52,
+              "norm_win_2": 3.01
             }
           }
         },
@@ -74,19 +74,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            42.0,
-            29.0,
+            43.0,
+            28.0,
             29.0
           ],
           "pool": [
-            48.93,
-            27.3,
-            23.77
+            47.26,
+            29.18,
+            23.56
           ],
           "odds": [
-            2.25,
-            3.4,
-            3.24
+            2.21,
+            3.48,
+            3.25
           ],
           "eventId": 186469,
           "startAt": "2027-01-01 15:00:00",
@@ -100,15 +100,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 48.93,
-              "pool_draw": 27.3,
-              "pool_win_2": 23.77,
-              "bk_win_1": 42,
-              "bk_draw": 28.999999999999996,
+              "pool_win_1": 47.260000000000005,
+              "pool_draw": 29.18,
+              "pool_win_2": 23.56,
+              "bk_win_1": 43,
+              "bk_draw": 28.000000000000004,
               "bk_win_2": 28.999999999999996,
-              "norm_win_1": 2.25,
-              "norm_draw": 3.4,
-              "norm_win_2": 3.24
+              "norm_win_1": 2.21,
+              "norm_draw": 3.48,
+              "norm_win_2": 3.25
             }
           }
         },
@@ -128,9 +128,9 @@
             41.0
           ],
           "pool": [
-            26.79,
-            27.37,
-            45.84
+            30.97,
+            26.4,
+            42.63
           ],
           "odds": [],
           "eventId": 186470,
@@ -145,9 +145,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 26.790000000000003,
-              "pool_draw": 27.37,
-              "pool_win_2": 45.839999999999996,
+              "pool_win_1": 30.97,
+              "pool_draw": 26.400000000000002,
+              "pool_win_2": 42.63,
               "bk_win_1": 33,
               "bk_draw": 26,
               "bk_win_2": 41
@@ -170,9 +170,9 @@
             42.0
           ],
           "pool": [
-            30.87,
-            25.13,
-            44.0
+            28.61,
+            26.79,
+            44.6
           ],
           "odds": [
             3.18,
@@ -191,9 +191,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 30.869999999999997,
-              "pool_draw": 25.130000000000003,
-              "pool_win_2": 44,
+              "pool_win_1": 28.610000000000003,
+              "pool_draw": 26.790000000000003,
+              "pool_win_2": 44.6,
               "bk_win_1": 30,
               "bk_draw": 28.000000000000004,
               "bk_win_2": 42,
@@ -219,14 +219,14 @@
             32.0
           ],
           "pool": [
-            46.23,
-            25.17,
-            28.6
+            46.36,
+            26.35,
+            27.29
           ],
           "odds": [
-            2.33,
-            3.36,
-            2.9
+            2.32,
+            3.39,
+            2.89
           ],
           "eventId": 186472,
           "startAt": "2027-01-01 17:15:00",
@@ -240,15 +240,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 46.23,
-              "pool_draw": 25.169999999999998,
-              "pool_win_2": 28.599999999999998,
+              "pool_win_1": 46.36,
+              "pool_draw": 26.35,
+              "pool_win_2": 27.29,
               "bk_win_1": 41,
               "bk_draw": 27,
               "bk_win_2": 32,
-              "norm_win_1": 2.33,
-              "norm_draw": 3.36,
-              "norm_win_2": 2.9
+              "norm_win_1": 2.32,
+              "norm_draw": 3.39,
+              "norm_win_2": 2.89
             }
           }
         },
@@ -268,9 +268,9 @@
             37.0
           ],
           "pool": [
-            38.27,
-            26.55,
-            35.18
+            36.26,
+            27.41,
+            36.33
           ],
           "odds": [
             2.64,
@@ -289,9 +289,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 38.269999999999996,
-              "pool_draw": 26.55,
-              "pool_win_2": 35.18,
+              "pool_win_1": 36.26,
+              "pool_draw": 27.41,
+              "pool_win_2": 36.33,
               "bk_win_1": 36,
               "bk_draw": 27,
               "bk_win_2": 37,
@@ -312,19 +312,19 @@
           "eventStatus": "",
           "result": null,
           "bookmaker": [
-            31.0,
-            28.0,
+            30.0,
+            29.0,
             41.0
           ],
           "pool": [
-            28.84,
-            25.06,
-            46.1
+            29.51,
+            27.3,
+            43.19
           ],
           "odds": [
-            2.99,
-            3.38,
-            2.37
+            3.12,
+            3.39,
+            2.29
           ],
           "eventId": 186474,
           "startAt": "2027-01-01 15:00:00",
@@ -338,15 +338,15 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 28.84,
-              "pool_draw": 25.06,
-              "pool_win_2": 46.1,
-              "bk_win_1": 31,
-              "bk_draw": 28.000000000000004,
+              "pool_win_1": 29.509999999999998,
+              "pool_draw": 27.3,
+              "pool_win_2": 43.19,
+              "bk_win_1": 30,
+              "bk_draw": 28.999999999999996,
               "bk_win_2": 41,
-              "norm_win_1": 2.99,
-              "norm_draw": 3.38,
-              "norm_win_2": 2.37
+              "norm_win_1": 3.12,
+              "norm_draw": 3.39,
+              "norm_win_2": 2.29
             }
           }
         },
@@ -366,9 +366,9 @@
             41.0
           ],
           "pool": [
-            25.42,
-            25.62,
-            48.96
+            30.47,
+            26.93,
+            42.6
           ],
           "odds": [
             2.91,
@@ -387,9 +387,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 25.419999999999998,
-              "pool_draw": 25.619999999999997,
-              "pool_win_2": 48.96,
+              "pool_win_1": 30.470000000000002,
+              "pool_draw": 26.93,
+              "pool_win_2": 42.6,
               "bk_win_1": 32,
               "bk_draw": 27,
               "bk_win_2": 41,
@@ -415,9 +415,9 @@
             42.0
           ],
           "pool": [
-            29.03,
-            23.65,
-            47.32
+            29.42,
+            24.79,
+            45.79
           ],
           "odds": [
             3.33,
@@ -436,9 +436,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 29.03,
-              "pool_draw": 23.65,
-              "pool_win_2": 47.32,
+              "pool_win_1": 29.42,
+              "pool_draw": 24.79,
+              "pool_win_2": 45.79,
               "bk_win_1": 28.999999999999996,
               "bk_draw": 28.999999999999996,
               "bk_win_2": 42,
@@ -464,9 +464,9 @@
             42.0
           ],
           "pool": [
-            20.7,
-            19.21,
-            60.09
+            22.91,
+            21.22,
+            55.87
           ],
           "odds": [
             2.97,
@@ -485,9 +485,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 20.7,
-              "pool_draw": 19.21,
-              "pool_win_2": 60.089999999999996,
+              "pool_win_1": 22.91,
+              "pool_draw": 21.22,
+              "pool_win_2": 55.87,
               "bk_win_1": 32,
               "bk_draw": 26,
               "bk_win_2": 42,
@@ -513,9 +513,9 @@
             30.0
           ],
           "pool": [
-            54.35,
-            21.11,
-            24.54
+            52.24,
+            22.28,
+            25.48
           ],
           "odds": [
             2.39,
@@ -534,9 +534,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 54.35,
-              "pool_draw": 21.11,
-              "pool_win_2": 24.54,
+              "pool_win_1": 52.239999999999995,
+              "pool_draw": 22.28,
+              "pool_win_2": 25.480000000000004,
               "bk_win_1": 40,
               "bk_draw": 30,
               "bk_win_2": 30,
@@ -562,9 +562,9 @@
             38.0
           ],
           "pool": [
-            42.17,
-            27.09,
-            30.74
+            41.9,
+            28.25,
+            29.85
           ],
           "odds": [
             2.71,
@@ -583,9 +583,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 42.17,
-              "pool_draw": 27.089999999999996,
-              "pool_win_2": 30.740000000000002,
+              "pool_win_1": 41.9,
+              "pool_draw": 28.249999999999996,
+              "pool_win_2": 29.849999999999998,
               "bk_win_1": 35,
               "bk_draw": 27,
               "bk_win_2": 38,
@@ -611,9 +611,9 @@
             41.0
           ],
           "pool": [
-            28.53,
-            25.43,
-            46.04
+            29.1,
+            26.45,
+            44.45
           ],
           "odds": [
             2.88,
@@ -632,9 +632,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 28.53,
-              "pool_draw": 25.430000000000003,
-              "pool_win_2": 46.04,
+              "pool_win_1": 29.099999999999998,
+              "pool_draw": 26.450000000000003,
+              "pool_win_2": 44.45,
               "bk_win_1": 33,
               "bk_draw": 26,
               "bk_win_2": 41,
@@ -660,9 +660,9 @@
             33.0
           ],
           "pool": [
-            43.53,
-            33.11,
-            23.36
+            38.86,
+            36.18,
+            24.96
           ],
           "odds": [],
           "eventId": 186481,
@@ -677,9 +677,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 43.53,
-              "pool_draw": 33.11,
-              "pool_win_2": 23.36,
+              "pool_win_1": 38.86,
+              "pool_draw": 36.18,
+              "pool_win_2": 24.959999999999997,
               "bk_win_1": 37,
               "bk_draw": 30,
               "bk_win_2": 33
@@ -702,9 +702,9 @@
             38.0
           ],
           "pool": [
-            33.6,
-            31.54,
-            34.86
+            28.62,
+            37.6,
+            33.78
           ],
           "odds": [],
           "eventId": 186482,
@@ -719,9 +719,9 @@
             "result": null,
             "score": null,
             "quotes": {
-              "pool_win_1": 33.6,
-              "pool_draw": 31.540000000000003,
-              "pool_win_2": 34.86,
+              "pool_win_1": 28.62,
+              "pool_draw": 37.6,
+              "pool_win_2": 33.78,
               "bk_win_1": 30,
               "bk_draw": 32,
               "bk_win_2": 38
@@ -735,7 +735,7 @@
       "number": "81",
       "date": "2026-12-30T16:00:00.000000Z",
       "source": "TotoBrief fonbet-main",
-      "status": "expected",
+      "status": "finished",
       "jackpot": 138862656,
       "poolSum": 28645065,
       "matches": [
@@ -1088,14 +1088,14 @@
           "championship": "Футбол. Коста-Рика. Премьер-дивизион. Гранд-финал. Первый матч",
           "home": "",
           "away": "",
-          "score": null,
-          "rawResult": null,
+          "score": "1:1",
+          "rawResult": "X",
           "eventStatus": "",
-          "result": null,
+          "result": "X",
           "bookmaker": [
-            30.0,
+            32.0,
             34.0,
-            36.0
+            34.0
           ],
           "pool": [
             38.1,
@@ -1116,15 +1116,15 @@
             "championship": "Футбол. Коста-Рика. Премьер-дивизион. Гранд-финал. Первый матч",
             "order": 8,
             "start_at": "2026-12-31 02:00:00",
-            "result": null,
-            "score": null,
+            "result": "X",
+            "score": "1:1",
             "quotes": {
               "pool_win_1": 38.1,
               "pool_draw": 30.81,
               "pool_win_2": 31.09,
-              "bk_win_1": 30,
+              "bk_win_1": 32,
               "bk_draw": 34,
-              "bk_win_2": 36,
+              "bk_win_2": 34,
               "norm_win_1": 3.39,
               "norm_draw": 2.98,
               "norm_win_2": 2.42
