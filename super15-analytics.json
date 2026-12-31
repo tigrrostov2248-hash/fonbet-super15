@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2026-12-31T13:09:20+00:00",
+  "generatedAt": "2026-12-31T18:58:39+00:00",
   "method": "walk_forward_date_batch",
   "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training. A bookmaker/Pool/Pinnacle quote is eligible for predictive backtests only when its explicit timezone-aware capture timestamp is earlier than kickoff; current archive quotes without that provenance are descriptive only and excluded from predictive backtests and calibration.",
   "scope": {
@@ -128709,14 +128709,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4991,
-        0.255,
-        0.2459
+        0.491551,
+        0.256174,
+        0.252275
       ],
       "poolMinusBookmakerPp": [
-        8.91,
-        -1.5,
-        -7.41
+        8.155,
+        -1.383,
+        -6.773
       ],
       "flags": [
         "pool_bookmaker_gap_8pp"
@@ -128815,20 +128815,20 @@
       "league": "Футбол. Англия. Чемпионшип",
       "actual": null,
       "bookmaker": [
-        0.43,
-        0.28,
+        0.42,
+        0.29,
         0.29
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4557,
-        0.2941,
-        0.2502
+        0.4514,
+        0.2957,
+        0.2529
       ],
       "poolMinusBookmakerPp": [
-        2.57,
-        1.41,
-        -3.98
+        3.14,
+        0.57,
+        -3.71
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -128934,14 +128934,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3199,
-        0.261,
-        0.4191
+        0.3302,
+        0.2636,
+        0.4062
       ],
       "poolMinusBookmakerPp": [
-        -1.01,
-        0.1,
-        0.91
+        0.02,
+        0.36,
+        -0.38
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -129038,23 +129038,21 @@
       "actual": null,
       "bookmaker": [
         0.3,
-        0.28,
-        0.42
+        0.27,
+        0.43
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2804,
-        0.2601,
-        0.4595
+        0.2749,
+        0.2533,
+        0.4718
       ],
       "poolMinusBookmakerPp": [
-        -1.96,
-        -1.99,
-        3.95
+        -2.51,
+        -1.67,
+        4.18
       ],
-      "flags": [
-        "bookmaker_draw_28_32pct"
-      ],
+      "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 67,
         "priorMatches": 1005
@@ -129155,14 +129153,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.442756,
-        0.261374,
-        0.29587
+        0.4415,
+        0.2649,
+        0.2936
       ],
       "poolMinusBookmakerPp": [
-        3.276,
-        -0.863,
-        -2.413
+        3.15,
+        -0.51,
+        -2.64
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -129259,14 +129257,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3535,
-        0.3002,
-        0.3463
+        0.3491,
+        0.3033,
+        0.3476
       ],
       "poolMinusBookmakerPp": [
-        -0.65,
-        3.02,
-        -2.37
+        -1.09,
+        3.33,
+        -2.24
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -129364,14 +129362,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2998,
-        0.2771,
-        0.4231
+        0.2971,
+        0.277,
+        0.4259
       ],
       "poolMinusBookmakerPp": [
-        -0.02,
-        -1.29,
-        1.31
+        -0.29,
+        -1.3,
+        1.59
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -129463,20 +129461,20 @@
       "league": "Футбол. Англия. 1-я лига",
       "actual": null,
       "bookmaker": [
-        0.32,
-        0.27,
-        0.41
+        0.36,
+        0.26,
+        0.38
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3039,
-        0.2678,
-        0.4283
+        0.3048,
+        0.2773,
+        0.4179
       ],
       "poolMinusBookmakerPp": [
-        -1.61,
-        -0.22,
-        1.83
+        -5.52,
+        1.73,
+        3.79
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -129575,14 +129573,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2889,
-        0.2795,
-        0.4316
+        0.280572,
+        0.286671,
+        0.432757
       ],
       "poolMinusBookmakerPp": [
-        -0.11,
-        -1.05,
-        1.16
+        -0.943,
+        -0.333,
+        1.276
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -129683,14 +129681,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2295,
-        0.2195,
-        0.551
+        0.2355,
+        0.229,
+        0.5355
       ],
       "poolMinusBookmakerPp": [
-        -9.05,
-        -4.05,
-        13.1
+        -8.45,
+        -3.1,
+        11.55
       ],
       "flags": [
         "pool_bookmaker_gap_8pp"
@@ -129786,14 +129784,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.5317,
-        0.2234,
-        0.2449
+        0.5267,
+        0.2309,
+        0.2424
       ],
       "poolMinusBookmakerPp": [
-        13.17,
-        -6.66,
-        -6.51
+        12.67,
+        -5.91,
+        -6.76
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -129886,23 +129884,23 @@
       "league": "Футбол. Англия. 2-я лига",
       "actual": null,
       "bookmaker": [
-        0.35,
-        0.27,
-        0.38
+        0.39,
+        0.28,
+        0.33
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.444444,
-        0.268927,
-        0.286629
+        0.4506,
+        0.268,
+        0.2814
       ],
       "poolMinusBookmakerPp": [
-        9.444,
-        -0.107,
-        -9.337
+        6.06,
+        -1.2,
+        -4.86
       ],
       "flags": [
-        "pool_bookmaker_gap_8pp"
+        "bookmaker_draw_28_32pct"
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 67,
@@ -129996,20 +129994,20 @@
       "league": "Футбол. Англия. 2-я лига",
       "actual": null,
       "bookmaker": [
-        0.33,
+        0.34,
         0.26,
-        0.41
+        0.4
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2926,
-        0.2845,
-        0.4229
+        0.2917,
+        0.2827,
+        0.4256
       ],
       "poolMinusBookmakerPp": [
-        -3.74,
-        2.45,
-        1.29
+        -4.83,
+        2.27,
+        2.56
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -130107,14 +130105,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3843,
-        0.3532,
-        0.2625
+        0.380162,
+        0.355964,
+        0.263874
       ],
       "poolMinusBookmakerPp": [
-        1.43,
-        5.32,
-        -6.75
+        1.016,
+        5.596,
+        -6.613
       ],
       "flags": [
         "bookmaker_draw_28_32pct",
@@ -130211,14 +130209,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2667,
-        0.3758,
-        0.3575
+        0.2648,
+        0.3794,
+        0.3558
       ],
       "poolMinusBookmakerPp": [
-        -3.33,
-        5.58,
-        -2.25
+        -3.52,
+        5.94,
+        -2.42
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
