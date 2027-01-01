@@ -1,7 +1,7 @@
 {
   "provider": "SportAPI.ai",
   "matchingVersion": "dynamic-team-names-v2",
-  "checkedAt": "2026-12-31T18:55:26Z",
+  "checkedAt": "2027-01-01T01:16:36Z",
   "drawNumber": "82",
   "drawId": "12511",
   "dates": [
@@ -15,10 +15,10 @@
         "country": "Africa",
         "name": "CAF Africa Cup of Nations",
         "id": 123,
-        "has_standings": true,
+        "has_standings": false,
         "has_fixtures": true,
         "fixtures_count": 52,
-        "teams_count": 18
+        "teams_count": 16
       },
       {
         "country": "Africa",
@@ -125,7 +125,7 @@
         "id": 83,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 244,
+        "fixtures_count": 246,
         "teams_count": 12
       },
       {
@@ -134,7 +134,7 @@
         "id": 4,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 300,
+        "fixtures_count": 303,
         "teams_count": 13
       },
       {
@@ -143,7 +143,7 @@
         "id": 5,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 471,
+        "fixtures_count": 475,
         "teams_count": 19
       },
       {
@@ -224,7 +224,7 @@
         "id": 7,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 409,
+        "fixtures_count": 413,
         "teams_count": 18
       },
       {
@@ -260,7 +260,7 @@
         "id": 53,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 904,
+        "fixtures_count": 905,
         "teams_count": 24
       },
       {
@@ -305,7 +305,7 @@
         "id": 80,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 204,
+        "fixtures_count": 210,
         "teams_count": 13
       },
       {
@@ -368,7 +368,7 @@
         "id": 24,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 604,
+        "fixtures_count": 609,
         "teams_count": 20
       },
       {
@@ -395,7 +395,7 @@
         "id": 59,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 246,
+        "fixtures_count": 251,
         "teams_count": 14
       },
       {
@@ -557,7 +557,7 @@
         "id": 9,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 465,
+        "fixtures_count": 468,
         "teams_count": 18
       },
       {
@@ -584,7 +584,7 @@
         "id": 2,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 474,
+        "fixtures_count": 477,
         "teams_count": 18
       },
       {
@@ -611,7 +611,7 @@
         "id": 10,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 365,
+        "fixtures_count": 369,
         "teams_count": 16
       },
       {
@@ -638,7 +638,7 @@
         "id": 64,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 178,
+        "fixtures_count": 180,
         "teams_count": 15
       },
       {
@@ -656,7 +656,7 @@
         "id": 3,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 590,
+        "fixtures_count": 600,
         "teams_count": 20
       },
       {
@@ -701,7 +701,7 @@
         "id": 65,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 509,
+        "fixtures_count": 513,
         "teams_count": 19
       },
       {
@@ -764,7 +764,7 @@
         "id": 8,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 490,
+        "fixtures_count": 494,
         "teams_count": 18
       },
       {
@@ -782,7 +782,7 @@
         "id": 66,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 611,
+        "fixtures_count": 620,
         "teams_count": 24
       },
       {
@@ -854,7 +854,7 @@
         "id": 12,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 456,
+        "fixtures_count": 459,
         "teams_count": 21
       },
       {
@@ -863,7 +863,7 @@
         "id": 13,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 477,
+        "fixtures_count": 486,
         "teams_count": 20
       },
       {
@@ -998,7 +998,7 @@
         "id": 88,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 377,
+        "fixtures_count": 378,
         "teams_count": 12
       },
       {
@@ -1088,7 +1088,7 @@
         "id": 1,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 592,
+        "fixtures_count": 602,
         "teams_count": 20
       },
       {
@@ -1124,7 +1124,7 @@
         "id": 15,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 345,
+        "fixtures_count": 348,
         "teams_count": 13
       },
       {
@@ -1133,7 +1133,7 @@
         "id": 16,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 472,
+        "fixtures_count": 476,
         "teams_count": 21
       },
       {
@@ -1214,7 +1214,7 @@
         "id": 73,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 132,
+        "fixtures_count": 136,
         "teams_count": 9
       },
       {
@@ -1250,7 +1250,7 @@
         "id": 109,
         "has_standings": false,
         "has_fixtures": true,
-        "fixtures_count": 10,
+        "fixtures_count": 12,
         "teams_count": 9
       },
       {
@@ -1295,7 +1295,7 @@
         "id": 71,
         "has_standings": false,
         "has_fixtures": true,
-        "fixtures_count": 617,
+        "fixtures_count": 618,
         "teams_count": 197
       },
       {
@@ -1304,7 +1304,7 @@
         "id": 93,
         "has_standings": false,
         "has_fixtures": true,
-        "fixtures_count": 410,
+        "fixtures_count": 412,
         "teams_count": 127
       },
       {
@@ -1344,8 +1344,8 @@
         "teams_count": 47
       }
     ],
-    "rateLimitRemaining": "993",
-    "monthRemaining": "6957"
+    "rateLimitRemaining": "999",
+    "monthRemaining": "6999"
   },
   "fixtureMatches": [
     {
@@ -1607,10 +1607,10 @@
               "geo": "",
               "domestic": 1,
               "format": "cup",
-              "has_standings": true,
+              "has_standings": false,
               "has_fixtures": true,
               "fixtures_count": 52,
-              "teams_count": 18
+              "teams_count": 16
             },
             {
               "id": 72,
@@ -1771,7 +1771,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 244,
+              "fixtures_count": 246,
               "teams_count": 12
             }
           ]
@@ -1789,7 +1789,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 300,
+              "fixtures_count": 303,
               "teams_count": 13
             }
           ]
@@ -1807,7 +1807,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 471,
+              "fixtures_count": 475,
               "teams_count": 19
             }
           ]
@@ -1963,7 +1963,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 409,
+              "fixtures_count": 413,
               "teams_count": 18
             }
           ]
@@ -2035,7 +2035,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 904,
+              "fixtures_count": 905,
               "teams_count": 24
             },
             {
@@ -2095,7 +2095,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 204,
+              "fixtures_count": 210,
               "teams_count": 13
             },
             {
@@ -2179,7 +2179,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 604,
+              "fixtures_count": 609,
               "teams_count": 20
             },
             {
@@ -2215,7 +2215,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 246,
+              "fixtures_count": 251,
               "teams_count": 14
             },
             {
@@ -2449,7 +2449,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 465,
+              "fixtures_count": 468,
               "teams_count": 18
             },
             {
@@ -2491,7 +2491,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 474,
+              "fixtures_count": 477,
               "teams_count": 18
             },
             {
@@ -2533,7 +2533,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 365,
+              "fixtures_count": 369,
               "teams_count": 16
             }
           ]
@@ -2587,7 +2587,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 178,
+              "fixtures_count": 180,
               "teams_count": 15
             }
           ]
@@ -2617,7 +2617,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 590,
+              "fixtures_count": 600,
               "teams_count": 20
             },
             {
@@ -2689,7 +2689,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 509,
+              "fixtures_count": 513,
               "teams_count": 19
             }
           ]
@@ -2785,7 +2785,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 490,
+              "fixtures_count": 494,
               "teams_count": 18
             },
             {
@@ -2815,7 +2815,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 611,
+              "fixtures_count": 620,
               "teams_count": 24
             }
           ]
@@ -2941,7 +2941,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 456,
+              "fixtures_count": 459,
               "teams_count": 21
             }
           ]
@@ -2959,7 +2959,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 477,
+              "fixtures_count": 486,
               "teams_count": 20
             }
           ]
@@ -3163,7 +3163,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 377,
+              "fixtures_count": 378,
               "teams_count": 12
             },
             {
@@ -3307,7 +3307,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 592,
+              "fixtures_count": 602,
               "teams_count": 20
             },
             {
@@ -3367,7 +3367,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 345,
+              "fixtures_count": 348,
               "teams_count": 13
             }
           ]
@@ -3385,7 +3385,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 472,
+              "fixtures_count": 476,
               "teams_count": 21
             }
           ]
@@ -3523,7 +3523,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 132,
+              "fixtures_count": 136,
               "teams_count": 9
             }
           ]
@@ -3577,7 +3577,7 @@
               "format": "cup",
               "has_standings": false,
               "has_fixtures": true,
-              "fixtures_count": 10,
+              "fixtures_count": 12,
               "teams_count": 9
             },
             {
@@ -3637,7 +3637,7 @@
               "format": "cup",
               "has_standings": false,
               "has_fixtures": true,
-              "fixtures_count": 617,
+              "fixtures_count": 618,
               "teams_count": 197
             },
             {
@@ -3649,7 +3649,7 @@
               "format": "cup",
               "has_standings": false,
               "has_fixtures": true,
-              "fixtures_count": 410,
+              "fixtures_count": 412,
               "teams_count": 127
             },
             {
@@ -3716,7 +3716,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 05:00:00",
             "kickoff_utc": "2027-01-01T04:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3749,7 +3749,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 09:00:00",
             "kickoff_utc": "2027-01-01T08:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3782,7 +3782,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 13:30:00",
             "kickoff_utc": "2027-01-01T12:30:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3815,7 +3815,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3848,7 +3848,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3881,7 +3881,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3914,7 +3914,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3947,7 +3947,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -3980,7 +3980,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4013,7 +4013,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4046,7 +4046,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4079,7 +4079,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4112,7 +4112,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4145,7 +4145,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 18:30:00",
             "kickoff_utc": "2027-01-01T17:30:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4178,7 +4178,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 15:30:00",
             "kickoff_utc": "2027-01-01T14:30:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4211,7 +4211,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 15:30:00",
             "kickoff_utc": "2027-01-01T14:30:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4244,7 +4244,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 15:30:00",
             "kickoff_utc": "2027-01-01T14:30:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4277,7 +4277,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 18:15:00",
             "kickoff_utc": "2027-01-01T17:15:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4310,7 +4310,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4343,7 +4343,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4376,7 +4376,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4409,7 +4409,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4442,7 +4442,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4475,7 +4475,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4508,7 +4508,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4541,7 +4541,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4574,7 +4574,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4607,7 +4607,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4640,7 +4640,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4673,7 +4673,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4706,7 +4706,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4739,7 +4739,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4772,7 +4772,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4805,7 +4805,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4838,7 +4838,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4871,7 +4871,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4904,7 +4904,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4937,7 +4937,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 21:00:00",
             "kickoff_utc": "2027-01-01T20:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -4970,7 +4970,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 13:50:00",
             "kickoff_utc": "2027-01-01T12:50:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -5003,7 +5003,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 15:00:00",
             "kickoff_utc": "2027-01-01T14:00:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -5036,7 +5036,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 17:30:00",
             "kickoff_utc": "2027-01-01T16:30:00Z",
-            "updated_at": "2026-12-31T01:01:01Z",
+            "updated_at": "2027-01-01T01:00:54Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -5070,19 +5070,19 @@
     {
       "endpoint": "/leagues",
       "status": "success",
-      "capturedAt": "2026-12-31T18:55:26Z"
+      "capturedAt": "2027-01-01T01:16:36Z"
     },
     {
       "endpoint": "/fixtures/date/2027-01-01",
       "status": "success",
-      "capturedAt": "2026-12-31T18:55:26Z"
+      "capturedAt": "2027-01-01T01:16:36Z"
     }
   ],
   "dateChecks": [
     {
       "date": "2027-01-01",
       "fixtureCount": 41,
-      "rateLimitRemaining": "992"
+      "rateLimitRemaining": "998"
     }
   ],
   "availableFixtures": [
