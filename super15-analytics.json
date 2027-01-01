@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Super15",
   "sourceArchive": "super15-data.json",
-  "generatedAt": "2027-01-01T13:08:31+00:00",
+  "generatedAt": "2027-01-01T18:59:50+00:00",
   "method": "walk_forward_date_batch",
   "leakagePolicy": "All draws sharing a calendar date are processed as one batch. Only earlier fully resolved 15-match draws update historical features. Partial/live/upcoming draws are excluded from training. A bookmaker/Pool/Pinnacle quote is eligible for predictive backtests only when its explicit timezone-aware capture timestamp is earlier than kickoff; current archive quotes without that provenance are descriptive only and excluded from predictive backtests and calibration.",
   "scope": {
@@ -15,8 +15,8 @@
     "firstDraw": 1,
     "lastDraw": 82,
     "featureRows": 1230,
-    "evaluatedMatches": 1198,
-    "matchesWithPool": 1198,
+    "evaluatedMatches": 1209,
+    "matchesWithPool": 1209,
     "historicalWindow": "All validated draws currently present in super15-data.json"
   },
   "availableFields": {
@@ -43,103 +43,103 @@
   "poolDescriptiveAnalysis": {
     "warning": "Descriptive only. Archived Pool capture time is unverified; these statistics are not evidence of pre-match predictive value and are excluded from the walk-forward model.",
     "allMatches": {
-      "n": 1198,
+      "n": 1209,
       "outcomePct": {
-        "1": 33.22,
-        "X": 32.89,
-        "2": 33.89
+        "1": 33.25,
+        "X": 32.75,
+        "2": 34.0
       },
-      "bookmakerTop1Pct": 36.98,
-      "poolTop1Pct": 38.06,
-      "bookmakerBrier": 0.662113,
-      "poolBrier": 0.675149,
-      "bookmakerLogLoss": 1.091598,
-      "poolLogLoss": 1.10963
+      "bookmakerTop1Pct": 37.06,
+      "poolTop1Pct": 38.13,
+      "bookmakerBrier": 0.661706,
+      "poolBrier": 0.674923,
+      "bookmakerLogLoss": 1.091007,
+      "poolLogLoss": 1.109321
     },
     "groups": {
       "gap_under_3pp": {
-        "n": 160,
+        "n": 163,
         "outcomePct": {
-          "1": 36.88,
-          "X": 25.0,
-          "2": 38.12
+          "1": 36.81,
+          "X": 24.54,
+          "2": 38.65
         },
-        "bookmakerTop1Pct": 43.75,
-        "poolTop1Pct": 44.38,
-        "bookmakerBrier": 0.642414,
-        "poolBrier": 0.643654,
-        "bookmakerLogLoss": 1.06285,
-        "poolLogLoss": 1.064959
+        "bookmakerTop1Pct": 44.17,
+        "poolTop1Pct": 44.79,
+        "bookmakerBrier": 0.640629,
+        "poolBrier": 0.642174,
+        "bookmakerLogLoss": 1.060265,
+        "poolLogLoss": 1.062735
       },
       "gap_3_to_5pp": {
-        "n": 247,
+        "n": 248,
         "outcomePct": {
-          "1": 35.22,
-          "X": 31.98,
-          "2": 32.79
+          "1": 35.48,
+          "X": 31.85,
+          "2": 32.66
         },
-        "bookmakerTop1Pct": 37.25,
-        "poolTop1Pct": 37.65,
-        "bookmakerBrier": 0.659287,
-        "poolBrier": 0.664747,
-        "bookmakerLogLoss": 1.088275,
-        "poolLogLoss": 1.097137
+        "bookmakerTop1Pct": 37.1,
+        "poolTop1Pct": 37.5,
+        "bookmakerBrier": 0.659194,
+        "poolBrier": 0.664963,
+        "bookmakerLogLoss": 1.08812,
+        "poolLogLoss": 1.097429
       },
       "gap_5_to_8pp": {
-        "n": 321,
+        "n": 325,
         "outcomePct": {
-          "1": 31.78,
-          "X": 35.83,
-          "2": 32.4
+          "1": 32.0,
+          "X": 35.69,
+          "2": 32.31
         },
-        "bookmakerTop1Pct": 34.27,
-        "poolTop1Pct": 37.69,
-        "bookmakerBrier": 0.67179,
-        "poolBrier": 0.678471,
-        "bookmakerLogLoss": 1.105327,
-        "poolLogLoss": 1.115078
+        "bookmakerTop1Pct": 34.46,
+        "poolTop1Pct": 37.85,
+        "bookmakerBrier": 0.671335,
+        "poolBrier": 0.678034,
+        "bookmakerLogLoss": 1.104707,
+        "poolLogLoss": 1.114511
       },
       "gap_8_to_12pp": {
-        "n": 289,
+        "n": 291,
         "outcomePct": {
-          "1": 31.83,
-          "X": 32.53,
-          "2": 35.64
+          "1": 31.62,
+          "X": 32.65,
+          "2": 35.74
         },
-        "bookmakerTop1Pct": 39.79,
-        "poolTop1Pct": 38.41,
-        "bookmakerBrier": 0.654881,
-        "poolBrier": 0.668885,
-        "bookmakerLogLoss": 1.080655,
-        "poolLogLoss": 1.099051
+        "bookmakerTop1Pct": 39.86,
+        "poolTop1Pct": 38.49,
+        "bookmakerBrier": 0.654992,
+        "poolBrier": 0.6687,
+        "bookmakerLogLoss": 1.080807,
+        "poolLogLoss": 1.098825
       },
       "gap_12pp_plus": {
-        "n": 181,
+        "n": 182,
         "outcomePct": {
-          "1": 32.04,
-          "X": 36.46,
-          "2": 31.49
+          "1": 31.87,
+          "X": 36.26,
+          "2": 31.87
         },
-        "bookmakerTop1Pct": 30.94,
-        "poolTop1Pct": 33.15,
-        "bookmakerBrier": 0.677767,
-        "poolBrier": 0.721299,
-        "bookmakerLogLoss": 1.114672,
-        "poolLogLoss": 1.173397
+        "bookmakerTop1Pct": 30.77,
+        "poolTop1Pct": 32.97,
+        "bookmakerBrier": 0.677547,
+        "poolBrier": 0.722221,
+        "bookmakerLogLoss": 1.114316,
+        "poolLogLoss": 1.174764
       },
       "pool_favorite_agrees": {
-        "n": 912,
+        "n": 923,
         "outcomePct": {
-          "1": 32.57,
-          "X": 32.24,
-          "2": 35.2
+          "1": 32.61,
+          "X": 32.07,
+          "2": 35.32
         },
-        "bookmakerTop1Pct": 39.14,
-        "poolTop1Pct": 39.14,
-        "bookmakerBrier": 0.658183,
-        "poolBrier": 0.674763,
-        "bookmakerLogLoss": 1.085892,
-        "poolLogLoss": 1.108692
+        "bookmakerTop1Pct": 39.22,
+        "poolTop1Pct": 39.22,
+        "bookmakerBrier": 0.657697,
+        "poolBrier": 0.674471,
+        "bookmakerLogLoss": 1.085185,
+        "poolLogLoss": 1.108298
       },
       "pool_favorite_differs": {
         "n": 286,
@@ -156,32 +156,32 @@
         "poolLogLoss": 1.112622
       },
       "pool_draw_28_to_32pct": {
-        "n": 353,
+        "n": 356,
         "outcomePct": {
-          "1": 33.43,
-          "X": 32.29,
-          "2": 34.28
+          "1": 33.71,
+          "X": 32.02,
+          "2": 34.27
         },
-        "bookmakerTop1Pct": 35.69,
-        "poolTop1Pct": 37.68,
-        "bookmakerBrier": 0.661256,
-        "poolBrier": 0.667367,
-        "bookmakerLogLoss": 1.090374,
-        "poolLogLoss": 1.100004
+        "bookmakerTop1Pct": 35.96,
+        "poolTop1Pct": 37.92,
+        "bookmakerBrier": 0.660161,
+        "poolBrier": 0.666443,
+        "bookmakerLogLoss": 1.088811,
+        "poolLogLoss": 1.098674
       },
       "bookmaker_draw_28_to_32pct": {
-        "n": 669,
+        "n": 676,
         "outcomePct": {
-          "1": 30.49,
-          "X": 34.08,
-          "2": 35.43
+          "1": 30.47,
+          "X": 34.02,
+          "2": 35.5
         },
-        "bookmakerTop1Pct": 35.72,
-        "poolTop1Pct": 35.28,
-        "bookmakerBrier": 0.666711,
-        "poolBrier": 0.689223,
-        "bookmakerLogLoss": 1.098302,
-        "poolLogLoss": 1.129251
+        "bookmakerTop1Pct": 35.8,
+        "poolTop1Pct": 35.36,
+        "bookmakerBrier": 0.666275,
+        "poolBrier": 0.68912,
+        "bookmakerLogLoss": 1.097683,
+        "poolLogLoss": 1.129113
       }
     }
   },
@@ -191,10 +191,10 @@
     "positions": {
       "1": {
         "all": {
-          "n": 81,
-          "top1AccuracyPct": 39.51,
-          "brier": 0.658126,
-          "logloss": 1.086356
+          "n": 82,
+          "top1AccuracyPct": 39.02,
+          "brier": 0.659395,
+          "logloss": 1.088204
         },
         "earlier": {
           "n": 41,
@@ -203,18 +203,18 @@
           "logloss": 1.063779
         },
         "later": {
-          "n": 40,
-          "top1AccuracyPct": 35.0,
-          "brier": 0.673965,
-          "logloss": 1.109498
+          "n": 41,
+          "top1AccuracyPct": 34.15,
+          "brier": 0.676117,
+          "logloss": 1.112629
         }
       },
       "2": {
         "all": {
-          "n": 81,
-          "top1AccuracyPct": 43.21,
-          "brier": 0.647948,
-          "logloss": 1.071635
+          "n": 82,
+          "top1AccuracyPct": 43.9,
+          "brier": 0.64599,
+          "logloss": 1.068859
         },
         "earlier": {
           "n": 41,
@@ -223,18 +223,18 @@
           "logloss": 1.041683
         },
         "later": {
-          "n": 40,
-          "top1AccuracyPct": 35.0,
-          "brier": 0.668325,
-          "logloss": 1.102336
+          "n": 41,
+          "top1AccuracyPct": 36.59,
+          "brier": 0.663912,
+          "logloss": 1.096035
         }
       },
       "3": {
         "all": {
-          "n": 78,
-          "top1AccuracyPct": 30.77,
-          "brier": 0.673746,
-          "logloss": 1.108108
+          "n": 79,
+          "top1AccuracyPct": 31.65,
+          "brier": 0.671615,
+          "logloss": 1.105063
         },
         "earlier": {
           "n": 39,
@@ -243,10 +243,10 @@
           "logloss": 1.079302
         },
         "later": {
-          "n": 39,
-          "top1AccuracyPct": 23.08,
-          "brier": 0.694795,
-          "logloss": 1.136914
+          "n": 40,
+          "top1AccuracyPct": 25.0,
+          "brier": 0.69006,
+          "logloss": 1.130179
         }
       },
       "4": {
@@ -291,10 +291,10 @@
       },
       "6": {
         "all": {
-          "n": 80,
-          "top1AccuracyPct": 36.25,
-          "brier": 0.67057,
-          "logloss": 1.105026
+          "n": 81,
+          "top1AccuracyPct": 37.04,
+          "brier": 0.668099,
+          "logloss": 1.101519
         },
         "earlier": {
           "n": 40,
@@ -303,18 +303,18 @@
           "logloss": 1.135944
         },
         "later": {
-          "n": 40,
-          "top1AccuracyPct": 37.5,
-          "brier": 0.650145,
-          "logloss": 1.074107
+          "n": 41,
+          "top1AccuracyPct": 39.02,
+          "brier": 0.645761,
+          "logloss": 1.067934
         }
       },
       "7": {
         "all": {
-          "n": 81,
-          "top1AccuracyPct": 35.8,
-          "brier": 0.659101,
-          "logloss": 1.085825
+          "n": 82,
+          "top1AccuracyPct": 36.59,
+          "brier": 0.658324,
+          "logloss": 1.084708
         },
         "earlier": {
           "n": 41,
@@ -323,18 +323,18 @@
           "logloss": 1.077668
         },
         "later": {
-          "n": 40,
-          "top1AccuracyPct": 32.5,
-          "brier": 0.663675,
-          "logloss": 1.094186
+          "n": 41,
+          "top1AccuracyPct": 34.15,
+          "brier": 0.66201,
+          "logloss": 1.091749
         }
       },
       "8": {
         "all": {
-          "n": 80,
-          "top1AccuracyPct": 40.0,
-          "brier": 0.653585,
-          "logloss": 1.080438
+          "n": 81,
+          "top1AccuracyPct": 39.51,
+          "brier": 0.653672,
+          "logloss": 1.080418
         },
         "earlier": {
           "n": 40,
@@ -343,18 +343,18 @@
           "logloss": 1.047459
         },
         "later": {
-          "n": 40,
-          "top1AccuracyPct": 32.5,
-          "brier": 0.67536,
-          "logloss": 1.113417
+          "n": 41,
+          "top1AccuracyPct": 31.71,
+          "brier": 0.675,
+          "logloss": 1.112573
         }
       },
       "9": {
         "all": {
-          "n": 79,
-          "top1AccuracyPct": 36.71,
-          "brier": 0.668706,
-          "logloss": 1.103121
+          "n": 80,
+          "top1AccuracyPct": 36.25,
+          "brier": 0.67013,
+          "logloss": 1.105244
         },
         "earlier": {
           "n": 40,
@@ -363,18 +363,18 @@
           "logloss": 1.091323
         },
         "later": {
-          "n": 39,
-          "top1AccuracyPct": 38.46,
-          "brier": 0.676415,
-          "logloss": 1.115223
+          "n": 40,
+          "top1AccuracyPct": 37.5,
+          "brier": 0.67907,
+          "logloss": 1.119166
         }
       },
       "10": {
         "all": {
-          "n": 80,
-          "top1AccuracyPct": 33.75,
-          "brier": 0.673075,
-          "logloss": 1.10738
+          "n": 81,
+          "top1AccuracyPct": 34.57,
+          "brier": 0.671923,
+          "logloss": 1.105654
         },
         "earlier": {
           "n": 41,
@@ -383,10 +383,10 @@
           "logloss": 1.11014
         },
         "later": {
-          "n": 39,
-          "top1AccuracyPct": 30.77,
-          "brier": 0.670738,
-          "logloss": 1.104478
+          "n": 40,
+          "top1AccuracyPct": 32.5,
+          "brier": 0.668465,
+          "logloss": 1.101056
         }
       },
       "11": {
@@ -411,10 +411,10 @@
       },
       "12": {
         "all": {
-          "n": 80,
-          "top1AccuracyPct": 35.0,
-          "brier": 0.669803,
-          "logloss": 1.102282
+          "n": 81,
+          "top1AccuracyPct": 34.57,
+          "brier": 0.669407,
+          "logloss": 1.101634
         },
         "earlier": {
           "n": 41,
@@ -423,18 +423,18 @@
           "logloss": 1.069411
         },
         "later": {
-          "n": 39,
-          "top1AccuracyPct": 20.51,
-          "brier": 0.694497,
-          "logloss": 1.136838
+          "n": 40,
+          "top1AccuracyPct": 20.0,
+          "brier": 0.69308,
+          "logloss": 1.134662
         }
       },
       "13": {
         "all": {
-          "n": 77,
-          "top1AccuracyPct": 42.86,
-          "brier": 0.653961,
-          "logloss": 1.077356
+          "n": 78,
+          "top1AccuracyPct": 42.31,
+          "brier": 0.653733,
+          "logloss": 1.077003
         },
         "earlier": {
           "n": 39,
@@ -443,10 +443,10 @@
           "logloss": 1.064706
         },
         "later": {
-          "n": 38,
-          "top1AccuracyPct": 31.58,
-          "brier": 0.664505,
-          "logloss": 1.090339
+          "n": 39,
+          "top1AccuracyPct": 30.77,
+          "brier": 0.663779,
+          "logloss": 1.0893
         }
       },
       "14": {
@@ -471,10 +471,10 @@
       },
       "15": {
         "all": {
-          "n": 80,
-          "top1AccuracyPct": 32.5,
-          "brier": 0.678548,
-          "logloss": 1.115492
+          "n": 81,
+          "top1AccuracyPct": 32.1,
+          "brier": 0.678489,
+          "logloss": 1.115407
         },
         "earlier": {
           "n": 40,
@@ -483,17 +483,17 @@
           "logloss": 1.126499
         },
         "later": {
-          "n": 40,
-          "top1AccuracyPct": 35.0,
-          "brier": 0.67262,
-          "logloss": 1.104484
+          "n": 41,
+          "top1AccuracyPct": 34.15,
+          "brier": 0.672649,
+          "logloss": 1.104586
         }
       }
     }
   },
   "bookmakerCalibrationAnalysis": {
     "warning": "Descriptive calibration diagnostic on archived bookmaker probabilities. Small bins are noisy; do not use as a model adjustment without a separate walk-forward test.",
-    "sampleSize": 1198,
+    "sampleSize": 1209,
     "topChoiceConfidence": {
       "under_30": {
         "n": 0
@@ -504,14 +504,14 @@
         "observedPct": 26.32
       },
       "35_to_40": {
-        "n": 653,
+        "n": 659,
         "meanPredictedPct": 37.29,
-        "observedPct": 34.3
+        "observedPct": 34.29
       },
       "40_to_45": {
-        "n": 401,
+        "n": 406,
         "meanPredictedPct": 41.67,
-        "observedPct": 39.15
+        "observedPct": 39.41
       },
       "45_to_50": {
         "n": 95,
@@ -532,24 +532,24 @@
     "classProbabilityBins": {
       "1": {
         "under_30": {
-          "n": 119,
-          "meanPredictedPct": 26.62,
-          "observedPct": 26.89
+          "n": 120,
+          "meanPredictedPct": 26.63,
+          "observedPct": 26.67
         },
         "30_to_35": {
-          "n": 314,
+          "n": 319,
           "meanPredictedPct": 32.26,
-          "observedPct": 27.71
+          "observedPct": 27.9
         },
         "35_to_40": {
-          "n": 454,
-          "meanPredictedPct": 36.87,
-          "observedPct": 35.9
+          "n": 457,
+          "meanPredictedPct": 36.86,
+          "observedPct": 35.89
         },
         "40_to_45": {
-          "n": 227,
-          "meanPredictedPct": 41.53,
-          "observedPct": 32.6
+          "n": 229,
+          "meanPredictedPct": 41.54,
+          "observedPct": 32.75
         },
         "45_to_50": {
           "n": 64,
@@ -569,19 +569,19 @@
       },
       "X": {
         "under_30": {
-          "n": 741,
-          "meanPredictedPct": 27.03,
-          "observedPct": 30.36
+          "n": 750,
+          "meanPredictedPct": 27.04,
+          "observedPct": 30.27
         },
         "30_to_35": {
-          "n": 408,
+          "n": 409,
           "meanPredictedPct": 31.24,
-          "observedPct": 35.78
+          "observedPct": 35.7
         },
         "35_to_40": {
-          "n": 46,
-          "meanPredictedPct": 36.2,
-          "observedPct": 47.83
+          "n": 47,
+          "meanPredictedPct": 36.17,
+          "observedPct": 46.81
         },
         "40_to_45": {
           "n": 3,
@@ -600,24 +600,24 @@
       },
       "2": {
         "under_30": {
-          "n": 188,
-          "meanPredictedPct": 26.51,
-          "observedPct": 21.28
+          "n": 189,
+          "meanPredictedPct": 26.52,
+          "observedPct": 21.16
         },
         "30_to_35": {
-          "n": 372,
-          "meanPredictedPct": 32.12,
-          "observedPct": 33.87
+          "n": 374,
+          "meanPredictedPct": 32.11,
+          "observedPct": 33.69
         },
         "35_to_40": {
-          "n": 426,
+          "n": 431,
           "meanPredictedPct": 36.79,
-          "observedPct": 33.57
+          "observedPct": 33.87
         },
         "40_to_45": {
-          "n": 171,
-          "meanPredictedPct": 41.84,
-          "observedPct": 47.95
+          "n": 174,
+          "meanPredictedPct": 41.85,
+          "observedPct": 48.28
         },
         "45_to_50": {
           "n": 31,
@@ -639,20 +639,20 @@
   },
   "drawCalibrationResearch": {
     "warning": "Descriptive calibration, not causal proof. All valid matches are included in each probability band. Wilson intervals quantify sampling uncertainty; overlapping league/period analyses are exploratory. Archived Pool capture timestamps are unverified, so Pool results are descriptive only and never predictive inputs.",
-    "sampleSize": 1198,
+    "sampleSize": 1209,
     "allMatches": {
-      "matches": 1198,
-      "draws": 394,
-      "observedDrawPct": 32.89,
+      "matches": 1209,
+      "draws": 396,
+      "observedDrawPct": 32.75,
       "meanBookmakerXPct": 28.85,
-      "differencePp": 4.04,
+      "differencePp": 3.9,
       "observedDrawWilson95Pct": [
-        30.29,
-        35.6
+        30.17,
+        35.45
       ],
       "differenceWilson95Pp": [
-        1.44,
-        6.75
+        1.32,
+        6.6
       ]
     },
     "bookmakerXProbabilityBands": {
@@ -672,63 +672,63 @@
         ]
       },
       "25_to_under_28": {
-        "matches": 353,
+        "matches": 356,
         "draws": 94,
-        "observedDrawPct": 26.63,
+        "observedDrawPct": 26.4,
         "meanBookmakerXPct": 26.3,
-        "differencePp": 0.33,
+        "differencePp": 0.1,
         "observedDrawWilson95Pct": [
-          22.29,
-          31.47
+          22.09,
+          31.22
         ],
         "differenceWilson95Pp": [
-          -4.01,
-          5.17
+          -4.21,
+          4.92
         ]
       },
       "28_to_under_31": {
-        "matches": 488,
-        "draws": 159,
-        "observedDrawPct": 32.58,
+        "matches": 494,
+        "draws": 161,
+        "observedDrawPct": 32.59,
         "meanBookmakerXPct": 28.91,
-        "differencePp": 3.67,
+        "differencePp": 3.68,
         "observedDrawWilson95Pct": [
-          28.57,
-          36.86
+          28.61,
+          36.84
         ],
         "differenceWilson95Pp": [
-          -0.34,
-          7.95
+          -0.3,
+          7.93
         ]
       },
       "31_to_under_34": {
-        "matches": 220,
+        "matches": 221,
         "draws": 88,
-        "observedDrawPct": 40.0,
+        "observedDrawPct": 39.82,
         "meanBookmakerXPct": 31.68,
-        "differencePp": 8.32,
+        "differencePp": 8.14,
         "observedDrawWilson95Pct": [
-          33.75,
-          46.59
+          33.59,
+          46.39
         ],
         "differenceWilson95Pp": [
-          2.07,
-          14.91
+          1.91,
+          14.71
         ]
       },
       "34_to_under_37": {
-        "matches": 64,
+        "matches": 65,
         "draws": 28,
-        "observedDrawPct": 43.75,
-        "meanBookmakerXPct": 34.67,
-        "differencePp": 9.08,
+        "observedDrawPct": 43.08,
+        "meanBookmakerXPct": 34.68,
+        "differencePp": 8.4,
         "observedDrawWilson95Pct": [
-          32.29,
-          55.91
+          31.76,
+          55.17
         ],
         "differenceWilson95Pp": [
-          -2.38,
-          21.24
+          -2.92,
+          20.49
         ]
       },
       "37_plus": {
@@ -751,87 +751,87 @@
       {
         "period": 1,
         "from": "2026-10-07",
-        "to": "2026-11-02",
-        "matches": 378,
-        "draws": 113,
-        "observedDrawPct": 29.89,
-        "meanBookmakerXPct": 28.84,
-        "differencePp": 1.06,
+        "to": "2026-11-03",
+        "matches": 393,
+        "draws": 116,
+        "observedDrawPct": 29.52,
+        "meanBookmakerXPct": 28.78,
+        "differencePp": 0.73,
         "observedDrawWilson95Pct": [
-          25.5,
-          34.69
+          25.22,
+          34.21
         ],
         "differenceWilson95Pp": [
-          -3.34,
-          5.85
+          -3.56,
+          5.43
         ]
       },
       {
         "period": 2,
-        "from": "2026-11-03",
-        "to": "2026-12-01",
-        "matches": 349,
-        "draws": 119,
-        "observedDrawPct": 34.1,
-        "meanBookmakerXPct": 28.55,
-        "differencePp": 5.55,
+        "from": "2026-11-05",
+        "to": "2026-12-02",
+        "matches": 348,
+        "draws": 121,
+        "observedDrawPct": 34.77,
+        "meanBookmakerXPct": 28.63,
+        "differencePp": 6.14,
         "observedDrawWilson95Pct": [
-          29.32,
-          39.22
+          29.96,
+          39.92
         ],
         "differenceWilson95Pp": [
-          0.77,
-          10.67
+          1.33,
+          11.29
         ]
       },
       {
         "period": 3,
-        "from": "2026-12-02",
-        "to": "2026-12-30",
-        "matches": 334,
-        "draws": 109,
-        "observedDrawPct": 32.63,
-        "meanBookmakerXPct": 28.44,
-        "differencePp": 4.19,
+        "from": "2026-12-03",
+        "to": "2027-01-01",
+        "matches": 330,
+        "draws": 106,
+        "observedDrawPct": 32.12,
+        "meanBookmakerXPct": 28.4,
+        "differencePp": 3.72,
         "observedDrawWilson95Pct": [
-          27.83,
-          37.84
+          27.31,
+          37.34
         ],
         "differenceWilson95Pp": [
-          -0.61,
-          9.4
+          -1.09,
+          8.94
         ]
       }
     ],
     "favoriteProbabilityBands": {
       "under_40": {
-        "matches": 675,
+        "matches": 681,
         "draws": 231,
-        "observedDrawPct": 34.22,
+        "observedDrawPct": 33.92,
         "meanBookmakerXPct": 29.73,
-        "differencePp": 4.49,
+        "differencePp": 4.19,
         "observedDrawWilson95Pct": [
-          30.74,
-          37.88
+          30.46,
+          37.56
         ],
         "differenceWilson95Pp": [
-          1.01,
-          8.15
+          0.73,
+          7.83
         ]
       },
       "40_to_under_45": {
-        "matches": 398,
-        "draws": 126,
-        "observedDrawPct": 31.66,
+        "matches": 403,
+        "draws": 128,
+        "observedDrawPct": 31.76,
         "meanBookmakerXPct": 28.06,
-        "differencePp": 3.6,
+        "differencePp": 3.7,
         "observedDrawWilson95Pct": [
-          27.28,
-          36.38
+          27.41,
+          36.46
         ],
         "differenceWilson95Pp": [
-          -0.78,
-          8.32
+          -0.65,
+          8.4
         ]
       },
       "45_to_under_50": {
@@ -869,36 +869,36 @@
       {
         "bookmakerXBand": "under_28",
         "favoriteBand": "under_40",
-        "matches": 147,
+        "matches": 149,
         "draws": 40,
-        "observedDrawPct": 27.21,
-        "meanBookmakerXPct": 26.25,
-        "differencePp": 0.96,
+        "observedDrawPct": 26.85,
+        "meanBookmakerXPct": 26.26,
+        "differencePp": 0.58,
         "observedDrawWilson95Pct": [
-          20.67,
-          34.92
+          20.38,
+          34.48
         ],
         "differenceWilson95Pp": [
-          -5.58,
-          8.67
+          -5.88,
+          8.22
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "under_28",
         "favoriteBand": "40_to_under_45",
-        "matches": 180,
+        "matches": 181,
         "draws": 51,
-        "observedDrawPct": 28.33,
+        "observedDrawPct": 28.18,
         "meanBookmakerXPct": 26.01,
-        "differencePp": 2.33,
+        "differencePp": 2.17,
         "observedDrawWilson95Pct": [
-          22.26,
-          35.32
+          22.13,
+          35.13
         ],
         "differenceWilson95Pp": [
-          -3.75,
-          9.31
+          -3.88,
+          9.12
         ],
         "sampleWarning": null
       },
@@ -923,36 +923,36 @@
       {
         "bookmakerXBand": "28_to_under_31",
         "favoriteBand": "under_40",
-        "matches": 297,
+        "matches": 299,
         "draws": 98,
-        "observedDrawPct": 33.0,
+        "observedDrawPct": 32.78,
         "meanBookmakerXPct": 28.97,
-        "differencePp": 4.02,
+        "differencePp": 3.81,
         "observedDrawWilson95Pct": [
-          27.9,
-          38.53
+          27.7,
+          38.29
         ],
         "differenceWilson95Pp": [
-          -1.07,
-          9.56
+          -1.27,
+          9.32
         ],
         "sampleWarning": null
       },
       {
         "bookmakerXBand": "28_to_under_31",
         "favoriteBand": "40_to_under_45",
-        "matches": 156,
-        "draws": 46,
-        "observedDrawPct": 29.49,
-        "meanBookmakerXPct": 28.84,
-        "differencePp": 0.65,
+        "matches": 160,
+        "draws": 48,
+        "observedDrawPct": 30.0,
+        "meanBookmakerXPct": 28.82,
+        "differencePp": 1.18,
         "observedDrawWilson95Pct": [
-          22.89,
-          37.07
+          23.44,
+          37.5
         ],
         "differenceWilson95Pp": [
-          -5.95,
-          8.23
+          -5.38,
+          8.68
         ],
         "sampleWarning": null
       },
@@ -977,18 +977,18 @@
       {
         "bookmakerXBand": "31_to_under_34",
         "favoriteBand": "under_40",
-        "matches": 160,
+        "matches": 161,
         "draws": 64,
-        "observedDrawPct": 40.0,
-        "meanBookmakerXPct": 31.72,
-        "differencePp": 8.28,
+        "observedDrawPct": 39.75,
+        "meanBookmakerXPct": 31.71,
+        "differencePp": 8.04,
         "observedDrawWilson95Pct": [
-          32.73,
-          47.74
+          32.52,
+          47.47
         ],
         "differenceWilson95Pp": [
-          1.01,
-          16.02
+          0.81,
+          15.76
         ],
         "sampleWarning": null
       },
@@ -1031,18 +1031,18 @@
       {
         "bookmakerXBand": "34_plus",
         "favoriteBand": "under_40",
-        "matches": 71,
+        "matches": 72,
         "draws": 29,
-        "observedDrawPct": 40.85,
-        "meanBookmakerXPct": 35.63,
-        "differencePp": 5.21,
+        "observedDrawPct": 40.28,
+        "meanBookmakerXPct": 35.62,
+        "differencePp": 4.65,
         "observedDrawWilson95Pct": [
-          30.17,
-          52.46
+          29.72,
+          51.82
         ],
         "differenceWilson95Pp": [
-          -5.46,
-          16.83
+          -5.91,
+          16.2
         ],
         "sampleWarning": null
       },
@@ -1087,73 +1087,73 @@
       {
         "period": 1,
         "from": "2026-10-07",
-        "to": "2026-11-02",
-        "matches": 96,
+        "to": "2026-11-03",
+        "matches": 97,
         "draws": 37,
-        "observedDrawPct": 38.54,
-        "meanBookmakerXPct": 31.65,
-        "differencePp": 6.9,
+        "observedDrawPct": 38.14,
+        "meanBookmakerXPct": 31.64,
+        "differencePp": 6.51,
         "observedDrawWilson95Pct": [
-          29.43,
-          48.54
+          29.1,
+          48.09
         ],
         "differenceWilson95Pp": [
-          -2.22,
-          16.89
+          -2.54,
+          16.45
         ]
       },
       {
         "period": 2,
-        "from": "2026-11-03",
-        "to": "2026-12-01",
-        "matches": 66,
-        "draws": 29,
-        "observedDrawPct": 43.94,
-        "meanBookmakerXPct": 31.65,
-        "differencePp": 12.29,
+        "from": "2026-11-05",
+        "to": "2026-12-02",
+        "matches": 68,
+        "draws": 30,
+        "observedDrawPct": 44.12,
+        "meanBookmakerXPct": 31.66,
+        "differencePp": 12.46,
         "observedDrawWilson95Pct": [
-          32.63,
+          32.95,
           55.92
         ],
         "differenceWilson95Pp": [
-          0.98,
-          24.27
+          1.29,
+          24.26
         ]
       },
       {
         "period": 3,
-        "from": "2026-12-02",
-        "to": "2026-12-30",
-        "matches": 58,
-        "draws": 22,
-        "observedDrawPct": 37.93,
-        "meanBookmakerXPct": 31.78,
-        "differencePp": 6.16,
+        "from": "2026-12-03",
+        "to": "2027-01-01",
+        "matches": 56,
+        "draws": 21,
+        "observedDrawPct": 37.5,
+        "meanBookmakerXPct": 31.77,
+        "differencePp": 5.73,
         "observedDrawWilson95Pct": [
-          26.56,
-          50.8
+          26.01,
+          50.59
         ],
         "differenceWilson95Pp": [
-          -5.22,
-          19.02
+          -5.76,
+          18.82
         ]
       }
     ],
     "leaguesMin25Matches": [
       {
         "league": "Футбол.Англия",
-        "matches": 157,
-        "draws": 48,
-        "observedDrawPct": 30.57,
-        "meanBookmakerXPct": 26.96,
-        "differencePp": 3.62,
+        "matches": 167,
+        "draws": 50,
+        "observedDrawPct": 29.94,
+        "meanBookmakerXPct": 27.03,
+        "differencePp": 2.91,
         "observedDrawWilson95Pct": [
-          23.9,
-          38.17
+          23.51,
+          37.27
         ],
         "differenceWilson95Pp": [
-          -3.06,
-          11.21
+          -3.52,
+          10.24
         ]
       },
       {
@@ -1334,48 +1334,48 @@
         ]
       },
       "pool_x_2_to_5pp_below_book": {
-        "matches": 316,
-        "draws": 103,
-        "observedDrawPct": 32.59,
-        "meanBookmakerXPct": 28.53,
+        "matches": 319,
+        "draws": 104,
+        "observedDrawPct": 32.6,
+        "meanBookmakerXPct": 28.54,
         "differencePp": 4.06,
         "observedDrawWilson95Pct": [
-          27.66,
-          37.95
+          27.69,
+          37.93
         ],
         "differenceWilson95Pp": [
-          -0.87,
-          9.42
+          -0.85,
+          9.39
         ]
       },
       "pool_x_within_2pp": {
-        "matches": 540,
-        "draws": 177,
-        "observedDrawPct": 32.78,
+        "matches": 546,
+        "draws": 178,
+        "observedDrawPct": 32.6,
         "meanBookmakerXPct": 28.48,
-        "differencePp": 4.29,
+        "differencePp": 4.12,
         "observedDrawWilson95Pct": [
-          28.95,
-          36.85
+          28.8,
+          36.64
         ],
         "differenceWilson95Pp": [
-          0.47,
-          8.37
+          0.32,
+          8.16
         ]
       },
       "pool_x_2_to_5pp_above_book": {
-        "matches": 186,
+        "matches": 188,
         "draws": 54,
-        "observedDrawPct": 29.03,
-        "meanBookmakerXPct": 29.55,
-        "differencePp": -0.52,
+        "observedDrawPct": 28.72,
+        "meanBookmakerXPct": 29.57,
+        "differencePp": -0.85,
         "observedDrawWilson95Pct": [
-          22.99,
-          35.93
+          22.73,
+          35.57
         ],
         "differenceWilson95Pp": [
-          -6.56,
-          6.38
+          -6.84,
+          6.0
         ]
       },
       "pool_x_5pp_or_more_above_book": {
@@ -1411,48 +1411,48 @@
         ]
       },
       "pool_x_2_to_5pp_below_book": {
-        "matches": 281,
-        "draws": 87,
-        "observedDrawPct": 30.96,
-        "meanBookmakerXPct": 28.38,
-        "differencePp": 2.58,
+        "matches": 284,
+        "draws": 88,
+        "observedDrawPct": 30.99,
+        "meanBookmakerXPct": 28.39,
+        "differencePp": 2.6,
         "observedDrawWilson95Pct": [
-          25.84,
+          25.89,
           36.59
         ],
         "differenceWilson95Pp": [
-          -2.54,
-          8.21
+          -2.5,
+          8.2
         ]
       },
       "pool_x_within_2pp": {
-        "matches": 489,
-        "draws": 159,
-        "observedDrawPct": 32.52,
+        "matches": 495,
+        "draws": 160,
+        "observedDrawPct": 32.32,
         "meanBookmakerXPct": 28.4,
-        "differencePp": 4.11,
+        "differencePp": 3.93,
         "observedDrawWilson95Pct": [
-          28.51,
-          36.79
+          28.35,
+          36.57
         ],
         "differenceWilson95Pp": [
-          0.11,
-          8.39
+          -0.05,
+          8.17
         ]
       },
       "pool_x_2_to_5pp_above_book": {
-        "matches": 154,
+        "matches": 155,
         "draws": 43,
-        "observedDrawPct": 27.92,
-        "meanBookmakerXPct": 29.0,
-        "differencePp": -1.08,
+        "observedDrawPct": 27.74,
+        "meanBookmakerXPct": 28.99,
+        "differencePp": -1.25,
         "observedDrawWilson95Pct": [
-          21.44,
-          35.48
+          21.3,
+          35.26
         ],
         "differenceWilson95Pp": [
-          -7.56,
-          6.48
+          -7.69,
+          6.27
         ]
       },
       "pool_x_5pp_or_more_above_book": {
@@ -1473,89 +1473,89 @@
     },
     "walkForwardHoldout": {
       "selectionRule": "First two-thirds of calendar dates; choose the bookmaker-X band with the largest observed-minus-mean-bookmaker gap among fixed bands with at least 50 training matches. Evaluate unchanged band on final third.",
-      "splitDate": "2026-12-02",
+      "splitDate": "2026-12-03",
       "trainingCandidates": [
         {
           "band": "25_to_under_28",
-          "matches": 230,
-          "draws": 57,
-          "observedDrawPct": 24.78,
+          "matches": 232,
+          "draws": 59,
+          "observedDrawPct": 25.43,
           "meanBookmakerXPct": 26.33,
-          "differencePp": -1.54,
+          "differencePp": -0.9,
           "observedDrawWilson95Pct": [
-            19.65,
-            30.75
+            20.26,
+            31.4
           ],
           "differenceWilson95Pp": [
-            -6.68,
-            4.42
+            -6.07,
+            5.07
           ]
         },
         {
           "band": "28_to_under_31",
-          "matches": 335,
-          "draws": 109,
-          "observedDrawPct": 32.54,
+          "matches": 344,
+          "draws": 111,
+          "observedDrawPct": 32.27,
           "meanBookmakerXPct": 28.9,
-          "differencePp": 3.64,
+          "differencePp": 3.36,
           "observedDrawWilson95Pct": [
-            27.74,
-            37.73
+            27.55,
+            37.38
           ],
           "differenceWilson95Pp": [
-            -1.16,
-            8.83
+            -1.35,
+            8.48
           ]
         },
         {
           "band": "31_to_under_34",
-          "matches": 162,
-          "draws": 66,
-          "observedDrawPct": 40.74,
+          "matches": 165,
+          "draws": 67,
+          "observedDrawPct": 40.61,
           "meanBookmakerXPct": 31.65,
-          "differencePp": 9.09,
+          "differencePp": 8.96,
           "observedDrawWilson95Pct": [
-            33.47,
-            48.44
+            33.41,
+            48.23
           ],
           "differenceWilson95Pp": [
-            1.82,
-            16.79
+            1.76,
+            16.58
           ]
         }
       ],
       "selectedOnTraining": {
         "band": "31_to_under_34",
-        "matches": 162,
-        "draws": 66,
-        "observedDrawPct": 40.74,
+        "matches": 165,
+        "draws": 67,
+        "observedDrawPct": 40.61,
         "meanBookmakerXPct": 31.65,
-        "differencePp": 9.09,
+        "differencePp": 8.96,
         "observedDrawWilson95Pct": [
-          33.47,
-          48.44
+          33.41,
+          48.23
         ],
         "differenceWilson95Pp": [
-          1.82,
-          16.79
+          1.76,
+          16.58
         ]
       },
       "untouchedTest": {
-        "from": "2026-12-02",
-        "to": "2026-12-30",
+        "from": "2026-12-03",
+        "to": "2027-01-01",
         "band": "31_to_under_34",
-        "matches": 58,
-        "draws": 22,
-        "observedDrawPct": 37.93,
-        "meanBookmakerXPct": 31.78,
-        "differencePp": 6.16,
+        "matches": 56,
+        "draws": 21,
+        "observedDrawPct": 37.5,
+        "meanBookmakerXPct": 31.77,
+        "differencePp": 5.73,
         "observedDrawWilson95Pct": [
-          26.56,
-          50.8
+          26.01,
+          50.59
         ],
         "differenceWilson95Pp": [
-          -5.22,
-          19.02
+          -5.76,
+          18.82
         ]
       }
     }
@@ -1582,34 +1582,34 @@
     "preMatchVerifiedMatches": 0,
     "archiveDescriptiveMetrics": {
       "bookmaker": {
-        "n": 1198,
-        "brier": 0.662113,
-        "logloss": 1.091598,
-        "top1AccuracyPct": 36.978
+        "n": 1209,
+        "brier": 0.661706,
+        "logloss": 1.091007,
+        "top1AccuracyPct": 37.055
       },
       "bookmaker_position_10": {
-        "n": 1198,
-        "brier": 0.661421,
-        "logloss": 1.090644,
-        "top1AccuracyPct": 36.394
+        "n": 1209,
+        "brier": 0.661004,
+        "logloss": 1.090036,
+        "top1AccuracyPct": 36.476
       },
       "bookmaker_league_10": {
-        "n": 1198,
-        "brier": 0.661664,
-        "logloss": 1.091103,
-        "top1AccuracyPct": 37.312
+        "n": 1209,
+        "brier": 0.661325,
+        "logloss": 1.090609,
+        "top1AccuracyPct": 37.386
       },
       "bookmaker_team_10": {
-        "n": 1198,
-        "brier": 0.661883,
-        "logloss": 1.091356,
-        "top1AccuracyPct": 36.728
+        "n": 1209,
+        "brier": 0.661529,
+        "logloss": 1.090838,
+        "top1AccuracyPct": 36.807
       },
       "bookmaker_temperature_walkforward": {
-        "n": 1198,
-        "brier": 0.662113,
-        "logloss": 1.091598,
-        "top1AccuracyPct": 36.978
+        "n": 1209,
+        "brier": 0.661706,
+        "logloss": 1.091007,
+        "top1AccuracyPct": 37.055
       }
     },
     "note": "Predictive metrics and temperature calibration use only explicit timezone-aware bookmaker capture timestamps earlier than kickoff. The current archives have no such verified timestamps, so predictive metrics remain unavailable. archiveDescriptiveMetrics score stored historical quote snapshots after the fact and must not be interpreted as pre-match predictive performance. Pool remains descriptive only. No generator changes are made."
@@ -128701,22 +128701,22 @@
       "home": "Дерби Каунти",
       "away": "Блэкберн Роверс",
       "league": "Футбол. Англия. Чемпионшип",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.4,
-        0.28,
-        0.32
+        0.41,
+        0.29,
+        0.3
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4956,
-        0.2408,
-        0.2636
+        0.4971,
+        0.2445,
+        0.2584
       ],
       "poolMinusBookmakerPp": [
-        9.56,
-        -3.92,
-        -5.64
+        8.71,
+        -4.55,
+        -4.16
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -128814,22 +128814,22 @@
       "home": "Вест Бромвич",
       "away": "Сток Сити",
       "league": "Футбол. Англия. Чемпионшип",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.43,
-        0.29,
-        0.28
+        0.28,
+        0.29
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4425,
-        0.3147,
-        0.2428
+        0.4536,
+        0.311,
+        0.2354
       ],
       "poolMinusBookmakerPp": [
-        1.25,
-        2.47,
-        -3.72
+        2.36,
+        3.1,
+        -5.46
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -128927,22 +128927,22 @@
       "home": "Уотфорд",
       "away": "КПР",
       "league": "Футбол. Англия. Чемпионшип",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.32,
+        0.31,
         0.27,
-        0.41
+        0.42
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3397,
-        0.262,
-        0.3983
+        0.3216,
+        0.2593,
+        0.4191
       ],
       "poolMinusBookmakerPp": [
-        1.97,
-        -0.8,
-        -1.17
+        1.16,
+        -1.07,
+        -0.09
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -129038,20 +129038,20 @@
       "league": "Футбол. Англия. Чемпионшип",
       "actual": null,
       "bookmaker": [
+        0.31,
         0.29,
-        0.28,
-        0.43
+        0.4
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2616,
-        0.2609,
-        0.4775
+        0.2573,
+        0.2673,
+        0.4754
       ],
       "poolMinusBookmakerPp": [
-        -2.84,
-        -1.91,
-        4.75
+        -5.27,
+        -2.27,
+        7.54
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -129150,25 +129150,22 @@
       "league": "Футбол. Уэльс. Премьер-Лига",
       "actual": null,
       "bookmaker": [
-        0.37,
-        0.28,
+        0.38,
+        0.27,
         0.35
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.4613,
-        0.2557,
-        0.283
+        0.4497,
+        0.2506,
+        0.2997
       ],
       "poolMinusBookmakerPp": [
-        9.13,
-        -2.43,
-        -6.7
+        6.97,
+        -1.94,
+        -5.03
       ],
-      "flags": [
-        "pool_bookmaker_gap_8pp",
-        "bookmaker_draw_28_32pct"
-      ],
+      "flags": [],
       "historyAvailableBeforeDraw": {
         "completedDraws": 67,
         "priorMatches": 1005
@@ -129255,24 +129252,26 @@
       "home": "Барнсли",
       "away": "Ноттс Каунти",
       "league": "Футбол. Англия. 1-я лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.34,
-        0.27,
-        0.39
+        0.28,
+        0.28,
+        0.44
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.314369,
-        0.288971,
-        0.39666
+        0.2984,
+        0.2811,
+        0.4205
       ],
       "poolMinusBookmakerPp": [
-        -2.563,
-        1.897,
-        0.666
+        1.84,
+        0.11,
+        -1.95
       ],
-      "flags": [],
+      "flags": [
+        "bookmaker_draw_28_32pct"
+      ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 67,
         "priorMatches": 1005
@@ -129360,25 +129359,26 @@
       "home": "Бромли",
       "away": "Стивенедж",
       "league": "Футбол. Англия. 1-я лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.29,
-        0.29,
-        0.42
+        0.32,
+        0.31,
+        0.37
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2901,
-        0.2743,
-        0.4356
+        0.2932,
+        0.279,
+        0.4278
       ],
       "poolMinusBookmakerPp": [
-        0.01,
-        -1.57,
-        1.56
+        -2.68,
+        -3.1,
+        5.78
       ],
       "flags": [
-        "bookmaker_draw_28_32pct"
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
       ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 67,
@@ -129465,22 +129465,22 @@
       "home": "Лейтон Ориент",
       "away": "Оксфорд Юнайтед",
       "league": "Футбол. Англия. 1-я лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
-        0.37,
-        0.26,
-        0.37
+        0.34,
+        0.27,
+        0.39
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3258,
-        0.2566,
-        0.4176
+        0.3341,
+        0.2531,
+        0.4128
       ],
       "poolMinusBookmakerPp": [
-        -4.42,
-        -0.34,
-        4.76
+        -0.59,
+        -1.69,
+        2.28
       ],
       "flags": [],
       "historyAvailableBeforeDraw": {
@@ -129571,22 +129571,22 @@
       "home": "Уиган Атлетик",
       "away": "Брэдфорд Сити",
       "league": "Футбол. Англия. 1-я лига",
-      "actual": null,
+      "actual": "X",
       "bookmaker": [
-        0.3,
-        0.3,
-        0.4
+        0.31,
+        0.28,
+        0.41
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.277072,
-        0.270773,
-        0.452155
+        0.2646,
+        0.2711,
+        0.4643
       ],
       "poolMinusBookmakerPp": [
-        -2.293,
-        -2.923,
-        5.215
+        -4.54,
+        -0.89,
+        5.43
       ],
       "flags": [
         "bookmaker_draw_28_32pct"
@@ -129679,22 +129679,22 @@
       "home": "Уиком Уондерерс",
       "away": "Лестер",
       "league": "Футбол. Англия. 1-я лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.38,
-        0.25,
-        0.37
+        0.35,
+        0.27,
+        0.38
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.2631,
-        0.2402,
-        0.4967
+        0.2812,
+        0.2339,
+        0.4849
       ],
       "poolMinusBookmakerPp": [
-        -11.69,
-        -0.98,
-        12.67
+        -6.88,
+        -3.61,
+        10.49
       ],
       "flags": [
         "pool_bookmaker_gap_8pp"
@@ -129785,19 +129785,19 @@
       "actual": null,
       "bookmaker": [
         0.36,
-        0.29,
-        0.35
+        0.3,
+        0.34
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.520252,
-        0.225723,
-        0.254025
+        0.5042,
+        0.2344,
+        0.2614
       ],
       "poolMinusBookmakerPp": [
-        16.025,
-        -6.428,
-        -9.597
+        14.42,
+        -6.56,
+        -7.86
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -129889,22 +129889,22 @@
       "home": "Кру Александра",
       "away": "Олдхэм",
       "league": "Футбол. Англия. 2-я лига",
-      "actual": null,
+      "actual": "2",
       "bookmaker": [
-        0.39,
+        0.37,
         0.28,
-        0.33
+        0.35
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.488151,
-        0.270973,
-        0.240876
+        0.4923,
+        0.2665,
+        0.2412
       ],
       "poolMinusBookmakerPp": [
-        9.815,
-        -0.903,
-        -8.912
+        12.23,
+        -1.35,
+        -10.88
       ],
       "flags": [
         "pool_bookmaker_gap_8pp",
@@ -130000,24 +130000,27 @@
       "home": "Ньюпорт Каунти",
       "away": "Барнет",
       "league": "Футбол. Англия. 2-я лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
-        0.34,
-        0.27,
-        0.39
+        0.35,
+        0.29,
+        0.36
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3121,
-        0.2946,
-        0.3933
+        0.3105,
+        0.2935,
+        0.396
       ],
       "poolMinusBookmakerPp": [
-        -2.79,
-        2.46,
-        0.33
+        -3.95,
+        0.35,
+        3.6
       ],
-      "flags": [],
+      "flags": [
+        "bookmaker_draw_28_32pct",
+        "balanced_bookmaker_line"
+      ],
       "historyAvailableBeforeDraw": {
         "completedDraws": 67,
         "priorMatches": 1005
@@ -130113,14 +130116,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.3809,
-        0.3612,
-        0.2579
+        0.3751,
+        0.3699,
+        0.255
       ],
       "poolMinusBookmakerPp": [
-        3.09,
-        2.12,
-        -5.21
+        2.51,
+        2.99,
+        -5.5
       ],
       "flags": [
         "balanced_bookmaker_line"
@@ -130208,7 +130211,7 @@
       "home": "Майти Блэкпул",
       "away": "Даймонд Старз",
       "league": "Футбол. Сьерра-Леоне. Премьер-Лига",
-      "actual": null,
+      "actual": "1",
       "bookmaker": [
         0.33,
         0.35,
@@ -130216,14 +130219,14 @@
       ],
       "bookmakerTemperatureAlpha": 1.0,
       "pool": [
-        0.260626,
-        0.385639,
-        0.353735
+        0.2642,
+        0.3928,
+        0.343
       ],
       "poolMinusBookmakerPp": [
-        -6.937,
-        3.564,
-        3.374
+        -6.58,
+        4.28,
+        2.3
       ],
       "flags": [
         "balanced_bookmaker_line"
