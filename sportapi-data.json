@@ -1,7 +1,7 @@
 {
   "provider": "SportAPI.ai",
   "matchingVersion": "dynamic-team-names-v2",
-  "checkedAt": "2027-01-01T07:21:45Z",
+  "checkedAt": "2027-01-01T13:01:35Z",
   "drawNumber": "82",
   "drawId": "12511",
   "dates": [
@@ -1344,8 +1344,8 @@
         "teams_count": 47
       }
     ],
-    "rateLimitRemaining": "997",
-    "monthRemaining": "6997"
+    "rateLimitRemaining": "995",
+    "monthRemaining": "6995"
   },
   "fixtureMatches": [
     {
@@ -3749,11 +3749,11 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 09:00:00",
             "kickoff_utc": "2027-01-01T08:00:00Z",
-            "updated_at": "2027-01-01T01:00:54Z",
-            "home_score": null,
-            "away_score": null,
-            "result": null,
-            "status": "Scheduled",
+            "updated_at": "2027-01-01T09:54:03Z",
+            "home_score": 3,
+            "away_score": 1,
+            "result": 1,
+            "status": "FT",
             "minute": null,
             "stage": "",
             "league_id": 83,
@@ -3773,7 +3773,7 @@
             "away_geo": "",
             "penalty_home": null,
             "penalty_away": null,
-            "winner": null
+            "winner": "home"
           },
           {
             "id": 19602219,
@@ -3782,12 +3782,12 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 13:30:00",
             "kickoff_utc": "2027-01-01T12:30:00Z",
-            "updated_at": "2027-01-01T01:00:54Z",
-            "home_score": null,
-            "away_score": null,
-            "result": null,
-            "status": "Scheduled",
-            "minute": null,
+            "updated_at": "2027-01-01T12:58:33Z",
+            "home_score": 2,
+            "away_score": 0,
+            "result": 1,
+            "status": "LIVE",
+            "minute": "27'",
             "stage": "",
             "league_id": 53,
             "league_name": "Championship",
@@ -3806,7 +3806,7 @@
             "away_geo": "",
             "penalty_home": null,
             "penalty_away": null,
-            "winner": null
+            "winner": "home"
           },
           {
             "id": 19602220,
@@ -4838,11 +4838,11 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 16:00:00",
             "kickoff_utc": "2027-01-01T15:00:00Z",
-            "updated_at": "2027-01-01T01:00:54Z",
+            "updated_at": "2027-01-01T12:12:32Z",
             "home_score": null,
             "away_score": null,
             "result": null,
-            "status": "Scheduled",
+            "status": "Postponed",
             "minute": null,
             "stage": "",
             "league_id": 55,
@@ -4970,12 +4970,12 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 13:50:00",
             "kickoff_utc": "2027-01-01T12:50:00Z",
-            "updated_at": "2027-01-01T01:00:54Z",
-            "home_score": null,
-            "away_score": null,
-            "result": null,
-            "status": "Scheduled",
-            "minute": null,
+            "updated_at": "2027-01-01T13:01:02Z",
+            "home_score": 1,
+            "away_score": 0,
+            "result": 1,
+            "status": "LIVE",
+            "minute": "11'",
             "stage": "",
             "league_id": 87,
             "league_name": "Saudi Arabian League",
@@ -4994,7 +4994,7 @@
             "away_geo": "",
             "penalty_home": null,
             "penalty_away": null,
-            "winner": null
+            "winner": "home"
           },
           {
             "id": 19602291,
@@ -5070,19 +5070,19 @@
     {
       "endpoint": "/leagues",
       "status": "success",
-      "capturedAt": "2027-01-01T07:21:45Z"
+      "capturedAt": "2027-01-01T13:01:35Z"
     },
     {
       "endpoint": "/fixtures/date/2027-01-01",
       "status": "success",
-      "capturedAt": "2027-01-01T07:21:45Z"
+      "capturedAt": "2027-01-01T13:01:35Z"
     }
   ],
   "dateChecks": [
     {
       "date": "2027-01-01",
       "fixtureCount": 41,
-      "rateLimitRemaining": "996"
+      "rateLimitRemaining": "994"
     }
   ],
   "availableFixtures": [
