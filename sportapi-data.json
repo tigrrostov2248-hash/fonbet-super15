@@ -1,7 +1,7 @@
 {
   "provider": "SportAPI.ai",
   "matchingVersion": "dynamic-team-names-v2",
-  "checkedAt": "2027-01-01T01:16:36Z",
+  "checkedAt": "2027-01-01T07:21:45Z",
   "drawNumber": "82",
   "drawId": "12511",
   "dates": [
@@ -62,7 +62,7 @@
         "id": 68090,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 525,
+        "fixtures_count": 540,
         "teams_count": 30
       },
       {
@@ -179,8 +179,8 @@
         "id": 68093,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 240,
-        "teams_count": 16
+        "fixtures_count": 248,
+        "teams_count": 18
       },
       {
         "country": "China",
@@ -206,7 +206,7 @@
         "id": 68110,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 204,
+        "fixtures_count": 209,
         "teams_count": 12
       },
       {
@@ -242,8 +242,8 @@
         "id": 68097,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 316,
-        "teams_count": 17
+        "fixtures_count": 319,
+        "teams_count": 18
       },
       {
         "country": "El Salvador",
@@ -575,7 +575,7 @@
         "id": 68103,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 321,
+        "fixtures_count": 324,
         "teams_count": 18
       },
       {
@@ -665,7 +665,7 @@
         "id": 68104,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 438,
+        "fixtures_count": 440,
         "teams_count": 20
       },
       {
@@ -692,7 +692,7 @@
         "id": 68107,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 278,
+        "fixtures_count": 279,
         "teams_count": 17
       },
       {
@@ -1097,7 +1097,7 @@
         "id": 68102,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 512,
+        "fixtures_count": 523,
         "teams_count": 23
       },
       {
@@ -1304,7 +1304,7 @@
         "id": 93,
         "has_standings": false,
         "has_fixtures": true,
-        "fixtures_count": 412,
+        "fixtures_count": 410,
         "teams_count": 127
       },
       {
@@ -1344,8 +1344,8 @@
         "teams_count": 47
       }
     ],
-    "rateLimitRemaining": "999",
-    "monthRemaining": "6999"
+    "rateLimitRemaining": "997",
+    "monthRemaining": "6997"
   },
   "fixtureMatches": [
     {
@@ -1675,7 +1675,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 525,
+              "fixtures_count": 540,
               "teams_count": 30
             },
             {
@@ -1873,8 +1873,8 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 240,
-              "teams_count": 16
+              "fixtures_count": 248,
+              "teams_count": 18
             }
           ]
         },
@@ -1927,7 +1927,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 204,
+              "fixtures_count": 209,
               "teams_count": 12
             }
           ]
@@ -1999,8 +1999,8 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 316,
-              "teams_count": 17
+              "fixtures_count": 319,
+              "teams_count": 18
             }
           ]
         },
@@ -2479,7 +2479,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 321,
+              "fixtures_count": 324,
               "teams_count": 18
             },
             {
@@ -2629,7 +2629,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 438,
+              "fixtures_count": 440,
               "teams_count": 20
             },
             {
@@ -2677,7 +2677,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 278,
+              "fixtures_count": 279,
               "teams_count": 17
             },
             {
@@ -3319,7 +3319,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 512,
+              "fixtures_count": 523,
               "teams_count": 23
             },
             {
@@ -3649,7 +3649,7 @@
               "format": "cup",
               "has_standings": false,
               "has_fixtures": true,
-              "fixtures_count": 412,
+              "fixtures_count": 410,
               "teams_count": 127
             },
             {
@@ -3716,11 +3716,11 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 05:00:00",
             "kickoff_utc": "2027-01-01T04:00:00Z",
-            "updated_at": "2027-01-01T01:00:54Z",
-            "home_score": null,
-            "away_score": null,
-            "result": null,
-            "status": "Scheduled",
+            "updated_at": "2027-01-01T05:54:33Z",
+            "home_score": 1,
+            "away_score": 2,
+            "result": -1,
+            "status": "FT",
             "minute": null,
             "stage": "",
             "league_id": 83,
@@ -3740,7 +3740,7 @@
             "away_geo": "",
             "penalty_home": null,
             "penalty_away": null,
-            "winner": null
+            "winner": "away"
           },
           {
             "id": 19602289,
@@ -4937,7 +4937,7 @@
             "date": "2027-01-01",
             "datetime": "2027-01-01 21:00:00",
             "kickoff_utc": "2027-01-01T20:00:00Z",
-            "updated_at": "2027-01-01T01:00:54Z",
+            "updated_at": "2027-01-01T03:45:02Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -5070,19 +5070,19 @@
     {
       "endpoint": "/leagues",
       "status": "success",
-      "capturedAt": "2027-01-01T01:16:36Z"
+      "capturedAt": "2027-01-01T07:21:45Z"
     },
     {
       "endpoint": "/fixtures/date/2027-01-01",
       "status": "success",
-      "capturedAt": "2027-01-01T01:16:36Z"
+      "capturedAt": "2027-01-01T07:21:45Z"
     }
   ],
   "dateChecks": [
     {
       "date": "2027-01-01",
       "fixtureCount": 41,
-      "rateLimitRemaining": "998"
+      "rateLimitRemaining": "996"
     }
   ],
   "availableFixtures": [
