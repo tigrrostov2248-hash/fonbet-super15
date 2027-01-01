@@ -1,0 +1,152 @@
+name: GOAL API provider audit
+
+on:
+  push:
+    branches:
+      - audit/goal-api-provider-check
+  workflow_dispatch:
+    inputs:
+      match_date:
+        description: "Fixture date (YYYY-MM-DD)"
+        required: true
+        default: "2026-12-28"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Audit target fixtures and data endpoints
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+          MATCH_DATE: ${{ inputs.match_date }}
+        run: |
+          python - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error
+          from urllib.parse import urlencode
+          KEY = os.environ.get("GOAL_API_KEY", "").strip()
+          if not KEY:
+              print("RESULT=SECRET_MISSING"); sys.exit(2)
+          DATE = os.environ.get("MATCH_DATE") or "2026-12-28"
+          BASE = "https://api.goal-api.com/v1"
+          TARGETS = [
+            ("El Gouna","Ghazl El Mehalla",["El Gouna"],["Ghazl El Mehalla"]),
+            ("El Qanah FC","Petrojet",["El Qanah FC","El Qanah"],["Petrojet"]),
+            ("Tamworth","Kidderminster Harriers",["Tamworth"],["Kidderminster Harriers","Kidderminster"]),
+            ("Altrincham","Barrow",["Altrincham"],["Barrow"]),
+            ("Bedford Town","King's Lynn Town",["Bedford Town"],["King's Lynn Town","Kings Lynn Town"]),
+            ("Scarborough Athletic","Worksop Town",["Scarborough Athletic"],["Worksop Town"]),
+            ("Oxford City","Hereford",["Oxford City"],["Hereford"]),
+            ("Spennymoor Town","Hebburn Town",["Spennymoor Town"],["Hebburn Town"]),
+            ("Billericay Town","Chelmsford City",["Billericay Town"],["Chelmsford City"]),
+            ("Dagenham & Redbridge","Maidstone United",["Dagenham & Redbridge","Dagenham and Redbridge"],["Maidstone United"]),
+            ("Braintree Town","Folkestone Invicta",["Braintree Town"],["Folkestone Invicta"]),
+            ("Hampton & Richmond","Hemel Hempstead Town",["Hampton & Richmond","Hampton and Richmond"],["Hemel Hempstead Town"]),
+            ("Brentwood Town","Aveley",["Brentwood Town"],["Aveley"]),
+            ("Maccabi Ashdod","Hapoel Azor",["Maccabi Ashdod","Maccabi Ironi Ashdod"],["Hapoel Azor"]),
+            ("Hart Academy","Dutch Lions",["Hart Academy","Hart Acedemy","Hearts"],["Dutch Lions","Gambian Dutch Lions"])
+          ]
+          def norm(s):
+              return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
+          def getname(v):
+              if isinstance(v, dict): return v.get("name") or v.get("teamName") or ""
+              return str(v or "")
+          def request(path):
+              req=urllib.request.Request(BASE+path,headers={"Authorization":"Bearer "+KEY,"Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as res:
+                      return res.status,json.loads(res.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  try: body=json.loads(e.read().decode("utf-8"))
+                  except Exception: body={}
+                  return e.code,body
+              except Exception as e:
+                  return 0,{"error":type(e).__name__+": "+str(e)[:160]}
+          status,payload=request("/fixtures/date/"+DATE+"?limit=100")
+          if status!=200:
+              print("FIXTURES_HTTP="+str(status)); print("RESULT=FIXTURE_REQUEST_FAILED"); sys.exit(1)
+          data=payload.get("data",[])
+          if isinstance(data,dict): fixtures=data.get("fixtures",data.get("items",[]))
+          else: fixtures=data
+          if not isinstance(fixtures,list): fixtures=[]
+          print("FIXTURE_DATE="+DATE)
+          print("FIXTURE_COUNT="+str(len(fixtures)))
+          matched=[]
+          used=set()
+          for hn,an,ha,aa in TARGETS:
+              found=None
+              for f in fixtures:
+                  h=f.get("homeTeam",f.get("home_team",{})) or {}
+                  a=f.get("awayTeam",f.get("away_team",{})) or {}
+                  hname=getname(h); aname=getname(a)
+                  if any(norm(x) in norm(hname) or norm(hname) in norm(x) for x in ha) and any(norm(x) in norm(aname) or norm(aname) in norm(x) for x in aa):
+                      found=f; break
+              if not found:
+                  for f in fixtures:
+                      h=f.get("homeTeam",f.get("home_team",{})) or {}
+                      a=f.get("awayTeam",f.get("away_team",{})) or {}
+                      hname=getname(h); aname=getname(a)
+                      if any(norm(x) in norm(aname) or norm(aname) in norm(x) for x in ha) and any(norm(x) in norm(hname) or norm(hname) in norm(x) for x in aa):
+                          found=f; break
+              if not found:
+                  print("TARGET_MISSING="+hn+" — "+an); continue
+              fid=found.get("id") or found.get("fixtureId") or found.get("fixture_id")
+              home=found.get("homeTeam",found.get("home_team",{})) or {}
+              away=found.get("awayTeam",found.get("away_team",{})) or {}
+              hid=home.get("id") if isinstance(home,dict) else None
+              aid=away.get("id") if isinstance(away,dict) else None
+              if fid is None: fid=found.get("apiId") or found.get("api_id")
+              print("TARGET_FOUND="+hn+" — "+an+" | actual="+getname(home)+" — "+getname(away)+" | fixture_id="+str(fid)+" | keys="+",".join(found.keys()))
+              if isinstance(home,dict): print("TEAM_ID_KEYS="+str({k:home.get(k) for k in home if k.lower().endswith("id")}))
+              if isinstance(away,dict): print("TEAM_ID_KEYS="+str({k:away.get(k) for k in away if k.lower().endswith("id")}))
+              if not fid: continue
+              matched.append((hn,an,str(fid),str(hid or ""),str(aid or "")))
+          print("TARGET_MATCHED="+str(len(matched))+"/15")
+          coverage = {"stats": 0, "lineups": 0, "events": 0, "odds_ok": 0, "predictions_ok": 0, "h2h_ok": 0}
+          def summarize(value):
+              if isinstance(value,list):
+                  return len(value), "list", (list(value[0].keys())[:12] if value and isinstance(value[0],dict) else [])
+              if isinstance(value,dict):
+                  arrays={k:len(v) for k,v in value.items() if isinstance(v,list)}
+                  return sum(arrays.values()), ",".join(value.keys())[:220], arrays
+              return 0,type(value).__name__,{}
+          for hn,an,fid,hid,aid in matched:
+              print("MATCH_AUDIT="+hn+" — "+an+" | fixture_id="+fid)
+              for label,suffix in [("DETAIL",""),("STATS","/statistics"),("LINEUPS","/lineups"),("EVENTS","/events"),("ODDS","/odds"),("PREDICTIONS","/predictions")]:
+                  code,obj=request("/fixtures/"+fid+suffix)
+                  dat=obj.get("data",{}) if isinstance(obj,dict) else {}
+                  count,keys,arrays=summarize(dat)
+                  if label == "STATS" and code == 200 and count > 0: coverage["stats"] += 1
+                  if label == "LINEUPS" and code == 200 and count > 0: coverage["lineups"] += 1
+                  if label == "EVENTS" and code == 200 and count > 0: coverage["events"] += 1
+                  if label == "ODDS" and code == 200 and count > 0: coverage["odds_ok"] += 1
+                  if label == "PREDICTIONS" and code == 200 and count > 0: coverage["predictions_ok"] += 1
+                  err=(obj.get("error") or obj.get("message") or "") if isinstance(obj,dict) else ""
+                  print("ENDPOINT="+label+" HTTP="+str(code)+" DATA_KEYS="+str(keys)+" ARRAY_COUNTS="+json.dumps(arrays,ensure_ascii=False,sort_keys=True)+" DATA_COUNT="+str(count)+" ERROR="+str(err)[:180])
+              if hid and aid:
+                  code,obj=request("/h2h/"+hid+"/"+aid)
+                  dat=obj.get("data",{}) if isinstance(obj,dict) else {}
+                  if isinstance(dat,dict):
+                      direct=dat.get("directMatches",[]) or []
+                      home_recent=dat.get("team1Recent",[]) or []
+                      away_recent=dat.get("team2Recent",[]) or []
+                      if code == 200 and len(home_recent) > 0 and len(away_recent) > 0: coverage["h2h_ok"] += 1
+                      print("ENDPOINT=H2H HTTP="+str(code)+" DATA_KEYS="+",".join(dat.keys())[:180]+" DIRECT_COUNT="+str(len(direct))+" HOME_RECENT="+str(len(home_recent))+" AWAY_RECENT="+str(len(away_recent)))
+                  else:
+                      print("ENDPOINT=H2H HTTP="+str(code)+" DATA_TYPE="+type(dat).__name__)
+          print("COVERAGE_STATS="+str(coverage["stats"])+"/"+str(len(matched)))
+          print("COVERAGE_LINEUPS="+str(coverage["lineups"])+"/"+str(len(matched)))
+          print("COVERAGE_EVENTS="+str(coverage["events"])+"/"+str(len(matched)))
+          print("COVERAGE_ODDS="+str(coverage["odds_ok"])+"/"+str(len(matched)))
+          print("COVERAGE_PREDICTIONS="+str(coverage["predictions_ok"])+"/"+str(len(matched)))
+          print("COVERAGE_H2H="+str(coverage["h2h_ok"])+"/"+str(len(matched)))
+          print("RESULT=DETAIL_AUDIT_COMPLETE")
+          PY
+
+# trigger detailed provider audit
+
+# trigger detailed data availability check
