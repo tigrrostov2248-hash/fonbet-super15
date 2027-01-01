@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Super15",
-  "updatedAt": "2027-01-01T01:22:44+00:00",
+  "updatedAt": "2027-01-01T07:28:03+00:00",
   "capturePolicy": "Append-only observations. Capture time is TotoLab observation time. Kickoff timezone is unverified; no snapshot is predictive-backtest eligible until timezone and pre-kickoff ordering are verified.",
   "recordCount": 210,
   "records": [
