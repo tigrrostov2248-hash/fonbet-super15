@@ -1,0 +1,19 @@
+name: Super15 team-history walk-forward research
+on:
+  pull_request:
+    paths:
+      - "forecast-team-history.js"
+      - "scripts/team-history-backtest.js"
+      - ".github/workflows/team-history-backtest.yml"
+      - "super15-data.json"
+  workflow_dispatch:
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run leakage-safe team-history backtest
+        run: node scripts/team-history-backtest.js
