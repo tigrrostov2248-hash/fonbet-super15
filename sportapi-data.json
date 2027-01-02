@@ -1,7 +1,7 @@
 {
   "provider": "SportAPI.ai",
   "matchingVersion": "dynamic-team-names-v2",
-  "checkedAt": "2027-01-02T01:06:40Z",
+  "checkedAt": "2027-01-02T07:03:16Z",
   "drawNumber": "83",
   "drawId": "12515",
   "dates": [
@@ -242,7 +242,7 @@
         "id": 68097,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 319,
+        "fixtures_count": 320,
         "teams_count": 18
       },
       {
@@ -755,7 +755,7 @@
         "id": 68106,
         "has_standings": true,
         "has_fixtures": true,
-        "fixtures_count": 410,
+        "fixtures_count": 411,
         "teams_count": 20
       },
       {
@@ -1344,8 +1344,8 @@
         "teams_count": 47
       }
     ],
-    "rateLimitRemaining": "999",
-    "monthRemaining": "6991"
+    "rateLimitRemaining": "997",
+    "monthRemaining": "6989"
   },
   "fixtureMatches": [
     {
@@ -2019,7 +2019,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 319,
+              "fixtures_count": 320,
               "teams_count": 18
             }
           ]
@@ -2793,7 +2793,7 @@
               "format": "league",
               "has_standings": true,
               "has_fixtures": true,
-              "fixtures_count": 410,
+              "fixtures_count": 411,
               "teams_count": 20
             },
             {
@@ -3736,11 +3736,11 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 05:00:00",
             "kickoff_utc": "2027-01-02T04:00:00Z",
-            "updated_at": "2027-01-02T01:00:56Z",
-            "home_score": null,
-            "away_score": null,
-            "result": null,
-            "status": "Scheduled",
+            "updated_at": "2027-01-02T05:55:17Z",
+            "home_score": 2,
+            "away_score": 3,
+            "result": -1,
+            "status": "FT",
             "minute": null,
             "stage": "",
             "league_id": 83,
@@ -3760,7 +3760,7 @@
             "away_geo": "",
             "penalty_home": null,
             "penalty_away": null,
-            "winner": null
+            "winner": "away"
           },
           {
             "id": 19626489,
@@ -6442,7 +6442,7 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 13:30:00",
             "kickoff_utc": "2027-01-02T12:30:00Z",
-            "updated_at": "2027-01-02T01:00:55Z",
+            "updated_at": "2027-01-02T03:45:03Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -6475,7 +6475,7 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 16:00:00",
             "kickoff_utc": "2027-01-02T15:00:00Z",
-            "updated_at": "2027-01-02T01:00:55Z",
+            "updated_at": "2027-01-02T03:45:03Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -6508,7 +6508,7 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 16:00:00",
             "kickoff_utc": "2027-01-02T15:00:00Z",
-            "updated_at": "2027-01-02T01:00:55Z",
+            "updated_at": "2027-01-02T03:45:03Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -6541,7 +6541,7 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 16:00:00",
             "kickoff_utc": "2027-01-02T15:00:00Z",
-            "updated_at": "2027-01-02T01:00:55Z",
+            "updated_at": "2027-01-02T03:45:03Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -6574,7 +6574,7 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 16:00:00",
             "kickoff_utc": "2027-01-02T15:00:00Z",
-            "updated_at": "2027-01-02T01:00:55Z",
+            "updated_at": "2027-01-02T03:45:03Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -6607,7 +6607,7 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 16:00:00",
             "kickoff_utc": "2027-01-02T15:00:00Z",
-            "updated_at": "2027-01-02T01:00:55Z",
+            "updated_at": "2027-01-02T03:45:03Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -6640,7 +6640,7 @@
             "date": "2027-01-02",
             "datetime": "2027-01-02 18:30:00",
             "kickoff_utc": "2027-01-02T17:30:00Z",
-            "updated_at": "2027-01-02T01:00:55Z",
+            "updated_at": "2027-01-02T03:45:03Z",
             "home_score": null,
             "away_score": null,
             "result": null,
@@ -7664,19 +7664,19 @@
     {
       "endpoint": "/leagues",
       "status": "success",
-      "capturedAt": "2027-01-02T01:06:40Z"
+      "capturedAt": "2027-01-02T07:03:16Z"
     },
     {
       "endpoint": "/fixtures/date/2027-01-02",
       "status": "success",
-      "capturedAt": "2027-01-02T01:06:40Z"
+      "capturedAt": "2027-01-02T07:03:16Z"
     }
   ],
   "dateChecks": [
     {
       "date": "2027-01-02",
       "fixtureCount": 119,
-      "rateLimitRemaining": "998"
+      "rateLimitRemaining": "996"
     }
   ],
   "availableFixtures": [
